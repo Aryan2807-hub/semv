@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deadlock prevention — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="0024-deadlock-conditions.html">Previous: Conditions</a><a href="../../reference/unit-4.html">Unit 4 reference</a><a href="0026-bankers-safety.html">Next: Banker's safety test</a></nav>
+<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0024-deadlock-conditions.html">Previous: Conditions</a><a href="../../reference/unit-4.html">Unit 4 reference</a><a href="0026-bankers-safety.html">Next: Banker's safety test</a></nav>
 <header><p class="meta">PCC-CS502 / Unit 4 / Lesson 25 / 7 min</p><h1>Prevent deadlock by breaking one condition</h1><p>Exam goal: pair each condition with a prevention rule and explain a trade-off.</p></header>
 <p><strong>Prevention</strong> imposes a rule that makes at least one necessary condition impossible. <strong>Avoidance</strong> instead checks whether a particular request would leave a safe state. <strong>Detection and recovery</strong> allow deadlocks to occur, then find and resolve them. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx">Operating System Concepts, ch. 8</a></p>
 <table><caption>One prevention rule per necessary condition</caption><thead><tr><th scope="col">Prevent</th><th scope="col">Rule</th><th scope="col">Trade-off</th></tr></thead><tbody>

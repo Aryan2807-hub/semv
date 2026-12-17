@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Readers–writers — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="0021-message-passing.html">Previous: Message passing</a><a href="../../reference/unit-3.html">Unit 3 reference</a><a href="0023-dining-philosophers.html">Next: Dining philosophers</a></nav>
+<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0021-message-passing.html">Previous: Message passing</a><a href="../../reference/unit-3.html">Unit 3 reference</a><a href="0023-dining-philosophers.html">Next: Dining philosophers</a></nav>
 <header><p class="meta">PCC-CS502 / Unit 3 / Lesson 22 / 9 min</p><h1>Let readers share, but let writers work alone</h1><p>Exam goal: reproduce the first-reader/last-reader semaphore solution and identify who can starve.</p></header>
 <p>Think of a shared list. Two readers may inspect it together. A writer changing the list needs exclusive access: no reader and no other writer may be inside. The first reader locks the resource for the group and the last reader releases it. A second semaphore protects the reader count. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf">OSTEP, ch. 31, reader-writer locks</a></p>
 <h2>Exam practice</h2>
-<p><strong>Past paper, 5 + 10 marks:</strong> Define the readers–writers problem, then give and explain a semaphore algorithm. <span>2024–25, Q9(a–b), paraphrased (private copy)</span>.</p>
+<p><strong>Past paper, 5 + 10 marks:</strong> Define the readers–writers problem, then give and explain a semaphore algorithm. <a href="../../reference/resources.html#past-papers">2024–25, Q9(a–b), paraphrased</a>.</p>
 <details><summary>Reveal the definition and full practice algorithm</summary>
 <p><strong>Definition:</strong> Concurrent processes access one shared resource. Readers do not modify it and may read simultaneously. A writer modifies it and must have exclusive access, so it may not overlap with readers or other writers. The synchronization problem is to enforce this rule without needlessly serializing readers.</p>
 <pre><code>Initially: readers = 0; countLock = 1; resource = 1

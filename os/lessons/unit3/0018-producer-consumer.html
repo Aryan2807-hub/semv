@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Producer–consumer — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="0017-semaphores.html">Previous: Semaphores</a><a href="../../reference/unit-3.html">Unit 3 reference</a><a href="0019-event-counters.html">Next: Event counters</a></nav>
+<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0017-semaphores.html">Previous: Semaphores</a><a href="../../reference/unit-3.html">Unit 3 reference</a><a href="0019-event-counters.html">Next: Event counters</a></nav>
 <header><p class="meta">PCC-CS502 / Unit 3 / Lesson 18 / 8 min</p><h1>Wait for room before locking the buffer</h1><p>Exam goal: write and explain the three-semaphore bounded-buffer solution.</p></header>
 <p>A <strong>producer</strong> generates items; a <strong>consumer</strong> removes them. A print service is one example: applications submit jobs and the service takes them from a queue. A <strong>bounded buffer</strong> has a fixed capacity N. Producers must wait when full, consumers when empty, and changes to the shared queue must not overlap. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf">OSTEP, ch. 31, producer/consumer</a></p>
 <pre><code>Initially: empty = N, full = 0, mutex = 1

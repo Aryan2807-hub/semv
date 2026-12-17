@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kernel structures — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Unit navigation"><a href="0002-services-and-system-calls.html">Previous: System calls</a><a href="../../reference/unit-1.html">Unit 1 reference</a><a href="0004-virtual-machines.html">Next: Virtual machines</a></nav>
+<nav aria-label="Unit navigation"><a href="../../reference/index.html">All OS units</a><a href="0002-services-and-system-calls.html">Previous: System calls</a><a href="../../reference/unit-1.html">Unit 1 reference</a><a href="0004-virtual-machines.html">Next: Virtual machines</a></nav>
 <header><p class="meta">PCC-CS502 / Unit 1 / Lesson 3 of 5 / 7 min</p><h1>Where does the OS code run?</h1><p>Exam goal: distinguish three designs using service placement, communication, and one trade-off.</p></header>
 <p>Use two separate questions: <strong>where does a service run?</strong> and <strong>which components may call which?</strong> The first distinguishes a monolithic kernel from a microkernel; the second describes layering. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch2.pptx">Operating System Concepts, ch. 2 slides, “Operating-System Structure”</a></p>
 <p>The <strong>kernel</strong> is the core of the OS. Code in <strong>kernel space</strong> can do restricted work, such as controlling a device. Code in <strong>user space</strong> has fewer permissions and must ask the kernel for that work. A <strong>driver</strong> is software that controls a device, such as a printer.</p>
@@ -16,7 +16,7 @@
 <h2>Write it from memory</h2>
 <p><strong>Self-check:</strong> The filesystem is a user-space server and clients use kernel-mediated messages. What design does this suggest, and why?</p>
 <details><summary>Check your reasoning</summary><p>Microkernel: the file server runs as a separate program outside the kernel, and the kernel passes messages between it and the app. Putting the file-service code in a separate source file doesn’t tell you where it runs.</p></details>
-<p><strong>Past paper, 7 marks:</strong> Compare monolithic and layered OS structures. Draw each, then compare organization, communication, and trade-offs. <span>2025–26, Q7(a), paraphrased (private copy)</span></p>
+<p><strong>Past paper, 7 marks:</strong> Compare monolithic and layered OS structures. Draw each, then compare organization, communication, and trade-offs. <a href="https://www.makautpyq.in/uploads/papers/btech/pcc-cs502/Operating_Systems_PCC_Cs502_2026.pdf">2025–26, Q7(a), paraphrased</a></p>
 <details><summary>Reveal the 7-mark model answer and diagrams</summary>
 <p><strong>Monolithic structure:</strong> Most core OS services, such as scheduling, file systems, and device drivers, run together in one privileged kernel address space. A user program enters through the system-call interface. Once in the kernel, the file-system code can call other kernel components directly.</p>
 <figure class="diagram"><img src="../../assets/monolithic-kernel.svg" width="400" height="264" alt="Apps enter through a system call. Scheduler, file system, and drivers sit together inside one kernel-space box above the hardware."><figcaption>Monolithic: draw one large kernel box around the scheduler, file system, and drivers.</figcaption></figure>
