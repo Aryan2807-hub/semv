@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · State-space formulation</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 1 · Lesson 11</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0010-agent-architectures.html">Previous: Lesson 10: Agent architectures</a>
+      <a rel="next" href="0012-production-systems.html">Next: Lesson 12: Production systems</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</a></li>
+      <li><a href="0009-agents-and-environments.html"><span class="lesson-number">Lesson 09</span> Agents and environments</a></li>
+      <li><a href="0010-agent-architectures.html"><span class="lesson-number">Lesson 10</span> Agent architectures</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 11</span> State-space formulation</span></li>
+      <li><a href="0012-production-systems.html"><span class="lesson-number">Lesson 12</span> Production systems</a></li>
+      <li><a href="0013-search-program-design.html"><span class="lesson-number">Lesson 13</span> Search program design</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 11 / 8 minutes</p>
+    <h1>Formulate a state-space problem</h1>
+    <p>Turn a word problem into a specification another student can execute on paper.</p>
+  </header>
+  <h2>Define the graph before choosing how to search it</h2>
+  <p>A <strong>state</strong> records enough information to determine legal actions, their effects, and whether the goal is met. A <strong>state space</strong> is the graph of modeled states and transitions; the portion reachable from the initial state is what search can explore. A <strong>solution</strong> is an action sequence from the initial state to a state that passes the goal test. If costs matter, an optimal solution has minimum path cost. See <a href="https://artint.info/3e/html/ArtInt3e.Ch3.S2.html">Poole and Mackworth, §3.2, “State Spaces”</a>, and <a href="https://cs50.harvard.edu/ai/notes/0/#search">Harvard CS50, “Search”</a>.</p>
+  <h2>Worked example: measure two litres</h2>
+  <p>Two unmarked jugs hold 4 L and 3 L. Both are empty. With an ample water supply and a drain, get exactly 2 L in the 3 L jug.</p>
+  <table class="trace">
+    <caption>What to specify in an exam answer</caption>
+    <thead><tr><th scope="col">Component</th><th scope="col">Water-jug formulation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">State and start</th><td><code>(a, b)</code> is the water in the 4 L and 3 L jugs, respectively. Integers suffice: capacities are integers and each operation preserves integer amounts. Start at <code>(0, 0)</code>.</td></tr>
+      <tr><th scope="row">Actions and effects</th><td>Fill a jug to capacity, empty a jug to zero, or pour from one jug into the other until the source is empty or the destination is full. Skip actions that change nothing.</td></tr>
+      <tr><th scope="row">Goal test</th><td><code>b = 2</code>; the value of <code>a</code> does not matter.</td></tr>
+      <tr><th scope="row">Path cost</th><td>Give each operation cost 1 to count moves. If asked only for a valid solution, you need not prove it is shortest.</td></tr>
+    </tbody>
+  </table>
+  <p>One solution: <code>(0,0)</code> → fill 3 L → <code>(0,3)</code> → pour into 4 L → <code>(3,0)</code> → fill 3 L → <code>(3,3)</code> → pour into 4 L → <code>(4,2)</code>. The final pour transfers only 1 L because that is the space left in the destination. Cost: 4.</p>
+  <h2>Practice: trace one successor</h2>
+  <p><strong>Original practice:</strong> From <code>(2,3)</code>, pour from the 3 L jug into the 4 L jug. Write the amount transferred, the new state, and whether it passes the goal test. Then rewrite the goal test for “2 L in either jug.”</p>
+  <details><summary>Reveal model answer</summary><p>Transfer <code>min(3, 4 − 2) = 2</code> L, so the successor is <code>(4,1)</code>. It fails the original test because <code>b = 1</code>. The new test is <code>a = 2 OR b = 2</code>.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> Poole and Mackworth, <a href="https://artint.info/3e/html/ArtInt3e.Ch3.S2.html"><cite>Artificial Intelligence: Foundations of Computational Agents</cite>, §3.2</a>. Compare the graph they describe with the jug transitions.</p>
+    <p>Send the teaching agent a five-part formulation for another puzzle, or ask why a particular detail does or does not belong in the state.</p>
+  </footer>
+</main>
+</body>
+</html>

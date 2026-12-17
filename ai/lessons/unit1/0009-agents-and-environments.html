@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 · Agents and environments</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 1 · Lesson 09</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0001-tic-tac-toe.html">Previous: Lesson 01: AI techniques and tic-tac-toe</a>
+      <a rel="next" href="0010-agent-architectures.html">Next: Lesson 10: Agent architectures</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 09</span> Agents and environments</span></li>
+      <li><a href="0010-agent-architectures.html"><span class="lesson-number">Lesson 10</span> Agent architectures</a></li>
+      <li><a href="0011-state-space-formulation.html"><span class="lesson-number">Lesson 11</span> State-space formulation</a></li>
+      <li><a href="0012-production-systems.html"><span class="lesson-number">Lesson 12</span> Production systems</a></li>
+      <li><a href="0013-search-program-design.html"><span class="lesson-number">Lesson 13</span> Search program design</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 09 / 8 minutes</p>
+    <h1>Agents and environments</h1>
+    <p>Describe what an agent can sense and do, then classify the task it faces.</p>
+  </header>
+  <h2>Draw the agent boundary</h2>
+  <p>An <strong>agent</strong> perceives its <strong>environment</strong> through sensors and acts on it through actuators. A <strong>percept</strong> is the input it receives at one point; the <strong>percept sequence</strong> is the history of those inputs. A rational agent chooses an action expected to do best on its performance measure, given that history, its knowledge, and the actions available. Rational does not mean it knows the outcome in advance.</p>
+  <p><strong>PEAS</strong> specifies the task. For a vacuum robot in two rooms: <strong>P</strong>erformance = clean floors with few moves; <strong>E</strong>nvironment = rooms A and B and their dirt; <strong>A</strong>ctuators = drive and suction motors; <strong>S</strong>ensors = location and local dirt detectors. The performance measure judges the result; it is not another sensor. See <a href="https://aima.cs.berkeley.edu/contents.html">Russell and Norvig, §§2.1–2.3</a>.</p>
+  <h2>Classify the task, not the device</h2>
+  <p>Assume the robot senses only its current room, its actions always work as specified, nothing changes while it thinks, and we model rooms and actions as discrete choices.</p>
+  <table class="trace">
+    <caption>Environment dimensions applied to the two-room vacuum robot</caption>
+    <thead><tr><th scope="col">Dimension</th><th scope="col">Classification and reason</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Fully vs. partially observable</th><td>Partially: it cannot sense dirt in the other room.</td></tr>
+      <tr><th scope="row">Deterministic vs. stochastic</th><td>Deterministic: the current state and action fix the next state. An unseen fact is not a random outcome.</td></tr>
+      <tr><th scope="row">Episodic vs. sequential</th><td>Sequential: cleaning one room affects what remains to do later.</td></tr>
+      <tr><th scope="row">Static vs. dynamic</th><td>Static: the rooms do not change while it decides. A task is semidynamic if the world stays fixed but the score changes with time.</td></tr>
+      <tr><th scope="row">Discrete vs. continuous</th><td>Discrete in this model: two locations, clean or dirty, a finite action list.</td></tr>
+      <tr><th scope="row">Single vs. multiagent</th><td>Single-agent: there is no independent decision-maker it must account for.</td></tr>
+      <tr><th scope="row">Known vs. unknown</th><td>Known if the robot has been given the action rules. Knowing how <em>Suck</em> works does not reveal the other room’s dirt.</td></tr>
+    </tbody>
+  </table>
+  <h2>Practice: change the assumptions</h2>
+  <p><strong>Original practice:</strong> The robot now reads dirt in both rooms, suction sometimes fails at random, and people can drop dirt while it decides. Which three classifications change? Give a reason for each. Treat the people as external disturbances, not competing agents.</p>
+  <details><summary>Reveal model answer</summary><p><strong>Fully observable</strong> for the modeled room and dirt states, because the sensors report both rooms. <strong>Stochastic</strong> because the same state and suction action can give different outcomes. <strong>Dynamic</strong> because the room can change while the robot decides.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> Russell and Norvig, <a href="https://aima.cs.berkeley.edu/contents.html"><cite>Artificial Intelligence: A Modern Approach</cite>, §§2.1–2.3</a>. Use the task-environment dimensions to compare the robot and tic-tac-toe.</p>
+    <p>Send your PEAS or your classifications to the teaching agent for feedback. Ask about any pair that still feels interchangeable.</p>
+  </footer>
+</main>
+</body>
+</html>

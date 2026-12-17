@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>01 · How an AI chooses a tic-tac-toe move</title>
+  <title>01 · AI techniques and tic-tac-toe</title>
   <link rel="stylesheet" href="../../assets/course.css">
 </head>
 <body>
@@ -11,27 +11,39 @@
   <nav class="course-nav" aria-label="Artificial Intelligence navigation">
     <p class="course-position">Unit 1 · Lesson 01</p>
     <div class="course-nav-links">
-      <a href="../../../sem5.pdf">MAKAUT syllabus</a>
+      <a href="../../../sem5.pdf#page=14">MAKAUT syllabus</a>
       <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a>
-      <a rel="next" href="../unit2/0002-breadth-first-and-depth-first.html">Next: Lesson 02: Breadth-first and depth-first search</a>
+      <a rel="next" href="0009-agents-and-environments.html">Next: Lesson 09: Agents and environments</a>
     </div>
     <ol start="1">
-      <li><span aria-current="page"><span class="lesson-number">Lesson 01</span> Tic-tac-toe</span></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</span></li>
+      <li><a href="0009-agents-and-environments.html"><span class="lesson-number">Lesson 09</span> Agents and environments</a></li>
+      <li><a href="0010-agent-architectures.html"><span class="lesson-number">Lesson 10</span> Agent architectures</a></li>
+      <li><a href="0011-state-space-formulation.html"><span class="lesson-number">Lesson 11</span> State-space formulation</a></li>
+      <li><a href="0012-production-systems.html"><span class="lesson-number">Lesson 12</span> Production systems</a></li>
+      <li><a href="0013-search-program-design.html"><span class="lesson-number">Lesson 13</span> Search program design</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
     </ol>
   </nav>
   <header>
-    <p class="meta">PEC-IT501B / Unit 1 / Lesson 01 / 6 minutes</p>
-    <h1>How an AI chooses a tic-tac-toe move</h1>
-    <p>Given a board, choose X’s next move and explain the rule that chose it.</p>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 01 / 8 minutes</p>
+    <h1>AI techniques and tic-tac-toe</h1>
+    <p>Separate what an AI program knows about a problem from what it does to solve it. Then use that distinction to justify a move.</p>
   </header>
 
+  <section aria-labelledby="overview">
+    <h2 id="overview">1. What makes a problem an AI problem?</h2>
+    <p>AI studies how to build systems that perform tasks such as reasoning, planning, perceiving, understanding language, or learning. A route planner must choose among paths; a speech recognizer must interpret a noisy signal; a game player must choose a move without controlling its opponent. These tasks need different techniques. See <a href="https://aima.cs.berkeley.edu/contents.html">Russell and Norvig, §1.1, “What Is AI?”</a></p>
+    <p><strong>Exam wording:</strong> An AI technique is a method for representing and using knowledge or data to solve a task. For example, <strong>search</strong> explores alternatives, <strong>rule-based reasoning</strong> applies condition–action rules, and <strong>learning</strong> improves behavior from experience. They can be combined. A useful representation keeps the facts the task needs and makes them easy to test or update. A single rule about any row, column, or diagonal is more reusable than a list of moves for individual boards.</p>
+  </section>
+
   <section aria-labelledby="represent">
-    <h2 id="represent">1. Represent the problem</h2>
+    <h2 id="represent">2. Represent the game</h2>
     <p>To play tic-tac-toe, the program needs two things: a way to describe the board and a way to decide what to do. The <strong>state</strong> describes the squares and whose turn it is. A <strong>legal action</strong> places the current player’s mark in an empty square, provided the game has not ended. Three matching marks in a row, column, or diagonal win the game. <a href="https://cs50.harvard.edu/ai/notes/0/#adversarial-search">See Harvard CS50’s game representation.</a></p>
   </section>
 
   <section aria-labelledby="decide">
-    <h2 id="decide">2. Apply the rules in order</h2>
+    <h2 id="decide">3. Apply the rules in order</h2>
     <ol>
       <li><strong>Win now.</strong> If X can complete a line on this move, take that square.</li>
       <li><strong>Block an immediate win.</strong> Otherwise, if O could complete a line on its next turn, take the threatening square.</li>
@@ -51,8 +63,8 @@
   </section>
 
   <section aria-labelledby="practice">
-    <h2 id="practice">3. Write it from memory</h2>
-    <p><strong>Exam-style practice (suggested 4 marks):</strong> State the three rules in order. Then name X’s next move on the board below and justify it. Cover the rule list before you write.</p>
+    <h2 id="practice">4. Write it from memory</h2>
+    <p><strong>Exam-style practice (suggested 4 marks):</strong> Give one sentence each for the board representation and the technique. Then name X’s next move on the board below and justify it. Cover the rule list before you write.</p>
     <table class="board">
       <caption>Practice · X to move · “·” means empty</caption>
       <thead><tr><td></td><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th></tr></thead>
@@ -64,7 +76,7 @@
     </table>
     <details>
       <summary>Reveal model answer</summary>
-      <p>First play a winning move if one exists. If not, occupy a square where the opponent could win on the next turn. If neither rule applies, choose the first empty square in row order. Here X cannot win immediately. O threatens the diagonal R1C3–R2C2–R3C1, so X should play R3C1 to block it.</p>
+      <p>Representation: Store the nine square values and the player to move. Technique: Apply the fixed rules win, block, then first empty square. Here X cannot win immediately. O threatens the diagonal R1C3–R2C2–R3C1, so X should play R3C1 to block it.</p>
     </details>
     <p>Tomorrow, redraw the practice board and justify your move without notes. Try again three days later.</p>
   </section>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 · Unit 1 closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 1 · Lesson 14</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0013-search-program-design.html">Previous: Lesson 13: Search program design</a>
+      <a rel="next" href="../unit2/0002-breadth-first-and-depth-first.html">Next: Lesson 02: Breadth-first and depth-first search</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</a></li>
+      <li><a href="0009-agents-and-environments.html"><span class="lesson-number">Lesson 09</span> Agents and environments</a></li>
+      <li><a href="0010-agent-architectures.html"><span class="lesson-number">Lesson 10</span> Agent architectures</a></li>
+      <li><a href="0011-state-space-formulation.html"><span class="lesson-number">Lesson 11</span> State-space formulation</a></li>
+      <li><a href="0012-production-systems.html"><span class="lesson-number">Lesson 12</span> Production systems</a></li>
+      <li><a href="0013-search-program-design.html"><span class="lesson-number">Lesson 13</span> Search program design</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 14</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 14 / 12 minutes</p>
+    <h1>Unit 1 closed-book check</h1>
+    <p>Write your answers on paper before opening the model answers. These are original practice questions, not past-paper questions.</p>
+  </header>
+  <h2>1. Board and technique <small>· 3 suggested marks</small></h2>
+  <p>X moves first. For the position below, write what must be stored for the state, name X’s move under the <em>win → block → first empty</em> policy, and explain whether this policy learns.</p>
+  <table class="board">
+    <caption>X to move · “·” means empty</caption>
+    <thead><tr><td></td><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">R1</th><td>O</td><td>X</td><td>·</td></tr>
+      <tr><th scope="row">R2</th><td>O</td><td>X</td><td>·</td></tr>
+      <tr><th scope="row">R3</th><td>·</td><td>·</td><td>·</td></tr>
+    </tbody>
+  </table>
+  <details><summary>Reveal answer and self-mark</summary><p>One each: (1) Store the nine cells and whose turn it is (or derive the turn from a legal board and the starting player). (2) X plays <strong>R3C2</strong> to complete column 2; that outranks blocking O at R3C1. (3) The policy is fixed; it does not update from experience.</p></details>
+  <h2>2. Agent and task <small>· 4 suggested marks</small></h2>
+  <p>A delivery robot cannot see around corners. Its drive motors work as commanded, but carts can move while it computes. It estimates travel time and battery use and scores each route to its destination. Identify one sensor and one actuator, classify observability and dynamics, and name the decision architecture. What extra evidence would show learning?</p>
+  <details><summary>Reveal answer and self-mark</summary><p>One each: (1) A camera or range sensor, and a drive motor. (2) Partially observable because some relevant information is hidden; dynamic because carts can move during deliberation. (3) Utility-based because it ranks acceptable routes with a score that trades off time and battery. (4) Evidence that experience changes later decisions, for example measurement errors update its travel-time model.</p></details>
+  <h2>3. State, rules, and route <small>· 5 suggested marks</small></h2>
+  <p>A directed map has edges S → G (cost 7), S → A (cost 2), A → S (cost 2), and A → G (cost 3). Start at S and find the least-cost route to G. Specify the state, start, goal test, and path cost. Write the production for S → A and name both rules that match at S. Give the best route and explain why stopping at the first generated goal is unsafe.</p>
+  <details><summary>Reveal answer and self-mark</summary><p>One each: (1) State is current location, initially S. (2) Goal test is location = G, and path cost is the sum of edge costs. (3) IF at S THEN move to A, incurring cost 2; S → A and S → G both match at S. (4) S → A → G costs 5. (5) G can be generated directly at cost 7 before the cheaper route is explored. Positive-cost cycles, such as S → A → S, cannot improve a route.</p></details>
+  <h2>Quick revision</h2>
+  <p><strong>Represent</strong> the task before picking a technique. <strong>Classify</strong> the agent by its decisions and the environment by its assumptions. <strong>Formulate</strong> states, transitions, goal and cost before searching. <strong>Trace</strong> rules as match → select → fire, and explain why your search stops when it does.</p>
+  <p>Tomorrow, answer only the questions you missed, without notes. Three days later, do all three again. If you can justify every answer, continue to <a href="../unit2/0002-breadth-first-and-depth-first.html">breadth-first and depth-first search</a>.</p>
+  <footer>
+    <p><strong>Primary review:</strong> Russell and Norvig, <a href="https://aima.cs.berkeley.edu/contents.html"><cite>Artificial Intelligence: A Modern Approach</cite>, §§2.3–2.4 and 3.1</a>. Use the <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a> only after the timed attempt.</p>
+    <p>Send your answers to the teaching agent for feedback before opening the model answers, or ask for a new version of any prompt.</p>
+  </footer>
+</main>
+</body>
+</html>

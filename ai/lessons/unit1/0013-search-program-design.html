@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 · Search program design</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 1 · Lesson 13</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0012-production-systems.html">Previous: Lesson 12: Production systems</a>
+      <a rel="next" href="0014-closed-book-check.html">Next: Lesson 14: Closed-book check</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</a></li>
+      <li><a href="0009-agents-and-environments.html"><span class="lesson-number">Lesson 09</span> Agents and environments</a></li>
+      <li><a href="0010-agent-architectures.html"><span class="lesson-number">Lesson 10</span> Agent architectures</a></li>
+      <li><a href="0011-state-space-formulation.html"><span class="lesson-number">Lesson 11</span> State-space formulation</a></li>
+      <li><a href="0012-production-systems.html"><span class="lesson-number">Lesson 12</span> Production systems</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 13</span> Search program design</span></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 13 / 9 minutes</p>
+    <h1>Design a search program around the problem</h1>
+    <p>Given a problem characteristic, explain which part of the search program it changes.</p>
+  </header>
+  <h2>Diagnose the problem before choosing a strategy</h2>
+  <table class="trace">
+    <caption>Problem characteristics and their design consequences</caption>
+    <thead><tr><th scope="col">Ask</th><th scope="col">Decide</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Can it be decomposed?</th><td>Solve parts independently only if they do not interact. A shared battery budget can couple two room-cleaning tasks.</td></tr>
+      <tr><th scope="row">Can steps be ignored, undone, or neither?</th><td>An unused proof step can be ignored; a slide in a tile puzzle can be undone; a move in a real game usually cannot be taken back. Undoing a simulated branch is not undoing a real action.</td></tr>
+      <tr><th scope="row">Are outcomes predictable?</th><td>If an action has a fixed effect, one plan may suffice. If it can fail, the agent may need contingencies or to sense and replan.</td></tr>
+      <tr><th scope="row">Does any goal qualify, or must the solution be best?</th><td>Use a goal test for acceptability. Add a cost criterion to compare acceptable solutions when the task asks for the cheapest or fastest one.</td></tr>
+      <tr><th scope="row">Is the answer a state or a path?</th><td>A completed puzzle grid might be enough; navigation needs a route. Store parent links or a path if the moves must be reported.</td></tr>
+      <tr><th scope="row">What domain knowledge is available?</th><td>Use it for a better representation or to guide which candidates to try first, such as estimating distance to the destination.</td></tr>
+      <tr><th scope="row">Must the system interact while solving?</th><td>A crossword can be solved offline; a robot may have to sense, act, and revise its plan during execution.</td></tr>
+    </tbody>
+  </table>
+  <h2>Worked example: two arrivals, different costs</h2>
+  <p>From S, the direct edge to G costs 9. The edges S → A and A → G cost 2 each; A → S costs 2. For <strong>any</strong> route, one valid answer is S → G. For a <strong>least-cost</strong> route, the answer is S → A → G at cost 4. Don’t discard a cheaper arrival just because a more expensive path to the same state was generated first.</p>
+  <p><strong>Design checklist:</strong> Pick a state representation and successor rules; choose whether to search forward from the start or backward from a specified goal when predecessors can be generated; choose how to order the <strong>frontier</strong> (generated paths or nodes awaiting expansion); handle cycles such as S → A → S and other repeated states; decide when to stop and how to recover the answer. Evaluate the strategy by <strong>completeness</strong> (finds a solution if one exists under its assumptions), <strong>optimality</strong> (returns a best solution), time, and memory. See <a href="https://artint.info/3e/html/ArtInt3e.Ch3.S4.html">Poole and Mackworth, §3.4</a> on frontier-based search and <a href="https://artint.info/3e/html/ArtInt3e.Ch3.S7.html">§3.7</a> on cycle and multiple-path pruning.</p>
+  <h2>Practice: justify a design choice</h2>
+  <p><strong>Original practice:</strong> You must return the cheapest route in the example, not just the name of its destination. Explain why “stop when G is first generated” can fail. Name one item, besides the destination state, that you must retain to report the route.</p>
+  <details><summary>Reveal model answer</summary><p>Expanding S generates the direct arrival at G with cost 9, before expanding A to reveal the cheaper cost-4 arrival. First generation only demonstrates reachability, not optimality. Keep parent links for the chosen arrivals (or an explicit path), so the route can be reconstructed as S → A → G.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> Poole and Mackworth, <a href="https://artint.info/3e/html/ArtInt3e.Ch3.S4.html"><cite>Artificial Intelligence: Foundations of Computational Agents</cite>, §3.4</a>. For the classic problem-characteristics checklist, see Rich and Knight, <cite>Artificial Intelligence</cite>, “Problems, Problem Spaces, and Search.” Unit 2 compares concrete search strategies.</p>
+    <p>Ask the teaching agent to mark your design justification, especially if you used “best” without specifying a cost.</p>
+  </footer>
+</main>
+</body>
+</html>

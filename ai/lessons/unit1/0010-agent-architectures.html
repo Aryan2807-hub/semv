@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 · Agent architectures</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 1 · Lesson 10</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0009-agents-and-environments.html">Previous: Lesson 09: Agents and environments</a>
+      <a rel="next" href="0011-state-space-formulation.html">Next: Lesson 11: State-space formulation</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</a></li>
+      <li><a href="0009-agents-and-environments.html"><span class="lesson-number">Lesson 09</span> Agents and environments</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 10</span> Agent architectures</span></li>
+      <li><a href="0011-state-space-formulation.html"><span class="lesson-number">Lesson 11</span> State-space formulation</a></li>
+      <li><a href="0012-production-systems.html"><span class="lesson-number">Lesson 12</span> Production systems</a></li>
+      <li><a href="0013-search-program-design.html"><span class="lesson-number">Lesson 13</span> Search program design</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 10 / 8 minutes</p>
+    <h1>Agent architectures</h1>
+    <p>Identify an architecture from how it chooses an action, not from what the agent looks like.</p>
+  </header>
+  <h2>Function, program, architecture</h2>
+  <p><strong>Agent = architecture + agent program.</strong> The architecture is the platform the program runs on, such as the robot’s computing and sensing hardware. The program implements the <strong>agent function</strong>, the abstract mapping from percept sequences to actions. A simple program can ignore past percepts; a more capable one can maintain an internal state. See <a href="https://aima.cs.berkeley.edu/contents.html">Russell and Norvig, §2.4</a>.</p>
+  <table class="trace">
+    <caption>Four ways the same two-room vacuum robot might decide</caption>
+    <thead><tr><th scope="col">Type</th><th scope="col">Decision rule</th><th scope="col">What the robot does</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Simple reflex</th><td>Matches the current percept to a condition–action rule.</td><td>If this room is dirty, suck; otherwise move to the other room.</td></tr>
+      <tr><th scope="row">Model-based reflex</th><td>Updates an internal state using a model, then applies rules.</td><td>Remembers that the other room was cleaned and uses a rule to stop if both are believed clean.</td></tr>
+      <tr><th scope="row">Goal-based</th><td>Considers future actions that reach a specified goal.</td><td>Plans a sequence that leaves both rooms clean.</td></tr>
+      <tr><th scope="row">Utility-based</th><td>Scores outcomes and uses those scores to compare trade-offs; under uncertainty, compares expected utility.</td><td>Chooses between two plans that both clean the rooms but differ in time and battery use.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Exam distinction:</strong> A goal says whether an outcome qualifies. Utility gives a numerical preference among outcomes. An external performance measure evaluates the agent; the utility function is what the agent uses internally to compare outcomes.</p>
+  <h2>Learning can improve any of these designs</h2>
+  <dl>
+    <dt>Performance element</dt><dd>Selects actions: the robot chooses when to vacuum.</dd>
+    <dt>Critic</dt><dd>Evaluates behavior against a standard: the measured battery use is worse than expected.</dd>
+    <dt>Learning element</dt><dd>Uses feedback to improve the performance element: update the battery-use estimate.</dd>
+    <dt>Problem generator</dt><dd>Suggests informative exploration: try a different suction setting under safe conditions.</dd>
+  </dl>
+  <h2>Practice: defend your classification</h2>
+  <p><strong>Original practice:</strong> A robot draws up two plans to clean both rooms. It estimates minutes and battery drain, scores each plan, and chooses the higher score. It never changes its scoring model from experience. What type is it, and why is it not necessarily a learning agent?</p>
+  <details><summary>Reveal model answer</summary><p>It is <strong>utility-based</strong>: both plans reach the goal, but the robot ranks them using outcome scores. That alone does not demonstrate learning; in this description, the scoring model is fixed and no other part of its decision-making is updated from experience.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> Russell and Norvig, <a href="https://aima.cs.berkeley.edu/contents.html"><cite>Artificial Intelligence: A Modern Approach</cite>, §2.4, “The Structure of Agents”</a>. In particular, compare the goal-based and utility-based diagrams.</p>
+    <p>Ask the teaching agent to check your classification or to give you a scenario where two labels apply at once.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tic-tac-toe · Quick reference</title>
+  <title>Unit 1 · AI foundations, agents, and problem solving</title>
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body>
@@ -11,34 +11,50 @@
   <nav class="course-nav" aria-label="Artificial Intelligence navigation">
     <p class="course-position">Unit 1 · Quick reference</p>
     <div class="course-nav-links">
-      <a href="../../sem5.pdf">MAKAUT syllabus</a>
+      <a href="../../index.html">All subjects</a>
+      <a href="../../sem5.pdf#page=14">MAKAUT syllabus</a>
+      <a rel="next" href="unit2-search.html">Next unit: Search techniques</a>
     </div>
     <ol start="1">
-      <li><a href="../lessons/unit1/0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> Tic-tac-toe</a></li>
+      <li><a href="../lessons/unit1/0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</a></li>
+      <li><a href="../lessons/unit1/0009-agents-and-environments.html"><span class="lesson-number">Lesson 09</span> Agents and environments</a></li>
+      <li><a href="../lessons/unit1/0010-agent-architectures.html"><span class="lesson-number">Lesson 10</span> Agent architectures</a></li>
+      <li><a href="../lessons/unit1/0011-state-space-formulation.html"><span class="lesson-number">Lesson 11</span> State-space formulation</a></li>
+      <li><a href="../lessons/unit1/0012-production-systems.html"><span class="lesson-number">Lesson 12</span> Production systems</a></li>
+      <li><a href="../lessons/unit1/0013-search-program-design.html"><span class="lesson-number">Lesson 13</span> Search program design</a></li>
+      <li><a href="../lessons/unit1/0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
     </ol>
   </nav>
   <header>
-    <p class="meta">PEC-IT501B / Unit 1 / Quick reference 01</p>
-    <h1>Tic-tac-toe: win, block, or fall back</h1>
+    <p class="meta">PEC-IT501B / Unit 1 / Quick reference</p>
+    <h1>Unit 1: AI foundations, agents, and problem solving</h1>
+    <p>Start with Lesson 01 and follow the unit order above. Use this sheet to revise after trying the worked examples from memory.</p>
   </header>
 
-  <h2>Represent the game</h2>
+  <h2>Introduction: representation vs. technique</h2>
+  <p><strong>AI problems:</strong> reasoning, planning, perception, language, and learning. A <strong>representation</strong> says what information the system keeps. An <strong>AI technique</strong> says how it uses knowledge or data: search alternatives, apply rules, or learn from experience.</p>
+  <p><strong>Tic-tac-toe:</strong> A state describes nine cells and whose turn it is. Place the current player’s mark in an empty square only if play has not ended. Three matching marks in any row, column, or diagonal win; a full board without a winner draws. The toy policy is <strong>win → block → first empty in row order</strong>. Give the square, the rule, and the line. This fixed policy neither learns nor guarantees optimal play.</p>
+
+  <h2>Intelligent agents: the task and the decision</h2>
+  <p><strong>PEAS</strong> = Performance measure, Environment, Actuators, Sensors. The <strong>agent function</strong> maps percept histories to actions; the <strong>agent program</strong> implements it on an <strong>architecture</strong>. A rational choice is expected to perform best given what the agent knows and can do, not guaranteed to succeed.</p>
+  <ul>
+    <li><strong>Classify the task:</strong> fully or partially observable; deterministic or stochastic; episodic or sequential; static or dynamic; discrete or continuous; single-agent or multiagent; known or unknown. Explain each from the stated assumptions.</li>
+    <li><strong>Classify the decision:</strong> simple reflex uses the current percept; model-based reflex uses internal state and rules; goal-based looks for an outcome that qualifies; utility-based compares outcome scores.</li>
+    <li><strong>Recognize learning:</strong> performance element acts, critic evaluates, learning element improves the performance element, and problem generator suggests informative exploration.</li>
+  </ul>
+
+  <h2>Problem solving: formulate, then search</h2>
   <dl>
-    <dt>State</dt><dd>The contents of the nine squares and whose turn it is.</dd>
-    <dt>Legal action</dt><dd>Place the current player’s mark in an empty square if play has not ended.</dd>
-    <dt>Winning line</dt><dd>Three of the same mark in a row, column, or diagonal.</dd>
+    <dt>State-space formulation</dt><dd>State representation and initial state; legal actions and resulting states; goal test; path cost. A solution is an action sequence to a goal. Example: 4 L and 3 L jugs, start <code>(0,0)</code>, goal <code>b = 2</code>, use fill, empty, and pour operations, each costing one move.</dd>
+    <dt>Production system</dt><dd>Condition–action rules + working memory + control strategy. <strong>Match → select → fire → repeat.</strong> Choosing among competing matches is conflict resolution. Monotonic: firing one rule does not disable another previously applicable rule. Partially commutative: legal reorderings reach the same result. Commutative: both.</dd>
+    <dt>Problem characteristics</dt><dd>Can you split it? Can steps be ignored or undone? Are outcomes predictable? Does any answer qualify or must it be best? Is the answer a state or a path? What knowledge or interaction is needed?</dd>
+    <dt>Search design</dt><dd>Choose a representation, successors, direction and frontier order. Handle cycles and repeated states without throwing away a better path. Decide how to stop and recover the solution. Compare completeness, optimality, time, and memory.</dd>
   </dl>
 
-  <h2>Choose the move</h2>
-  <ol>
-    <li><strong>Win:</strong> Take a square that completes your own line.</li>
-    <li><strong>Block:</strong> If you cannot win now, take a square where the opponent can win on the next turn.</li>
-    <li><strong>Fall back:</strong> If neither applies, choose the first empty square in row order.</li>
-  </ol>
-  <p><strong>Exam check:</strong> Name the square, name the rule, and identify the line. If both players have a winning square, win now instead of blocking. This fixed-rule strategy does not learn and is not guaranteed to play optimally.</p>
-
+  <h2>Last-minute recall</h2>
+  <p>Without looking: label <strong>PEAS</strong>, distinguish <strong>goal</strong> from <strong>utility</strong>, write the five parts of a <strong>search formulation</strong>, and explain how <strong>conflict resolution</strong> differs from rule matching. Then do the <a href="../lessons/unit1/0014-closed-book-check.html">closed-book check</a> before moving on to Unit 2.</p>
   <footer>
-    <p>Source for the game representation: <a href="https://cs50.harvard.edu/ai/notes/0/#adversarial-search">Harvard CS50, “Representing a Tic-Tac-Toe AI.”</a></p>
+    <p><strong>Sources:</strong> <a href="https://aima.cs.berkeley.edu/contents.html">Russell and Norvig, §§1.1, 2.1–2.4 and 3.1</a>; <a href="https://cs50.harvard.edu/ai/notes/0/#adversarial-search">Harvard CS50, tic-tac-toe representation</a>; <a href="https://artint.info/3e/html/ArtInt3e.Ch3.html">Poole and Mackworth, Ch. 3</a>; <a href="https://www.clipsrules.net/documentation/v642/bpg642.pdf">CLIPS Basic Programming Guide, §§5.2–5.3</a>; Rich and Knight, <cite>Artificial Intelligence</cite>, “Problems, Problem Spaces, and Search.”</p>
   </footer>
 </main>
 </body>

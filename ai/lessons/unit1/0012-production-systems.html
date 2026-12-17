@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 · Production systems</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 1 · Lesson 12</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-tic-tac-toe.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0011-state-space-formulation.html">Previous: Lesson 11: State-space formulation</a>
+      <a rel="next" href="0013-search-program-design.html">Next: Lesson 13: Search program design</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-tic-tac-toe.html"><span class="lesson-number">Lesson 01</span> AI techniques and tic-tac-toe</a></li>
+      <li><a href="0009-agents-and-environments.html"><span class="lesson-number">Lesson 09</span> Agents and environments</a></li>
+      <li><a href="0010-agent-architectures.html"><span class="lesson-number">Lesson 10</span> Agent architectures</a></li>
+      <li><a href="0011-state-space-formulation.html"><span class="lesson-number">Lesson 11</span> State-space formulation</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 12</span> Production systems</span></li>
+      <li><a href="0013-search-program-design.html"><span class="lesson-number">Lesson 13</span> Search program design</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 12 / 8 minutes</p>
+    <h1>Trace a production system</h1>
+    <p>List the applicable rules, choose one, and show exactly how the state changes.</p>
+  </header>
+  <h2>Three parts and one loop</h2>
+  <dl>
+    <dt>Rule base</dt><dd>Productions of the form <strong>IF condition THEN action</strong>. In search, a rule can express a legal state transition.</dd>
+    <dt>Working memory</dt><dd>The current facts or state the rules match against.</dd>
+    <dt>Control strategy (rule interpreter)</dt><dd>Finds matching rule instances and picks which one to fire. When several match, selection is called <strong>conflict resolution</strong>.</dd>
+  </dl>
+  <p><strong>Match → select → fire → repeat.</strong> Apply the chosen rule’s action, then match against the updated state. In this search trace, stop when the goal test passes or no rule can fire. A dead end on one path does not prove no solution exists; a search can revisit earlier choices. For a real rule engine’s match and firing behavior, see the <a href="https://www.clipsrules.net/documentation/v642/bpg642.pdf">CLIPS Basic Programming Guide, §§5.2–5.3</a>.</p>
+  <h2>Worked trace: two-room vacuum</h2>
+  <p>Working memory is <code>(location, dirtA, dirtB)</code>. Goal: both rooms clean. Toy rules: <strong>R1</strong> if the current room is dirty, clean it; <strong>R2</strong> if at A, move to B; <strong>R3</strong> if at B, move to A. Control priority: R1 before R2 before R3.</p>
+  <table class="trace">
+    <caption>Match and fire until the goal test passes</caption>
+    <thead><tr><th scope="col">Before</th><th scope="col">Matches</th><th scope="col">Fire</th><th scope="col">After</th></tr></thead>
+    <tbody>
+      <tr><td>(A, dirty, dirty)</td><td>R1, R2</td><td>R1</td><td>(A, clean, dirty)</td></tr>
+      <tr><td>(A, clean, dirty)</td><td>R2</td><td>R2</td><td>(B, clean, dirty)</td></tr>
+      <tr><td>(B, clean, dirty)</td><td>R1, R3</td><td>R1</td><td>(B, clean, clean): stop</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Textbook classification:</strong> A <em>monotonic</em> production system never makes another previously applicable rule inapplicable by firing a rule; a <em>nonmonotonic</em> system can. For example, in <code>(A, dirty, clean)</code>, firing R2 moves to clean B and disables the previously applicable cleaning rule R1. In a <em>partially commutative</em> system, legal reorderings of an applicable rule sequence reach the same result. A system that is both monotonic and partially commutative is called <em>commutative</em>. These are separate tests: which rules remain applicable, and whether legal reorderings change the result.</p>
+  <h2>Practice: change only the control strategy</h2>
+  <p><strong>Original practice:</strong> Start from <code>(A, dirty, dirty)</code> but give R2 and R3 priority over R1. Trace two firings. Does this policy reach the goal?</p>
+  <details><summary>Reveal model answer</summary><p>Fire R2 to get <code>(B, dirty, dirty)</code>, then R3 to return to <code>(A, dirty, dirty)</code>. This repeats indefinitely: the movement rule always wins at either location, so neither room is cleaned. Changing rule selection changed the behavior without changing the rule base.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.clipsrules.net/documentation/v642/bpg642.pdf">CLIPS Basic Programming Guide, §§5.2–5.3</a> (execution and conflict resolution). For the syllabus classification, see Rich and Knight, <cite>Artificial Intelligence</cite>, the production systems section of “Problems, Problem Spaces, and Search.”</p>
+    <p>Ask the teaching agent to check your rule trace or give you a tie to resolve.</p>
+  </footer>
+</main>
+</body>
+</html>
