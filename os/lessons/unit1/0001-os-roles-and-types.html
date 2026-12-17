@@ -1,7 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OS roles and types — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Unit navigation"><a href="../../reference/index.html">All OS units</a><a href="../../reference/unit-1.html">Unit 1 reference</a><a href="0002-services-and-system-calls.html">Next: System calls</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 1 · Lesson 01</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-1.html">Unit 1 quick reference</a>
+    <a rel="next" href="0002-services-and-system-calls.html">Next: Lesson 02: Services and system calls</a>
+  </div>
+  <ol start="1">
+    <li><span aria-current="page"><span class="lesson-number">Lesson 01</span> OS roles and types</span></li>
+    <li><a href="0002-services-and-system-calls.html"><span class="lesson-number">Lesson 02</span> Services and system calls</a></li>
+    <li><a href="0003-kernel-structures.html"><span class="lesson-number">Lesson 03</span> Kernel structures</a></li>
+    <li><a href="0004-virtual-machines.html"><span class="lesson-number">Lesson 04</span> Virtual machines</a></li>
+    <li><a href="0005-unix-and-windows.html"><span class="lesson-number">Lesson 05</span> UNIX and Windows</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 1 / Lesson 1 of 5 / 8 min</p><h1>What kind of OS is it?</h1><p>Exam goal: classify a workload by what the system promises, and give a reason for each label.</p></header>
 <p>An <strong>operating system (OS)</strong> helps apps use the computer. For example, an editor can ask for a file by name without knowing where its pieces are stored. Giving an app this simpler view is called an <strong>abstraction</strong>. The OS also decides how apps share the <strong>CPU</strong> (the processor that runs instructions), memory, and devices such as printers. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf">OSTEP, ch. 2</a></p>
 <h2>Four labels, four clues</h2>

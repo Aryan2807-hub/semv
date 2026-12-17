@@ -1,6 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Files and directory structures — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0035-io-hardware-and-software.html">Previous: I/O</a><a href="../../reference/unit-6.html">Unit 6 reference</a><a href="0037-file-allocation.html">Next: File allocation</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 6 · Lesson 36</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-6.html">Unit 6 quick reference</a>
+    <a rel="prev" href="0035-io-hardware-and-software.html">Previous: Lesson 35: I/O hardware and software</a>
+    <a rel="next" href="0037-file-allocation.html">Next: Lesson 37: Disk block allocation</a>
+  </div>
+  <ol start="35">
+    <li><a href="0035-io-hardware-and-software.html"><span class="lesson-number">Lesson 35</span> I/O hardware and software</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 36</span> Files and directory structures</span></li>
+    <li><a href="0037-file-allocation.html"><span class="lesson-number">Lesson 37</span> Disk block allocation</a></li>
+    <li><a href="0038-free-space-management.html"><span class="lesson-number">Lesson 38</span> Disk free-space management</a></li>
+    <li><a href="0039-directory-implementation.html"><span class="lesson-number">Lesson 39</span> Directory lookup</a></li>
+    <li><a href="0040-disk-scheduling.html"><span class="lesson-number">Lesson 40</span> Disk scheduling</a></li>
+    <li><a href="0041-disk-reliability-and-boot.html"><span class="lesson-number">Lesson 41</span> Disk reliability and boot</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 6 / Lesson 36 / 9 min</p><h1>Follow the path from a name to file data</h1><p>Exam goal: explain file access and compare directory structures.</p></header>
 <p>A <strong>file</strong> is a named collection of data. A file system can distinguish regular files, directories, and special files such as device nodes; text and binary are content formats of regular files. Common operations are create, open, read, write, seek, close, rename, truncate and delete. With <strong>sequential</strong> access, read records in order; with <strong>direct</strong> access, specify an offset or record to reach; with <strong>indexed</strong> access, look up a key via an index. Indexed access to records is not the same thing as indexed allocation of disk blocks. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch13.pptx">Operating System Concepts, ch. 13</a>.</p>
 <p>A <strong>directory</strong> associates names with file identifiers or metadata records. To open <code>/os/notes.txt</code>, start at root, look up <code>os</code>, then <code>notes.txt</code>. The file system uses the resulting metadata (e.g. an <strong>inode</strong>) to check permissions, get the size, and find data blocks. On disk, a simple file system separates volume information, free-space tracking, file metadata and data blocks. The interface or logical layer handles names and metadata; lower layers handle block mapping and device access. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf">OSTEP, file-system implementation</a>.</p>

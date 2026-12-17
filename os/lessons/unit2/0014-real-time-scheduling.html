@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Real-time scheduling — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0013-multiprocessor-scheduling.html">Previous: Multiprocessor scheduling</a><a href="../../reference/unit-2.html">Review all Unit 2 notes</a><a href="../unit3/0015-critical-sections.html">Next unit: Critical sections</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 2 · Lesson 14</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-2.html">Unit 2 quick reference</a>
+    <a rel="prev" href="0013-multiprocessor-scheduling.html">Previous: Lesson 13: Multiprocessor scheduling</a>
+    <a rel="next" href="../unit3/0015-critical-sections.html">Next: Lesson 15: Critical sections</a>
+  </div>
+  <ol start="6">
+    <li><a href="0006-process-states.html"><span class="lesson-number">Lesson 06</span> Process states</a></li>
+    <li><a href="0007-process-control-block-and-context-switch.html"><span class="lesson-number">Lesson 07</span> PCB and context switching</a></li>
+    <li><a href="0008-process-relationships.html"><span class="lesson-number">Lesson 08</span> Process relationships</a></li>
+    <li><a href="0009-threads.html"><span class="lesson-number">Lesson 09</span> Threads and multithreading</a></li>
+    <li><a href="0010-schedulers-and-metrics.html"><span class="lesson-number">Lesson 10</span> Schedulers and metrics</a></li>
+    <li><a href="0011-fcfs-and-sjf.html"><span class="lesson-number">Lesson 11</span> FCFS and SJF</a></li>
+    <li><a href="0012-round-robin.html"><span class="lesson-number">Lesson 12</span> Round Robin</a></li>
+    <li><a href="0013-multiprocessor-scheduling.html"><span class="lesson-number">Lesson 13</span> Multiprocessor scheduling</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 14</span> Real-time scheduling</span></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 2 / Lesson 14 / 9 min</p><h1>Shorter period or earlier deadline?</h1><p>Exam goal: explain why Rate Monotonic and Earliest Deadline First can choose different jobs.</p></header>
 <p>In <strong>real-time scheduling</strong>, correctness can depend on <em>when</em> the result arrives, not just on the result. Missing a <strong>hard</strong> deadline is unacceptable; missing a <strong>soft</strong> deadline reduces the value of the result. A periodic task releases a new job every <strong>period</strong>. Its <strong>absolute deadline</strong> is when that particular job is due: release time plus relative deadline. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx">Operating System Concepts, ch. 5, real-time CPU scheduling</a></p>
 <dl><dt><strong>Rate Monotonic (RM)</strong></dt><dd>Fixed task priority: shorter period means higher priority. If a higher-priority job becomes ready, it preempts a lower-priority job.</dd><dt><strong>Earliest Deadline First (EDF)</strong></dt><dd>Dynamic job priority: the ready job with the earliest absolute deadline runs. A new release can preempt the current job if it is due sooner.</dd></dl>

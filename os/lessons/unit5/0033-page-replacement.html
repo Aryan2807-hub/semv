@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FIFO, LRU and Optimal — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0032-demand-paging.html">Previous: Demand paging</a><a href="../../reference/unit-5.html">Unit 5 reference</a><a href="0034-clock-and-nru.html">Next: Clock and NRU</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 5 · Lesson 33</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-5.html">Unit 5 quick reference</a>
+    <a rel="prev" href="0032-demand-paging.html">Previous: Lesson 32: Demand paging</a>
+    <a rel="next" href="0034-clock-and-nru.html">Next: Lesson 34: Second Chance and NRU</a>
+  </div>
+  <ol start="29">
+    <li><a href="0029-address-translation.html"><span class="lesson-number">Lesson 29</span> Address translation</a></li>
+    <li><a href="0030-contiguous-allocation.html"><span class="lesson-number">Lesson 30</span> Contiguous memory allocation</a></li>
+    <li><a href="0031-paging-and-tlb.html"><span class="lesson-number">Lesson 31</span> Paging and the TLB</a></li>
+    <li><a href="0032-demand-paging.html"><span class="lesson-number">Lesson 32</span> Demand paging</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 33</span> FIFO, LRU and Optimal</span></li>
+    <li><a href="0034-clock-and-nru.html"><span class="lesson-number">Lesson 34</span> Second Chance and NRU</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 5 / Lesson 33 / 9 min</p><h1>Same references, different victims</h1><p>Exam goal: count page faults under FIFO, LRU and Optimal.</p></header>
 <dl><dt><strong>First-In, First-Out (FIFO)</strong></dt><dd>Evict the page loaded earliest. Hits do not alter arrival order.</dd><dt><strong>Least Recently Used (LRU)</strong></dt><dd>Evict the page whose most recent reference is oldest. A hit changes recency.</dd><dt><strong>Optimal (OPT)</strong></dt><dd>Evict the page needed farthest in the future; a page never referenced again comes first. This is a minimum-fault benchmark, not a practical policy when the future is unknown.</dd></dl>
 <p>On a hit, no fault is counted. On a miss, count a fault even if there is an empty frame; select a victim only when all available frames are in use. FIFO can exhibit <strong>Belady’s anomaly</strong>: more frames can cause more faults. LRU and Optimal do not have that anomaly under the standard reference-string model. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf">OSTEP, replacement policies</a>.</p>

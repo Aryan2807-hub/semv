@@ -1,7 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Services and system calls — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Unit navigation"><a href="../../reference/index.html">All OS units</a><a href="0001-os-roles-and-types.html">Previous: OS types</a><a href="../../reference/unit-1.html">Unit 1 reference</a><a href="0003-kernel-structures.html">Next: Kernel structures</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 1 · Lesson 02</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-1.html">Unit 1 quick reference</a>
+    <a rel="prev" href="0001-os-roles-and-types.html">Previous: Lesson 01: OS roles and types</a>
+    <a rel="next" href="0003-kernel-structures.html">Next: Lesson 03: Kernel structures</a>
+  </div>
+  <ol start="1">
+    <li><a href="0001-os-roles-and-types.html"><span class="lesson-number">Lesson 01</span> OS roles and types</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 02</span> Services and system calls</span></li>
+    <li><a href="0003-kernel-structures.html"><span class="lesson-number">Lesson 03</span> Kernel structures</a></li>
+    <li><a href="0004-virtual-machines.html"><span class="lesson-number">Lesson 04</span> Virtual machines</a></li>
+    <li><a href="0005-unix-and-windows.html"><span class="lesson-number">Lesson 05</span> UNIX and Windows</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 1 / Lesson 2 of 5 / 7 min</p><h1>From a service to a system call</h1><p>Exam goal: explain what a system call does and follow a request from the app to the OS and back.</p></header>
 <h2>The service is the job; the call is the request</h2>
 <p>An <strong>OS service</strong> is something the operating system does for you, such as letting an app read a file. A <strong>system call</strong> is how an app asks the <strong>kernel</strong> (the core of the OS) to do work for it. Think of file access as the service and <code>read()</code> as one way for an app to ask for file data.</p>

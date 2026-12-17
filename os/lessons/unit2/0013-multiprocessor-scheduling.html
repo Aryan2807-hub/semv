@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Multiprocessor scheduling — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0012-round-robin.html">Previous: Round Robin</a><a href="../../reference/unit-2.html">Unit 2 reference</a><a href="0014-real-time-scheduling.html">Next: Real-time scheduling</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 2 · Lesson 13</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-2.html">Unit 2 quick reference</a>
+    <a rel="prev" href="0012-round-robin.html">Previous: Lesson 12: Round Robin</a>
+    <a rel="next" href="0014-real-time-scheduling.html">Next: Lesson 14: Real-time scheduling</a>
+  </div>
+  <ol start="6">
+    <li><a href="0006-process-states.html"><span class="lesson-number">Lesson 06</span> Process states</a></li>
+    <li><a href="0007-process-control-block-and-context-switch.html"><span class="lesson-number">Lesson 07</span> PCB and context switching</a></li>
+    <li><a href="0008-process-relationships.html"><span class="lesson-number">Lesson 08</span> Process relationships</a></li>
+    <li><a href="0009-threads.html"><span class="lesson-number">Lesson 09</span> Threads and multithreading</a></li>
+    <li><a href="0010-schedulers-and-metrics.html"><span class="lesson-number">Lesson 10</span> Schedulers and metrics</a></li>
+    <li><a href="0011-fcfs-and-sjf.html"><span class="lesson-number">Lesson 11</span> FCFS and SJF</a></li>
+    <li><a href="0012-round-robin.html"><span class="lesson-number">Lesson 12</span> Round Robin</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 13</span> Multiprocessor scheduling</span></li>
+    <li><a href="0014-real-time-scheduling.html"><span class="lesson-number">Lesson 14</span> Real-time scheduling</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 2 / Lesson 13 / 7 min</p><h1>Which core should run the job?</h1><p>Exam goal: compare shared and per-core ready queues and explain when migration is worthwhile.</p></header>
 <p>When a machine has more than one CPU core, the scheduler decides both <em>which</em> ready thread to run and <em>where</em> to run it. In <strong>asymmetric multiprocessing</strong>, a designated processor can handle central scheduling. In <strong>symmetric multiprocessing (SMP)</strong>, the processors can each make scheduling decisions. SMP can use either queue design below. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx">Operating System Concepts, ch. 5</a></p>
 <table><caption>Ready-queue design on a multicore system</caption><thead><tr><th scope="col">Design</th><th scope="col">Benefit</th><th scope="col">Cost</th></tr></thead><tbody><tr><th scope="row">One shared queue</th><td>Any idle core can pick the next available job.</td><td>Cores can contend for access to the queue; jobs may resume on different cores.</td></tr><tr><th scope="row">One queue per core</th><td>Less contention; easier to give jobs the same core again.</td><td>One core can run out of work while another has jobs waiting, so load balancing is needed.</td></tr></tbody></table>

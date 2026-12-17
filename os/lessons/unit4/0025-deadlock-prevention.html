@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deadlock prevention — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0024-deadlock-conditions.html">Previous: Conditions</a><a href="../../reference/unit-4.html">Unit 4 reference</a><a href="0026-bankers-safety.html">Next: Banker's safety test</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 4 · Lesson 25</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-4.html">Unit 4 quick reference</a>
+    <a rel="prev" href="0024-deadlock-conditions.html">Previous: Lesson 24: Deadlock conditions</a>
+    <a rel="next" href="0026-bankers-safety.html">Next: Lesson 26: Banker's safety test</a>
+  </div>
+  <ol start="24">
+    <li><a href="0024-deadlock-conditions.html"><span class="lesson-number">Lesson 24</span> Deadlock conditions</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 25</span> Deadlock prevention</span></li>
+    <li><a href="0026-bankers-safety.html"><span class="lesson-number">Lesson 26</span> Banker's safety test</a></li>
+    <li><a href="0027-bankers-resource-request.html"><span class="lesson-number">Lesson 27</span> Banker's resource-request test</a></li>
+    <li><a href="0028-deadlock-detection-and-recovery.html"><span class="lesson-number">Lesson 28</span> Deadlock detection and recovery</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 4 / Lesson 25 / 7 min</p><h1>Prevent deadlock by breaking one condition</h1><p>Exam goal: pair each condition with a prevention rule and explain a trade-off.</p></header>
 <p><strong>Prevention</strong> imposes a rule that makes at least one necessary condition impossible. <strong>Avoidance</strong> instead checks whether a particular request would leave a safe state. <strong>Detection and recovery</strong> allow deadlocks to occur, then find and resolve them. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx">Operating System Concepts, ch. 8</a></p>
 <table><caption>One prevention rule per necessary condition</caption><thead><tr><th scope="col">Prevent</th><th scope="col">Rule</th><th scope="col">Trade-off</th></tr></thead><tbody>

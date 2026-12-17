@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Deadlock detection and recovery — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0027-bankers-resource-request.html">Previous: Request test</a><a href="../../reference/unit-4.html">Review all Unit 4 notes</a><a href="../unit5/0029-address-translation.html">Next unit: Memory management</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 4 · Lesson 28</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-4.html">Unit 4 quick reference</a>
+    <a rel="prev" href="0027-bankers-resource-request.html">Previous: Lesson 27: Banker's resource-request test</a>
+    <a rel="next" href="../unit5/0029-address-translation.html">Next: Lesson 29: Address translation</a>
+  </div>
+  <ol start="24">
+    <li><a href="0024-deadlock-conditions.html"><span class="lesson-number">Lesson 24</span> Deadlock conditions</a></li>
+    <li><a href="0025-deadlock-prevention.html"><span class="lesson-number">Lesson 25</span> Deadlock prevention</a></li>
+    <li><a href="0026-bankers-safety.html"><span class="lesson-number">Lesson 26</span> Banker's safety test</a></li>
+    <li><a href="0027-bankers-resource-request.html"><span class="lesson-number">Lesson 27</span> Banker's resource-request test</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 28</span> Deadlock detection and recovery</span></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 4 / Lesson 28 / 9 min</p><h1>Detect what is blocked now, then break the wait</h1><p>Exam goal: select the detection method and explain how to recover.</p></header>
 <p>When the OS allows deadlock, a detector looks at <strong>current outstanding requests</strong>. Unlike Banker's safety test, it does not use estimates of what processes may need in the future. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx">Operating System Concepts, ch. 8, detection and recovery</a></p>
 <h2>Pick the detector</h2>

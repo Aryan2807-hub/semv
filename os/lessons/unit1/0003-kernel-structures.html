@@ -1,7 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kernel structures — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Unit navigation"><a href="../../reference/index.html">All OS units</a><a href="0002-services-and-system-calls.html">Previous: System calls</a><a href="../../reference/unit-1.html">Unit 1 reference</a><a href="0004-virtual-machines.html">Next: Virtual machines</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 1 · Lesson 03</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-1.html">Unit 1 quick reference</a>
+    <a rel="prev" href="0002-services-and-system-calls.html">Previous: Lesson 02: Services and system calls</a>
+    <a rel="next" href="0004-virtual-machines.html">Next: Lesson 04: Virtual machines</a>
+  </div>
+  <ol start="1">
+    <li><a href="0001-os-roles-and-types.html"><span class="lesson-number">Lesson 01</span> OS roles and types</a></li>
+    <li><a href="0002-services-and-system-calls.html"><span class="lesson-number">Lesson 02</span> Services and system calls</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 03</span> Kernel structures</span></li>
+    <li><a href="0004-virtual-machines.html"><span class="lesson-number">Lesson 04</span> Virtual machines</a></li>
+    <li><a href="0005-unix-and-windows.html"><span class="lesson-number">Lesson 05</span> UNIX and Windows</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 1 / Lesson 3 of 5 / 7 min</p><h1>Where does the OS code run?</h1><p>Exam goal: distinguish three designs using service placement, communication, and one trade-off.</p></header>
 <p>Use two separate questions: <strong>where does a service run?</strong> and <strong>which components may call which?</strong> The first distinguishes a monolithic kernel from a microkernel; the second describes layering. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch2.pptx">Operating System Concepts, ch. 2 slides, “Operating-System Structure”</a></p>
 <p>The <strong>kernel</strong> is the core of the OS. Code in <strong>kernel space</strong> can do restricted work, such as controlling a device. Code in <strong>user space</strong> has fewer permissions and must ask the kernel for that work. A <strong>driver</strong> is software that controls a device, such as a printer.</p>

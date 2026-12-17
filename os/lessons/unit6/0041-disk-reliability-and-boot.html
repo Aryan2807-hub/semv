@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Disk reliability and boot — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0040-disk-scheduling.html">Previous: Disk scheduling</a><a href="../../reference/unit-6.html">Review Unit 6</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 6 · Lesson 41</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-6.html">Unit 6 quick reference</a>
+    <a rel="prev" href="0040-disk-scheduling.html">Previous: Lesson 40: Disk scheduling</a>
+  </div>
+  <ol start="35">
+    <li><a href="0035-io-hardware-and-software.html"><span class="lesson-number">Lesson 35</span> I/O hardware and software</a></li>
+    <li><a href="0036-files-and-directories.html"><span class="lesson-number">Lesson 36</span> Files and directory structures</a></li>
+    <li><a href="0037-file-allocation.html"><span class="lesson-number">Lesson 37</span> Disk block allocation</a></li>
+    <li><a href="0038-free-space-management.html"><span class="lesson-number">Lesson 38</span> Disk free-space management</a></li>
+    <li><a href="0039-directory-implementation.html"><span class="lesson-number">Lesson 39</span> Directory lookup</a></li>
+    <li><a href="0040-disk-scheduling.html"><span class="lesson-number">Lesson 40</span> Disk scheduling</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 41</span> Disk reliability and boot</span></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 6 / Lesson 41 / 8 min</p><h1>Prepare the disk, start the OS, recover from faults</h1><p>Exam goal: distinguish formatting, the boot block, bad-block handling and whole-device protection.</p></header>
 <dl><dt><strong>Physical formatting</strong></dt><dd>Organizes the medium into addressable sectors with control information and error-correcting code (ECC). Modern drives generally arrive factory formatted.</dd><dt><strong>Partitioning and logical formatting</strong></dt><dd>Partitioning divides a device into regions. Logical formatting creates file-system structures on a volume, such as the superblock, free-space metadata and root directory. It is not the same as a secure erase.</dd><dt><strong>Boot block and loader</strong></dt><dd>In a legacy boot path, firmware starts a small program from a designated boot sector or block, which may load a larger bootloader; the loader locates and starts the OS kernel. In a typical UEFI path, firmware instead loads an EFI program from the EFI System Partition. A boot manager can select which boot target to start.</dd></dl>
 <p><strong>Bad blocks:</strong> ECC may repair limited errors. A drive may remap a failing physical sector to a spare while preserving its logical address (sector sparing). If old data is unreadable, remapping alone does not recover it. A file system may mark unusable blocks so they are never allocated. <strong>Reliability:</strong> mirroring or parity can tolerate certain device failures, but cannot replace independent backups; deletion or corruption can still be replicated. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch11.pptx">Operating System Concepts, ch. 11, storage management and reliability</a>.</p>

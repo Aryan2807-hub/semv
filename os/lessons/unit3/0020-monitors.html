@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Monitors and condition variables — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0019-event-counters.html">Previous: Event counters</a><a href="../../reference/unit-3.html">Unit 3 reference</a><a href="0021-message-passing.html">Next: Message passing</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 3 · Lesson 20</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-3.html">Unit 3 quick reference</a>
+    <a rel="prev" href="0019-event-counters.html">Previous: Lesson 19: Event counters</a>
+    <a rel="next" href="0021-message-passing.html">Next: Lesson 21: Message passing</a>
+  </div>
+  <ol start="15">
+    <li><a href="0015-critical-sections.html"><span class="lesson-number">Lesson 15</span> Critical sections</a></li>
+    <li><a href="0016-petersons-solution.html"><span class="lesson-number">Lesson 16</span> Strict alternation and Peterson</a></li>
+    <li><a href="0017-semaphores.html"><span class="lesson-number">Lesson 17</span> Semaphores</a></li>
+    <li><a href="0018-producer-consumer.html"><span class="lesson-number">Lesson 18</span> Producer–consumer</a></li>
+    <li><a href="0019-event-counters.html"><span class="lesson-number">Lesson 19</span> Event counters</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 20</span> Monitors and condition variables</span></li>
+    <li><a href="0021-message-passing.html"><span class="lesson-number">Lesson 21</span> Message passing</a></li>
+    <li><a href="0022-readers-writers.html"><span class="lesson-number">Lesson 22</span> Readers–writers</a></li>
+    <li><a href="0023-dining-philosophers.html"><span class="lesson-number">Lesson 23</span> Dining philosophers</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 3 / Lesson 20 / 8 min</p><h1>Release the monitor while you wait</h1><p>Exam goal: explain how a monitor combines mutual exclusion with waiting for a condition.</p></header>
 <p>A <strong>monitor</strong> groups shared data with the procedures that access it. At most one caller is actively executing inside the monitor at a time. A caller waiting for the buffer to become nonempty must release that exclusive access, or no producer can enter and make the condition true. A <strong>condition variable</strong> is a place to wait for a change in shared state; the condition itself is an expression such as <code>size &gt; 0</code>. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch6.pptx">Operating System Concepts, ch. 6, monitors</a></p>
 <pre><code>Inside monitor:

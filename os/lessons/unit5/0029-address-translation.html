@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Address translation — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="../unit4/0028-deadlock-detection-and-recovery.html">Previous unit</a><a href="../../reference/unit-5.html">Unit 5 reference</a><a href="0030-contiguous-allocation.html">Next: Contiguous allocation</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 5 · Lesson 29</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-5.html">Unit 5 quick reference</a>
+    <a rel="prev" href="../unit4/0028-deadlock-detection-and-recovery.html">Previous: Lesson 28: Deadlock detection and recovery</a>
+    <a rel="next" href="0030-contiguous-allocation.html">Next: Lesson 30: Contiguous memory allocation</a>
+  </div>
+  <ol start="29">
+    <li><span aria-current="page"><span class="lesson-number">Lesson 29</span> Address translation</span></li>
+    <li><a href="0030-contiguous-allocation.html"><span class="lesson-number">Lesson 30</span> Contiguous memory allocation</a></li>
+    <li><a href="0031-paging-and-tlb.html"><span class="lesson-number">Lesson 31</span> Paging and the TLB</a></li>
+    <li><a href="0032-demand-paging.html"><span class="lesson-number">Lesson 32</span> Demand paging</a></li>
+    <li><a href="0033-page-replacement.html"><span class="lesson-number">Lesson 33</span> FIFO, LRU and Optimal</a></li>
+    <li><a href="0034-clock-and-nru.html"><span class="lesson-number">Lesson 34</span> Second Chance and NRU</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 5 / Lesson 29 / 7 min</p><h1>Check the limit, then add the base</h1><p>Exam goal: map a process-relative address to RAM or reject it.</p></header>
 <p>A process needs memory for instructions and data. The OS tracks which memory is in use, allocates and frees it, and sets up protection. A <strong>logical address</strong>, also called a virtual address here, is the address the CPU generates for the process. A <strong>physical address</strong> locates a byte in main memory (RAM). Each process can see address 0 even though its data occupies a different place in RAM. The <strong>memory-management unit (MMU)</strong> is the hardware that translates and checks addresses.</p>
 <ol><li>In a simple contiguous model, <strong>base</strong> is the first physical byte of the region and <strong>limit</strong> is its length in bytes.</li><li>If the logical offset is not in the range 0 through limit − 1, the MMU traps to the OS rather than accessing memory.</li><li>Otherwise physical address = base + offset. The OS loads the appropriate protected registers when switching processes.</li></ol>

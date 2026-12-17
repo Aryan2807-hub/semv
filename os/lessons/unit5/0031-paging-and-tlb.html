@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paging and the TLB — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0030-contiguous-allocation.html">Previous: Allocation</a><a href="../../reference/unit-5.html">Unit 5 reference</a><a href="0032-demand-paging.html">Next: Demand paging</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 5 · Lesson 31</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-5.html">Unit 5 quick reference</a>
+    <a rel="prev" href="0030-contiguous-allocation.html">Previous: Lesson 30: Contiguous memory allocation</a>
+    <a rel="next" href="0032-demand-paging.html">Next: Lesson 32: Demand paging</a>
+  </div>
+  <ol start="29">
+    <li><a href="0029-address-translation.html"><span class="lesson-number">Lesson 29</span> Address translation</a></li>
+    <li><a href="0030-contiguous-allocation.html"><span class="lesson-number">Lesson 30</span> Contiguous memory allocation</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 31</span> Paging and the TLB</span></li>
+    <li><a href="0032-demand-paging.html"><span class="lesson-number">Lesson 32</span> Demand paging</a></li>
+    <li><a href="0033-page-replacement.html"><span class="lesson-number">Lesson 33</span> FIFO, LRU and Optimal</a></li>
+    <li><a href="0034-clock-and-nru.html"><span class="lesson-number">Lesson 34</span> Second Chance and NRU</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 5 / Lesson 31 / 10 min</p><h1>Replace the page number, keep the offset</h1><p>Exam goal: draw and use a page table, then distinguish a translation-cache miss from a page fault.</p></header>
 <p><strong>Paging</strong> divides the logical address space into equal-size <strong>pages</strong> and RAM into equally sized <strong>frames</strong>. The OS can allocate any free frame to a page; a process's pages need not be adjacent in RAM. The per-process page table tells the <strong>MMU</strong> which frame holds each resident page. A page-table base register identifies the active table in a simple design. A <strong>page-table entry (PTE)</strong> can record a frame number, present bit, and read/write/execute permissions. Mapping the same frame into two processes permits sharing, for example read-only library code. Paging avoids external fragmentation for ordinary equal-size frame allocation but costs page-table storage, translation work and possible waste in the last partially used page. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf">OSTEP, “Paging: Introduction”</a>.</p>
 <p>For page size S bytes and logical address L: <strong>page = floor(L/S)</strong>, <strong>offset = L mod S</strong>, and <strong>physical address = frame × S + offset</strong>. If S = 2<sup>b</sup>, the low b bits are the offset. Example: with 36-bit addresses and 8 KiB = 2<sup>13</sup> bytes per page, there are 2<sup>23</sup> virtual pages. In a multilevel table, several address fields index successive tables; their bit widths sum to the page-number width. Allocate lower-level tables only for used regions as needed.</p>

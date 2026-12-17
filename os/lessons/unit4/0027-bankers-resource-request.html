@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Banker's resource-request test — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0026-bankers-safety.html">Previous: Safety test</a><a href="../../reference/unit-4.html">Unit 4 reference</a><a href="0028-deadlock-detection-and-recovery.html">Next: Detection and recovery</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 4 · Lesson 27</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-4.html">Unit 4 quick reference</a>
+    <a rel="prev" href="0026-bankers-safety.html">Previous: Lesson 26: Banker's safety test</a>
+    <a rel="next" href="0028-deadlock-detection-and-recovery.html">Next: Lesson 28: Deadlock detection and recovery</a>
+  </div>
+  <ol start="24">
+    <li><a href="0024-deadlock-conditions.html"><span class="lesson-number">Lesson 24</span> Deadlock conditions</a></li>
+    <li><a href="0025-deadlock-prevention.html"><span class="lesson-number">Lesson 25</span> Deadlock prevention</a></li>
+    <li><a href="0026-bankers-safety.html"><span class="lesson-number">Lesson 26</span> Banker's safety test</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 27</span> Banker's resource-request test</span></li>
+    <li><a href="0028-deadlock-detection-and-recovery.html"><span class="lesson-number">Lesson 28</span> Deadlock detection and recovery</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 4 / Lesson 27 / 8 min</p><h1>Available does not mean safe to grant</h1><p>Exam goal: apply the request checks in order and show whether to grant or roll back.</p></header>
 <p>Continue from the <a href="0026-bankers-safety.html">previous snapshot</a>. <strong>Request</strong> is what a process asks for now; <strong>Need</strong> is the most it could still ask for. Compare every resource column independently. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx">Operating System Concepts, ch. 8, resource-request algorithm</a></p>
 <ol><li>If Request exceeds Need in any column, it exceeds the declared claim: reject it as invalid.</li><li>If Request fits Need but exceeds Available in any column, make the process wait.</li><li>Otherwise, allocate <em>tentatively</em>: subtract Request from Available, add it to the requesting row of Allocation, and subtract it from that row of Need.</li><li>Run the safety test on this tentative state. If safe, commit. If unsafe, undo the tentative change and make the process wait.</li></ol>

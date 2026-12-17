@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dining philosophers — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0022-readers-writers.html">Previous: Readers–writers</a><a href="../../reference/unit-3.html">Review all Unit 3 notes</a><a href="../unit4/0024-deadlock-conditions.html">Next unit: Deadlocks</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 3 · Lesson 23</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-3.html">Unit 3 quick reference</a>
+    <a rel="prev" href="0022-readers-writers.html">Previous: Lesson 22: Readers–writers</a>
+    <a rel="next" href="../unit4/0024-deadlock-conditions.html">Next: Lesson 24: Deadlock conditions</a>
+  </div>
+  <ol start="15">
+    <li><a href="0015-critical-sections.html"><span class="lesson-number">Lesson 15</span> Critical sections</a></li>
+    <li><a href="0016-petersons-solution.html"><span class="lesson-number">Lesson 16</span> Strict alternation and Peterson</a></li>
+    <li><a href="0017-semaphores.html"><span class="lesson-number">Lesson 17</span> Semaphores</a></li>
+    <li><a href="0018-producer-consumer.html"><span class="lesson-number">Lesson 18</span> Producer–consumer</a></li>
+    <li><a href="0019-event-counters.html"><span class="lesson-number">Lesson 19</span> Event counters</a></li>
+    <li><a href="0020-monitors.html"><span class="lesson-number">Lesson 20</span> Monitors and condition variables</a></li>
+    <li><a href="0021-message-passing.html"><span class="lesson-number">Lesson 21</span> Message passing</a></li>
+    <li><a href="0022-readers-writers.html"><span class="lesson-number">Lesson 22</span> Readers–writers</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 23</span> Dining philosophers</span></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 3 / Lesson 23 / 10 min</p><h1>Reserve both forks together</h1><p>Exam goal: write a monitor solution, explain why neighbors cannot eat together, and distinguish deadlock from starvation.</p></header>
 <p>Five philosophers sit around a table. Each alternates thinking and eating, and needs the forks shared with the two neighbors to eat. If each takes one fork and waits for the next, all can get stuck: nobody can proceed to release their fork. This is <strong>deadlock</strong>. <strong>Starvation</strong> instead means one philosopher waits indefinitely while others keep making progress. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch7.pptx">Operating System Concepts, ch. 7</a></p>
 <h2>Exam practice</h2>

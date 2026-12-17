@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Demand paging — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0031-paging-and-tlb.html">Previous: Paging</a><a href="../../reference/unit-5.html">Unit 5 reference</a><a href="0033-page-replacement.html">Next: Replacement</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 5 · Lesson 32</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-5.html">Unit 5 quick reference</a>
+    <a rel="prev" href="0031-paging-and-tlb.html">Previous: Lesson 31: Paging and the TLB</a>
+    <a rel="next" href="0033-page-replacement.html">Next: Lesson 33: FIFO, LRU and Optimal</a>
+  </div>
+  <ol start="29">
+    <li><a href="0029-address-translation.html"><span class="lesson-number">Lesson 29</span> Address translation</a></li>
+    <li><a href="0030-contiguous-allocation.html"><span class="lesson-number">Lesson 30</span> Contiguous memory allocation</a></li>
+    <li><a href="0031-paging-and-tlb.html"><span class="lesson-number">Lesson 31</span> Paging and the TLB</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 32</span> Demand paging</span></li>
+    <li><a href="0033-page-replacement.html"><span class="lesson-number">Lesson 33</span> FIFO, LRU and Optimal</a></li>
+    <li><a href="0034-clock-and-nru.html"><span class="lesson-number">Lesson 34</span> Second Chance and NRU</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 5 / Lesson 32 / 8 min</p><h1>Bring a page into RAM when it is needed</h1><p>Exam goal: trace a valid nonresident reference and explain the dirty bit.</p></header>
 <p><strong>Virtual memory</strong> separates a process’s address space from which pages are physically resident. <strong>Demand paging</strong> brings a valid nonresident page into RAM when first needed or when needed again after eviction. Backing data may come from an executable, a mapped file, or swap; a new anonymous page can be zero-filled instead. The MMU consults page-table entries; the OS tracks valid mappings, backing locations and frame ownership. Present, protection, referenced and dirty bits serve different purposes. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf">OSTEP, “Beyond Physical Memory: Mechanisms”</a>.</p>
 <ol><li>The CPU refers to a page. If the mapping is not present, the hardware traps; the OS checks whether the address and requested operation are legal. An illegal access is not fixed by paging in data.</li><li>For a legal nonresident access, choose a free frame or select a victim. Preserve a victim’s modified data where necessary before reuse. A clean victim whose contents can be reconstructed can be discarded.</li><li>Read the page or construct it in the frame. The process can wait while I/O completes. Update the page table and invalidate stale cached translations as necessary, then restart the faulting instruction.</li></ol>

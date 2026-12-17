@@ -1,6 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Banker's safety test — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0025-deadlock-prevention.html">Previous: Prevention</a><a href="../../reference/unit-4.html">Unit 4 reference</a><a href="0027-bankers-resource-request.html">Next: Request test</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 4 · Lesson 26</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-4.html">Unit 4 quick reference</a>
+    <a rel="prev" href="0025-deadlock-prevention.html">Previous: Lesson 25: Deadlock prevention</a>
+    <a rel="next" href="0027-bankers-resource-request.html">Next: Lesson 27: Banker's resource-request test</a>
+  </div>
+  <ol start="24">
+    <li><a href="0024-deadlock-conditions.html"><span class="lesson-number">Lesson 24</span> Deadlock conditions</a></li>
+    <li><a href="0025-deadlock-prevention.html"><span class="lesson-number">Lesson 25</span> Deadlock prevention</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 26</span> Banker's safety test</span></li>
+    <li><a href="0027-bankers-resource-request.html"><span class="lesson-number">Lesson 27</span> Banker's resource-request test</a></li>
+    <li><a href="0028-deadlock-detection-and-recovery.html"><span class="lesson-number">Lesson 28</span> Deadlock detection and recovery</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 4 / Lesson 26 / 9 min</p><h1>Find one order in which everyone can finish</h1><p>Exam goal: calculate Available and Need, then show a safe sequence with a Work trace.</p></header>
 <p>A state is <strong>safe</strong> if there is an order in which every process can obtain up to its declared maximum, finish, and return its resources. An <strong>unsafe</strong> state has no such guarantee; it may or may not already be deadlocked, because actual requests can be smaller than the declared maxima. For one instance per resource type, avoidance can use a resource-allocation graph with future <em>claim</em> edges; for multiple instances, use <strong>Banker's algorithm</strong>. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch8.pptx">Operating System Concepts, ch. 8, deadlock avoidance</a></p>
 <h2>Work the table</h2>

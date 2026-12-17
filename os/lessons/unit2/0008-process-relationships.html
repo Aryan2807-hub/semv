@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Process relationships — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0007-process-control-block-and-context-switch.html">Previous: Context switching</a><a href="../../reference/unit-2.html">Unit 2 reference</a><a href="0009-threads.html">Next: Threads</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 2 · Lesson 08</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-2.html">Unit 2 quick reference</a>
+    <a rel="prev" href="0007-process-control-block-and-context-switch.html">Previous: Lesson 07: PCB and context switching</a>
+    <a rel="next" href="0009-threads.html">Next: Lesson 09: Threads and multithreading</a>
+  </div>
+  <ol start="6">
+    <li><a href="0006-process-states.html"><span class="lesson-number">Lesson 06</span> Process states</a></li>
+    <li><a href="0007-process-control-block-and-context-switch.html"><span class="lesson-number">Lesson 07</span> PCB and context switching</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 08</span> Process relationships</span></li>
+    <li><a href="0009-threads.html"><span class="lesson-number">Lesson 09</span> Threads and multithreading</a></li>
+    <li><a href="0010-schedulers-and-metrics.html"><span class="lesson-number">Lesson 10</span> Schedulers and metrics</a></li>
+    <li><a href="0011-fcfs-and-sjf.html"><span class="lesson-number">Lesson 11</span> FCFS and SJF</a></li>
+    <li><a href="0012-round-robin.html"><span class="lesson-number">Lesson 12</span> Round Robin</a></li>
+    <li><a href="0013-multiprocessor-scheduling.html"><span class="lesson-number">Lesson 13</span> Multiprocessor scheduling</a></li>
+    <li><a href="0014-real-time-scheduling.html"><span class="lesson-number">Lesson 14</span> Real-time scheduling</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 2 / Lesson 8 / 7 min</p><h1>Who created this process?</h1><p>Exam goal: trace a parent and child from creation to exit.</p></header>
 <p>When a command shell starts an external command, the shell can create another process. The creator is the <strong>parent</strong>; the new process is its <strong>child</strong>. A child has a distinct <strong>process identifier (PID)</strong> and can have children of its own. These relationships form a tree. Independent processes do not exchange data or share mutable state in the example; cooperating processes do, for instance when one command sends its output to another through a pipe. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch3.pptx">Operating System Concepts, ch. 3</a></p>
 <table><caption>A typical UNIX shell launching a foreground command</caption><thead><tr><th scope="col">Operation</th><th scope="col">What happens</th></tr></thead><tbody><tr><th scope="row"><code>fork()</code></th><td>Creates the child. On success it returns the child's PID to the parent, and 0 to the child. Both continue from the call; neither is guaranteed to run first.</td></tr><tr><th scope="row"><code>exec</code></th><td>The child replaces its program with the command. Its PID stays the same.</td></tr><tr><th scope="row"><code>wait()</code></th><td>The parent collects the child's exit status; if necessary it waits for the child to exit first.</td></tr></tbody></table>

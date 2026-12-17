@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Round Robin — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0011-fcfs-and-sjf.html">Previous: FCFS and SJF</a><a href="../../reference/unit-2.html">Unit 2 reference</a><a href="0013-multiprocessor-scheduling.html">Next: Multiprocessor scheduling</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 2 · Lesson 12</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-2.html">Unit 2 quick reference</a>
+    <a rel="prev" href="0011-fcfs-and-sjf.html">Previous: Lesson 11: FCFS and SJF</a>
+    <a rel="next" href="0013-multiprocessor-scheduling.html">Next: Lesson 13: Multiprocessor scheduling</a>
+  </div>
+  <ol start="6">
+    <li><a href="0006-process-states.html"><span class="lesson-number">Lesson 06</span> Process states</a></li>
+    <li><a href="0007-process-control-block-and-context-switch.html"><span class="lesson-number">Lesson 07</span> PCB and context switching</a></li>
+    <li><a href="0008-process-relationships.html"><span class="lesson-number">Lesson 08</span> Process relationships</a></li>
+    <li><a href="0009-threads.html"><span class="lesson-number">Lesson 09</span> Threads and multithreading</a></li>
+    <li><a href="0010-schedulers-and-metrics.html"><span class="lesson-number">Lesson 10</span> Schedulers and metrics</a></li>
+    <li><a href="0011-fcfs-and-sjf.html"><span class="lesson-number">Lesson 11</span> FCFS and SJF</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 12</span> Round Robin</span></li>
+    <li><a href="0013-multiprocessor-scheduling.html"><span class="lesson-number">Lesson 13</span> Multiprocessor scheduling</a></li>
+    <li><a href="0014-real-time-scheduling.html"><span class="lesson-number">Lesson 14</span> Real-time scheduling</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 2 / Lesson 12 / 9 min</p><h1>Give each ready job a turn</h1><p>Exam goal: trace a Round Robin queue and calculate response, waiting and turnaround.</p></header>
 <p><strong>Round Robin (RR)</strong> takes the job at the front of the ready queue and runs it for at most one <strong>time quantum</strong>, a fixed turn length. A job that finishes leaves; a job that blocks waits for its event; a job that uses up its turn while still runnable goes to the back. Arriving jobs join the back. RR is preemptive: the timer can end a job's turn while it still has work. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">OSTEP, ch. 7, Round Robin</a></p>
 <h2>Trace the queue at each decision</h2>

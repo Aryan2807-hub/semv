@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FCFS and SJF — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Lesson navigation"><a href="../../reference/index.html">All OS units</a><a href="0010-schedulers-and-metrics.html">Previous: Scheduling metrics</a><a href="../../reference/unit-2.html">Unit 2 reference</a><a href="0012-round-robin.html">Next: Round Robin</a></nav>
+<nav class="course-nav" aria-label="Operating Systems navigation">
+  <p class="course-position">Unit 2 · Lesson 11</p>
+  <div class="course-nav-links">
+    <a href="../../reference/index.html">All OS units</a>
+    <a href="../../reference/unit-2.html">Unit 2 quick reference</a>
+    <a rel="prev" href="0010-schedulers-and-metrics.html">Previous: Lesson 10: Schedulers and metrics</a>
+    <a rel="next" href="0012-round-robin.html">Next: Lesson 12: Round Robin</a>
+  </div>
+  <ol start="6">
+    <li><a href="0006-process-states.html"><span class="lesson-number">Lesson 06</span> Process states</a></li>
+    <li><a href="0007-process-control-block-and-context-switch.html"><span class="lesson-number">Lesson 07</span> PCB and context switching</a></li>
+    <li><a href="0008-process-relationships.html"><span class="lesson-number">Lesson 08</span> Process relationships</a></li>
+    <li><a href="0009-threads.html"><span class="lesson-number">Lesson 09</span> Threads and multithreading</a></li>
+    <li><a href="0010-schedulers-and-metrics.html"><span class="lesson-number">Lesson 10</span> Schedulers and metrics</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 11</span> FCFS and SJF</span></li>
+    <li><a href="0012-round-robin.html"><span class="lesson-number">Lesson 12</span> Round Robin</a></li>
+    <li><a href="0013-multiprocessor-scheduling.html"><span class="lesson-number">Lesson 13</span> Multiprocessor scheduling</a></li>
+    <li><a href="0014-real-time-scheduling.html"><span class="lesson-number">Lesson 14</span> Real-time scheduling</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS502 / Unit 2 / Lesson 11 / 9 min</p><h1>Which ready job goes next?</h1><p>Exam goal: draw and compare First-Come, First-Served and Shortest Job First schedules.</p></header>
 <p>A <strong>nonpreemptive</strong> policy lets the running job keep the CPU until it blocks or finishes. A <strong>preemptive</strong> policy can take the CPU away sooner, such as when a timer fires or a higher-priority job arrives. <a href="https://www.os-book.com/OS10/slide-dir/PPTX-dir/ch5.pptx">Operating System Concepts, ch. 5</a></p>
 <dl><dt><strong>First-Come, First-Served (FCFS)</strong></dt><dd>Run the job that has been ready longest. A long burst can make many short jobs wait behind it (the <em>convoy effect</em>).</dd><dt><strong>Shortest Job First (SJF), nonpreemptive</strong></dt><dd>When the CPU becomes free, run the ready job with the shortest next burst. It minimizes average waiting when all jobs are available together and their bursts are known, but real schedulers may need to estimate them. Long jobs can starve if short jobs keep arriving.</dd></dl>
