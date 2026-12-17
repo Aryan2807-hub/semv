@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>18 · Operator-precedence parsing</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0017-bottom-up-parsing.html">Previous: handles</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0019-slr-parsing.html">Next: SLR</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 3 · Lesson 18 · 12 min</p><h1>Bracket a handle with terminal relations</h1><p>Find the next reducible chunk without searching the whole stack.</p></header>
+<h2>Construct the relations</h2>
+<p>In the classical nonempty-input setup, an <strong>operator grammar</strong> has no ε RHS and no adjacent nonterminals on a RHS. It gives an <strong>operator-precedence grammar</strong> if no ordered terminal pair receives conflicting relations. Write <code>⋖</code> for yields precedence, <code>≐</code> for equal precedence, and <code>⋗</code> for takes precedence. These are relations between terminals in the parse, not numeric comparisons of operator priorities.</p>
+<p>Build FIRSTVT(A) by adding <code>a</code> for <code>A → a…</code> or <code>A → B a…</code> and propagating FIRSTVT(B) for <code>A → B…</code>. LASTVT mirrors these rules at the right end. Repeat until stable. FIRSTVT is not FIRST: in <code>E → E + T</code>, <code>+</code> belongs to FIRSTVT(E) even though no valid expression here begins with <code>+</code>.</p>
+<ul><li><code>…a b…</code> or <code>…a B b…</code> gives <code>a ≐ b</code>.</li><li><code>…a B…</code> gives <code>a ⋖ b</code> for <code>b</code> in FIRSTVT(B).</li><li><code>…B b…</code> gives <code>a ⋗ b</code> for <code>a</code> in LASTVT(B).</li><li>Add <code>$ ⋖ FIRSTVT(S)</code> and <code>LASTVT(S) ⋗ $</code>; accept at the two end markers only with a valid start-category result.</li></ul>
+<h2>Build a table and trace one expression</h2>
+<p>Use <code>E → E + T | T</code>, <code>T → T * F | F</code>, <code>F → ( E ) | id</code>. FIRSTVT(F) = {(, id}, FIRSTVT(T) = {*, (, id}, FIRSTVT(E) = {+, *, (, id}. LASTVT sets replace <code>(</code> with <code>)</code>. Thus <code>+ ⋖ *</code> comes from <code>+ T</code>, <code>* ⋗ +</code> from <code>E +</code>, and <code>( ≐ )</code> from <code>( E )</code>.</p>
+<table><caption>Row: topmost terminal on stack; column: next input terminal.</caption><thead><tr><th scope="col">Stack</th><th scope="col">id</th><th scope="col">+</th><th scope="col">*</th><th scope="col">(</th><th scope="col">)</th><th scope="col">$</th></tr></thead><tbody>
+<tr><th scope="row">id</th><td>—</td><td>⋗</td><td>⋗</td><td>—</td><td>⋗</td><td>⋗</td></tr>
+<tr><th scope="row">+</th><td>⋖</td><td>⋗</td><td>⋖</td><td>⋖</td><td>⋗</td><td>⋗</td></tr>
+<tr><th scope="row">*</th><td>⋖</td><td>⋗</td><td>⋗</td><td>⋖</td><td>⋗</td><td>⋗</td></tr>
+<tr><th scope="row">(</th><td>⋖</td><td>⋖</td><td>⋖</td><td>⋖</td><td>≐</td><td>—</td></tr>
+<tr><th scope="row">)</th><td>—</td><td>⋗</td><td>⋗</td><td>—</td><td>⋗</td><td>⋗</td></tr>
+<tr><th scope="row">$</th><td>⋖</td><td>⋖</td><td>⋖</td><td>⋖</td><td>—</td><td>stop</td></tr>
+</tbody></table>
+<p>Shift on <code>⋖</code> or <code>≐</code>. On <code>⋗</code>, scan stack terminals left across <code>≐</code> until <code>⋖</code>; the handle is everything after that left-boundary terminal, including nonterminals. Check it matches a production; a blank relation or unmatched handle is an error.</p>
+<pre>id + id * id $  →  N + N * N $  →  N + N $  →  N $
+                      ↑ * groups first    ↑ + last</pre>
+<p>The line abbreviates the shift/reduce trace using <code>N</code> for a reduced expression chunk. Each <code>id</code> reduces when its next terminal gives <code>⋗</code>. Once the stack is <code>$ N + N * N</code> and input is <code>$</code>, <code>* ⋗ $</code> triggers reduction and <code>+ ⋖ *</code> locates its left boundary. Unit productions such as <code>E → T</code> have no terminal boundary; this shorthand suppresses them, rather than claiming all nonterminal labels can always be ignored.</p>
+<h2>Practice · predict the first binary reduction</h2><p>In <code>id * id + id</code>, which comparison triggers the first binary reduction? Which relation gives its left boundary?</p>
+<details><summary>Reveal model answer</summary><p>After reducing the second <code>id</code>, the stack is <code>$ N * N</code>, with <code>+</code> next. <code>* ⋗ +</code> triggers reduction; <code>$ ⋖ *</code> locates the left boundary. Reduce <code>N * N</code> before shifting <code>+</code>.</p></details>
+<footer><p><strong>Primary reading:</strong> Aho, Sethi, and Ullman, <a href="https://books.google.com/books?vid=ISBN9780201100884"><cite>Compilers: Principles, Techniques, and Tools</cite>, first edition</a>, §4.6 (book listing; use a library copy for the section). Ask me to check your FIRSTVT or LASTVT derivation for one pair.</p></footer>
+</main></body></html>

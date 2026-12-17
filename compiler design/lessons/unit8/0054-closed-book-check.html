@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>54 · Unit 8 closed-book check</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0048-sources-of-optimization.html">Start Unit 8</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="../unit9/0055-code-generator-design.html">Next: Unit 9</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 8 · Practice · 30 min · 24 suggested marks</p><h1>Split, simplify, justify</h1><p>Write before revealing. These are syllabus-based practice questions, not a past MAKAUT paper or an official marking scheme.</p></header>
+<h2>1. Draw a CFG and identify its loop · 6 marks</h2><pre>1  i = 0
+2  if i ≥ n goto 6
+3  t = A[i]
+4  i = i + 1
+5  goto 2
+6  return i</pre><p>Give all leaders, the blocks and their edges, then the dominance back edge and its natural loop.</p>
+<details><summary>Model answer and self-mark</summary><p>Leaders <code>1,2,3,6</code>; blocks <code>B1=[1], B2=[2], B3=[3–5], B4=[6]</code>. Edges <code>B1→B2</code>, <code>B2→B3</code> (false), <code>B2→B4</code> (true), <code>B3→B2</code>. B2 dominates B3, so <code>B3→B2</code> is the back edge; loop <code>{B2,B3}</code>.</p><p>Score: 1 leaders, 1 blocks, 2 edges, 1 back edge with reason, 1 loop.</p></details>
+<h2>2. Optimize a block with a DAG · 6 marks</h2><pre>p = x + y
+q = x + y
+r = p + q
+y = 0
+s = x + y</pre><p>Give the DAG nodes and final labels. Only r and s are live out among assigned variables. Re-emit the block assuming pure, nontrapping scalar integer operations.</p>
+<details><summary>Model answer and self-mark</summary><p><code>N1=+(x₀,y₀)</code> labels p,q; <code>N2=+(N1,N1)</code> labels r; leaf 0 labels y; <code>N3=+(x₀,0)</code> labels s (can simplify to x₀). Old y₀ is still an input to N1. One result: <code>p = x + y; r = p + p; s = x</code>. The y assignment is no longer needed and y is not live out.</p><p>Score: 3 nodes/labels (including sharing), 1 old y dependency, 2 correct re-emission.</p></details>
+<h2>3. Choose legal optimization sources · 6 marks</h2><p>Define optimization. Distinguish folding from propagation with <code>k=2*3; x=k+1</code>. Can an invariant call that writes a log be hoisted just because its arguments are unchanged? Show a strength reduction for <code>8*i</code>, with i starting at 0 and incrementing once each iteration.</p>
+<details><summary>Model answer and self-mark</summary><p>Optimization improves a cost without changing required behavior. Fold <code>2*3</code> to 6, propagate 6 to <code>x=6+1</code>, then fold to 7. The logging call cannot be freely hoisted: its execution count and timing matter. Start offset at 0 and add 8 whenever i increments, using matching update order and arithmetic.</p><p>Score: 1 definition, 2 folding/propagation, 1 legal-hoist reasoning, 2 offset initialization and update.</p></details>
+<h2>4. Rewrite machine instructions · 6 marks</h2><p>Explain what peephole optimization examines. If <code>JMP L1</code> leads immediately to another jump at L1 targeting L2, give a rewrite and one label-preservation condition. What could prevent removing <code>ADD R0,0</code>?</p>
+<details><summary>Model answer and self-mark</summary><p>It matches short instruction sequences for equivalent, cheaper replacements. Retarget the first jump to L2 if the skipped jump has no other effects; keep L1 if still targeted. ADD might set a flag that later code reads, so testing only the unchanged register is not enough.</p><p>Score: 2 explanation, 2 for rewrite and label condition, 2 flag reasoning.</p></details>
+<h2>Quick revision</h2><p>Leaders partition code; terminators determine edges. DAG labels track current values; live-out values and effects constrain deletion. A loop header dominates its back-edge tail. A peephole rewrite must preserve all observable state, not just the named result.</p>
+<p>Tomorrow, redraw Questions 1 and 2 without notes. In three days, explain one unsafe alternative for each.</p>
+<footer><p><strong>Primary reading after the check:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">NYU §§8.4–8.5, 8.7</a>. Ask me to mark your graph or your safety argument.</p></footer>
+</main></body></html>

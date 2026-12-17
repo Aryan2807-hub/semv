@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>44 · Intermediate languages and graphical IR</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="../unit6/0043-closed-book-check.html">Unit 6 check</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="0045-three-address-code.html">Next: TAC</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 7 · Lesson 44 · 8 min</p><h1>Represent an expression without choosing a machine</h1><p>Draw the same computation as an AST and as a graph that shares repeated work.</p></header>
+<h2>Why use an intermediate language?</h2>
+<p>An <strong>intermediate representation</strong> (IR) is an internal form between source and target. A high-level IR can keep nesting and types; a lower-level IR can make temporary values, operations, and jumps explicit without fixing the physical registers. A compiler may use more than one IR. The middle end can transform the IR, and different back ends can translate it to different targets.</p>
+<h2>Three views of <code>b*c + b*c</code></h2>
+<pre>Syntax tree (AST)       Expression DAG
+        +                    +
+       / \                  ↙ ↘  two operand edges
+      *   *                  *   one shared product
+     / \ / \                / \
+    b  c b  c              b   c</pre>
+<p>An AST keeps the meaningful syntax; here the two <code>*</code> occurrences have separate nodes. A <strong>directed acyclic graph</strong> (DAG) can use one node for the same computation and point to it twice. The drawing assumes pure integer arithmetic and unchanged operand values. Sharing textually identical expressions is not generally safe if values change or evaluation has observable effects.</p>
+<p>The same AST in <strong>postfix</strong> (operand-first linear notation) is <code>b c * b c * +</code>. A stack evaluator pushes operands and replaces the top two values with the operator result, preserving operand order. Three-address code is another linear form, but it names intermediate values rather than relying on an implicit operand stack.</p>
+<h2>Practice · check whether order matters</h2><p>Give postfix for <code>x - y*z</code> and name the AST root. Can a DAG share the two products in <code>x*y + x*z</code>?</p>
+<details><summary>Reveal model answer</summary><p><code>x y z * -</code>; the root is subtraction. The products have different second operands and are different computations; the two uses of unchanged <code>x</code> can share one leaf.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/ir/">Cornell: Intermediate Representations</a> and <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-09.html">NYU §6.1.1</a> on expression DAGs. Ask me to check where your graph shares a value.</p></footer>
+</main></body></html>

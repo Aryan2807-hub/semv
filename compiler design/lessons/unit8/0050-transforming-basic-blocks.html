@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>50 · Transformations of basic blocks</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0049-basic-blocks-and-flow-graphs.html">Previous: blocks and CFG</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="0051-basic-block-dags.html">Next: block DAGs</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 8 · Lesson 50 · 8 min</p><h1>Simplify a block without changing its outputs</h1><p>Run substitutions forward, then ask backward which results are still needed.</p></header>
+<h2>Work one straight-line block</h2>
+<pre>k  = 2 * 3
+p  = b * c
+q  = b * c
+s  = q
+u  = p + s
+a  = u + 0
+d  = k + 1</pre>
+<p>Assume pure, nontrapping integer operations on ordinary scalar locals, no aliases, and only <code>a</code> live on exit among assigned names. A value is <strong>live</strong> if it may be read before it is overwritten along a later path.</p>
+<ol><li><strong>Fold and propagate:</strong> <code>k = 6</code>, so <code>d = 6 + 1</code> folds to 7.</li><li><strong>Eliminate common subexpressions:</strong> rewrite <code>q = b*c</code> as <code>q = p</code>, since neither operand changes and p still holds the product.</li><li><strong>Propagate copies:</strong> substitute in <code>s = q</code> and then in <code>u = p + s</code>, giving <code>u = p + p</code>.</li><li><strong>Apply a valid identity:</strong> simplify <code>a = u + 0</code> to <code>a = u</code>. Since u is an otherwise unused temporary, put the addition directly into a.</li><li><strong>Remove dead assignments:</strong> k, d, q, s, and the separate u definition are no longer needed; p is still used.</li></ol>
+<pre>p = b * c
+a = p + p</pre>
+<p>Transformations can expose new opportunities. Preserve required operations, order, and live-out values. Integer identities need not be safe for every floating-point mode; unused calls and trapping operations are not automatically dead code.</p>
+<h2>Practice · reject a bad substitution</h2><p>Given <code>t = b; b = c; a = t + b</code>, can the last line become <code>a = b + b</code>? When could the assignment to t disappear?</p>
+<details><summary>Reveal model answer</summary><p>No: t holds the old b, and the second b is the new value from c. The assignment to t can disappear only if the old value is available by some other correct means, or if the use and all other uses disappear without removing required effects.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">NYU §§8.5.2–8.5.4</a> and <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/dataflow/">Cornell: Available copies and copy propagation</a>. Ask me to check whether an assignment is dead at the block boundary.</p></footer>
+</main></body></html>

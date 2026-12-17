@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 4 · Syntax-Directed Translation quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav aria-label="Unit 4 study route"><a href="../lessons/unit4/0024-syntax-directed-definitions.html">24 · SDDs</a><a href="../lessons/unit4/0025-constructing-syntax-trees.html">25 · ASTs</a><a href="../lessons/unit4/0026-bottom-up-synthesized-attributes.html">26 · Bottom-up S-attributed</a><a href="../lessons/unit4/0027-l-attributed-definitions.html">27 · L-attributed</a><a href="../lessons/unit4/0028-bottom-up-inherited-attributes.html">28 · Bottom-up inherited</a><a href="../lessons/unit4/0029-closed-book-check.html">29 · Closed-book check</a><a href="unit3-quick-reference.html">Unit 3 reference</a></nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 4 · Quick reference</p><h1>Syntax-Directed Translation</h1><p>Separate what to compute from when it is available.</p></header>
+<h2>Attributes and evaluation order</h2>
+<table><thead><tr><th scope="col">Term</th><th scope="col">Exam-ready distinction</th></tr></thead><tbody>
+<tr><th scope="row">SDD vs. SDT</th><td><strong>SDD:</strong> CFG with attributes and semantic rules. <strong>SDT:</strong> grammar with actions placed on the RHS to specify when to execute them. Attribute values belong to symbol <em>occurrences</em>.</td></tr>
+<tr><th scope="row">Synthesized</th><td>Computed by the node's own production, usually from child values. Example <code>E.val = E₁.val + T.val</code> for <code>E → E₁ + T</code>.</td></tr>
+<tr><th scope="row">Inherited</th><td>Computed for a child by its parent's production. Example <code>L.in = T.type</code> for <code>D → T L</code>.</td></tr>
+<tr><th scope="row">S-attributed</th><td>Synthesized only. Evaluate in postorder or compute on LR reductions with the child's values on the stack.</td></tr>
+<tr><th scope="row">L-attributed</th><td>For <code>A → X₁ … Xₙ</code>, <code>Xᵢ</code>'s inherited values can use A's inherited values and attributes to the left, not a right sibling. The full definition also permits noncyclic local dependencies on <code>Xᵢ</code>'s own attributes. Every S-attributed SDD is L-attributed.</td></tr>
+</tbody></table>
+<p><strong>Dependency graph:</strong> draw <code>input → result</code> for each dependency. Evaluate in a topological order if acyclic. For an ordinary L-attributed scheme, pass context into each child before visiting it, visit left to right, and return results to the parent.</p>
+<h2>AST construction</h2>
+<pre>F → id         F.node = Leaf('id', id.lexeme)
+T → T₁ * F     T.node = Node('*', T₁.node, F.node)
+F → ( E )      F.node = E.node
+
+x + y * z      Node('+', x, Node('*', y, z))</pre>
+<p>Leaf: create from token data. Binary operator: join children in order. Wrapper or parentheses: pass the child's node through. A parse tree retains grammar detail; an AST retains meaningful structure.</p>
+<h2>Two bottom-up procedures</h2>
+<ol><li><strong>S-attributed:</strong> shift token values from the lexer; on <code>A → β</code> read <code>β</code>'s attributes, compute A, and replace the handle with A and its new state and value. Example: <code>2+3*4</code> reduces the multiplication to 12 before the addition produces 14.</li><li><strong>Inherited:</strong> the enclosing reduction may be too late. Transform <code>D → T L</code> to <code>D → T M L</code>, <code>M → ε</code>. At the marker reduction copy <code>T.type</code> from known left context; L's base reduction reads that value below its handle. Further list reductions can carry it as a synthesized list value. Check that the marker does not introduce conflicts; a tree pass is a fallback.</li></ol>
+<h2>60-second revision</h2><p>Draw <code>T.type → L.in</code>. Explain why <code>D → T L</code> reduces too late to supply it during an earlier L reduction. Then contrast this with <code>E.val</code>, which can be computed as E reduces.</p>
+<footer><p>Sources: <span>MAKAUT syllabus (private copy)</span> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-08.html">NYU §§5.1–5.2</a> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-09.html">NYU §§5.3–5.5</a> · <a href="https://books.google.com/books?vid=ISBN9780321486813">Aho et al., 2nd ed., §§5.2, 5.5</a></p></footer>
+</main></body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · Specify tokens with regular expressions</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0006-input-buffering.html">Previous: buffering</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0008-finite-automata-and-token-recognition.html">Next: token recognition</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 07 · 7 min</p>
+    <h1>Specify the strings a token can match</h1>
+    <p>Exam target: turn a rule in words into a regular expression and defend it with a match and a near miss.</p>
+  </header>
+  <p>An <strong>alphabet</strong> is a set of symbols. A <strong>string</strong> is a finite sequence of those symbols; <strong>ε</strong> is the empty string. A <strong>language</strong> is a set of strings. A regular expression denotes a language: think of it as the set of possible lexemes for a token pattern. The empty language <strong>∅</strong> matches nothing; <strong>ε</strong> matches one string of length zero. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-03.html">[NYU §3.3]</a></p>
+  <table>
+    <thead><tr><th scope="col">Operation</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Union <code>|</code></th><td>Either alternative</td><td><code>a|b</code> matches <code>a</code> or <code>b</code>.</td></tr>
+      <tr><th scope="row">Concatenation</th><td>One match followed by the other</td><td><code>ab</code> matches exactly <code>ab</code>.</td></tr>
+      <tr><th scope="row">Kleene star <code>*</code></th><td>Zero or more repetitions</td><td><code>b*</code> matches ε, <code>b</code>, <code>bb</code>, and so on.</td></tr>
+    </tbody>
+  </table>
+  <p><code>*</code> binds before concatenation, which binds before <code>|</code>. Parentheses override this. Common shorthands: <code>r+</code> is one or more (<code>rr*</code>); <code>r?</code> is zero or one (<code>ε|r</code>); a character class such as <code>[0-9]</code> selects one digit.</p>
+  <h2>Build from named definitions</h2>
+  <p>A <strong>regular definition</strong> gives each reusable pattern a name. A definition can refer to earlier names. Here <code>{name}</code> denotes substitution (the same notation used in Flex).</p>
+  <pre><code>digit = [0-9]
+letter = [A-Za-z]
+int = {digit}+
+id = {letter}({letter}|{digit})*</code></pre>
+  <p><code>id</code> matches <code>x</code> and <code>x2</code>, not <code>2x</code> as one lexeme; underscores are excluded by this particular specification. Token patterns that emit tokens should consume input; a rule that emits an empty token without advancing can make the scanner loop.</p>
+  <h2>Write and test a pattern</h2>
+  <p>Specify a decimal with at least one digit on both sides of a literal dot. Test <code>7.0</code>, <code>.5</code>, and <code>1x2</code> as whole lexemes.</p>
+  <details><summary>Check your answer</summary><p><code>{digit}+\.{digit}+</code>. <code>7.0</code> matches. <code>.5</code> lacks digits before the dot. <code>1x2</code> fails because <code>\.</code> denotes a literal dot in Flex-style notation; an unescaped dot is normally a wildcard there.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-03.html">NYU Compilers, Lecture 3</a>, §§3.3.1–3.3.5. Ask me to find a counterexample to your pattern.</p></footer>
+</main></body></html>

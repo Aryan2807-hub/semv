@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · Direct regex-to-DFA construction</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0010-subset-construction.html">Previous: subset construction</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0012-lex-scanner-generator.html">Next: Lex</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 11 · 10 min</p>
+    <h1>Build a DFA directly from positions</h1>
+    <p>Exam target: use <code>nullable</code>, <code>firstpos</code>, <code>lastpos</code>, and <code>followpos</code> without building an NFA first.</p>
+  </header>
+  <p>Append a fresh end marker <code>#</code> to the whole regex: <code>(r)#</code>. Number each symbol leaf separately (including <code>#</code>, but not ε or ∅). Even two leaves for the same symbol get different numbers. <strong>nullable</strong> means a node can match ε; <strong>firstpos</strong> and <strong>lastpos</strong> are positions that can start and end a nonempty match of that node. <a href="https://books.google.com/books?vid=ISBN9780321486813">[Aho et al., 2nd ed., §3.9]</a></p>
+  <table>
+    <caption>Compute these values bottom up, from leaves to root.</caption>
+    <thead><tr><th scope="col">Node</th><th scope="col">Nullable?</th><th scope="col">First positions</th><th scope="col">Last positions</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Symbol at i</th><td>No</td><td>{i}</td><td>{i}</td></tr>
+      <tr><th scope="row">ε / ∅</th><td>Yes for ε; no for ∅</td><td>∅</td><td>∅</td></tr>
+      <tr><th scope="row"><code>L|R</code></th><td>L or R nullable</td><td>Union of both first sets</td><td>Union of both last sets</td></tr>
+      <tr><th scope="row"><code>LR</code></th><td>L and R nullable</td><td>L’s first set; also R’s if L is nullable</td><td>R’s last set; also L’s if R is nullable</td></tr>
+      <tr><th scope="row"><code>L*</code></th><td>Yes</td><td>L’s first set</td><td>L’s last set</td></tr>
+    </tbody>
+  </table>
+  <p>The table assumes ordinary nonempty operand languages at internal nodes. If your exam expression explicitly uses ∅, simplify away empty-language branches first (<code>r|∅ = r</code>, concatenation with ∅ gives ∅, and <code>∅* = ε</code>); if the whole language is empty, use a nonaccepting dead start state.</p>
+  <p><strong>followpos(i)</strong> records what can come immediately after position i. At each concatenation <code>LR</code>, add <code>firstpos(R)</code> to the follow set of every position in <code>lastpos(L)</code>. At each star <code>L*</code>, add <code>firstpos(L)</code> to the follow set of every position in <code>lastpos(L)</code>. Start all follow sets empty and accumulate by union.</p>
+  <h2>Worked example: <code>(a₁ b₂*) #₃</code></h2>
+  <ol>
+    <li>The star is nullable; its first/last sets are both <code>{2}</code>. The subtree <code>a₁ b₂*</code> has first set <code>{1}</code> and last set <code>{1, 2}</code>. The root first set is <code>{1}</code>.</li>
+    <li>The inner concatenation adds 2 after 1. The star adds 2 after 2. The outer concatenation adds 3 after both 1 and 2. So <code>followpos(1) = {2, 3}</code>, <code>followpos(2) = {2, 3}</code>, and <code>followpos(3) = ∅</code>.</li>
+    <li>Start at the root’s first set, <code>{1}</code>. To move from S on a symbol x, union <code>followpos(i)</code> for positions i in S that are labelled x. A state accepts if it contains the position of <code>#</code>. The marker itself is never a transition symbol.</li>
+  </ol>
+  <table id="direct-table">
+    <thead><tr><th scope="col">DFA state</th><th scope="col">on <code>a</code></th><th scope="col">on <code>b</code></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A = {1} (start)</th><td>B</td><td>D</td></tr>
+      <tr><th scope="row">B = {2, 3} (accepting)</th><td>D</td><td>B</td></tr>
+      <tr><th scope="row">D = ∅ (dead)</th><td>D</td><td>D</td></tr>
+    </tbody>
+  </table>
+  <p>Both constructions recognize <code>ab*</code>. The subset construction stores NFA states; the direct construction stores numbered leaf positions. Their tables need not be identical, and neither method by itself guarantees a minimal DFA.</p>
+  <h2>Try repeated symbol positions</h2>
+  <p>For <code>((a₁|b₂)*a₃)#₄</code>, compute the four follow sets, the start set, and the destination on <code>a</code> from that start.</p>
+  <details><summary>Check your answer</summary><p><code>followpos(1) = followpos(2) = {1, 2, 3}</code> by the star and then concatenation with <code>a₃</code>. <code>followpos(3) = {4}</code> and <code>followpos(4) = ∅</code>. The start is <code>{1, 2, 3}</code>; on <code>a</code> both positions 1 and 3 contribute, giving the accepting set <code>{1, 2, 3, 4}</code>.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://books.google.com/books?vid=ISBN9780321486813">Aho, Lam, Sethi, and Ullman, <cite>Compilers: Principles, Techniques, &amp; Tools</cite></a>, 2nd ed., §3.9 (book listing; use a library copy for the chapter). Ask me to check your syntax-tree positions if you accidentally combine the two occurrences of <code>a</code>.</p></footer>
+</main></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>38 · Storage allocation strategies</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0037-storage-and-activation-records.html">Previous: frames</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0039-parameter-passing.html">Next: parameter passing</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 6 · Lesson 38 · 8 min</p><h1>Choose storage by lifetime, not by size alone</h1><p>Decide when an object must be created, when it dies, and whether it can outlive its call.</p></header>
+<h2>Three strategies</h2>
+<table><thead><tr><th scope="col">Strategy</th><th scope="col">When it fits</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Static allocation</th><td>Storage reserved for the whole program, not freshly allocated on each call. The executable can use a fixed object location relative to its data region.</td><td>A global counter or an explicitly static local.</td></tr>
+<tr><th scope="row">Stack allocation</th><td>Objects have nested, last-in-first-out lifetimes. Each active call has its own frame.</td><td>A local counter per recursive invocation. Its offset can be known at compile time, its address depends on the run-time frame.</td></tr>
+<tr><th scope="row">Heap allocation</th><td>Objects have lifetimes or reclamation order that need not follow stack discipline. Allocation and reclamation are managed at run time.</td><td>A list node that remains reachable after its creator returns.</td></tr>
+</tbody></table>
+<p>A single statically allocated cell for an ordinary recursive local would be shared by simultaneously active calls and overwrite their separate values. A stack frame avoids that. A run-time-sized but nonescaping array can still use stack storage when its lifetime is nested and the implementation supports it; a run-time size does not by itself imply heap allocation.</p>
+<h2>Separate the reference from the object</h2>
+<pre>function makeNode():
+    local p := allocate Node
+    return p
+
+frame of makeNode: p ──→ object on heap
+on return:          result ──→ same object; the frame is gone</pre>
+<p>The local reference slot can be on the stack (or in a register), while the object survives it. Under ordinary stack reclamation, a live reference cannot safely point into a returned frame. A closure that captures a local and outlives the call for example can retain the captured data in a heap environment; optimizing implementations may choose other equivalent representations.</p>
+<h2>Practice · justify each placement</h2><p>Choose typical storage for a global table, a separate loop counter in each recursive call, and the contents of a collection returned by a function. Which one could have a compile-time-known size without being statically allocated?</p>
+<details><summary>Reveal model answer</summary><p>Global table: static. Per-call counter: stack (or register). Returned collection contents: normally heap if they must outlive the call, distinct from a local reference slot. Both the counter and a fixed-size returned object can have known sizes; lifetime still matters.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-13.html">NYU §§7.1.1, 7.2.4, 7.4</a>. Ask me to classify an object whose size and lifetime point to different choices.</p></footer>
+</main></body></html>

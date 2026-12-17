@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Readers–writers — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
+<nav aria-label="Lesson navigation"><a href="0021-message-passing.html">Previous: Message passing</a><a href="../../reference/unit-3.html">Unit 3 reference</a><a href="0023-dining-philosophers.html">Next: Dining philosophers</a></nav>
+<header><p class="meta">PCC-CS502 / Unit 3 / Lesson 22 / 9 min</p><h1>Let readers share, but let writers work alone</h1><p>Exam goal: reproduce the first-reader/last-reader semaphore solution and identify who can starve.</p></header>
+<p>Think of a shared list. Two readers may inspect it together. A writer changing the list needs exclusive access: no reader and no other writer may be inside. The first reader locks the resource for the group and the last reader releases it. A second semaphore protects the reader count. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf">OSTEP, ch. 31, reader-writer locks</a></p>
+<h2>Exam practice</h2>
+<p><strong>Past paper, 5 + 10 marks:</strong> Define the readers–writers problem, then give and explain a semaphore algorithm. <span>2024–25, Q9(a–b), paraphrased (private copy)</span>.</p>
+<details><summary>Reveal the definition and full practice algorithm</summary>
+<p><strong>Definition:</strong> Concurrent processes access one shared resource. Readers do not modify it and may read simultaneously. A writer modifies it and must have exclusive access, so it may not overlap with readers or other writers. The synchronization problem is to enforce this rule without needlessly serializing readers.</p>
+<pre><code>Initially: readers = 0; countLock = 1; resource = 1
+
+Reader:
+  wait(countLock)
+  readers = readers + 1
+  if readers == 1: wait(resource)
+  signal(countLock)
+  read the shared resource
+  wait(countLock)
+  readers = readers − 1
+  if readers == 0: signal(resource)
+  signal(countLock)
+
+Writer:
+  wait(resource)
+  write the shared resource
+  signal(resource)</code></pre>
+<p><strong>Why it works:</strong> <code>countLock</code> serializes count updates. The first reader must obtain <code>resource</code> before any reader in its group can start; later readers can join that group without taking another permit. Only the last reader releases the permit, so a writer cannot enter mid-group. Each writer must separately acquire the single resource permit, ruling out overlapping writers. A writer never needs <code>countLock</code> to release <code>resource</code>. These are semaphores: the last reader is allowed to release the permit acquired by the first.</p>
+<p><strong>Limitation:</strong> This is reader preference. If readers keep joining an existing group, it may never drain, so a waiting writer can starve. A fair policy must also control admission of new readers, not just protect the count.</p>
+</details>
+<p><strong>Quick trace:</strong> R1 starts reading, R2 joins, then W1 requests entry. Does R1's exit wake W1?</p>
+<details><summary>Check the trace</summary><p>No. R2 is still reading, so the count falls to 1. When the last reader exits, it releases the resource permit and W1 can compete for it.</p></details>
+<footer><p><strong>Read next:</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf">OSTEP, ch. 31, “Reader-Writer Locks”</a>. Tomorrow, write the reader's two count-update blocks without notes. Ask your teaching agent to mark your 10-mark solution.</p></footer>
+</main></body></html>

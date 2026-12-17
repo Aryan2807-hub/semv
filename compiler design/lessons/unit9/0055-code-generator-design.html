@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>55 · Issues in code-generator design</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="../unit8/0054-closed-book-check.html">Unit 8 check</a><a href="../../reference/unit9-quick-reference.html">Unit 9 reference</a><a href="0056-simple-code-generator.html">Next: simple generator</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 9 · Lesson 55 · 8 min</p><h1>Choose target instructions under machine constraints</h1><p>Explain what a back end needs to know before emitting even one instruction.</p></header>
+<h2>Input and output</h2>
+<p>A <strong>code generator</strong> translates an IR and accompanying type, storage, and symbol information to target instructions. The output can be assembly, relocatable object code, or another machine-level form. Correctness means preserving required behavior, including calling conventions, data layout, and observable effects. Speed and code size are separate quality goals.</p>
+<h2>Six choices a back end makes</h2>
+<table><thead><tr><th scope="col">Issue</th><th scope="col">Question it answers</th></tr></thead><tbody>
+<tr><th scope="row">Target form and machine model</th><td>Which instructions, registers, operand widths, and addressing modes exist? What does the calling convention require?</td></tr>
+<tr><th scope="row">Memory management in code generation</th><td>Where is each name at run time: a static address, an offset from a frame base, or an address computed for an object?</td></tr>
+<tr><th scope="row">Instruction selection</th><td>Which legal target operations implement each IR operation or combination? A target may support an addressing mode or immediate form that saves an instruction.</td></tr>
+<tr><th scope="row">Register allocation and assignment</th><td>Which values stay in registers, and which concrete registers hold them? What happens when there are too few?</td></tr>
+<tr><th scope="row">Evaluation order</th><td>Can evaluating one subtree first reduce peak register demand while still honoring dependencies, side effects, and required order?</td></tr>
+<tr><th scope="row">Cost model</th><td>Is the chosen sequence better for latency, memory traffic, or code size on this target? Fewer instructions do not always mean fewer cycles.</td></tr>
+</tbody></table>
+<p>The IR <code>x = y + 1</code> could use an immediate add if the ISA permits it. A register-only arithmetic ISA might instead materialize 1 in a register. If x is an addressable local, its eventual store can use <code>[FP + offset(x)]</code> on a target with base-plus-offset addressing. These choices do not change the original typing or assignment semantics.</p>
+<h2>Practice · distinguish two decisions</h2><p>Is choosing an immediate-add opcode instruction selection or register assignment? Is choosing R2 for y the same decision?</p>
+<details><summary>Reveal model answer</summary><p>The opcode is instruction selection. Picking R2 for y is register assignment after deciding to keep that value in a register. The choices interact because some opcodes constrain which register classes or operands may be used.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-13.html">NYU §§8.1–8.3</a>. Ask me to compare the instruction choices for a single TAC line on two machines.</p></footer>
+</main></body></html>

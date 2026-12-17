@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Phases of the compiler</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0001-compilers-and-source-analysis.html">Previous: source analysis</a>
+    <a href="../../reference/unit1-quick-reference.html">Quick reference</a>
+    <a href="0003-cousins-of-the-compiler.html">Next: compiler cousins</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 1 · Lesson 02 · 8 min</p>
+    <h1>Draw the six phases</h1>
+    <p>Exam target: label each phase and use one assignment to show how its representation changes.</p>
+  </header>
+  <figure>
+    <img src="../../assets/compiler-phases.svg" width="500" height="500" alt="Six boxes in order inside the compiler: lexical analysis, syntax analysis, semantic analysis, intermediate code generation, code optimization, and code generation. Symbol-table management and error reporting support the phases.">
+    <figcaption>Redraw six boxes and put the symbol table and error reporting to the side. They support multiple phases rather than following code generation. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-01.html">[NYU §1.2]</a></figcaption>
+  </figure>
+  <p>The <strong>analysis</strong> part breaks down and checks the source; the front end typically also constructs an <strong>intermediate representation</strong> (IR), a form for the compiler itself. The <strong>synthesis</strong> part builds target code from the IR. In a common front/middle/back split, the middle end optimizes IR and the back end generates target code.</p>
+    <p><strong>Phase vs. pass:</strong> A <em>phase</em> is a logical job, such as syntax analysis. A <em>pass</em> is one traversal of the source or an intermediate representation. Several phases can work together in one pass; an optimization phase can also revisit an intermediate representation in multiple passes. Six phases do not imply six passes. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-01.html">[NYU §§1.2, 1.2.8]</a></p>
+  <h2>Follow <code>total = base + 2 * 3;</code></h2>
+  <p>Assume both names are declared as integers. The first three rows recap <a href="0001-compilers-and-source-analysis.html">Lesson 01</a>.</p>
+  <table>
+    <thead><tr><th scope="col">Phase</th><th scope="col">Result for this statement</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lexical analysis</th><td>Tokens: <code>ID(total) = ID(base) + INT(2) * INT(3) ;</code>.</td></tr>
+      <tr><th scope="row">Syntax analysis</th><td>Assignment tree with <code>+</code> on the right; the <code>*</code> node is a child of <code>+</code>.</td></tr>
+      <tr><th scope="row">Semantic analysis</th><td>Checked tree: names resolve to declarations and all arithmetic and assignment types match.</td></tr>
+      <tr><th scope="row">Intermediate code generation</th><td>One possible IR is three-address code (one simple operation per instruction): <code>t1 = 2 * 3</code>; <code>t2 = base + t1</code>; <code>total = t2</code>. Here <code>t1</code> and <code>t2</code> are temporary names.</td></tr>
+      <tr><th scope="row">Code optimization</th><td>Compute the constant expression <code>2 * 3</code> while compiling (called <strong>constant folding</strong>). After simplification: <code>total = base + 6</code>. The required behaviour stays the same.</td></tr>
+      <tr><th scope="row">Code generation</th><td>Choose target instructions: <code>LOAD R0, [base]</code>; <code>ADDI R0, 6</code>; <code>STORE [total], R0</code>. These are illustrative instructions for a toy machine, not actual x86 syntax.</td></tr>
+    </tbody>
+  </table>
+  <h2>Practise the last three boxes</h2>
+  <p>Without looking, write unoptimized three-address code and its simplified form for <code>total = base + 4 * 5;</code>. In one sentence, say what code generation does that optimization does not.</p>
+  <details>
+    <summary>Compare with the model answer</summary>
+    <p><code>t1 = 4 * 5</code>; <code>t2 = base + t1</code>; <code>total = t2</code>. The simplified IR is <code>total = base + 20</code>. Optimization simplifies the computation without changing the result; code generation turns the IR into instructions for a specific target.</p>
+    <p><strong>Self-check:</strong> Did you compute the multiplication before adding <code>base</code>? Did you keep optimization separate from choosing instructions?</p>
+  </details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-01.html">NYU Compilers, Lecture 1</a>, §§1.2.4–1.2.7. Ask me to mark your diagram, especially if you’re unsure where the IR or symbol table belongs.</p>
+    <nav aria-label="Continue"><a href="0003-cousins-of-the-compiler.html">Continue to Lesson 03</a><a href="0004-closed-book-check.html">Unit check</a></nav>
+  </footer>
+</main></body></html>

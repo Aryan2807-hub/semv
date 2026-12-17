@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>39 · Value, reference, and copy-restore</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0038-storage-allocation-strategies.html">Previous: allocation</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0040-call-by-name.html">Next: call by name</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 6 · Lesson 39 · 9 min</p><h1>Predict when a formal can change the caller</h1><p>Trace the callee's local copies and caller locations separately.</p></header>
+<h2>Distinguish the actual from the formal</h2>
+<p>In <code>f(x)</code>, <code>x</code> is the <strong>actual argument</strong>; the name used by <code>f</code> is the <strong>formal parameter</strong>. The passing mechanism specifies how the formal obtains a value or location and what writes to it do.</p>
+<table><thead><tr><th scope="col">Method</th><th scope="col">At entry</th><th scope="col">During execution and at return</th></tr></thead><tbody>
+<tr><th scope="row">Call by value</th><td>Evaluate actual; initialize an independent formal with its value.</td><td>Writes to the formal change its own slot. No copy-back. If the copied value is a pointer, writes through it can still affect the shared object.</td></tr>
+<tr><th scope="row">Call by reference</th><td>Bind the formal to the actual's location.</td><td>The formal aliases that location; reads and writes affect it immediately. Nothing to copy back.</td></tr>
+<tr><th scope="row">Copy-restore (value-result)</th><td>Copy the actual's value into a separate formal. In our model, save the actual's destination at entry.</td><td>Writes change the local copy. On normal return, write the final formal value back to the designated actual.</td></tr>
+</tbody></table>
+<h2>Two formals, one actual location</h2>
+<pre>x := 10
+procedure f(a, b):
+    a := a + 1
+    b := b + 2
+    print(a, b)
+f(x, x)</pre>
+<ul><li><strong>Value:</strong> local <code>a=11, b=12</code>; caller <code>x=10</code>.</li><li><strong>Reference:</strong> a and b both alias x. First x becomes 11, then the second update reads 11 and makes it 13. The print is <code>(13,13)</code>; caller <code>x=13</code>.</li><li><strong>Copy-restore:</strong> print <code>(11,12)</code>. If a is restored before b, x ends at 12; if b before a, x ends at 11. State the restore-order assumption when actuals alias; a real language may specify an order, reject the case, or have another rule.</li></ul>
+<p><strong>Exam trap:</strong> Reference and copy-restore can agree on a final value when no aliasing or intermediate observation matters, but the timing is different.</p>
+<h2>Practice · remove the alias</h2><p>Instead call <code>f(x,y)</code> with <code>x=10</code> and <code>y=20</code>. Give the caller's values after each method.</p>
+<details><summary>Reveal model answer</summary><p>Value leaves <code>(10,20)</code>. Reference gives <code>(11,22)</code> immediately as writes occur. Copy-restore gives <code>(11,22)</code> at return, independently of restore order because the locations differ.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://pages.cs.wisc.edu/~fischer/cs536.s08/course.hold/html/NOTES/9.PARAMETER-PASSING.html">UW–Madison CS 536: Parameter Passing</a>, “Value,” “Reference,” and “Value-Result Parameters.” Ask me to check your aliasing trace line by line.</p></footer>
+</main></body></html>

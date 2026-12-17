@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>37 · Storage organization and activation records</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0036-scope-and-name-binding.html">Previous: scope and binding</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0038-storage-allocation-strategies.html">Next: allocation strategies</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 6 · Lesson 37 · 8 min</p><h1>Label the storage regions and one stack frame</h1><p>Know which data belongs to the whole process, which to one call, and which to objects with independent lifetimes.</p></header>
+<h2>Subdivide run-time memory</h2>
+<table><thead><tr><th scope="col">Region</th><th scope="col">Typical contents</th></tr></thead><tbody>
+<tr><th scope="row">Code (text)</th><td>Executable instructions; read-only constants may occupy a separate region.</td></tr>
+<tr><th scope="row">Static data</th><td>Globals and static-duration variables that persist for the program.</td></tr>
+<tr><th scope="row">Stack</th><td>Frames for active calls: parameters and locals where stored in memory, plus call bookkeeping.</td></tr>
+<tr><th scope="row">Heap</th><td>Dynamically managed objects that need not be reclaimed in call-return order.</td></tr>
+</tbody></table>
+<p>This is a conceptual subdivision, not a universal address order or growth direction. Platforms can use more regions, multiple stacks, or registers for many values.</p>
+<h2>Draw an activation record</h2>
+<p>An <strong>activation record</strong> (stack frame in a stack implementation) holds the information needed for one activation. A useful exam diagram is:</p>
+<pre>┌─────────────────────────────────┐
+│ incoming parameters / result    │  when stored in memory
+├─────────────────────────────────┤
+│ return address, saved registers │  restore caller execution
+│ control link to caller frame    │  if maintained explicitly
+│ access link to enclosing frame  │  for lexical nonlocals, if needed
+├─────────────────────────────────┤
+│ locals, temporaries, spill slots│  per-call storage
+└─────────────────────────────────┘</pre>
+<p>Field order and responsibility depend on the calling convention. Generally the caller supplies arguments and calls; the callee establishes its frame and saves registers it must preserve. At return they place the result where agreed, restore the required state, release the frame, and resume at the return address. The return address is a code location; the control link, when present, is a frame reference.</p>
+<h2>Practice · same offset, different addresses</h2><p>In a toy convention <code>addr(x) = FP − 8</code>. Two recursive calls have frame pointers 1000 and 900. Give the two addresses. Why can a compiler use one offset for both?</p>
+<details><summary>Reveal model answer</summary><p>The locations are 992 and 892. The same compiled code uses the same relative layout, but each activation has its own frame base. A fixed offset is not a fixed absolute address.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-13.html">NYU §§7.1, 7.2.2–7.2.3</a>. Ask me to mark your frame diagram or check a caller–callee sequence.</p></footer>
+</main></body></html>

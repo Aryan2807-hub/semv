@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 264" role="img" aria-labelledby="title">
+<title id="title">Monolithic structure: the scheduler, file system, and drivers share kernel space</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#174e83"/></marker><marker id="reply" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#805021"/></marker></defs>
+<rect x="1" y="1" width="398" height="262" rx="5" fill="#fff" stroke="#b5c6d5"/>
+<rect x="30" y="14" width="340" height="42" rx="5" fill="#f7fafc" stroke="#174e83"/><text x="200.0" y="41.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Apps in user space</text>
+<path d="M200 56L200 100" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="211" y="84" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172838">System call</text>
+<rect x="21" y="100" width="358" height="94" rx="5" fill="#eaf2f9" stroke="#174e83"/>
+<text x="200" y="124" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">One shared kernel space</text>
+<rect x="29" y="136" width="108" height="41" rx="5" fill="#fff" stroke="#174e83"/><text x="83" y="162" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">Scheduler</text>
+<rect x="146" y="136" width="108" height="41" rx="5" fill="#fff" stroke="#174e83"/><text x="200" y="162" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">File system</text>
+<rect x="263" y="136" width="108" height="41" rx="5" fill="#fff" stroke="#174e83"/><text x="317" y="162" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">Drivers</text>
+<path d="M200 194L200 219" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="219" width="340" height="32" rx="5" fill="#f7fafc" stroke="#174e83"/><text x="200.0" y="241.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Hardware</text></svg>

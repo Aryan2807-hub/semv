@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 2 · Lexical analysis quick reference</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit lessons">
+    <a href="../lessons/unit2/0005-lexer-tokens-patterns-lexemes.html">Lexer</a>
+    <a href="../lessons/unit2/0006-input-buffering.html">Buffering</a>
+    <a href="../lessons/unit2/0007-regular-expressions-and-token-specification.html">Regex</a>
+    <a href="../lessons/unit2/0008-finite-automata-and-token-recognition.html">Recognition</a>
+    <a href="../lessons/unit2/0009-thompson-regex-to-nfa.html">Thompson</a>
+    <a href="../lessons/unit2/0010-subset-construction.html">Subset DFA</a>
+    <a href="../lessons/unit2/0011-direct-regex-to-dfa.html">Direct DFA</a>
+    <a href="../lessons/unit2/0012-lex-scanner-generator.html">Lex</a>
+    <a href="../lessons/unit2/0013-closed-book-check.html">Closed-book check</a>
+  </nav>
+  <header>
+    <p class="meta">MAKAUT · PCC-CS501 · Unit 2 · Quick reference</p>
+    <h1>Lexical Analysis</h1>
+  </header>
+  <h2>From characters to tokens</h2>
+  <ul>
+    <li><strong>Lexer:</strong> reads characters and passes tokens to the parser. In <code>INT(9)</code> produced from decimal <code>009</code>, <code>INT</code> is the token name, <code>[0-9]+</code> its pattern, <code>009</code> the lexeme, and 9 the attribute.</li>
+    <li><strong>Buffering:</strong> <code>lexemeBegin</code> marks the start; <code>forward</code> searches ahead. Fill the other half on a boundary sentinel. Recognize a short read or failed refill as true EOF. Don’t overwrite characters still needed. If lookahead goes too far, retract to the end of the last match.</li>
+    <li><strong>Regex:</strong> <code>*</code> binds before concatenation, then <code>|</code>. <code>r+ = rr*</code>, <code>r? = ε|r</code>. ε is the empty string; ∅ is the empty language. Example identifier: <code>[A-Za-z][A-Za-z0-9]*</code>.</li>
+    <li><strong>Recognition:</strong> remember the last accepting position, then emit the longest prefix. In Lex/Flex, equal lengths go to the first rule. A DFA has one move per symbol per state when complete; an ε-NFA can branch and take ε-moves without reading a symbol.</li>
+  </ul>
+  <h2>Three constructions to know</h2>
+  <table>
+    <thead><tr><th scope="col">Method</th><th scope="col">Recipe</th><th scope="col">Check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Thompson<br>Regex to NFA</th><td>Literal: labelled edge. Concatenation: ε from first exit to second entry. Union: new entry branches to both, exits meet at new exit by ε. Star: ε bypass for zero, ε return for repetition; use new entry and exit.</td><td>Whole fragment’s exit is accepting; ε consumes nothing.</td></tr>
+      <tr><th scope="row">Subset<br>NFA to DFA</th><td>Start at the ε-closure of the NFA start. From set S on x, take <code>ε-closure(move(S,x))</code>. Process every new reachable set.</td><td>Accept sets containing any NFA final state. Reachable ∅ loops on all symbols.</td></tr>
+      <tr><th scope="row">Direct<br>Regex to DFA</th><td>Number leaves in <code>(r)#</code>. Compute nullable, firstpos, lastpos. Start at root firstpos. On x, union the follow sets of positions in the current set labelled x.</td><td>Accept sets containing the <code>#</code> position. Never consume <code>#</code>.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Direct construction memory aid:</strong> union merges first/last sets. For concatenation, start with the left first set (add right if left nullable); start with the right last set (add left if right nullable). A star is nullable and inherits its child’s first/last sets.</p>
+  <p><strong>Fill follow sets:</strong> at <code>LR</code>, link each <code>lastpos(L)</code> to all <code>firstpos(R)</code>. At <code>L*</code>, link each <code>lastpos(L)</code> to all <code>firstpos(L)</code>. For <code>(a₁b₂*)#₃</code>, start <code>{1}</code>; both 1 and 2 have follow set <code>{2,3}</code>. From start on <code>a</code> enter the accepting set <code>{2,3}</code>, which loops on <code>b</code>.</p>
+  <h2>Lex: generator versus generated scanner</h2>
+  <p><strong>Definitions, rules, user code</strong> are separated by <code>%%</code>. A rule pairs a regex with an action. The generator combines rule machines and emits scanner code; running the scanner matches source text (<code>yytext</code>, length <code>yyleng</code>) and executes the selected action.</p>
+  <footer><p>Sources: <span>MAKAUT syllabus (private copy)</span> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-03.html">NYU §§3.1–3.3</a> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">NYU §§3.4–3.8</a> · <a href="https://books.google.com/books?vid=ISBN9780321486813">Aho et al., §3.9</a> · <a href="https://westes.github.io/flex/manual/Matching.html">Flex manual</a></p></footer>
+</main></body></html>

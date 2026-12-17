@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Lexer, tokens, patterns, and lexemes</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="../unit1/0004-closed-book-check.html">Unit 1 check</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0006-input-buffering.html">Next: input buffering</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 05 · 6 min</p>
+    <h1>Turn source text into tokens</h1>
+    <p>Exam target: explain the lexer’s role and distinguish a token name, its pattern, the matched lexeme, and its attribute.</p>
+  </header>
+  <h2>What does the lexer hand over?</h2>
+  <p>The <strong>lexical analyzer</strong> (lexer or scanner) reads source characters and groups them into lexemes. It passes the parser tokens, typically one at a time when asked. It can skip whitespace and comments when they have no meaning in the language, track source locations, and report text that no token rule recognizes. It does not decide whether the whole token sequence forms a legal statement or whether a variable was declared. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-03.html">[NYU §3.1]</a></p>
+  <p>A <strong>token</strong> consists of a name (the category) and an optional attribute. A <strong>pattern</strong> describes the strings that can belong to the category. A <strong>lexeme</strong> is the exact piece of source text that matched. An <strong>attribute</strong> carries useful information about that occurrence.</p>
+  <table>
+    <caption>Scan <code>total = base + 23;</code> in a small C-like language.</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Pattern in words</th><th scope="col">Lexeme(s)</th><th scope="col">Example attribute</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ID</th><td>Letter followed by zero or more letters or digits</td><td><code>total</code>, <code>base</code></td><td>Identifier spelling, or a reference to a name record</td></tr>
+      <tr><th scope="row">ASSIGN</th><td>Literal equals sign</td><td><code>=</code></td><td>None needed</td></tr>
+      <tr><th scope="row">PLUS</th><td>Literal plus sign</td><td><code>+</code></td><td>None needed</td></tr>
+      <tr><th scope="row">INT</th><td>One or more digits</td><td><code>23</code></td><td>The integer value 23</td></tr>
+      <tr><th scope="row">SEMI</th><td>Literal semicolon</td><td><code>;</code></td><td>None needed</td></tr>
+    </tbody>
+  </table>
+  <p>In order: <code>ID(total), ASSIGN, ID(base), PLUS, INT(23), SEMI</code>. For input <code>023</code>, the lexeme could be <code>023</code> even when the attribute is the integer 23, assuming this teaching language treats all digit strings as decimal.</p>
+  <h2>Write it from memory</h2>
+  <p>For <code>x2 = 009;</code>, write the token stream. Name the pattern, lexeme, and attribute for the number. Would an undeclared <code>x2</code> be a lexical error?</p>
+  <details><summary>Check your answer</summary><p><code>ID(x2), ASSIGN, INT(9), SEMI</code>. The pattern is one or more digits, the lexeme is <code>009</code>, and the decimal attribute is 9. The identifier spelling is lexically valid; an undeclared use belongs to semantic analysis.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-03.html">NYU Compilers, Lecture 3</a>, §§3.1.1–3.1.4. Ask me for another input if you still mix up the pattern and the lexeme.</p></footer>
+</main></body></html>

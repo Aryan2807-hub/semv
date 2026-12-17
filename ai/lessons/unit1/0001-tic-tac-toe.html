@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 · How an AI chooses a tic-tac-toe move</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Course links">
+    <a href="../../reference/unit1-tic-tac-toe.html">Printable reference</a>
+    <span>MAKAUT syllabus (private copy)</span>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Lesson 01 / 6 minutes</p>
+    <h1>How an AI chooses a tic-tac-toe move</h1>
+    <p>Given a board, choose X’s next move and explain the rule that chose it.</p>
+  </header>
+
+  <section aria-labelledby="represent">
+    <h2 id="represent">1. Represent the problem</h2>
+    <p>To play tic-tac-toe, the program needs two things: a way to describe the board and a way to decide what to do. The <strong>state</strong> describes the squares and whose turn it is. A <strong>legal action</strong> places the current player’s mark in an empty square, provided the game has not ended. Three matching marks in a row, column, or diagonal win the game. <a href="https://cs50.harvard.edu/ai/notes/0/#adversarial-search">See Harvard CS50’s game representation.</a></p>
+  </section>
+
+  <section aria-labelledby="decide">
+    <h2 id="decide">2. Apply the rules in order</h2>
+    <ol>
+      <li><strong>Win now.</strong> If X can complete a line on this move, take that square.</li>
+      <li><strong>Block an immediate win.</strong> Otherwise, if O could complete a line on its next turn, take the threatening square.</li>
+      <li><strong>Use a fallback.</strong> Otherwise, take the first empty square scanning rows from top to bottom and left to right.</li>
+    </ol>
+    <p>This is a <strong>rule-based strategy</strong>: it makes decisions using rules the programmer wrote. It does not learn from previous games or guarantee the best possible play.</p>
+    <table class="board">
+      <caption>Worked example · X to move · “·” means empty</caption>
+      <thead><tr><td></td><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">R1</th><td>X</td><td>X</td><td>·</td></tr>
+        <tr><th scope="row">R2</th><td>O</td><td>O</td><td>·</td></tr>
+        <tr><th scope="row">R3</th><td>·</td><td>·</td><td>·</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Play R1C3,</strong> the top-right square. O threatens to win at R2C3, but X completes the first row now. Once X wins, O does not get another turn.</p>
+  </section>
+
+  <section aria-labelledby="practice">
+    <h2 id="practice">3. Write it from memory</h2>
+    <p><strong>Exam-style practice (suggested 4 marks):</strong> State the three rules in order. Then name X’s next move on the board below and justify it. Cover the rule list before you write.</p>
+    <table class="board">
+      <caption>Practice · X to move · “·” means empty</caption>
+      <thead><tr><td></td><th scope="col">C1</th><th scope="col">C2</th><th scope="col">C3</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">R1</th><td>X</td><td>X</td><td>O</td></tr>
+        <tr><th scope="row">R2</th><td>·</td><td>O</td><td>·</td></tr>
+        <tr><th scope="row">R3</th><td>·</td><td>·</td><td>·</td></tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>Reveal model answer</summary>
+      <p>First play a winning move if one exists. If not, occupy a square where the opponent could win on the next turn. If neither rule applies, choose the first empty square in row order. Here X cannot win immediately. O threatens the diagonal R1C3–R2C2–R3C1, so X should play R3C1 to block it.</p>
+    </details>
+    <p>Tomorrow, redraw the practice board and justify your move without notes. Try again three days later.</p>
+  </section>
+
+  <footer>
+    <p><strong>Primary reading:</strong> Harvard CS50, <a href="https://cs50.harvard.edu/ai/notes/0/#adversarial-search">“Representing a Tic-Tac-Toe AI”</a>. Read the items on turns and legal actions. The source uses minimax to choose moves; the shorter rules in this lesson are a separate introductory example. We’ll study minimax in Unit 2.</p>
+    <p>Send your written answer to the teaching agent for feedback, or ask about any rule that still feels unclear.</p>
+  </footer>
+</main>
+</body>
+</html>

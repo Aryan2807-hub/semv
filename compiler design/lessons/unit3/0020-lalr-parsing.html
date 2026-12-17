@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>20 · LALR parsing</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0019-slr-parsing.html">Previous: SLR</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0021-yacc-parser-generator.html">Next: YACC</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 3 · Lesson 20 · 12 min</p><h1>Merge LR(1) states without losing track of lookahead</h1><p>Build a compact table, then check whether merging introduced a conflict.</p></header>
+<h2>Start with canonical LR(1)</h2>
+<p>An LR(1) item is <code>[A → α · β, a]</code>. The lookahead <code>a</code> is a possible terminal immediately after the whole A, not necessarily after the dot. Start at the closure of <code>[S′ → · S, $]</code>. From <code>[A → α · B β, a]</code> add <code>[B → · γ, b]</code> for each B-rule and <code>b ∈ FIRST(βa)</code>. Repeat. GOTO moves the dot, keeps lookaheads, then takes closure.</p>
+<p>For <code>S → C C</code>, <code>C → c C | d</code>, the initial item <code>[S → · C C, $]</code> adds C-items on <code>c,d</code> because FIRST(<code>C $</code>) = <code>{c,d}</code>. After recognizing the first C, the item <code>[S → C · C, $]</code> adds C-items on <code>$</code>. Shift <code>d</code> in those two contexts and you get two distinct states with core <code>C → d ·</code>: one reduces on <code>c,d</code>, the other on <code>$</code>.</p>
+<h2>Merge by core</h2>
+<ol><li>Group states with identical sets of dotted productions after dropping lookaheads. Union the lookaheads <em>per item</em> in each group.</li><li>Redirect shifts and GOTOs to the merged states. The two C states above become <code>[C → d ·, {c,d,$}]</code>, so the merged row reduces on <code>c,d,$</code>.</li><li>Use terminal transitions for shifts, nonterminal transitions for GOTO, and completed items' lookaheads for reductions. Accept on the augmented completion with <code>$</code>. Check every ACTION cell for conflicts.</li></ol>
+<p><strong>Compare:</strong> SLR uses grammar-wide FOLLOW(A), canonical LR(1) uses unmerged per-item lookaheads, and LALR(1) uses lookaheads after merging. For conflict-free canonical LR(1) states, a merge can introduce reduce/reduce conflicts but not a new shift/reduce conflict: states with the same core already have the same possible shift terminals.</p>
+<h2>Practice · find a merge that fails</h2>
+<pre>S → a A d | b B d | a B e | b A e
+A → c     B → c</pre>
+<p>Give the completed A and B items after reading <code>a c</code> and <code>b c</code>. On which terminal or terminals does the merged state conflict?</p>
+<details><summary>Reveal model answer</summary><p>After <code>a c</code>: <code>[A → c ·, d]</code>, <code>[B → c ·, e]</code>. After <code>b c</code>: <code>[A → c ·, e]</code>, <code>[B → c ·, d]</code>. Their cores are identical. The merged state has lookaheads <code>{d,e}</code> for each item, so both columns have a reduce/reduce conflict. Neither original state has that conflict.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-08.html">NYU Compilers §§4.7.1–4.7.4</a>. Ask me to check whether two states with overlapping items really have identical cores.</p></footer>
+</main></body></html>

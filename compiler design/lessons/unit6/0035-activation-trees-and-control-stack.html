@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>35 · Activation trees and the control stack</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="../unit5/0034-closed-book-check.html">Unit 5 check</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0036-scope-and-name-binding.html">Next: scope and binding</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 6 · Lesson 35 · 8 min</p><h1>Draw the call history and the live stack</h1><p>Distinguish all calls in one run from the calls that have not yet returned.</p></header>
+<h2>One call, one activation</h2>
+<p>An <strong>activation</strong> is one execution of a procedure or function. Recursive calls to the same function are different activations. In an <strong>activation tree</strong>, each node represents one activation, its children are calls it makes directly, and siblings are ordered by call time. It describes a particular run, not every possible caller relation in the source.</p>
+<pre>main calls f(2), waits, then calls log()
+f(n) calls f(n-1) when n &gt; 0
+
+main
+├── f(2)
+│   └── f(1)
+│       └── f(0)
+└── log()</pre>
+<p>Assume ordinary single-threaded, nested calls and returns. Call/entry order is preorder: <code>main, f(2), f(1), f(0), log</code>. Return order is postorder: <code>f(0), f(1), f(2), log, main</code>.</p>
+<h2>Read the control stack from the tree</h2>
+<p>The <strong>control stack</strong> stores the activation records of currently active calls. Push a record at entry; pop it at return. At any point the live activations are the path from the root to the currently executing node.</p>
+<pre>Moment                Bottom → top
+Just entered f(0)     main → f(2) → f(1) → f(0)
+Just returned to f(2) main → f(2)
+Just entered log()    main → log</pre>
+<p><code>log</code> and <code>f(2)</code> are siblings. They appear in the same run's tree but never together on its stack in this example.</p>
+<h2>Practice · trace two consecutive calls</h2><p>Suppose <code>f(1)</code> calls <code>log()</code> immediately after <code>f(0)</code> returns. Where is that new node in the tree? Give the stack during each <code>log</code> activation, assuming <code>main</code> still calls its own <code>log</code> afterward.</p>
+<details><summary>Reveal model answer</summary><p>The new node is the second child of <code>f(1)</code>, after sibling <code>f(0)</code>. Its stack is <code>main → f(2) → f(1) → log</code>. For the later call by main the stack is only <code>main → log</code>.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-13.html">NYU §7.2.1: Activation Trees</a>. Ask me to check your preorder, postorder, or stack snapshot.</p></footer>
+</main></body></html>

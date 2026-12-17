@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 3 quick reference — PCC-CS502</title><link rel="stylesheet" href="../assets/course.css"></head><body><main>
+<nav aria-label="Course navigation"><a href="unit-2.html">Unit 2 reference</a><a href="unit-4.html">Unit 4 reference</a><span>MAKAUT syllabus (private copy)</span><span>Past-paper question bank (private copy)</span></nav>
+<header><p class="meta">PCC-CS502 / Unit 3 / Revision sheet</p><h1>Inter-process communication</h1><p>For each solution, state what is shared, what can block, and what the solution guarantees.</p></header>
+<table><caption>Unit 3 syllabus checklist and lesson map</caption><thead><tr><th scope="col">Topic</th><th scope="col">Lesson</th></tr></thead><tbody>
+<tr><th scope="row">3a · Critical sections</th><td><a href="../lessons/unit3/0015-critical-sections.html">15. Races, mutual exclusion and hardware</a></td></tr>
+<tr><th scope="row">3b · Software solutions</th><td><a href="../lessons/unit3/0016-petersons-solution.html">16. Strict alternation and Peterson's proof</a></td></tr>
+<tr><th scope="row">3c · Producer–consumer</th><td><a href="../lessons/unit3/0018-producer-consumer.html">18. Bounded buffer</a></td></tr>
+<tr><th scope="row">3d · Semaphores</th><td><a href="../lessons/unit3/0017-semaphores.html">17. Binary and counting semaphores</a> (read before Lesson 18)</td></tr>
+<tr><th scope="row">3e · Event counters</th><td><a href="../lessons/unit3/0019-event-counters.html">19. Read, advance and await</a></td></tr>
+<tr><th scope="row">3f · Monitors</th><td><a href="../lessons/unit3/0020-monitors.html">20. Exclusive entry and condition variables</a></td></tr>
+<tr><th scope="row">3g · Message passing</th><td><a href="../lessons/unit3/0021-message-passing.html">21. Send, receive and buffering</a></td></tr>
+<tr><th scope="row">3h · Classical IPC problems</th><td><a href="../lessons/unit3/0022-readers-writers.html">22. Readers–writers</a> · <a href="../lessons/unit3/0023-dining-philosophers.html">23. Dining philosophers</a></td></tr>
+</tbody></table>
+<h2>Know what each solution guarantees</h2>
+<ul><li><strong>Critical-section conditions:</strong> mutual exclusion (at most one inside), progress (the choice of the next entrant cannot be postponed indefinitely), and bounded waiting (a request cannot be overtaken indefinitely).</li><li><strong>Hardware:</strong> atomic test-and-set or compare-and-swap can implement a lock; basic spinning is not fair by itself. Disabling local interrupts does not stop other cores.</li><li><strong>Strict alternation:</strong> mutual exclusion, but not progress. <strong>Peterson:</strong> flag announces intent; <code>turn</code> only breaks ties. Its textbook proof assumes atomic shared reads/writes and sequential consistency.</li></ul>
+<h2>Know what each operation means</h2>
+<table><caption>Do not confuse a permit, an event threshold, a condition and a message</caption><thead><tr><th scope="col">Mechanism</th><th scope="col">Recall</th></tr></thead><tbody>
+<tr><th scope="row">Semaphore</th><td><code>wait</code> takes a permit; <code>signal</code> releases one. A later caller can use an available permit.</td></tr>
+<tr><th scope="row">Eventcount</th><td><code>advance</code> increments; <code>await(E, v)</code> proceeds once E reaches v. Passing does not decrement E.</td></tr>
+<tr><th scope="row">Monitor</th><td>One active caller. Condition <code>wait</code> releases access and reacquires it on return. In Mesa-style monitors, recheck the condition in a loop; a signal does not accumulate as a permit.</td></tr>
+<tr><th scope="row">Message passing</th><td>Send and receive via a peer or mailbox. A blocking send waits on a full bounded queue; a blocking receive waits on an empty one. Zero capacity with blocking operations means rendezvous.</td></tr>
+</tbody></table>
+<h2>Three patterns to write from memory</h2>
+<ol><li><strong>Bounded buffer:</strong> <code>empty=N</code>, <code>full=0</code>, <code>mutex=1</code>. Wait for a slot or item before taking the lock.</li><li><strong>Readers–writers:</strong> the first reader acquires the resource, the last releases it; each writer acquires it alone. Reader preference can starve writers.</li><li><strong>Dining philosophers:</strong> under the monitor, grant both forks together only if neither neighbor is eating. A hungry waiter holds neither. No fork deadlock does not imply no starvation.</li></ol>
+<footer><p><strong>Closed-book check:</strong> Write Peterson's guard and prove mutual exclusion. Then write the bounded-buffer initialization and both operation orders. Finally, contrast deadlock and starvation using one example each. Ask your teaching agent to mark your work.</p></footer>
+</main></body></html>

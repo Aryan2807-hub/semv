@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>28 · Bottom-up evaluation of inherited attributes</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0027-l-attributed-definitions.html">Previous: L-attributed definitions</a><a href="../../reference/unit4-quick-reference.html">Unit 4 reference</a><a href="0029-closed-book-check.html">Next: Unit 4 check</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 4 · Lesson 28 · 11 min</p><h1>Make inherited context available on the LR stack</h1><p>A declaration's type must reach the identifiers before the enclosing declaration reduces.</p></header>
+<h2>Why the parent reduction is too late</h2>
+<pre>D → T L        L.in = T.type
+T → int        T.type = int
+T → float      T.type = float
+L → L₁ , id    L₁.in = L.in; emit(id.lexeme, L.in)
+L → id         emit(id.lexeme, L.in)</pre>
+<p>In the SDD, <code>L.in</code> flows from the declaration down into the list. Here <code>emit</code> denotes a translation step reporting an identifier–type pair. Bottom-up parsing reduces <code>L → id</code> before <code>D → T L</code>. We cannot wait for the reduction of D to make the type available. Instead, schedule a mid-rule action after T, when <code>T.type</code> is already on the stack.</p>
+<h2>Represent the action by an empty marker</h2>
+<pre>D → T M L
+M → ε           M.ty = T.type from the left context
+L → id          copy M.ty from immediately below this handle;
+                L.ty = M.ty; emit(id.lexeme, L.ty)
+L → L₁ , id     L.ty = L₁.ty; emit(id.lexeme, L.ty)</pre>
+<p>This is stack-aware pseudocode for this grammar. The marker reduces after T and before the first <code>id</code> shifts, pushing a synthesized value for use by the base list reduction. The base case finds M in its known stack position; later list reductions carry the type in <code>L.ty</code>. It was inherited in the original SDD and is now supplied via the marker and propagated as a stack value. A marker consumes no input, though the parser may already have fetched lookahead.</p>
+<pre>Input: float x,y
+Stack of symbols and values    Action/result
+$ T:float                      reduce M → ε, copy type from T
+$ T:float M:float id:x         reduce L → id, emit (x, float)
+$ T:float M:float L:float , id:y
+                               reduce L → L , id, emit (y, float)
+$ T:float M:float L:float      reduce D → T M L</pre>
+<p><strong>Constraint:</strong> inserting an ε marker can create new parsing conflicts if the parser cannot tell which action to run at that point. For example, two alternatives starting with <code>a</code> that put different markers immediately after it and both can next read <code>b</code> may require two different marker reductions on the same lookahead. Check the transformed parse table. If the action cannot be scheduled safely, build the tree first and evaluate its attributes in a separate left-to-right visit.</p>
+<h2>Practice · say where the type comes from</h2><p>Trace <code>int p,q,r</code>. Which stack entry supplies the type when reducing the first identifier? Which supplies it for <code>r</code>?</p>
+<details><summary>Reveal model answer</summary><p>For <code>p</code>, <code>M.ty = int</code> is immediately below the handle. For <code>r</code>, <code>L₁.ty = int</code> is inside the handle <code>L₁ , id</code>. The pairs are <code>(p,int), (q,int), (r,int)</code>. The D reduction happens last.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://books.google.com/books?vid=ISBN9780321486813">Aho et al., 2nd ed.</a>, §5.5.4 on bottom-up implementation; <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-09.html">NYU §§5.4.3, 5.5.4</a> for embedded actions and evaluation context. Ask me to check your stack immediately before a marker or list reduction.</p></footer>
+</main></body></html>

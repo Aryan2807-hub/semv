@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · Choose a move with minimax</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Course links">
+    <a href="0006-constraint-satisfaction.html">← Constraints</a>
+    <a href="../../reference/unit2-search.html">Unit 2 revision</a>
+    <a href="0008-alpha-beta-and-iterative-deepening.html">Next: alpha–beta →</a>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 2 / Lesson 07 / 6 minutes</p>
+    <h1>Choose a move with minimax</h1>
+    <p>Work up from final scores to find the best move against an optimal opponent.</p>
+  </header>
+  <p>In <a href="../unit1/0001-tic-tac-toe.html">tic-tac-toe</a>, the other player chooses a reply; we cannot pick it for them. A <strong>game tree</strong> represents positions as nodes and moves as edges. We’ll use a deterministic game (no chance), two players taking turns, fully visible positions, and zero-sum scores (what helps one player hurts the other). A leaf in the full tree is a game outcome; its <strong>utility</strong> is a score from MAX’s perspective. For X as MAX in tic-tac-toe, a common scale is +1 for an X win, 0 for a draw, and −1 for an O win. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html">Berkeley CS188: Minimax</a>.</p>
+  <figure class="diagram">
+    <img src="../../assets/minimax-tree.svg" alt="MAX can choose L or R. Both are MIN nodes. L has leaves 5 and 7; R has leaves 3 and 9.">
+    <figcaption>All scores in this abstract example favor MAX when they rise. MIN chooses the lowest score available.</figcaption>
+  </figure>
+  <h2>Back up the scores</h2>
+  <ol>
+    <li>At a terminal position, return its utility.</li>
+    <li>At a MIN position, return the smallest child value. Here L returns min(5, 7) = 5; R returns min(3, 9) = 3.</li>
+    <li>At a MAX position, return the largest child value. The root returns max(5, 3) = 5, so choose <strong>L</strong>.</li>
+  </ol>
+  <p>Do not choose R just because 9 is the largest leaf. MIN can choose 3 instead. With the full tree and optimal play, the backed-up value is what MAX can guarantee and MIN can hold MAX to.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> Change only R’s first leaf from 3 to 6. Write the two MIN values, the root value, and the move MAX should choose. Explain why the answer is not 9.</p>
+  <details><summary>Reveal model answer</summary><p>L = min(5, 7) = 5 and R = min(6, 9) = 6. The root is max(5, 6) = 6, so choose R. MIN picks 6 at R, so MAX cannot rely on getting 9.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html">UC Berkeley CS188, Minimax</a>. Read the minimax value definition and work up from the leaves in the first example.</p>
+    <p>Ask the teaching agent to check your backed-up values before learning to skip some of the leaves.</p>
+  </footer>
+</main></body>
+</html>

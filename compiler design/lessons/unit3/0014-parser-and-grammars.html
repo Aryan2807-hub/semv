@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>14 · Parser and context-free grammars</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="../unit2/0013-closed-book-check.html">Unit 2 check</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0015-top-down-parsing.html">Next: top-down parsing</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 3 · Lesson 14 · 8 min</p><h1>Write a grammar that groups correctly</h1><p>Turn a token stream into a tree that shows what belongs together.</p></header>
+<h2>What the parser does</h2>
+<p>The lexer gives <code>id + id * id</code>; the parser uses a grammar to recognize the token sequence, recover its nesting, and report syntax errors. A parse tree shows every grammar step; a compiler may instead build a smaller syntax tree as it parses. Syntax alone does not decide whether the identifiers were declared.</p>
+<p><strong>Exam definition:</strong> A context-free grammar is <code>G = (N, T, P, S)</code>: nonterminals, terminals, productions, and start nonterminal. Each production is <code>A → α</code>, with one nonterminal on the left and a string of grammar symbols on the right (possibly ε). A derivation starts at <code>S</code> and replaces nonterminals until only terminals remain. A leftmost or rightmost derivation always expands the corresponding unexpanded nonterminal.</p>
+<h2>Write and test the grammar</h2>
+<p><code>E → E + E | E * E | ( E ) | id</code> admits both groupings of <code>id + id * id</code>. A grammar is <strong>ambiguous</strong> if a string has two distinct parse trees (equivalently, two distinct leftmost derivations).</p>
+<pre>E → E + T | T       addition
+T → T * F | F       multiplication
+F → ( E ) | id      atomic expression</pre>
+<p>Make a nonterminal per precedence level. Each operand of <code>+</code> here is either another left-hand <code>E</code> or a <code>T</code> that groups multiplication more tightly. Left recursion at a level makes a chain at that level group to the left. Parentheses start a fresh <code>E</code>.</p>
+<pre>E ⇒ E + T ⇒ T + T ⇒ F + T ⇒ id + T
+  ⇒ id + T * F ⇒ id + F * F ⇒ id + id * F ⇒ id + id * id</pre>
+<p>That is a <strong>leftmost</strong> derivation: it first completes the left operand, but the root production is <code>E → E + T</code>, so <code>+</code> is the outer grouping. The orders of expansion and evaluation are different.</p>
+<h2>Practice · design before looking</h2>
+<p>In a copy of the grammar, replace <code>+</code> with <code>-</code>. Which tree does <code>id - id - id</code> get? Give a CFG for nested parentheses enclosing zero or more pairs with no other tokens.</p>
+<details><summary>Reveal model answer</summary><p><code>(id - id) - id</code>: the second subtraction is at the root and the first is in the left <code>E</code>. For all balanced sequences, <code>S → ( S ) S | ε</code>. For nested-only strings such as <code>(())</code> but not <code>()()</code>, use <code>S → ( S ) | ε</code>. State which language you intend.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-05.html">NYU Compilers §§4.1–4.3</a>. Ask me to check whether your grammar generates an unintended string.</p></footer>
+</main></body></html>

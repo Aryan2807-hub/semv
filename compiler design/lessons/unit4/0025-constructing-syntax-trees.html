@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>25 · Constructing syntax trees</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0024-syntax-directed-definitions.html">Previous: attributes</a><a href="../../reference/unit4-quick-reference.html">Unit 4 reference</a><a href="0026-bottom-up-synthesized-attributes.html">Next: S-attributed evaluation</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 4 · Lesson 25 · 8 min</p><h1>Build an AST without copying the parse tree</h1><p>Keep operators and operands; use the grammar to get the grouping right.</p></header>
+<h2>Three actions build the tree</h2>
+<p>A parse tree includes grammar symbols and delimiters. An <strong>abstract syntax tree</strong> (AST) keeps the structure needed for later work. Here an operator is an internal node, an identifier is a leaf, and parentheses affect grouping without becoming nodes.</p>
+<pre>Production        Semantic rule
+E → E₁ + T        E.node = Node('+', E₁.node, T.node)
+E → T             E.node = T.node
+T → T₁ * F        T.node = Node('*', T₁.node, F.node)
+T → F             T.node = F.node
+F → ( E )         F.node = E.node
+F → id            F.node = Leaf('id', id.lexeme)</pre>
+<p>At a leaf, create a node from the token attribute. At a binary production, join the two child nodes. A production that changes only the grammatical category or adds delimiters passes the node through unchanged. Each <code>.node</code> is a synthesized reference.</p>
+<h2>Example: <code>x + y * z</code></h2>
+<pre>           +
+          / \
+         x   *
+            / \
+           y   z</pre>
+<p>Construct leaves <code>x</code>, <code>y</code>, <code>z</code>; make <code>Node('*', y, z)</code>; then make <code>Node('+', x, previous)</code>. The root is <code>+</code> even though it was the first operator read. The production for <code>*</code> combines children inside <code>T</code> before <code>E</code> combines the operands of <code>+</code>.</p>
+<h2>Practice · redraw with parentheses</h2><p>Draw the AST for <code>(x + y) * z</code>. Circle what comes directly from <code>F → ( E )</code>.</p>
+<details><summary>Reveal model answer</summary><pre>           *
+          / \
+         +   z
+        / \
+       x   y</pre><p><code>F → ( E )</code> passes the <code>+</code> subtree through. No parenthesis or F node is allocated.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-09.html">NYU §5.3.1</a>. Ask me to compare your AST with the full parse tree if they're hard to tell apart.</p></footer>
+</main></body></html>

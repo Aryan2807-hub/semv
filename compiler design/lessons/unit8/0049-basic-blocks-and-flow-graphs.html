@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>49 · Basic blocks and flow graphs</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0048-sources-of-optimization.html">Previous: optimization goals</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="0050-transforming-basic-blocks.html">Next: transformations</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 8 · Lesson 49 · 10 min</p><h1>Find the leaders, then draw the edges</h1><p>Turn a numbered TAC listing into a control-flow graph you can check on paper.</p></header>
+<h2>Partition the instructions</h2>
+<p>A <strong>basic block</strong> is a maximal straight-line sequence entered at its first instruction, with control transfers out only at its end. In the simple TAC model without implicit exception edges:</p>
+<ol><li>Mark the first instruction as a <strong>leader</strong>.</li><li>Mark every branch target.</li><li>Mark the instruction immediately after each branch (conditional or unconditional) or other block terminator, if it exists.</li><li>Each block starts at a leader and ends just before the next leader, or at the end of the listing.</li></ol>
+<h2>Build the control-flow graph</h2>
+<pre>1  i = 0                  B1: 1–2
+2  sum = 0
+3  if i ≥ n goto 8        B2: 3
+4  t = A[i]               B3: 4–7
+5  sum = sum + t
+6  i = i + 1
+7  goto 3
+8  return sum             B4: 8</pre>
+<p>Leaders are <code>1,3,4,8</code>. A <strong>control-flow graph</strong> (CFG) has blocks as nodes and possible direct transfers as directed edges. For an ordinary final instruction add fall-through to the next block. For a conditional add its target and fall-through. For an unconditional jump add only its target. A return can point to a synthetic Exit; Entry can point to the first block.</p>
+<pre>Entry → B1 → B2 ── true ──→ B4 → Exit
+              │  ↑
+        false │  └── goto 3
+              ↓       │
+              B3 ─────┘</pre>
+<p><code>B3 → B4</code> is <em>not</em> an edge: text follows line 7, but execution jumps to line 3. Start from each block's last instruction to avoid this mistake.</p>
+<h2>Practice · remove the jump</h2><p>If line 7 were removed and line 8 were still a target, would line 8 stop being a leader? Which edge out of B3 would change?</p>
+<details><summary>Reveal model answer</summary><p>Line 8 remains a leader because line 3 targets it. B3 would now fall through to B4 rather than jump back to B2. The revised code would not implement the original loop.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-13.html">NYU §8.4.1</a> and <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">§8.4.3</a>. Ask me to mark the leaders and edges separately.</p></footer>
+</main></body></html>

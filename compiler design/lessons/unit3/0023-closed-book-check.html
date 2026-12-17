@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>23 · Unit 3 closed-book check</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0014-parser-and-grammars.html">Start Unit 3</a><a href="0022-syntax-error-recovery.html">Previous: recovery</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="../unit4/0024-syntax-directed-definitions.html">Next: Unit 4</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 3 · Practice · 30 min · 24 suggested marks</p><h1>Choose, reduce, recover</h1><p>Write each answer before revealing the model. This is syllabus-based practice, not a past MAKAUT paper or an official marking scheme.</p></header>
+<h2>1. Rewrite and predict · 6 marks</h2>
+<p>Rewrite <code>L → L , id | id</code> for top-down parsing. Give FIRST and FOLLOW for the rewritten nonterminals, list the nonempty LL(1) cells, and say where the trace of <code>id , $</code> fails.</p>
+<details><summary>Model answer and self-mark</summary><p><code>L → id R</code>, <code>R → , id R | ε</code>. FIRST(L) = {id}; FIRST(R) = {comma, ε}; FOLLOW(L) = FOLLOW(R) = {$}. Fill <code>M[L,id]</code> with its only production, <code>M[R,comma]</code> with the comma production, and <code>M[R,$]</code> with ε. After matching the comma, <code>id</code> is on the stack but <code>$</code> is ahead: terminal mismatch.</p><p>Score: 2 for the grammar, 1 each for FIRST, FOLLOW, the table, and the mismatch.</p></details>
+<h2>2. Make an SLR table · 7 marks</h2>
+<p>Use <code>(1) S → a S</code>, <code>(2) S → b</code>. Augment, list the LR(0) sets, and give the SLR table and action sequence for <code>a b $</code>. In <code>a b</code>, give the first handle and a viable prefix that reaches it.</p>
+<details><summary>Model answer and self-mark</summary><pre>0: S′ → · S; S → · a S; S → · b
+1: S′ → S ·
+2: S → a · S; S → · a S; S → · b
+3: S → b ·
+4: S → a S ·
+
+State   a    b    $    GOTO(S)
+0       s2   s3   —    1
+1       —    —    acc  —
+2       s2   s3   —    4
+3       —    —    r2   —
+4       —    —    r1   —</pre><p>FOLLOW(S) = {$}. Trace: <code>s2, s3, r2, r1, acc</code>. The first handle is <code>b</code> by rule 2; <code>a b</code> is a viable prefix ending at it.</p><p>Score: 1 for augmentation, 2 for sets, 2 for ACTION/GOTO, 1 for trace, and 1 for handle/prefix.</p></details>
+<h2>3. Contrast the methods · 5 marks</h2>
+<p>For <code>S → S + A | A</code>, <code>A → id</code>, derive <code>id ⋗ +</code> and <code>+ ⋖ id</code>. Explain why the first reduces an <code>id</code> before shifting <code>+</code>. Then distinguish the source of reduce lookaheads in SLR, canonical LR(1), and LALR.</p>
+<details><summary>Model answer and self-mark</summary><p><code>id ∈ LASTVT(S)</code> and <code>S +</code> gives <code>id ⋗ +</code>; <code>id ∈ FIRSTVT(A)</code> and <code>+ A</code> gives <code>+ ⋖ id</code>. A <code>⋗</code> at the right of the candidate handle triggers reduction without consuming lookahead. SLR uses FOLLOW of the LHS; canonical LR(1) reads each completed item's lookahead; LALR unions those lookaheads per item when equal cores are merged.</p><p>Score: 1 per relation and rationale, 1 for reduction, 2 for the three-way contrast.</p></details>
+<h2>4. Diagnose and recover · 6 marks</h2>
+<p>Name the parser's input, give two definitions of grammar components, and describe what <code>yyparse</code> gets from <code>yylex</code>. Compare panic-mode LL recovery and recovery using YACC's <code>stmt : error ';'</code>. Name one other recovery strategy.</p>
+<details><summary>Model answer and self-mark</summary><p>The parser consumes tokens. A terminal is an input symbol of the grammar; a nonterminal denotes a syntactic category expanded by productions. <code>yylex</code> returns a token code and can set <code>yylval</code>. LL can use FOLLOW-based synchronization to pop a nonterminal or skip input to find a usable lookahead. With the error production, LR pops states until it can shift <code>error</code>, then discards tokens as needed to match <code>;</code>. Phrase-level recovery might hypothesize a missing delimiter.</p><p>Score: 1 for input, 1 for both terms, 1 for the lexer interface, 1 per recovery comparison arm, 1 for another strategy.</p></details>
+<h2>Quick revision</h2><p>LL predicts with FIRST and FOLLOW. Shift–reduce parsing reverses a rightmost derivation. SLR reduces on FOLLOW; LALR merges LR(1) lookaheads. At an error, report it, make progress, and preserve a useful delimiter where possible.</p>
+<p>Redo your weakest trace tomorrow, then again in three days. If you missed a table entry, reconstruct the entire row without looking.</p>
+<footer><p><strong>Primary reading after the check:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-07.html">NYU §§4.6.3–4.6.4</a> for the SLR trace. Send me one full answer for marking.</p></footer>
+</main></body></html>

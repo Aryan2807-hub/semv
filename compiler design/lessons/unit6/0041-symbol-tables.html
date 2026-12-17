@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>41 · Symbol tables</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0040-call-by-name.html">Previous: call by name</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0042-heap-allocation.html">Next: heap allocation</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 6 · Lesson 41 · 8 min</p><h1>Look up the nearest visible declaration</h1><p>Use a scope stack to connect a source name with its type and eventual storage.</p></header>
+<h2>What a symbol table stores</h2>
+<p>A <strong>symbol table</strong> maps names to information about their declarations. A typical entry can store the identifier, kind (variable, type, procedure), declared type or signature, scope, and layout information such as width and frame offset or static location. Different phases fill or read different parts. The type checker uses type and scope; code generation uses storage information.</p>
+<h2>Implement it with one map per lexical scope</h2>
+<ol><li><code>enterScope()</code>: push an empty map.</li><li><code>declare(name, entry)</code>: check the current map for a duplicate; insert if allowed. In this simple model a duplicate in the same scope is an error, but an inner scope can shadow a name.</li><li><code>lookup(name)</code>: search from innermost scope outward, stopping at the first declaration. Report undeclared if none is found.</li><li><code>exitScope()</code>: pop the map. Previously shadowed outer names become visible again.</li></ol>
+<pre>outer: declare x : int    → lookup(x) gives outer x:int
+enter inner scope
+inner: declare x : bool   → lookup(x) gives inner x:bool
+exit inner scope         → lookup(x) again gives outer x:int</pre>
+<p>Maps can be hash tables, giving expected constant time <em>per scope searched</em> with a good hash. Another design keeps one hash table with a stack of bindings per name plus a log to undo declarations on scope exit. Both should implement the same visibility rules.</p>
+<h2>Do not confuse it with a run-time frame</h2>
+<p>A compiler's lexical symbol table typically stores descriptors, not the changing value of each instance. It may record <code>x:(int, FP−8)</code> once; two recursive activations then each have an integer at their own <code>FP−8</code>. The compiler's scope stack follows source nesting; the run-time control stack follows actual calls.</p>
+<h2>Practice · shadowing or duplicate?</h2><p>Outer scope has <code>n:int</code>. Inside a nested scope declare <code>n:bool</code> and then <code>n:real</code>. Which declaration is allowed in our model? What does lookup give inside and after the scope?</p>
+<details><summary>Reveal model answer</summary><p><code>n:bool</code> is allowed and shadows the outer n. <code>n:real</code> is a duplicate in the current scope and is not inserted. Lookup gives <code>bool</code> inside and <code>int</code> after exit.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/semantic/">Cornell CS 4120: Semantic Analysis and Symbol Tables</a>, “Implementing Typing Contexts.” Ask me to check a scope-stack trace or help separate layout metadata from run-time values.</p></footer>
+</main></body></html>

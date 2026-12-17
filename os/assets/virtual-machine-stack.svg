@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 285" role="img" aria-labelledby="title">
+<title id="title">Two separate guest operating systems share one real computer through a hypervisor</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#174e83"/></marker><marker id="reply" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#805021"/></marker></defs>
+<rect x="1" y="1" width="398" height="283" rx="5" fill="#fff" stroke="#b5c6d5"/>
+<rect x="15" y="14" width="370" height="254" rx="5" fill="#f7fafc" stroke="#b5c6d5"/>
+<text x="29" y="39" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#172838">One host · the real computer</text>
+<rect x="27" y="51" width="163" height="61" rx="5" fill="#fff" stroke="#174e83"/><text x="108.5" y="78.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Virtual machine A</text><text x="108.5" y="98.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Apps + guest OS</text>
+<rect x="210" y="51" width="163" height="61" rx="5" fill="#fff" stroke="#174e83"/><text x="291.5" y="78.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Virtual machine B</text><text x="291.5" y="98.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Apps + guest OS</text>
+<path d="M108 112L108 151" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M292 112L292 151" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="200" y="135" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#172838">Virtual hardware</text>
+<rect x="27" y="151" width="346" height="54" rx="5" fill="#eaf2f9" stroke="#174e83"/><text x="200.0" y="175.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Hypervisor</text><text x="200.0" y="195.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Shares the real hardware</text>
+<path d="M200 205L200 227" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="27" y="227" width="346" height="31" rx="5" fill="#fff" stroke="#174e83"/><text x="200.0" y="248.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Real processor, memory, and disk</text></svg>

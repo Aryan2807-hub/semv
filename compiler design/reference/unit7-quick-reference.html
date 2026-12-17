@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 7 · Intermediate Code Generation quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav aria-label="Unit 7 study route"><a href="../lessons/unit7/0044-intermediate-languages.html">44 · Intermediate languages</a><a href="../lessons/unit7/0045-three-address-code.html">45 · TAC</a><a href="../lessons/unit7/0046-tac-representations.html">46 · TAC records</a><a href="../lessons/unit7/0047-closed-book-check.html">47 · Closed-book check</a><a href="unit6-quick-reference.html">Unit 6 reference</a><a href="unit8-quick-reference.html">Unit 8 reference</a></nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 7 · Quick reference</p><h1>Intermediate Code Generation</h1><p>Keep structure where it helps, then name the simple steps.</p></header>
+<h2>IR at a glance</h2>
+<ul><li><strong>Intermediate language:</strong> compiler-internal form between source and target, useful for analysis, optimization, and retargeting.</li><li><strong>AST:</strong> operator nodes and operands, with grammatical scaffolding removed. <strong>DAG:</strong> can share identical computations with the same operand values and compatible semantics. <strong>Postfix:</strong> list children before their operator.</li><li><strong>Three-address code:</strong> simple linear instructions with named intermediate values. E.g. <code>x=y op z</code>, unary/copy, <code>if x relop y goto L</code>, <code>goto L</code>, indexed load/store, <code>param</code>, <code>call</code>, and <code>return</code>.</li></ul>
+<h2>Write TAC, then choose its representation</h2>
+<p>Lower pure expressions child before parent, retaining operand order. Use a fresh temporary per intermediate. For control structures show both branch destinations (target and fall-through) and avoid a false-path fall-through into the true code. If indexing takes byte offsets, compute <code>(i − lowerBound) * elementWidth</code> in simple steps.</p>
+<table><caption>Example: a = b*c + b*c, before optimization.</caption><thead><tr><th scope="col"># / TAC</th><th scope="col">Quadruple (op, arg1, arg2, result)</th><th scope="col">Triple (op, two fields)</th></tr></thead><tbody>
+<tr><th scope="row">1 · <code>t1 = b*c</code></th><td><code>(*,b,c,t1)</code></td><td><code>(*,b,c)</code></td></tr>
+<tr><th scope="row">2 · <code>t2 = b*c</code></th><td><code>(*,b,c,t2)</code></td><td><code>(*,b,c)</code></td></tr>
+<tr><th scope="row">3 · <code>t3 = t1+t2</code></th><td><code>(+,t1,t2,t3)</code></td><td><code>(+,(1),(2))</code></td></tr>
+<tr><th scope="row">4 · <code>a = t3</code></th><td><code>(:=,t3,—,a)</code></td><td><code>(:=,(3),a)</code></td></tr>
+</tbody></table>
+<p><strong>Quadruple:</strong> explicit destination. <strong>Triple:</strong> operand <code>(i)</code> names result of record i; copy notation here puts destination last. <strong>Indirect triple:</strong> stable records plus a separate execution list of pointers. Reordering the pointer list preserves producer identity, but not all schedules are legal.</p>
+<h2>60-second revision</h2><p>Draw both operand edges of a shared expression DAG. Then encode one binary TAC line as a quad and a triple, and say where its result is named.</p>
+<footer><p>Sources: <span>MAKAUT syllabus (private copy)</span> · <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/ir/">Cornell: IR</a> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-10.html">NYU §§6.1–6.2</a></p></footer>
+</main></body></html>

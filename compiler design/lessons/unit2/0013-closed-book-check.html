@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 · Unit 2 closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0005-lexer-tokens-patterns-lexemes.html">Start Unit 2</a>
+    <a href="0012-lex-scanner-generator.html">Previous: Lex</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Practice · 25 min · 20 suggested marks</p>
+    <h1>Specify, recognize, convert</h1>
+    <p>Try all five questions on paper before revealing answers. This is syllabus-based practice, not an official MAKAUT paper or marking scheme.</p>
+  </header>
+  <h2>1. Predict the token stream <small>· 4 marks</small></h2>
+  <p>The lexer has rules for <code>if</code>, identifiers (letter then letters/digits), <code>&lt;</code>, <code>&lt;=</code>, and skipped whitespace. The keyword rule comes before the identifier rule. Tokenize <code>if if7 &lt;= x</code>. Give the regex for identifiers, identify a token name and its lexeme, and explain the choice for <code>if</code> and <code>&lt;=</code>.</p>
+  <details><summary>Model answer and self-mark</summary>
+    <p><code>IF, ID(if7), LE, ID(x)</code>. Identifier pattern: <code>[A-Za-z][A-Za-z0-9]*</code>. In <code>ID(if7)</code>, <code>ID</code> is the token name and <code>if7</code> is the lexeme. <code>if</code> matches two rules at equal length, so the earlier rule wins; <code>&lt;=</code> beats <code>&lt;</code> by length.</p>
+    <p><strong>Practice score:</strong> 1 each for the stream, regex, name/lexeme distinction, and both match decisions.</p>
+  </details>
+  <h2>2. Trace buffering <small>· 4 marks</small></h2>
+  <p>Two halves hold four characters each. Draw the layout for <code>x=long;</code> after both reads. On which characters are <code>lexemeBegin</code> and <code>forward</code> just as <code>ID(long)</code> is committed, before updating the start pointer? Explain the two kinds of sentinel encounter.</p>
+  <details><summary>Model answer and self-mark</summary>
+    <p>A stores <code>x=lo</code> then its boundary sentinel. B stores <code>ng;</code> then an end-of-data marker because the read was short. <code>lexemeBegin</code> still points to <code>l</code> in A; <code>forward</code> points to <code>;</code> in B after any needed retraction. The boundary sentinel triggers reading the next block; a short read marks the real end of the input.</p>
+    <p><strong>Practice score:</strong> 1 for the block layout, 1 per pointer, and 1 for explaining both encounters.</p>
+  </details>
+  <h2>3. Construct via an NFA <small>· 6 marks</small></h2>
+  <p>Draw a Thompson NFA for <code>a*b</code>. Then use subset construction to give a complete DFA over <code>{a,b}</code> and mark the start and accepting states.</p>
+  <details><summary>Model answer and self-mark</summary>
+    <p>One NFA: start 0 has ε to 1 and 3; 1 on <code>a</code> goes to 2; 2 has ε to 1 and 3; 3 has ε to 4; 4 on <code>b</code> goes to final 5. The first closure is <code>{0,1,3,4}</code>. From it, <code>a</code> moves to <code>{2}</code> before closure. From either of the first two sets, <code>b</code> moves to the final set <code>{5}</code>.</p>
+    <table id="check-subset">
+      <thead><tr><th scope="col">DFA state</th><th scope="col">on a</th><th scope="col">on b</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A = {0,1,3,4} (start)</th><td>B</td><td>C</td></tr>
+        <tr><th scope="row">B = {1,2,3,4}</th><td>B</td><td>C</td></tr>
+        <tr><th scope="row">C = {5} (accepting)</th><td>D</td><td>D</td></tr>
+        <tr><th scope="row">D = ∅</th><td>D</td><td>D</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Practice score:</strong> 1 for star, 1 for concatenation and NFA boundaries, 1 for the start closure, 2 for reachable transitions including dead-state loops, and 1 for marking C. Consistent renumbering is fine.</p>
+  </details>
+  <h2>4. Construct directly <small>· 4 marks</small></h2>
+  <p>For <code>(a*|b)</code>, augment the expression, number its leaves, give all follow sets, then give the DFA over <code>{a,b}</code>. Does it accept ε?</p>
+  <details><summary>Model answer and self-mark</summary>
+    <p><code>(a₁*|b₂)#₃</code>. The star adds 1 after 1; the final concatenation adds 3 after 1 and 2. Thus <code>followpos(1) = {1,3}</code>, <code>followpos(2) = {3}</code>, and <code>followpos(3) = ∅</code>. The root’s first set is <code>{1,2,3}</code>, so the start state contains the end marker and accepts ε.</p>
+    <table id="check-direct">
+      <thead><tr><th scope="col">DFA state</th><th scope="col">on a</th><th scope="col">on b</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">S = {1,2,3} (start, accepting)</th><td>A</td><td>B</td></tr>
+        <tr><th scope="row">A = {1,3} (accepting)</th><td>A</td><td>D</td></tr>
+        <tr><th scope="row">B = {3} (accepting)</th><td>D</td><td>D</td></tr>
+        <tr><th scope="row">D = ∅</th><td>D</td><td>D</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Practice score:</strong> 1 for augmentation and numbering, 1 for follow sets, 1 for transitions, and 1 for start/acceptance including ε.</p>
+  </details>
+  <h2>5. Explain Lex <small>· 2 marks</small></h2>
+  <p>Name the three sections of a Lex file, then distinguish the generator’s input and output from those of the generated scanner.</p>
+  <details><summary>Model answer and self-mark</summary>
+    <p>Definitions, rules, and user code are separated by <code>%%</code>. The generator reads this specification and produces scanner code. When compiled and run, that scanner reads source characters, selects a matching rule, and runs its action (such as returning a token to the parser).</p>
+    <p><strong>Practice score:</strong> 1 for the sections, 1 for the two distinct input/output descriptions.</p>
+  </details>
+  <p>Redo the weakest question tomorrow without notes. When checking a DFA, test one string it should accept, one it should reject, and ε where relevant.</p>
+  <footer><p><strong>Primary reading after the check:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">NYU Compilers, Lecture 4</a>, §§3.6–3.8; <a href="https://books.google.com/books?vid=ISBN9780321486813">Aho et al., 2nd ed., §3.9</a> for direct construction. Ask me to mark your transition table before comparing it with the answer.</p></footer>
+</main></body></html>

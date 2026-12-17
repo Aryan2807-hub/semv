@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>24 · Syntax-directed definitions</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="../unit3/0023-closed-book-check.html">Unit 3 check</a><a href="../../reference/unit4-quick-reference.html">Unit 4 reference</a><a href="0025-constructing-syntax-trees.html">Next: syntax trees</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 4 · Lesson 24 · 8 min</p><h1>Give grammar symbols values and dependencies</h1><p>Parsing says what the structure is. Syntax-directed translation says what to compute from it.</p></header>
+<h2>Grammar rules describe shape; semantic rules compute values</h2>
+<p><strong>Exam definition:</strong> A syntax-directed definition (SDD) is a context-free grammar together with attributes of grammar symbols and semantic rules attached to productions. Each symbol occurrence in a parse tree has its own attribute values. For example, the lexer can supply <code>num.lexval</code> for each occurrence of a number token.</p>
+<table><thead><tr><th scope="col">Production</th><th scope="col">Semantic rules</th></tr></thead><tbody>
+<tr><th scope="row"><code>D → T V</code></th><td><code>V.in = T.type</code>; <code>D.out = V.out</code></td></tr>
+<tr><th scope="row"><code>T → int</code></th><td><code>T.type = "int"</code></td></tr>
+<tr><th scope="row"><code>V → id</code></th><td><code>V.out = pair(id.lexeme, V.in)</code></td></tr>
+</tbody></table>
+<p><code>T.type</code>, <code>V.out</code>, and <code>D.out</code> are <strong>synthesized</strong>: a node's own production computes them, typically from children or a local constant. <code>V.in</code> is <strong>inherited</strong>: the parent production computes it using information at the parent or siblings. Here it depends on the left sibling <code>T</code>.</p>
+<h2>Draw the dependency arrows</h2>
+<pre>T.type → V.in ─────┐
+                   ├─→ V.out → D.out
+id.lexeme ─────────┘</pre>
+<p>An arrow points from the value needed to the value computed. For <code>int x</code>, the lexer supplies <code>x</code>, the <code>T</code> rule supplies <code>int</code>, then <code>V.in</code> is set before computing <code>V.out</code> and <code>D.out</code>. A topological order of the dependency graph is a valid evaluation order; a cycle prevents such an ordering by this method.</p>
+<p><strong>SDD vs. SDT:</strong> An SDD gives attribute equations and dependencies. A syntax-directed translation scheme (SDT) explicitly places executable actions inside or at the ends of RHSs. That placement specifies when actions run.</p>
+<h2>Practice · test the order</h2><p>For <code>int y</code>, give <code>D.out</code>. Can <code>V.out</code> be computed as soon as the lexer returns <code>y</code> if <code>V.in</code> has not been set?</p>
+<details><summary>Reveal model answer</summary><p><code>D.out = pair("y", "int")</code>. No: <code>V.out</code> needs both <code>id.lexeme</code> and <code>V.in</code>. Draw incoming arrows from both.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-08.html">NYU §§5.1–5.2.2</a>. Ask me to check the direction of your dependency arrows.</p></footer>
+</main></body></html>

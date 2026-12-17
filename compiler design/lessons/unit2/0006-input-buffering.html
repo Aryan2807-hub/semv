@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 · Input buffering and sentinels</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0005-lexer-tokens-patterns-lexemes.html">Previous: tokens</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0007-regular-expressions-and-token-specification.html">Next: token specification</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 06 · 7 min</p>
+    <h1>Read across a buffer boundary</h1>
+    <p>Exam target: draw the two-buffer scheme, show pointer movement, and distinguish a sentinel from true end of file.</p>
+  </header>
+  <p>Instead of requesting input one character at a time, read blocks into two alternating buffers. Keeping both halves available lets the lexer look ahead even when a lexeme straddles a block boundary. <code>lexemeBegin</code> marks the first character of the current candidate; <code>forward</code> examines later characters. In this trace <code>forward</code> points to the <em>next character to inspect</em> and a recognized lexeme occupies <code>[lexemeBegin, forward)</code> once excess lookahead has been put back. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-03.html">[NYU §§3.2.1–3.2.2]</a></p>
+  <h2>A lexeme split between two blocks</h2>
+  <p>Suppose each half holds four data characters. The input is <code>x=abcd;</code>, with half B shown just after it is loaded. <code>S</code> marks the reserved sentinel at a half boundary; <code>EOF</code> below denotes the sentinel marking the end of actual data in a short read. Neither marker is source text.</p>
+  <table>
+    <caption>Physical buffers (the file stream has no break between them)</caption>
+    <tbody>
+      <tr><th scope="row">Half A</th><td><code>x</code></td><td><code>=</code></td><td><code>a</code></td><td><code>b</code></td><td><code>S</code></td></tr>
+      <tr><th scope="row">Half B</th><td><code>c</code></td><td><code>d</code></td><td><code>;</code></td><td><code>EOF</code></td><td><code>S</code></td></tr>
+    </tbody>
+  </table>
+  <ol>
+    <li>After handling <code>x</code> and <code>=</code>, start the new identifier at <code>a</code> in A: both pointers are there.</li>
+    <li>After inspecting <code>b</code>, <code>forward</code> reaches A’s sentinel. Fill B and resume with <code>c</code>. The pointer <code>lexemeBegin</code> remains at <code>a</code> in A while the scan continues through <code>c</code> and <code>d</code>.</li>
+    <li>The semicolon cannot extend the identifier. Emit <code>ID(abcd)</code> and leave <code>forward</code> on <code>;</code> (retract if your scan advanced past it). Set <code>lexemeBegin</code> there for the next token. Inspecting after <code>;</code> reaches the end of the data.</li>
+  </ol>
+  <p><strong>Why sentinels?</strong> Test for a special marker instead of separately checking for the end of the buffer on every ordinary character. On a boundary sentinel, try the next block; a short read or unsuccessful refill tells you about true EOF. Never overwrite a half whose characters the lexer still needs: unexpectedly long lexemes need a spill/copy strategy, a larger buffer, or an explicitly enforced length limit.</p>
+  <h2>Trace a fresh boundary crossing</h2>
+  <p>Take input <code>x=abc;</code> with four data cells per half: A stores <code>x=ab</code>, and B starts with <code>c;</code>. Where are the two pointers when <code>ID(abc)</code> is committed? What should B contain after its two characters?</p>
+  <details><summary>Check your answer</summary><p>Just before updating <code>lexemeBegin</code>, it still points to <code>a</code> in A and <code>forward</code> points to <code>;</code> in B. The lexeme uses <code>ab</code> from A and <code>c</code> from B. The short read leaves a true EOF marker after <code>;</code>, not immediately after A’s boundary sentinel.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-03.html">NYU Compilers, Lecture 3</a>, §3.2. Ask me to check a labelled drawing of your pointer trace.</p></footer>
+</main></body></html>

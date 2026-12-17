@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Improve a candidate with local search</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Course links">
+    <a href="0004-greedy-and-a-star.html">← Heuristic path search</a>
+    <a href="../../reference/unit2-search.html">Unit 2 revision</a>
+    <a href="0006-constraint-satisfaction.html">Next: constraints →</a>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 2 / Lesson 05 / 7 minutes</p>
+    <h1>Improve a candidate with local search</h1>
+    <p>Explain what each method keeps and how it chooses a new candidate.</p>
+  </header>
+  <p>For an optimization problem, an <strong>objective function</strong> scores a candidate solution. A <strong>neighbor</strong> is obtained by a small allowed change. For a timetable, a neighbor might move one class, and the score might reward fewer conflicts. Often we care about the final timetable, not the route taken to reach it. Here a higher score is better. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html">Berkeley CS188: Local Search</a>.</p>
+  <table class="trace">
+    <caption>Four ways to choose the next candidate</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">Next step</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Hill climbing</th><td>Keep one candidate. Move to the best neighbor if it improves the score; otherwise stop in this strict variant.</td></tr>
+      <tr><th scope="row">Simulated annealing</th><td>Keep one candidate. Sample a neighbor. Accept improvements; for a worse move with score loss Δ and temperature T &gt; 0, accept with probability <code>exp(−Δ/T)</code>. Lower T over time.</td></tr>
+      <tr><th scope="row">Local beam search</th><td>Keep k candidates. Generate neighbors from all k and keep the best k from the pooled neighbors. Unlike independent restarts, strong candidates can supply multiple slots in the next beam.</td></tr>
+      <tr><th scope="row">Genetic algorithm</th><td>Keep a population. Select parents biased toward higher fitness, combine parts by <strong>crossover</strong>, and apply occasional random <strong>mutation</strong> to form the next generation.</td></tr>
+    </tbody>
+  </table>
+  <h2>Worked example: a move that looks worse</h2>
+  <p>Suppose the only neighbor of A (score 6) is B (score 4), and B also has a neighbor C (score 9). Hill climbing stops at A: it is a <strong>local maximum</strong>, although C scores higher. Annealing can accept A → B with probability <code>exp(−2/T)</code>, then accept B → C if C is sampled. A plateau is a flat region; random restarts or a method that sometimes accepts non-improving moves can help, but a finite run need not find the optimum.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> A beam of size 2 produces neighbor scores 8 and 5 from one candidate, and 9 and 7 from the other. Which survive? For a separate genetic algorithm, cross <code>1100</code> and <code>0011</code> after bit 2, taking the prefix from the first parent. Then mutate bit 4 of that child.</p>
+  <details><summary>Reveal model answer</summary><p>The pooled beam keeps scores 9 and 8, not one candidate from each parent by rule. The crossover child is 1111 (prefix 11 and suffix 11); flipping its fourth bit gives 1110. Crossover recombines parents, while mutation changes a gene in the child.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/local.html">UC Berkeley CS188, Local Search</a>. For full annealing and genetic algorithm pseudocode, see <a href="https://aima.cs.berkeley.edu/algorithms.pdf">AIMA figures 4.4 and 4.7</a>.</p>
+    <p>Ask the teaching agent for a new objective function and practice identifying what counts as a neighbor.</p>
+  </footer>
+</main></body>
+</html>

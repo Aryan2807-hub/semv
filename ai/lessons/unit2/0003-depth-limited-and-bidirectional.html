@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · Limit the depth or search from both ends</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Course links">
+    <a href="0002-breadth-first-and-depth-first.html">← BFS and DFS</a>
+    <a href="../../reference/unit2-search.html">Unit 2 revision</a>
+    <a href="0004-greedy-and-a-star.html">Next: heuristics →</a>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 2 / Lesson 03 / 7 minutes</p>
+    <h1>Limit the depth or search from both ends</h1>
+    <p>Explain why a run stops and whether it has proved that there is no solution.</p>
+  </header>
+  <figure class="diagram">
+    <img src="../../assets/search-tree.svg" alt="S to A and B; A to C to H; B to G. Depth is zero at S and increases by one per edge.">
+    <figcaption>Depth counts edges from S. For backward search, follow predecessors against the arrows.</figcaption>
+  </figure>
+  <h2>Depth-limited search (DLS)</h2>
+  <p>Run DFS but never expand a node below the depth budget: check the goal at depth <var>L</var>, then stop descending there. A <strong>cutoff</strong> means the depth limit prevented further search; <strong>failure</strong> means the search was exhausted without a goal or cutoff. With goal H and limit 2, C is checked but its child H is not reached: cutoff. At limit 3 the path S → A → C → H succeeds. <a href="https://aima.cs.berkeley.edu/algorithms.pdf">AIMA authors’ pseudocode, Fig. 3.12</a>.</p>
+  <p><strong>Iterative deepening DFS</strong> repeats DLS at limits 0, 1, 2, and so on, until it finds a goal or the search is exhausted. It can find a shallowest goal without holding a full breadth-first frontier.</p>
+  <h2>Bidirectional search</h2>
+  <p>With a known goal and a way to find predecessors, run BFS forward from S and backward from the goal. Expand by layers and check for overlap in the reached sets. For goal G, the forward side reaches A and B at depth 1, and the backward side reaches B at depth 1. Join the paths at B: S → B → G. Backward search finds edges that lead <em>into</em> its current state; it is not just forward search started at G.</p>
+  <table class="trace">
+    <caption>Exam comparison · Unit-cost edges, finite branching, and correct handling of repeated states where needed</caption>
+    <thead><tr><th scope="col">Method</th><th scope="col">What it guarantees and what it costs</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">BFS</th><td>Finds a shallowest goal if a reachable goal exists; least cost for unit costs. Can store a whole layer.</td></tr>
+      <tr><th scope="row">DFS</th><td>Can miss a solution with unbounded depth; DFS with a visited set terminates on a finite graph. Not generally cheapest. The frontier is smaller than BFS in the usual tree analysis; a graph visited set uses extra memory.</td></tr>
+      <tr><th scope="row">DLS</th><td>Finds a solution if one lies within the limit in the tree search. The first found need not be shallowest.</td></tr>
+      <tr><th scope="row">Bidirectional BFS</th><td>Finds a shortest path under the stated conditions. With comparable branching in both directions and a balanced meeting near depth d/2, each side searches about half the depth rather than d.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Why memory differs:</strong> With about b children per node, a full layer at depth d has b<sup>d</sup> nodes. BFS can keep a layer that wide. A DFS tree-search stack that generates all children at once keeps at most O(bm) pending nodes to depth m, even though it can visit O(b<sup>m</sup>) nodes. Replace m with L for depth-limited search. In the ideal balanced bidirectional case with even d, each side has about b<sup>d/2</sup> nodes in its deepest layer.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> For goal G, what do DLS limits 1 and 2 return? Why can the bidirectional search above start backward even though G has no outgoing edges?</p>
+  <details><summary>Reveal model answer</summary><p>Limit 1 cuts off at the level containing A and B, so G is not reached; this is not proof of failure. Limit 2 checks G at the limit and returns S → B → G. The backward search queries the predecessors of G, so it follows the incoming edge from B in reverse during search; the final plan still uses B → G.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://aima.cs.berkeley.edu/algorithms.pdf">Russell and Norvig, AIMA algorithm figures</a>, Fig. 3.12 for DLS and iterative deepening and Fig. 3.14 for the two-frontier idea.</p>
+    <p>Ask the teaching agent for another cutoff-versus-failure example if the distinction is still unclear.</p>
+  </footer>
+</main></body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Trace breadth-first and depth-first search</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Course links">
+    <a href="../unit1/0001-tic-tac-toe.html">← Tic-tac-toe</a>
+    <a href="../../reference/unit2-search.html">Unit 2 revision</a>
+    <a href="0003-depth-limited-and-bidirectional.html">Next: search limits →</a>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 2 / Lesson 02 / 7 minutes</p>
+    <h1>Trace breadth-first and depth-first search</h1>
+    <p>One tree, two ways to choose which node to visit next.</p>
+  </header>
+  <h2>From a goal to a plan</h2>
+  <p>A <strong>problem-solving agent</strong> formulates a goal, represents the problem, searches for a sequence of actions, then executes it. For a route, a state is the current location, an action follows an allowed edge, and the goal test checks whether the location is the destination. The initial state is <code>S</code>; path cost here is the number of edges because each costs 1. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/state.html">Berkeley CS188: State Spaces and Search Problems</a>.</p>
+  <figure class="diagram">
+    <img src="../../assets/search-tree.svg" alt="S leads to A and B; A to C; C to H; B to G. All edges cost one.">
+    <figcaption>Read children left to right. Check the goal when a node is removed from the frontier.</figcaption>
+  </figure>
+  <h2>Choose what comes off the frontier</h2>
+  <p>The <strong>frontier</strong> holds paths discovered but not yet processed. We write only their last nodes here because every node in this tree has one path from <code>S</code>. The syllabus calls these <em>uniform search strategies</em>; the common textbook term is <strong>uninformed search</strong>, because it uses no estimate of distance to the goal. That family is not the same as the specific algorithm <em>uniform-cost search</em>.</p>
+  <table class="trace">
+    <caption>Worked trace · Goal G · Front of frontier at the left</caption>
+    <thead><tr><th scope="col">Strategy</th><th scope="col">Frontier after S, then A</th><th scope="col">Removal order</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Breadth-first search (BFS)</th><td>[A, B], then [B, C]. Add new nodes at the back.</td><td>S, A, B, C, G</td></tr>
+      <tr><th scope="row">Depth-first search (DFS)</th><td>[A, B], then [C, B]. Put new nodes at the front, leftmost child first.</td><td>S, A, C, H, B, G</td></tr>
+    </tbody>
+  </table>
+  <p>Both return <code>S → B → G</code>. The removal order includes alternatives explored; it is not the solution path. BFS uses a first-in, first-out queue; DFS uses a last-in, first-out stack (push children right to left for this tie rule).</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> Change the goal to <code>H</code>. Give the removal order for both algorithms and the path they return. Explain why DFS reaches H first in this example.</p>
+  <details><summary>Reveal model answer</summary><p>BFS removes S, A, B, C, G, H because it processes shallower nodes first. DFS removes S, A, C, H because it follows the left branch before returning to B. Both return S → A → C → H. This example does not show that DFS is always faster; the result depends on where the goal lies.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/search/uninformed.html">UC Berkeley CS188, Uninformed Search</a>. Read the BFS and DFS sections and compare their frontier rules.</p>
+    <p>Send your two orders to the teaching agent for a check, or ask why the returned path differs from the removal order.</p>
+  </footer>
+</main></body>
+</html>

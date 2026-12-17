@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 2 · Search techniques revision sheet</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Course links">
+    <span>MAKAUT syllabus (private copy)</span>
+    <a href="unit1-tic-tac-toe.html">Unit 1 tic-tac-toe reference</a>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 2 / Printable revision</p>
+    <h1>Search techniques</h1>
+    <p>Before choosing an algorithm, ask what you need back: a path, a good assignment, or a move against an opponent?</p>
+  </header>
+  <h2>Find a path</h2>
+  <p><a href="../lessons/unit2/0002-breadth-first-and-depth-first.html">02 · BFS and DFS</a> · <a href="../lessons/unit2/0003-depth-limited-and-bidirectional.html">03 · Depth-limited and bidirectional search</a> · <a href="../lessons/unit2/0004-greedy-and-a-star.html">04 · Greedy, A*, and memory limits</a></p>
+  <table class="trace">
+    <caption>What to put in an exam comparison</caption>
+    <thead><tr><th scope="col">Algorithm</th><th scope="col">Select next by</th><th scope="col">Remember</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">BFS</th><td>Queue: shallowest first</td><td>Finds a shortest path in edge count; cheapest if all step costs are equal and positive.</td></tr>
+      <tr><th scope="row">DFS</th><td>Stack: deepest available</td><td>Small tree-search frontier; can follow an infinite branch. Not generally optimal.</td></tr>
+      <tr><th scope="row">DLS</th><td>DFS with depth limit L</td><td>Check goals at L but do not expand there. Cutoff is not failure.</td></tr>
+      <tr><th scope="row">Bidirectional BFS</th><td>Layers from start and goal</td><td>Needs predecessor generation and a known goal; join at overlap. Unit costs for shortest-by-cost.</td></tr>
+      <tr><th scope="row">Greedy best-first</th><td>Smallest h</td><td>Ignores cost already paid. Not generally optimal.</td></tr>
+      <tr><th scope="row">A*</th><td>Smallest g + h</td><td>Optimal under standard assumptions with admissible h for tree search; consistent h suffices for graph search without reopening.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Trace labels:</strong> initial state, actions and next states, goal test, cost. Frontier = discovered paths waiting to be processed. <strong>g</strong> = cost so far; <strong>h</strong> = estimate remaining. Admissible = no overestimate. Consistent = <code>h(n) ≤ c(n,n′) + h(n′)</code>, with zero at goals.</p>
+  <p><strong>Memory:</strong> IDA* runs depth-first passes with increasing f thresholds. RBFS uses the best alternative as a bound during recursion. SMA* discards a worst leaf when full, keeping information to rebuild it. Less memory can mean more repeated work.</p>
+  <h2>Improve a candidate</h2>
+  <p><a href="../lessons/unit2/0005-local-optimization.html">05 · Local optimization</a> · <a href="../lessons/unit2/0006-constraint-satisfaction.html">06 · CSPs and min-conflicts</a></p>
+  <ul>
+    <li><strong>Hill climbing:</strong> Improve one candidate by moving to a better neighbor; can stop at a local optimum.</li>
+    <li><strong>Simulated annealing:</strong> Can accept a score loss Δ with probability <code>exp(−Δ/T)</code>; cool over time.</li>
+    <li><strong>Local beam:</strong> Pool neighbors of k candidates and keep the best k.</li>
+    <li><strong>Genetic algorithm:</strong> Select fitter parents more often; make offspring by crossover and occasional mutation.</li>
+    <li><strong>CSP:</strong> List variables, domains, and constraints. Min-conflicts repairs a complete assignment by changing a conflicted variable to a value that minimizes violations.</li>
+  </ul>
+  <h2>Play against an opponent</h2>
+  <p><a href="../lessons/unit2/0007-minimax.html">07 · Minimax</a> · <a href="../lessons/unit2/0008-alpha-beta-and-iterative-deepening.html">08 · Alpha–beta and iterative deepening</a></p>
+  <ul>
+    <li><strong>Minimax:</strong> One score convention (MAX’s perspective). At leaves use utilities; back up maxima at MAX and minima at MIN.</li>
+    <li><strong>Alpha–beta:</strong> Start with α = −∞ and β = +∞. MAX raises α; MIN lowers β. Prune at α ≥ β. Good move ordering saves work without changing the root value.</li>
+    <li><strong>Game refinements:</strong> Estimate nonterminal positions at a cutoff. Iterative deepening keeps the best move from the most recent completed depth. Reuse positions with a transposition table.</li>
+  </ul>
+  <h2>Mixed recall · original practice</h2>
+  <p>Close the sheet and write three one-line answers: (1) What can go wrong if A* stops when it first generates a goal? (2) Why can min-conflicts start with every variable assigned and still have work to do? (3) At a MIN node with inherited α = 6 and first child worth 4, what is β if it started at +∞, and what can you skip?</p>
+  <details><summary>Reveal checks</summary><p>(1) Another frontier path might reach a cheaper goal; test when the best entry is removed. (2) A complete assignment may violate constraints. (3) β becomes 4; α ≥ β, so skip the remaining children of that MIN node.</p></details>
+  <footer>
+    <p>Scope: <span>MAKAUT Semester V, PEC-IT501B, Unit 2 (private copy)</span>. Definitions and algorithms: <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/">UC Berkeley CS188</a> and <a href="https://aima.cs.berkeley.edu/algorithms.pdf">AIMA algorithm figures</a>.</p>
+  </footer>
+</main></body>
+</html>

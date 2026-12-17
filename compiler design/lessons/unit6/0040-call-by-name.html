@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>40 · Call by name</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0039-parameter-passing.html">Previous: passing mechanisms</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0041-symbol-tables.html">Next: symbol tables</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 6 · Lesson 40 · 9 min</p><h1>Re-evaluate a by-name argument at each use</h1><p>Catch the case where an array index changes after the call starts.</p></header>
+<h2>Delay the computation, not just the write</h2>
+<p><strong>Call by name:</strong> a formal is evaluated on each use by re-evaluating its actual in the caller's environment. An implementation can pass a <strong>thunk</strong>, a small computation together with the environment in which to run it. A read gets the then-current value. For a writable actual, a use on the left of an assignment computes the then-current destination. If the actual is a nonassignable expression, such an assignment is not valid.</p>
+<p>A rough mental model is substitution with renaming to preserve bindings, not blind text replacement. By name does not cache the first result: that would be call by need. By reference instead fixes the actual location at call entry.</p>
+<h2>Work <code>change(A[i])</code> with <code>i=0</code></h2>
+<pre>A := [10, 20]          indices 0 and 1
+procedure change(p):
+    i := i + 1         modifies the same i the caller uses
+    p := p + 5
+change(A[i])</pre>
+<table><thead><tr><th scope="col">Method</th><th scope="col">What p uses</th><th scope="col">A after return</th></tr></thead><tbody>
+<tr><th scope="row">Value</th><td>A copy of 10; only the formal changes.</td><td><code>[10,20]</code></td></tr>
+<tr><th scope="row">Reference</th><td>The location <code>A[0]</code> fixed at call entry.</td><td><code>[15,20]</code></td></tr>
+<tr><th scope="row">Copy-restore</th><td>A local copy of 10; restore to <code>A[0]</code>, assuming the destination is fixed at entry.</td><td><code>[15,20]</code></td></tr>
+<tr><th scope="row">Name</th><td>Re-evaluates <code>A[i]</code> with <code>i=1</code> on the read and the write.</td><td><code>[10,25]</code></td></tr>
+</tbody></table>
+<p>In all four executions <code>i</code> ends at 1. The interesting question is <em>when</em> <code>A[i]</code> is interpreted, and whether that interpretation fixes a location.</p>
+<h2>Practice · use the argument twice</h2><p>Start again from <code>i=0</code> and <code>A=[10,20]</code>. Change the body to <code>print(p); i := i+1; print(p)</code>. Give the two prints for by-reference and by-name passing.</p>
+<details><summary>Reveal model answer</summary><p>By reference: <code>10, 10</code>, both from the fixed <code>A[0]</code>. By name: <code>10, 20</code>, first from <code>A[0]</code> and then from <code>A[1]</code>. The program never writes A.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://pages.cs.wisc.edu/~fischer/cs536.s08/course.hold/html/NOTES/9.PARAMETER-PASSING.html">UW–Madison CS 536: Name Parameters</a>; see the <a href="https://www.cs.tufts.edu/comp/150FP/archive/peter-naur/algol60.pdf">Revised Report on ALGOL 60</a> §4.7.3 for the language's replacement description. Ask me for a second trace if a thunk still feels like a reference.</p></footer>
+</main></body></html>

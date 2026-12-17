@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>15 · Top-down parsing</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0014-parser-and-grammars.html">Previous: grammars</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0016-nonrecursive-predictive-parsing.html">Next: LL table</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 3 · Lesson 15 · 8 min</p><h1>Make a grammar predictable</h1><p>Prepare productions so a top-down parser can make progress and postpone a decision when necessary.</p></header>
+<h2>Start at the root</h2>
+<p>Top-down parsing builds a tree from its root to its leaves, following a leftmost derivation. A recursive-descent implementation uses one procedure per nonterminal; it matches terminals and calls procedures for RHS nonterminals. General recursive descent may backtrack. Predictive parsing selects a production from lookahead without backtracking.</p>
+<h2>Remove left recursion</h2>
+<p><code>E → E + T | T</code> causes a naïve <code>parseE()</code> to call itself before consuming any input. For <code>A → A α | β</code>, where β is not an immediately left-recursive alternative, rewrite:</p>
+<pre>A  → β A′
+A′ → α A′ | ε
+
+E  → T E′
+E′ → + T E′ | ε</pre>
+<p>With several β alternatives append <code>A′</code> to each; put all recursive tails <code>αᵢ A′</code> plus ε under <code>A′</code>, assuming nonempty tails and at least one base alternative. This preserves strings, not the original parse-tree shape. For a left-associative AST, accumulate left to right rather than copying the new right-recursive shape.</p>
+<p><strong>Indirect case:</strong> <code>A → B a | c</code>, <code>B → A b | d</code>. Substitute the <code>A</code> alternatives in <code>B → A b</code>, obtaining <code>B → B a b | c b | d</code>. Then remove immediate recursion: <code>B → c b B′ | d B′</code>, <code>B′ → a b B′ | ε</code>. For standard grammars without cycles or ε-productions, order nonterminals and substitute earlier alternatives into later ones before the immediate step.</p>
+<h2>Factor a shared prefix</h2>
+<p><code>S → id = E | id ( )</code>: seeing <code>id</code> is too early to choose. Replace it with <code>S → id R</code> and <code>R → = E | ( )</code>. Generally, factor <code>A → αβ₁ | αβ₂ | γ</code> as <code>A → αA′ | γ</code>, <code>A′ → β₁ | β₂</code>. If an alternative ends exactly at α, its suffix is ε. Factoring alone does not remove ambiguity or guarantee LL(1).</p>
+<h2>Practice · rewrite two rules</h2>
+<p>Remove immediate left recursion from <code>L → L , id | id</code>. Factor <code>F → id | id ( )</code>.</p>
+<details><summary>Reveal model answer</summary><p><code>L → id L′</code>, <code>L′ → , id L′ | ε</code>. <code>F → id F′</code>, <code>F′ → ε | ( )</code>. In the first answer the base <code>id</code> is consumed before testing for a comma.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-05.html">NYU Compilers §§4.3.3–4.4.1</a>. Ask me to check your transformed grammar on a short input.</p></footer>
+</main></body></html>

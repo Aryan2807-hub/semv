@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>58 · Unit 9 closed-book check</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0055-code-generator-design.html">Start Unit 9</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="../../reference/unit9-quick-reference.html">Unit 9 reference</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 9 · Practice · 28 min · 22 suggested marks</p><h1>Go from source to registers</h1><p>Write before revealing. These are syllabus-based practice questions, not a past MAKAUT paper or an official marking scheme.</p></header>
+<h2>1. Name the design constraints · 5 marks</h2><p>Give the generator's input, two possible output forms, and three design issues. Explain why choosing an immediate instruction and choosing R1 for a value are separate choices.</p>
+<details><summary>Model answer and self-mark</summary><p>Input: IR and relevant type/storage information. Outputs: assembly or relocatable object code. Example issues: instruction selection, addressing and layout, evaluation order. The immediate opcode is an instruction-selection choice; R1 is a concrete register assignment. An opcode may constrain which register is legal.</p><p>Score: 1 input, 1 outputs, 2 for three issues, 1 distinction.</p></details>
+<h2>2. Trace three units in one answer · 9 marks</h2><p>For <code>r = (p+q)*(p+q)</code>, give unoptimized TAC, remove the common subexpression, then generate target code for Lesson 56's machine. Only r is live out among written values; p and q are available in memory. Give the content of the result register immediately before its final store.</p>
+<details><summary>Model answer and self-mark</summary><pre>Unoptimized         Optimized         Target
+v1 = p + q         v1 = p + q        LD R0,p
+v2 = p + q         r = v1 * v1       LD R1,q
+v3 = v1 * v2                         ADD R0,R1
+r = v3                               MUL R0,R0
+                                      ST r,R0</pre><p>Both sums use unchanged p and q, and the arithmetic is pure. R0 contains <code>(p+q)²</code>, the current value of r, while memory for r is stale until the store.</p><p>Score: 3 for TAC, 2 for optimized TAC and legality, 3 for target instructions, 1 for the descriptor state.</p></details>
+<h2>3. Save only what needs saving · 5 marks</h2><p>Before <code>t = c + d</code>, R0 holds the only current copy of p and R1 can be reused. c and d are distinct and initially in memory. Next comes <code>out = p - t</code>; only out is live out. Show a valid sequence on Lesson 56's machine and explain why the save is needed.</p>
+<details><summary>Model answer and self-mark</summary><pre id="target-spill">ST slotP,R0
+LD R0,c
+LD R1,d
+ADD R0,R1
+LD R1,slotP
+SUB R1,R0
+ST out,R1</pre><p>p is live and dirty before eviction. Store it before using both registers for c and d. Subtraction reads old p from R1 and subtracts t from R0.</p><p>Score: 1 for identifying live dirty p, 1 spill, 1 two operands and add, 1 reload, 1 subtraction order and final store.</p></details>
+<h2>4. Reason about live ranges · 3 marks</h2><p>If p interferes with q and r but q and r do not interfere, assign two registers. Would the result change if q and r also interfere?</p>
+<details><summary>Model answer and self-mark</summary><p>Place p in R0 and both q and r in R1 at their distinct live ranges. If q and r also interfere, the triangle needs three colors; with two registers something must change, such as spilling or splitting a range.</p><p>Score: 1 assignment, 1 justification, 1 triangle outcome.</p></details>
+<h2>Quick revision</h2><p>Translate TAC into legal target instructions. Keep descriptors current. A dirty live value must survive eviction; a dead one need not. Allocation decides residency; assignment picks physical registers.</p>
+<p>Tomorrow, redo Question 2 with subtraction at the root. In three days, trace Question 3 and write the live values beside each instruction.</p>
+<footer><p><strong>Primary reading after the check:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">NYU §§8.6, 8.8</a>. Ask me to mark your full source-to-target trace before comparing with the model.</p></footer>
+</main></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>32 · Equivalence of type expressions</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0031-simple-type-checker.html">Previous: checker</a><a href="../../reference/unit5-quick-reference.html">Unit 5 reference</a><a href="0033-type-conversions.html">Next: conversions</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 5 · Lesson 32 · 8 min</p><h1>Compare type identity with type structure</h1><p>Give both answers when the exam changes the equivalence policy.</p></header>
+<h2>Two ways to answer “same type?”</h2>
+<p>Suppose <code>A</code> and <code>B</code> are separately introduced named types, each with definition <code>array[0..3] of int</code>; <code>C</code> is explicitly declared as a transparent alias of <code>A</code>.</p>
+<table><thead><tr><th scope="col">Policy</th><th scope="col">A vs. B</th><th scope="col">A vs. C</th></tr></thead><tbody>
+<tr><th scope="row">Name (nominal) equivalence</th><td>Distinct: different defining declarations.</td><td>Same: the alias denotes A, not a fresh type.</td></tr>
+<tr><th scope="row">Structural equivalence</th><td>Same: bounds and element type match.</td><td>Same: the alias has exactly A's structure.</td></tr>
+</tbody></table>
+<p><strong>Exam definitions:</strong> Name equivalence compares type identities, not just the identifier spellings. Structural equivalence compares the constructors and their component types recursively. Some languages mix these rules, for example structural comparison for arrays but nominal comparison for classes. State your policy first.</p>
+<h2>Write a structural comparison</h2>
+<ol><li>Resolve transparent aliases. Compare the outer type constructors.</li><li>For basic types, check the same basic kind. For arrays, check the bound information that the language includes in type identity, then compare element types. For our examples require identical bounds.</li><li>For pointers, compare the target types. For functions, compare ordered parameter types and return type. For records, compare the fields according to the language's policy; here require the same field names, order, and types.</li><li>For recursive types, use a type graph and remember already-compared pairs during structural comparison. Unfolding blindly may never end.</li></ol>
+<p><strong>Do not confuse equivalence and compatibility:</strong> <code>int</code> and <code>real</code> are distinct basic types. They can still be assignment-compatible in one direction because a conversion is allowed.</p>
+<h2>Practice · compare a nested pair</h2>
+<p>Under the structural policy above, compare <code>ptr(array[0..3] of int)</code> with <code>ptr(array[1..4] of int)</code>. Both arrays have four elements. Is that sufficient?</p>
+<details><summary>Reveal model answer</summary><p>No. Both outer constructors are <code>ptr</code> and both inner element types are <code>int</code>, but the array bounds differ. Under the stated rule, different bounds make the targets—and thus the pointer types—structurally unequal.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-10.html">NYU Compilers §§6.3.1–6.3.2</a>. Ask me to give you two declarations that expose the difference between an alias and a new type.</p></footer>
+</main></body></html>

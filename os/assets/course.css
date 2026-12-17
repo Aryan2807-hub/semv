@@ -1,0 +1,14 @@
+:root{color-scheme:light;--ink:#172838;--quiet:#47596a;--accent:#174e83;--rule:#b5c6d5;--paper:#f7fafc;--wash:#eaf2f9;--mono:ui-monospace,monospace;--serif:Charter,'Bitstream Charter',Georgia,serif}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:1.1rem/1.58 var(--serif)}
+main{max-width:49rem;margin:auto;padding:clamp(1rem,4vw,3rem) clamp(1rem,5vw,3rem)}
+nav,.meta,summary,caption{font: .9rem/1.5 var(--mono)} nav{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem} nav a{white-space:normal}
+header{border-block:1px solid var(--rule);margin:1.35rem 0;padding:.85rem 0 1rem} .meta{color:var(--quiet);margin:0}
+h1,h2{line-height:1.12} h1{font-size:clamp(2rem,7vw,3.35rem);margin:.35rem 0 .55rem;font-weight:600} h2{font-size:1.45rem;margin:1.3rem 0 .45rem} p,ul,ol,dl{margin:.55rem 0 .8rem} li+li{margin-top:.35rem} dd{margin:0 0 .5rem 1rem}
+a{color:var(--accent);text-underline-offset:.18em} a:hover{text-decoration-thickness:2px} :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+details{background:var(--wash);border-inline-start:.22rem solid var(--accent);padding:.65rem .85rem;margin:.9rem 0} summary{cursor:pointer;font-weight:700;color:var(--accent)} details>:last-child{margin-bottom:.2rem}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.95em} caption{text-align:left;color:var(--quiet);margin-bottom:.3rem} th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:.35rem .45rem;overflow-wrap:anywhere} thead th{border-bottom:2px solid var(--rule)}
+footer{border-top:1px solid var(--rule);margin-top:1.5rem;padding-top:.75rem;color:var(--quiet);font-size:.95em} code{font: .87em var(--mono);overflow-wrap:anywhere}
+.diagram{margin:1.1rem auto;max-width:29rem;break-inside:avoid}.diagram img{display:block;width:100%;height:auto}.diagram figcaption{margin:.45rem 0 0;padding-inline-start:.65rem;border-inline-start:2px solid var(--rule);color:var(--quiet);font-size:.9em}.diagram--compact{max-width:22rem}
+@media print{.diagram{max-width:85mm}.diagram--compact{max-width:51mm}.diagram figcaption{font-size:9pt}}
+@media(max-width:34rem){body{font-size:1rem}th,td{padding:.25rem .3rem}ul,ol{padding-inline-start:1.3rem}}
+@media print{body{background:#fff;color:#000;font-size:10pt;line-height:1.35}main{max-width:none;padding:0}header{margin:0 0 .5rem;padding:.3rem 0}h1{font-size:22pt}h2{font-size:13pt;margin:.6rem 0 .2rem;break-after:avoid}nav,footer nav{display:none}a{color:inherit}p,ol,ul,table{margin:.25rem 0 .4rem}tr,.diagram{break-inside:avoid}footer{margin-top:.5rem;padding-top:.3rem}}

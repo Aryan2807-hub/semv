@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>27 · L-attributed definitions</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0026-bottom-up-synthesized-attributes.html">Previous: S-attributed evaluation</a><a href="../../reference/unit4-quick-reference.html">Unit 4 reference</a><a href="0028-bottom-up-inherited-attributes.html">Next: inherited values in LR</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 4 · Lesson 27 · 10 min</p><h1>Carry context from left to right</h1><p>Preserve left-associative subtraction even when the parser uses a right-recursive tail.</p></header>
+<h2>Apply the dependency test</h2>
+<p>For a production <code>A → X₁ … Xₙ</code>, an inherited attribute of <code>Xᵢ</code> in an <strong>L-attributed</strong> SDD may use inherited attributes of A and attributes of symbols strictly to its left. The fuller textbook definition also permits dependencies on attributes of <code>Xᵢ</code> itself if they create no cycle in that production. A dependency on a right sibling is not allowed. Every S-attributed definition is L-attributed because it has no inherited attributes to restrict.</p>
+<p>Visit children from left to right. Supply a child's inherited attributes before it needs them; collect its synthesized results before moving right. In ordinary cases this is a depth-first traversal, or a recursive-descent implementation with inherited attributes as parameters and synthesized attributes as return values.</p>
+<h2>Work <code>8-3-2</code></h2>
+<pre>E → num R       R.in = num.lexval; E.val = R.out
+R → - num R₁     R₁.in = R.in - num.lexval; R.out = R₁.out
+R → ε           R.out = R.in</pre>
+<p><code>R₁</code> is the child occurrence, not a new nonterminal. Its inherited value uses the parent's inherited accumulator and the number to its left. The right-recursive grammar does not force right-associative evaluation.</p>
+<pre>Inherited down the tail:  R.in = 8 → R₁.in = 5 → R₂.in = 3
+Synthesized back up:      E.val = 3 ← R.out = 3 ← R₁.out = 3 ← R₂.out = 3</pre>
+<p>The empty tail returns the accumulator, which gives <code>(8-3)-2</code> rather than <code>8-(3-2)</code>. To implement the scheme in recursive descent, pass the updated accumulator as the argument to the next <code>parseR</code> call.</p>
+<h2>Practice · spot the forbidden dependency</h2><p>Trace the incoming accumulator for <code>9-4-3</code>. In a different rule <code>A → B C</code>, is <code>B.in = C.out</code> L-attributed if <code>C.out</code> is always a constant?</p>
+<details><summary>Reveal model answer</summary><p>The accumulator is <code>9 → 5 → 2</code>; the final result is 2. As written, <code>B.in</code> depends on a right sibling, so it violates the rule. Replacing the dependency with a literal constant could remove that violation.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://books.google.com/books?vid=ISBN9780321486813">Aho et al., 2nd ed.</a>, §5.2.4; also <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-09.html">NYU §§5.4.4–5.5.1</a>. Ask me to check a dependency that looks legal but might be cyclic.</p></footer>
+</main></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 1 quick reference — PCC-CS502</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<header><p class="meta">PCC-CS502 / Unit 1 / Quick reference</p><h1>Introduction to Operating Systems</h1><p>For a comparison answer, use the same criteria on both sides. For a mechanism answer, name the boundary and trace what crosses it.</p></header>
+<nav aria-label="Unit lessons"><a href="../lessons/unit1/0001-os-roles-and-types.html">1. OS types</a><a href="../lessons/unit1/0002-services-and-system-calls.html">2. System calls</a><a href="../lessons/unit1/0003-kernel-structures.html">3. Kernel structures</a><a href="../lessons/unit1/0004-virtual-machines.html">4. Virtual machines</a><a href="../lessons/unit1/0005-unix-and-windows.html">5. UNIX and Windows</a></nav>
+<h2>Role, generations, and types</h2>
+<p><strong>Operating system (OS):</strong> gives apps a simpler way to use hardware and decides how they share it. <strong>Kernel:</strong> the OS core, allowed to do restricted work such as controlling devices. <strong>Shell:</strong> a program that reads and runs commands.</p>
+<p><strong>Evolution:</strong> manual job setup → batch → multiprogramming and time-sharing → widespread personal and networked systems. Multiprogramming improves utilization by running another job when one waits; time-sharing emphasizes responsiveness by sharing CPU time.</p>
+<table><caption>Choose the type by its defining clue</caption><thead><tr><th scope="col">Type</th><th scope="col">Clue</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Batch</th><td>No interaction during the job</td><td>Overnight payroll</td></tr><tr><th scope="row">Interactive</th><td>Responds to a user’s input</td><td>Desktop editing</td></tr><tr><th scope="row">Time-sharing</th><td>CPU time shared among runnable jobs/users</td><td>Shared UNIX server</td></tr><tr><th scope="row">Real-time</th><td>Must meet timing constraints</td><td>Brake controller</td></tr>
+</tbody></table>
+<h2>Services and calls</h2>
+<p><strong>Services:</strong> user interface, program execution, input/output (I/O), file management, communication, error detection, sharing hardware, tracking its use, and protecting access. <strong>System call:</strong> controlled request by user code for a kernel operation; <code>open()</code> and <code>read()</code> are UNIX-style examples.</p>
+<figure class="diagram diagram--compact"><img src="../assets/system-call-flow.svg" width="400" height="319" alt="The app enters kernel mode with a system-call instruction. The kernel checks and handles the request, then returns the result to the app in user mode."><figcaption>Solid: enter the kernel. Dashed: return to the app.</figcaption></figure>
+<h2>OS structure</h2>
+<table><caption>Compare placement, communication, and trade-off</caption><thead><tr><th scope="col">Design</th><th scope="col">Key distinction</th><th scope="col">Trade-off</th></tr></thead><tbody>
+<tr><th scope="row">Monolithic</th><td>Many services share kernel space; direct calls</td><td>Low call overhead; weak isolation between privileged components</td></tr>
+<tr><th scope="row">Layered</th><td>Higher layers use lower layers via defined interfaces</td><td>Clear dependencies; strict layering can be inflexible</td></tr>
+<tr><th scope="row">Microkernel</th><td>Small kernel; separate programs provide many services and exchange messages using inter-process communication (IPC).</td><td>A service failure is less likely to damage the kernel; sending messages can take extra time.</td></tr>
+</tbody></table>
+<h2>VMs and platform examples</h2>
+<p><strong>Virtual machine (VM):</strong> a computer created in software that can run its own OS (the guest). The <strong>hypervisor</strong> shares the real computer’s hardware among VMs. <strong>Virtual memory:</strong> gives each running program its own view of memory, not a whole virtual computer.</p>
+<p><strong>UNIX/POSIX:</strong> <code>fork()</code> creates a child, <code>exec</code> makes that same process run a different program, and <code>read()</code> uses a file descriptor (a number referring to an open file). <strong>Windows/Win32:</strong> <code>CreateProcess</code> creates a process and its initial thread; <code>ReadFile</code> uses a file handle. Win32 API names are not necessarily raw system-call names.</p>
+<footer><p><strong>Past-paper practice:</strong> <span>2025–26, Q7(a–b) and Q8(a, c) (private copy)</span>. For full scope, see the <span>MAKAUT syllabus, p. 5 (private copy)</span>. Each lesson links its technical sources.</p></footer>
+</main></body></html>

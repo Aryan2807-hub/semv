@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>19 · SLR parsing</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0018-operator-precedence-parsing.html">Previous: precedence</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0020-lalr-parsing.html">Next: LALR</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 3 · Lesson 19 · 14 min</p><h1>Construct an SLR table from LR(0) items</h1><p>The state recognizes where you are in a production; FOLLOW limits where a completed item can reduce.</p></header>
+<h2>Build the item automaton</h2>
+<p>LR scans input left to right and reconstructs a rightmost derivation in reverse. Augment <code>S</code> with <code>S′ → S</code>. An LR(0) item places a dot on a RHS; <code>C → c · C</code> means <code>c</code> has been recognized for this production, with <code>C</code> still expected.</p>
+<ol><li><strong>CLOSURE(I):</strong> if the dot is before B in any item, add <code>B → · γ</code> for every B-production; repeat until no new item appears.</li><li><strong>GOTO(I,X):</strong> advance the dot over X in every applicable item, then take closure of the resulting set.</li><li>Start at <code>CLOSURE({S′ → · S})</code>; apply GOTO to reachable states for all grammar symbols, reusing identical sets.</li></ol>
+<p>Example productions: <code>(1) S → C C</code>, <code>(2) C → c C</code>, <code>(3) C → d</code>. Here <code>FOLLOW(S) = {$}</code> and <code>FOLLOW(C) = {c,d,$}</code>. From the initial state, moving over <code>c</code> first yields <code>C → c · C</code>; its closure adds both initial C-items.</p>
+<pre>0: S′ → · S; S → · C C; C → · c C; C → · d
+1: S′ → S ·
+2: S → C · C; C → · c C; C → · d
+3: C → c · C; C → · c C; C → · d
+4: C → d ·
+5: S → C C ·
+6: C → c C ·</pre>
+<h2>Fill ACTION and GOTO</h2>
+<p>A terminal transition to state j is <code>sj</code>. A completed <code>A → α ·</code> gives <code>r(A → α)</code> only on FOLLOW(A); the augmented completion gives accept only on <code>$</code>. Nonterminal transitions fill GOTO. Blank means error. If a cell needs two distinct actions, the grammar is not SLR(1).</p>
+<table><caption>SLR table for the grammar above.</caption><thead><tr><th scope="col">State</th><th scope="col">c</th><th scope="col">d</th><th scope="col">$</th><th scope="col">S</th><th scope="col">C</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>s3</td><td>s4</td><td>—</td><td>1</td><td>2</td></tr><tr><th scope="row">1</th><td>—</td><td>—</td><td>acc</td><td>—</td><td>—</td></tr><tr><th scope="row">2</th><td>s3</td><td>s4</td><td>—</td><td>—</td><td>5</td></tr><tr><th scope="row">3</th><td>s3</td><td>s4</td><td>—</td><td>—</td><td>6</td></tr><tr><th scope="row">4</th><td>r3</td><td>r3</td><td>r3</td><td>—</td><td>—</td></tr><tr><th scope="row">5</th><td>—</td><td>—</td><td>r1</td><td>—</td><td>—</td></tr><tr><th scope="row">6</th><td>r2</td><td>r2</td><td>r2</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<p>Read ACTION[top state, lookahead]. On shift push the symbol and new state, then consume the token. On <code>A → β</code>, pop |β| symbol/state pairs; consult GOTO with the <em>exposed</em> state and A, then push A and that state. Do not consume input on reduce. For <code>c d d $</code> the actions are <code>s3, s4, r3, r2, s4, r3, r1, acc</code>. At the first <code>r3</code> state 3 is exposed, so push <code>C 6</code>.</p>
+<h2>Practice · one shorter trace</h2><p>Trace <code>d d $</code>. Why is <code>ACTION[5,d]</code> blank?</p>
+<details><summary>Reveal model answer</summary><p><code>s4, r3, s4, r3, r1, acc</code>. The reductions to C reach states 2 and 5. In state 5 the completed item is for S, so reduce only on <code>$</code> in FOLLOW(S); there is no transition on <code>d</code>.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-06.html">NYU §4.6.2</a> and <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-07.html">§§4.6.3–4.6.4</a>. Send me your item sets if a state number differs; consistent renumbering is fine.</p></footer>
+</main></body></html>

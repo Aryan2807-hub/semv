@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>30 · Type systems</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="../unit4/0029-closed-book-check.html">Unit 4 check</a><a href="../../reference/unit5-quick-reference.html">Unit 5 reference</a><a href="0031-simple-type-checker.html">Next: simple type checker</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 5 · Lesson 30 · 7 min</p><h1>Tell valid syntax from valid types</h1><p>Explain why a parser can accept an expression that the type checker rejects.</p></header>
+<h2>What the type system decides</h2>
+<p>The parser can build the same-shaped addition tree for <code>7 + 2</code> and <code>7 + true</code>. The difference appears when the compiler asks which kinds of values the two children produce and whether <code>+</code> accepts them.</p>
+<p><strong>Exam definition:</strong> A <strong>type system</strong> is a collection of rules that assigns types to program constructs and constrains their use. A <strong>type checker</strong> applies those rules and reports uses that violate them. <strong>Static</strong> checks happen before execution; <strong>dynamic</strong> checks use values at execution time. A language can do both: a statically checked integer array can still require a run-time bounds check.</p>
+<h2>Write a type expression</h2>
+<table><thead><tr><th scope="col">Kind</th><th scope="col">Example and reading</th></tr></thead><tbody>
+<tr><th scope="row">Basic</th><td><code>int</code>, <code>real</code>, <code>bool</code></td></tr>
+<tr><th scope="row">Array</th><td><code>array[0..3] of int</code>: four integer slots with indices 0 through 3.</td></tr>
+<tr><th scope="row">Product and record</th><td><code>int × bool</code>: an ordered pair. <code>record {count:int, done:bool}</code>: fields with names.</td></tr>
+<tr><th scope="row">Pointer</th><td><code>ptr(int)</code>: a pointer to an integer.</td></tr>
+<tr><th scope="row">Function</th><td><code>(int × real) → bool</code>: takes an integer and a real, returns a boolean.</td></tr>
+</tbody></table>
+<p>Type constructors can nest: <code>ptr(array[1..3] of real)</code>. A declared name can stand for a type expression. Whether it introduces a distinct type depends on the language's equivalence rules.</p>
+<h2>What the checker knows</h2>
+<p>A typing environment <code>Γ</code> maps visible names to their declared types. <code>Γ ⊢ e : T</code> means “under Γ, expression <code>e</code> has type <code>T</code>.” If <code>Γ = {n:int, ready:bool}</code> and <code>+</code> requires numeric operands, <code>Γ ⊢ n + 1 : int</code>; the rule does not derive a type for <code>n + ready</code>. A failed lookup is a different error: an undeclared name.</p>
+<h2>Practice · type, timing, or syntax?</h2>
+<p>With <code>a : array[0..3] of int</code>, classify <code>a[true]</code> and <code>a[i]</code> when <code>i:int</code> but its value is not known until run time. Assume brackets parse and indexing requires an integer.</p>
+<details><summary>Reveal model answer</summary><p><code>a[true]</code> has valid syntax but fails static type checking: the index is boolean. <code>a[i]</code> has type <code>int</code>; whether the index is within 0 through 3 may still need a run-time bounds check.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/typesystems/">Cornell CS 4120: Type Systems</a>, “Inference rules”; <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-10.html">NYU §6.3.1</a> for type expressions. Ask me to classify an error you find hard to place.</p></footer>
+</main></body></html>

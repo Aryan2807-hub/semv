@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 174" role="img" aria-labelledby="title desc">
+  <title id="title">A two-turn game tree</title>
+  <desc id="desc">Root MAX can choose L or R, both MIN nodes. L has leaf scores 5 and 7 from left to right. R has leaf scores 3 and 9 from left to right. All scores are from MAX's perspective.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#554e63"/></marker></defs>
+  <g fill="none" stroke="#554e63" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M173 40L110 64"/><path d="M211 40L274 64"/><path d="M78 99L58 125"/><path d="M108 99L128 125"/><path d="M276 99L256 125"/><path d="M306 99L326 125"/>
+  </g>
+  <g fill="#fcfaf7" stroke="#5a367a" stroke-width="1.4">
+    <rect x="157" y="10" width="70" height="29" rx="6"/><rect x="56" y="68" width="74" height="29" rx="6"/><rect x="254" y="68" width="74" height="29" rx="6"/>
+    <circle cx="47" cy="144" r="15"/><circle cx="139" cy="144" r="15"/><circle cx="245" cy="144" r="15"/><circle cx="337" cy="144" r="15"/>
+  </g>
+  <g fill="#272638" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15">
+    <text x="192" y="30">MAX</text><text x="93" y="88">L: MIN</text><text x="291" y="88">R: MIN</text>
+    <text x="47" y="149">5</text><text x="139" y="149">7</text><text x="245" y="149">3</text><text x="337" y="149">9</text>
+  </g>
+</svg>

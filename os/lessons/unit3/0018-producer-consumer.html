@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Producer–consumer — PCC-CS502</title><link rel="stylesheet" href="../../assets/course.css"></head><body><main>
+<nav aria-label="Lesson navigation"><a href="0017-semaphores.html">Previous: Semaphores</a><a href="../../reference/unit-3.html">Unit 3 reference</a><a href="0019-event-counters.html">Next: Event counters</a></nav>
+<header><p class="meta">PCC-CS502 / Unit 3 / Lesson 18 / 8 min</p><h1>Wait for room before locking the buffer</h1><p>Exam goal: write and explain the three-semaphore bounded-buffer solution.</p></header>
+<p>A <strong>producer</strong> generates items; a <strong>consumer</strong> removes them. A print service is one example: applications submit jobs and the service takes them from a queue. A <strong>bounded buffer</strong> has a fixed capacity N. Producers must wait when full, consumers when empty, and changes to the shared queue must not overlap. <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf">OSTEP, ch. 31, producer/consumer</a></p>
+<pre><code>Initially: empty = N, full = 0, mutex = 1
+
+Producer (repeat):           Consumer (repeat):
+  make item                    wait(full)
+  wait(empty)                  wait(mutex)
+  wait(mutex)                  item = remove from buffer
+  insert item into buffer      signal(mutex)
+  signal(mutex)                signal(empty)
+  signal(full)                 use item</code></pre>
+<p><code>empty</code> reserves free slots; <code>full</code> reserves items; <code>mutex</code> protects the queue and its indexes. For an initially empty two-slot buffer, after two complete insertions the counts are 0 empty and 2 full. A third producer blocks until a consumer takes an item and signals <code>empty</code>. These counts describe operation boundaries; in flight, a slot or item can be reserved but not yet inserted or removed.</p>
+<h2>Exam practice</h2>
+<p><strong>Original 5-mark practice:</strong> Explain the solution and show why a producer must not acquire <code>mutex</code> before waiting for <code>empty</code>.</p>
+<details><summary>Reveal the practice model answer</summary><p>Initialize <code>empty=N</code>, <code>full=0</code>, and <code>mutex=1</code>. A producer reserves an empty slot, locks the buffer, inserts, unlocks, then signals a full slot. A consumer reserves a full slot, locks, removes, unlocks, then signals an empty slot. If a producer instead acquires <code>mutex</code> when the buffer is full and then waits for <code>empty</code>, it sleeps holding the lock. A consumer can reserve a full slot but cannot enter to remove the item and release an empty slot. Both are stuck. Wait for availability before taking the buffer lock.</p></details>
+<footer><p><strong>Read next:</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf">OSTEP, ch. 31, “The Producer/Consumer (Bounded Buffer) Problem”</a>. Tomorrow, write the consumer half from memory. Ask your teaching agent to trace a full or empty buffer with you.</p></footer>
+</main></body></html>

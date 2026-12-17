@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>31 · A simple type checker</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0030-type-systems.html">Previous: type systems</a><a href="../../reference/unit5-quick-reference.html">Unit 5 reference</a><a href="0032-type-equivalence.html">Next: type equivalence</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 5 · Lesson 31 · 10 min</p><h1>Check an AST from the leaves up</h1><p>Use a symbol table and one rule per AST form to annotate valid expressions and reject invalid ones.</p></header>
+<h2>Specify the rules before tracing</h2>
+<p>Our teaching language has <code>int</code>, <code>real</code>, <code>bool</code>, and arrays. The numeric types are <code>int</code> and <code>real</code>. The only implicit conversion is <code>int → real</code>; <code>bool</code> never counts as numeric. In Unit 4 terms, the typing environment is input to a visit and the computed type is its synthesized result.</p>
+<pre>typeOf(node, Γ):
+  int/real/bool literal → return its literal type
+  name x → return Γ[x]; error if x is not declared
+  u + v  → infer both types; require both numeric
+           return real if either is real, otherwise int
+  a[i]   → infer both types; require array and int index
+           return the array's element type
+
+checkStmt(node, Γ):
+  lhs := e     → require lhs to be a writable location
+                 infer both types
+                 allow equal types or int RHS → real LHS
+  if c then s  → require typeOf(c, Γ) = bool; check s</pre>
+<p>These are the supported forms, not rules for every language. A writable location here is a declared mutable variable or an element of a mutable array. Check children first; label each valid expression with its type. On failure report the offending AST node and the expected and actual types. In an implementation, a special error type can suppress repeated messages from ancestors.</p>
+<h2>Work <code>r := a[i] + 0.5</code></h2>
+<pre>Γ: r:real, i:int, a:array[0..3] of int, done:bool
+
+         :=                       assignment: OK
+        /  \
+   r:real   +:real                int operand converts to real
+           /    \
+      []:int     0.5:real
+      /    \
+ a:array   i:int</pre>
+<p><code>a[i]</code> yields an <code>int</code>. Mixed addition yields <code>real</code>, so the assignment to <code>r</code> succeeds. Replace <code>i</code> with <code>done</code> and the checker fails at the subscript, before the addition can get a result type.</p>
+<h2>Practice · identify the first failing node</h2>
+<p>Check <code>i := a[i] + 0.5</code>, then <code>if i then r := 1</code>. Which rule rejects each one? Would <code>r := 1</code> pass by itself?</p>
+<details><summary>Reveal model answer</summary><p>In the first statement the index and addition pass; the assignment rejects the <code>real</code> RHS for the <code>int</code> target. The second fails at the condition: <code>i</code> is <code>int</code>, not <code>bool</code>. The assignment <code>r := 1</code> passes by widening the RHS.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/typesystems/">Cornell CS 4120: Implementing a type checker</a>; <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-12.html">NYU §§6.5.1–6.5.2</a>. Ask me to give you a fresh AST to annotate.</p></footer>
+</main></body></html>

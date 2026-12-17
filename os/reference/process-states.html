@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Process states quick reference — PCC-CS502</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav aria-label="Unit navigation"><a href="../lessons/unit2/0006-process-states.html">Process states lesson</a><a href="unit-1.html">Unit 1 reference</a></nav>
+<header><p class="meta">PCC-CS502 / Unit 2 / Quick reference</p><h1>Five process states</h1><p>A <strong>process</strong> is a program in execution, even when it is paused.</p></header>
+<figure class="diagram"><img src="../assets/process-states.svg" width="400" height="384" alt="New, Ready, Running, Waiting, and Terminated connected by labelled arrows described below."><figcaption>To reconstruct the drawing, start with New → Ready → Running → Terminated, then add the return arrow and the Waiting branch.</figcaption></figure>
+<dl><dt><strong>New → Ready</strong></dt><dd>The OS admits the process: it is now eligible to run.</dd><dt><strong>Ready → Running</strong></dt><dd>The OS gives it the CPU (dispatch).</dd><dt><strong>Running → Ready</strong></dt><dd>The OS stops its turn before it finishes (preemption).</dd><dt><strong>Running → Waiting</strong></dt><dd>It cannot continue until an event, such as a file read finishing.</dd><dt><strong>Waiting → Ready</strong></dt><dd>The event occurs; it can run as soon as it gets the CPU.</dd><dt><strong>Running → Terminated</strong></dt><dd>It exits.</dd></dl>
+<footer><p><strong>Quick distinction:</strong> Ready needs the CPU. Waiting needs an event first.</p></footer>
+</main></body></html>

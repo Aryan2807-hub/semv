@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 · Thompson construction: regex to NFA</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0008-finite-automata-and-token-recognition.html">Previous: recognition</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0010-subset-construction.html">Next: subset construction</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 09 · 8 min</p>
+    <h1>Build an NFA from a regex</h1>
+    <p>Exam target: draw a Thompson ε-NFA from fragments and justify a path for the zero-repetition case.</p>
+  </header>
+  <p>Start with tiny machines, then join them according to the operators in the expression. Each fragment has a single entry and exit. Only the exit of the <em>whole</em> construction is accepting. An ε-edge consumes no input. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">[NYU §3.7.4]</a></p>
+  <table>
+    <thead><tr><th scope="col">Expression</th><th scope="col">Fragment rule</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Literal <code>a</code> or ε</th><td>New entry and exit, joined by an edge labelled <code>a</code> or ε. For ∅, use no path between entry and exit.</td></tr>
+      <tr><th scope="row"><code>rs</code></th><td>Add ε from <code>r</code>’s exit to <code>s</code>’s entry; use <code>r</code>’s entry and <code>s</code>’s exit for the combined fragment.</td></tr>
+      <tr><th scope="row"><code>r|s</code></th><td>New entry with ε to both old entries. Both old exits have ε to a new exit.</td></tr>
+      <tr><th scope="row"><code>r*</code></th><td>New entry with ε to old entry and new exit. Old exit with ε back to old entry and to new exit.</td></tr>
+    </tbody>
+  </table>
+  <h2>Worked example: <code>ab*</code></h2>
+  <ol>
+    <li>Draw <code>0</code> to <code>1</code> on <code>a</code>, and <code>2</code> to <code>3</code> on <code>b</code>.</li>
+    <li>Wrap the <code>b</code> fragment in a star with new entry <code>4</code> and exit <code>5</code>. Add ε from <code>4</code> to both <code>2</code> and <code>5</code>, and from <code>3</code> to both <code>2</code> and <code>5</code>.</li>
+    <li>Concatenate with ε from <code>1</code> to <code>4</code>. Start at <code>0</code>; mark only <code>5</code> accepting.</li>
+  </ol>
+  <figure>
+    <img src="../../assets/thompson-ab-star.svg" width="520" height="164" alt="Start 0; 0 on a goes to 1; 1 by epsilon goes to 4; 4 by epsilon goes to 2 or 5; 2 on b goes to 3; 3 by epsilon goes to 2 or 5; 5 accepts.">
+    <figcaption>The lower ε-edge from 4 to 5 skips <code>b</code>, so <code>a</code> alone is accepted. The upper ε-edge from 3 back to 2 allows another <code>b</code>.</figcaption>
+  </figure>
+  <h2>Try the missing operator</h2>
+  <p>Build the NFA for <code>a|b</code> without looking. Label the start and final states; explain why <code>ab</code> is rejected.</p>
+  <details><summary>Check your answer</summary><p>Use start 0 with ε to 1 and 3. Add 1 on <code>a</code> to 2, and 3 on <code>b</code> to 4. Add ε from 2 and 4 to final 5. Each accepting path consumes exactly one symbol; there is no edge for a second symbol after either branch.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">NYU Compilers, Lecture 4</a>, §3.7.4. Ask me to check your entry, exit, and ε-edges before converting the machine to a DFA.</p></footer>
+</main></body></html>

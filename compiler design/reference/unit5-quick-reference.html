@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 5 · Type Checking quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav aria-label="Unit 5 study route"><a href="../lessons/unit5/0030-type-systems.html">30 · Type systems</a><a href="../lessons/unit5/0031-simple-type-checker.html">31 · Simple checker</a><a href="../lessons/unit5/0032-type-equivalence.html">32 · Equivalence</a><a href="../lessons/unit5/0033-type-conversions.html">33 · Conversions</a><a href="../lessons/unit5/0034-closed-book-check.html">34 · Closed-book check</a><a href="unit4-quick-reference.html">Unit 4 reference</a><a href="unit6-quick-reference.html">Unit 6 reference</a></nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 5 · Quick reference</p><h1>Type Checking</h1><p>Look up, infer, compare, then convert if the language allows it.</p></header>
+<h2>Type systems and type expressions</h2>
+<p>A <strong>type system</strong> defines how types are assigned and how typed constructs may be used. <strong>Static</strong> checking occurs before execution; <strong>dynamic</strong> checks use run-time values. <code>Γ ⊢ e : T</code> says expression <code>e</code> has type <code>T</code> in environment <code>Γ</code>.</p>
+<p><strong>Type expressions:</strong> basic <code>int</code>, <code>real</code>, <code>bool</code>; <code>array[0..3] of int</code>; product <code>int × bool</code>; <code>record {x:int, ok:bool}</code>; <code>ptr(int)</code>; function <code>(int × real) → bool</code>.</p>
+<h2>Simple AST checker · toy language</h2>
+<table><thead><tr><th scope="col">Form</th><th scope="col">Rule</th></tr></thead><tbody>
+<tr><th scope="row">Literal / name</th><td>Use literal type / look up declaration in Γ. Missing name is an error.</td></tr>
+<tr><th scope="row">Addition</th><td>Both operands numeric. <code>int + int</code> yields <code>int</code>; otherwise widen the integer operand if needed and use <code>real</code>.</td></tr>
+<tr><th scope="row">Indexing</th><td>Require array and <code>int</code> index; result is element type. Bounds are a separate check.</td></tr>
+<tr><th scope="row">Assignment / condition</th><td>Require writable LHS and a compatible RHS (same type or <code>int → real</code> here). An <code>if</code> condition must be <code>bool</code>; also check its body.</td></tr>
+</tbody></table>
+<p>Visit children first, apply the parent rule, annotate valid expressions, and report expected versus actual types at the offending node.</p>
+<h2>Equivalence is not compatibility</h2>
+<ul><li><strong>Nominal:</strong> compare defining identities, not spellings. A fresh declaration creates a distinct nominal type in the stated example; an explicitly transparent alias does not.</li><li><strong>Structural:</strong> match the constructors and recursively compare components under the language's policy (e.g. array bounds and element type; record fields; parameter and result types). For recursive definitions track compared type-graph pairs.</li><li>Identical array structures may be nominally distinct. <code>int</code> and <code>real</code> are inequivalent but may be assignment-compatible by conversion in one direction.</li></ul>
+<h2>Place conversions where types meet</h2>
+<p>A <strong>coercion</strong> is inserted implicitly; a <strong>cast</strong> explicitly requests a conversion. Widening moves toward a broader numeric type (not necessarily exactly representable); narrowing may lose information. State the language's allowed conversions.</p>
+<pre>i:int, r:real
+r := i + 0.5     → r := addReal(toReal(i), 0.5)
+r := i + 1       → r := toReal(addInt(i, 1))
+i := r           → rejected (no implicit narrowing)
+i := toInt(r)    → allowed explicit conversion in this model</pre>
+<h2>60-second revision</h2><p>Write Γ, label the leaves and parents, identify the first failed rule or mark each coercion. Answer “same type?” and “assignable?” separately.</p>
+<footer><p>Sources: <span>MAKAUT syllabus (private copy)</span> · <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/typesystems/">Cornell: Type Systems</a> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-10.html">NYU §§6.3.1–6.3.2</a> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-12.html">NYU §§6.5.1–6.5.2</a></p></footer>
+</main></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 · Subset construction: NFA to DFA</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0009-thompson-regex-to-nfa.html">Previous: Thompson NFA</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0011-direct-regex-to-dfa.html">Next: direct DFA</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 10 · 9 min</p>
+    <h1>Turn sets of NFA states into DFA states</h1>
+    <p>Exam target: compute the reachable subsets, label accepting states, and include the dead state when giving a complete DFA.</p>
+  </header>
+  <p>After a prefix, the NFA might be in several possible states. The DFA records that entire <em>set</em> as a single state. <strong>ε-closure(S)</strong> is everything reachable from S using zero or more ε-edges, including S itself. <strong>move(S, x)</strong> follows one <code>x</code>-edge from any state in S. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">[NYU §3.7.1]</a></p>
+  <ol>
+    <li>Start at <code>ε-closure({NFA start})</code>.</li>
+    <li>For each reachable DFA set S and symbol x, compute <code>ε-closure(move(S, x))</code>. Give each new set a name and process it too.</li>
+    <li>A set is accepting if it contains <em>any</em> NFA accepting state. If ∅ is reachable, it is a dead state and loops to itself on each symbol.</li>
+  </ol>
+  <h2>Worked example: Thompson NFA for <code>ab*</code></h2>
+  <figure>
+    <img src="../../assets/thompson-ab-star.svg" width="520" height="164" alt="NFA from Lesson 09, with a edge 0 to 1, b edge 2 to 3, and epsilon edges 1 to 4, 4 to 2 and 5, 3 to 2 and 5; only 5 accepts.">
+    <figcaption>Use the same states as Lesson 09. Start at 0 and mark any set containing 5 as accepting.</figcaption>
+  </figure>
+  <p>A is <code>ε-closure({0}) = {0}</code>. On <code>a</code>, move reaches <code>{1}</code>; closure reaches <code>{1, 2, 4, 5}</code> via 4, giving B. From B on <code>b</code>, move yields <code>{3}</code> and closure gives <code>{2, 3, 5}</code>, named C.</p>
+  <table id="subset-table">
+    <thead><tr><th scope="col">DFA state</th><th scope="col">on <code>a</code></th><th scope="col">on <code>b</code></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A = {0} (start)</th><td>B</td><td>D</td></tr>
+      <tr><th scope="row">B = {1, 2, 4, 5} (accepting)</th><td>D</td><td>C</td></tr>
+      <tr><th scope="row">C = {2, 3, 5} (accepting)</th><td>D</td><td>C</td></tr>
+      <tr><th scope="row">D = ∅ (dead)</th><td>D</td><td>D</td></tr>
+    </tbody>
+  </table>
+  <p>B and C are different subsets even though both have the same acceptance and future behaviour. Subset construction builds a correct DFA; it does <em>not</em> automatically minimize it.</p>
+  <h2>Compute a fresh table</h2>
+  <p>Use the <code>a|b</code> NFA from Lesson 09: 0 has ε to 1 and 3; 1 on <code>a</code> goes to 2; 3 on <code>b</code> goes to 4; 2 and 4 have ε to final 5. Give the start set, its two outgoing destinations, and what happens on a second symbol.</p>
+  <details><summary>Check your answer</summary><p>Start <code>{0, 1, 3}</code>. On <code>a</code> go to <code>{2, 5}</code>, and on <code>b</code> to <code>{4, 5}</code>. Both are accepting. Neither has a move on either symbol, so a second symbol goes to ∅.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">NYU Compilers, Lecture 4</a>, §3.7.1. Ask me to check one transition if you’re unsure whether to take a move or a closure.</p></footer>
+</main></body></html>

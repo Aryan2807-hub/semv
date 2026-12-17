@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · Finite automata and token recognition</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0007-regular-expressions-and-token-specification.html">Previous: specification</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0009-thompson-regex-to-nfa.html">Next: Thompson construction</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 08 · 8 min</p>
+    <h1>Recognize the longest valid token</h1>
+    <p>Exam target: trace a finite automaton and explain why a lexer remembers the most recent accepting state.</p>
+  </header>
+  <p>A <strong>finite automaton</strong> has a finite set of states, an input alphabet, transitions, a start state, and accepting states. A <strong>DFA</strong> (deterministic finite automaton) has exactly one transition per state and input symbol when made complete, and no ε-transitions. An <strong>NFA</strong> (nondeterministic finite automaton) can have zero, one, or many moves for a symbol; the ε-NFAs used here can also move without consuming input. A whole string is accepted if there is a path consuming it all and ending at an accepting state. Both kinds recognize exactly the regular languages. Draw a start arrow and double-circle accepting states. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">[NYU §§3.4, 3.6]</a></p>
+  <table>
+    <caption>DFA for <code>ab*</code>, over <code>{a,b}</code></caption>
+    <thead><tr><th scope="col">State</th><th scope="col">on <code>a</code></th><th scope="col">on <code>b</code></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Start</th><td>Accept</td><td>Dead</td></tr>
+      <tr><th scope="row">Accept</th><td>Dead</td><td>Accept</td></tr>
+      <tr><th scope="row">Dead</th><td>Dead</td><td>Dead</td></tr>
+    </tbody>
+  </table>
+  <p>As a whole-string recognizer, it accepts <code>abb</code> and rejects <code>abba</code>. As a token recognizer at the start of <code>abba</code>, it can return <code>abb</code>, leaving the last <code>a</code> for the next scan. The two jobs have different stopping rules.</p>
+  <h2>Accepting is not the same as finished</h2>
+  <ol>
+    <li>Start at the current input position. Simulate transitions and remember the most recent accepting position and its token rule.</li>
+    <li>Continue until the next move fails (or goes to the dead state) or input ends. If a match was recorded, rewind to its end and emit its token. If none was recorded and input remains, report a lexical error and make progress according to the scanner’s recovery policy.</li>
+    <li>Choose the longest match. For equal lengths, Lex/Flex chooses the earliest rule. For keyword-versus-identifier conflicts, one alternative design is to scan an identifier first and look up the resulting spelling in a keyword table.</li>
+  </ol>
+  <p>For rules <code>&lt;</code> and <code>&lt;=</code>, accepting after <code>&lt;</code> does not mean you should stop: <code>&lt;=</code> wins if the next character is <code>=</code>. For ordered rules <code>if</code> then identifier, <code>if</code> is a keyword (tie), but <code>if2</code> is one identifier (longer). <a href="https://westes.github.io/flex/manual/Matching.html">[Flex matching]</a></p>
+  <h2>Predict the tokens</h2>
+  <p>With those rules plus skipped whitespace, scan <code>if if2 &lt;= &lt;</code>. Say which choice comes from priority and which comes from length.</p>
+  <details><summary>Check your answer</summary><p><code>IF, ID(if2), LE, LT</code>. <code>if</code> is a tie resolved by rule order. <code>if2</code> and <code>&lt;=</code> win by length. The final <code>&lt;</code> has no longer match.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">NYU Compilers, Lecture 4</a>, §§3.4 and 3.6. Ask me for a trace where the scanner has to back up more than one character.</p></footer>
+</main></body></html>

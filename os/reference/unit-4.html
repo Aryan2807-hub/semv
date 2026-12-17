@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 4 quick reference — PCC-CS502</title><link rel="stylesheet" href="../assets/course.css"></head><body><main>
+<nav aria-label="Course navigation"><a href="unit-3.html">Unit 3 reference</a><a href="unit-5.html">Unit 5 reference</a><a href="index.html">All six units</a><span>MAKAUT syllabus (private copy)</span><span>Past-paper question bank (private copy)</span></nav>
+<header><p class="meta">PCC-CS502 / Unit 4 / Revision sheet</p><h1>Deadlocks</h1><p>Keep three questions separate: Can deadlock occur? Is the proposed grant safe? Is there already a deadlock?</p></header>
+<table><caption>Unit 4 syllabus checklist and lesson map</caption><thead><tr><th scope="col">Topic</th><th scope="col">Lesson</th></tr></thead><tbody>
+<tr><th scope="row">4a · Definition and conditions</th><td><a href="../lessons/unit4/0024-deadlock-conditions.html">24. Four necessary conditions and graph cycles</a></td></tr>
+<tr><th scope="row">4b · Prevention</th><td><a href="../lessons/unit4/0025-deadlock-prevention.html">25. Break one condition</a></td></tr>
+<tr><th scope="row">4c · Avoidance</th><td><a href="../lessons/unit4/0026-bankers-safety.html">26. Banker's safety test</a> · <a href="../lessons/unit4/0027-bankers-resource-request.html">27. Banker's resource-request test</a></td></tr>
+<tr><th scope="row">4d · Detection and recovery</th><td><a href="../lessons/unit4/0028-deadlock-detection-and-recovery.html">28. Detect and break a deadlock</a></td></tr>
+</tbody></table>
+<h2>Conditions and prevention</h2>
+<p><strong>Mutual exclusion</strong> (make resources sharable where possible), <strong>hold and wait</strong> (acquire the whole set at once), <strong>no preemption</strong> (allow safe resource reclamation), and <strong>circular wait</strong> (enforce increasing lock order) are necessary for classical resource deadlock. Prevention rules out at least one. A resource-allocation graph cycle proves deadlock with one instance per resource type; with multiple instances, a cycle alone does not prove it. No cycle means no deadlock.</p>
+<h2>Banker's algorithm: show your Work</h2>
+<ol><li><strong>Set up:</strong> Available = Total − sum of Allocation rows. Need = Max − Allocation.</li><li><strong>Safety test:</strong> Work = Available. Select an unfinished process with Need ≤ Work in every column; add its <em>Allocation</em> to Work and mark it finished. All finished means safe. If a full sequence cannot be found because no remaining process fits, the state is unsafe, not necessarily deadlocked.</li><li><strong>Resource-request test:</strong> Check Request ≤ Need, then Request ≤ Available. Tentatively subtract Request from Available, add it to Allocation, and subtract it from Need. Run safety again. Commit if safe; otherwise undo and defer.</li></ol>
+<h2>Detection and recovery</h2>
+<p>For single-instance resources, find cycles in the wait-for graph. For multiple instances, the detection test uses <strong>outstanding Request</strong>, not maximum remaining Need. Start Work at Available and mark zero-allocation rows finished; simulate the rest. Unmarked resource holders at the end are reported as deadlocked. Recover by terminating victims or by safely reclaiming resources and rolling back where possible.</p>
+<footer><p><strong>Closed-book check:</strong> Recompute Need and Available in Lesson 26 and give a safe sequence. Then reset the table, try each request in Lesson 27, and explain why the outcomes differ. Ask your teaching agent to mark your Work trace.</p></footer>
+</main></body></html>

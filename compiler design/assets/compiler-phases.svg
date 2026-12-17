@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-labelledby="title desc">
+  <title id="title">The six phases inside the compiler</title>
+  <desc id="desc">Source text enters lexical analysis, syntax analysis, semantic analysis, intermediate code generation, optimization, and code generation. Target code leaves. Symbol-table management and error reporting support the pipeline.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#355347"/></marker></defs>
+  <rect x="18" y="51" width="464" height="398" rx="9" fill="#f9fbf7" stroke="#597468" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#eaf3eb" stroke="#426857" stroke-width="1.6">
+    <rect x="38" y="76" width="252" height="37" rx="5"/>
+    <rect x="38" y="135" width="252" height="37" rx="5"/>
+    <rect x="38" y="194" width="252" height="37" rx="5"/>
+    <rect x="38" y="253" width="252" height="37" rx="5"/>
+    <rect x="38" y="312" width="252" height="37" rx="5"/>
+    <rect x="38" y="371" width="252" height="37" rx="5"/>
+    <rect x="310" y="185" width="149" height="112" rx="5"/>
+  </g>
+  <g fill="none" stroke="#355347" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M164 32V73"/><path d="M164 113V132"/><path d="M164 172V191"/><path d="M164 231V250"/>
+    <path d="M164 290V309"/><path d="M164 349V368"/><path d="M164 408V463"/>
+  </g>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#21302b" font-size="16">
+    <text x="164" y="25">Source text</text><text x="164" y="485">Target code</text>
+    <text x="164" y="100">1 · Lexical analysis</text><text x="164" y="159">2 · Syntax analysis</text>
+    <text x="164" y="218">3 · Semantic analysis</text><text x="164" y="277">4 · Intermediate code generation</text>
+    <text x="164" y="336">5 · Code optimization</text><text x="164" y="395">6 · Code generation</text>
+    <text x="385" y="161" font-weight="700">Compiler</text>
+    <text x="385" y="211" font-weight="700">Shared support</text>
+    <text x="385" y="238">Symbol-table</text><text x="385" y="258">management</text><text x="385" y="282">Error reporting</text>
+  </g>
+</svg>

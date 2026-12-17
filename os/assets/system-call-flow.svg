@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 319" role="img" aria-labelledby="title">
+<title id="title">A file read crosses from user mode into kernel mode and returns</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#174e83"/></marker><marker id="reply" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#805021"/></marker></defs>
+<rect x="1" y="1" width="398" height="317" rx="5" fill="#fff" stroke="#b5c6d5"/>
+<rect x="15" y="14" width="370" height="291" rx="5" fill="#f7fafc" stroke="#b5c6d5"/>
+<rect x="15" y="154" width="370" height="151" rx="5" fill="#eaf2f9" stroke="#b5c6d5"/>
+<text x="27" y="37" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">User mode · app has limited permissions</text>
+<text x="200" y="178" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">Kernel mode</text>
+<rect x="26" y="53" width="165" height="64" rx="5" fill="#fff" stroke="#174e83"/><text x="108.5" y="82.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">1  App asks to read</text><text x="108.5" y="102.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Helper sets up the call</text>
+<rect x="209" y="53" width="165" height="64" rx="5" fill="#fff" stroke="#174e83"/><text x="291.5" y="82.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">4  App resumes</text><text x="291.5" y="102.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Gets data or an error</text>
+<path d="M83 117L83 197" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="94" y="144" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">2  Enter kernel</text>
+<path d="M312 197L312 117" fill="none" stroke="#805021" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+<text x="305" y="144" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Return</text>
+<rect x="26" y="197" width="348" height="75" rx="5" fill="#fff" stroke="#174e83"/><text x="200.0" y="231.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">3  Kernel checks the request</text><text x="200.0" y="251.5" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Reads allowed data or reports an error</text></svg>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>42 · Dynamic storage allocation</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0041-symbol-tables.html">Previous: symbol tables</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0043-closed-book-check.html">Next: Unit 6 check</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 6 · Lesson 42 · 11 min</p><h1>Choose a free block and explain fragmentation</h1><p>Trace a request, then say how unused storage can be reclaimed.</p></header>
+<h2>Allocate from a free list</h2>
+<p>A heap allocator tracks available blocks, for example with a free list. For a request, choose a large enough block. Use it whole or <strong>split</strong> it into an allocated part and a free remainder if the remainder is usable. When freeing a block, <strong>coalesce</strong> with physically adjacent free blocks to make a larger hole. Boundary metadata can help find those neighbors.</p>
+<p>In this example the holes in address order are <code>[16, 30, 12]</code>, separated by live blocks. Request 10 units. Ignore headers, alignment, and minimum block size; each row starts from the original holes.</p>
+<table><thead><tr><th scope="col">Policy</th><th scope="col">Selects</th><th scope="col">Holes afterward</th></tr></thead><tbody>
+<tr><th scope="row">First fit: first adequate hole</th><td>16</td><td><code>[6,30,12]</code></td></tr>
+<tr><th scope="row">Best fit: smallest adequate hole</th><td>12</td><td><code>[16,30,2]</code></td></tr>
+<tr><th scope="row">Worst fit: largest adequate hole</th><td>30</td><td><code>[16,20,12]</code></td></tr>
+</tbody></table>
+<p>Next fit resumes the first-fit search from the last search position (wrapping if necessary). Size-class allocators group blocks by size; a buddy allocator splits blocks into equal power-of-two buddies and merges matching free buddies. No fit policy always gives the least waste for every request sequence.</p>
+<p><strong>External fragmentation:</strong> spare storage is scattered across holes; a request for 32 cannot fit in the original holes even though they total 58. <strong>Internal fragmentation:</strong> unused space <em>inside</em> an allocated block, e.g. 2 units wasted if a 10-unit request is given an unsplittable 12-unit block.</p>
+<h2>Reclaim unused objects</h2>
+<p>With <strong>explicit deallocation</strong>, the program signals that storage is no longer needed. A <strong>garbage collector</strong> can reclaim unreachable objects automatically. In mark-and-sweep, start from roots (e.g. accessible references in frames, registers, or globals), mark objects reachable by following references, then sweep unmarked objects. Plain reference counting reclaims a block when its count drops to zero, but an unreachable cycle can keep its members' counts nonzero.</p>
+<h2>Practice · count holes and objects separately</h2><p>After worst fit above, can a request of 24 succeed from these isolated holes alone? In a separate heap graph, the only root points to A, A points to B, and C and D point only to each other. Which objects can mark-and-sweep reclaim?</p>
+<details><summary>Reveal model answer</summary><p>No: <code>[16,20,12]</code> has 48 free units but none of the holes has 24. Mark-and-sweep can reclaim C and D, because no root reaches either; it preserves A and B. Plain reference counting alone would miss the C–D cycle.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf">OSTEP: Free-Space Management</a> for splitting, fit policies, and buddy allocation; <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/gc/">Cornell CS 4120: Memory Management and Garbage Collection</a> for root tracing and reference counting. Ask me to check a hole-allocation trace or a reachability diagram.</p></footer>
+</main></body></html>

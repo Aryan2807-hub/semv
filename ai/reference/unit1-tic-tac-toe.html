@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-tac-toe · Quick reference</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Course links">
+    <a href="../lessons/unit1/0001-tic-tac-toe.html">Lesson 01 · Examples and practice</a>
+    <span>MAKAUT syllabus (private copy)</span>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 1 / Quick reference 01</p>
+    <h1>Tic-tac-toe: win, block, or fall back</h1>
+  </header>
+
+  <h2>Represent the game</h2>
+  <dl>
+    <dt>State</dt><dd>The contents of the nine squares and whose turn it is.</dd>
+    <dt>Legal action</dt><dd>Place the current player’s mark in an empty square if play has not ended.</dd>
+    <dt>Winning line</dt><dd>Three of the same mark in a row, column, or diagonal.</dd>
+  </dl>
+
+  <h2>Choose the move</h2>
+  <ol>
+    <li><strong>Win:</strong> Take a square that completes your own line.</li>
+    <li><strong>Block:</strong> If you cannot win now, take a square where the opponent can win on the next turn.</li>
+    <li><strong>Fall back:</strong> If neither applies, choose the first empty square in row order.</li>
+  </ol>
+  <p><strong>Exam check:</strong> Name the square, name the rule, and identify the line. If both players have a winning square, win now instead of blocking. This fixed-rule strategy does not learn and is not guaranteed to play optimally.</p>
+
+  <footer>
+    <p>Source for the game representation: <a href="https://cs50.harvard.edu/ai/notes/0/#adversarial-search">Harvard CS50, “Representing a Tic-Tac-Toe AI.”</a></p>
+  </footer>
+</main>
+</body>
+</html>

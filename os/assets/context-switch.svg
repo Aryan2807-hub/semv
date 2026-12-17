@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 292" role="img" aria-labelledby="title">
+<title id="title">Switching from process A to process B: save A, then restore B</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#174e83"/></marker></defs>
+<rect x="1" y="1" width="398" height="290" rx="5" fill="#fff" stroke="#b5c6d5"/>
+<g stroke="#174e83"><rect x="24" y="20" width="148" height="54" rx="5" fill="#eaf2f9"/><rect x="228" y="20" width="148" height="54" rx="5" fill="#eaf2f9"/><rect x="24" y="151" width="148" height="56" rx="5" fill="#f7fafc"/><rect x="228" y="151" width="148" height="56" rx="5" fill="#f7fafc"/></g>
+<g stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"><path d="M98 78V145"/><path d="M302 145V78"/></g>
+<g font-family="DejaVu Sans, sans-serif" fill="#172838" text-anchor="middle">
+<g font-size="16" font-weight="700"><text x="98" y="43">CPU runs A</text><text x="302" y="43">CPU resumes B</text><text x="98" y="175">A’s OS record</text><text x="302" y="175">B’s OS record</text></g>
+<g font-size="13"><text x="98" y="62">Before the switch</text><text x="302" y="62">After the switch</text><text x="98" y="194">Save A’s place</text><text x="302" y="194">Load B’s place</text></g>
+<g font-size="14" font-weight="700"><text x="110" y="116" text-anchor="start">1 Save</text><text x="289" y="116" text-anchor="end">2 Restore</text></g>
+<text x="200" y="250" font-size="15">Each process keeps its own saved place.</text>
+</g></svg>

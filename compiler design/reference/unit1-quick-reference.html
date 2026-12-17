@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 1 · Compiler Design quick reference</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit lessons">
+    <a href="../lessons/unit1/0001-compilers-and-source-analysis.html">Source analysis</a>
+    <a href="../lessons/unit1/0002-phases-of-the-compiler.html">Phases</a>
+    <a href="../lessons/unit1/0003-cousins-of-the-compiler.html">Cousins</a>
+    <a href="../lessons/unit1/0004-closed-book-check.html">Closed-book check</a>
+  </nav>
+  <header>
+    <p class="meta">MAKAUT · PCC-CS501 · Unit 1 · Quick reference</p>
+    <h1>Introduction to Compiling</h1>
+  </header>
+  <p><strong>Compiler:</strong> translates source into an equivalent target program and reports detected errors. <strong>Interpreter:</strong> executes the program’s operations; a system can combine both approaches.</p>
+  <h2>Inside the compiler</h2>
+  <table>
+    <thead><tr><th scope="col">Phase</th><th scope="col">Output</th><th scope="col">Example: <code>total = base + 2 * 3;</code></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1 · Lexical analysis</th><td>Token stream</td><td><code>ID(total)</code>, <code>=</code>, <code>ID(base)</code>, <code>+</code>, <code>INT(2)</code>, <code>*</code>, <code>INT(3)</code>, <code>;</code></td></tr>
+      <tr><th scope="row">2 · Syntax analysis</th><td>Syntax tree</td><td>Multiplication groups before addition.</td></tr>
+      <tr><th scope="row">3 · Semantic analysis</th><td>Checked, annotated tree</td><td>Resolve declarations, check operand and assignment types.</td></tr>
+      <tr><th scope="row">4 · Intermediate code generation</th><td>Intermediate representation (IR)</td><td><code>t1 = 2 * 3</code>; <code>t2 = base + t1</code>; <code>total = t2</code></td></tr>
+      <tr><th scope="row">5 · Code optimization</th><td>Improved IR in this model</td><td>Fold the constant multiplication: <code>total = base + 6</code>.</td></tr>
+      <tr><th scope="row">6 · Code generation</th><td>Target code</td><td>Toy target: <code>LOAD R0, [base]</code>; <code>ADDI R0, 6</code>; <code>STORE [total], R0</code>.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Distinguish:</strong> unrecognised character = lexical; recognised tokens in the wrong structure = syntax; valid structure with an undeclared name or incompatible types = semantic.</p>
+  <p><strong>Shared support:</strong> symbol-table management tracks names, types, and scopes; error reporting communicates problems found during the phases. Neither is a seventh phase.</p>
+  <p><strong>Phase vs. pass:</strong> a phase is a logical job; a pass is a traversal of a program representation. Several phases can share one pass.</p>
+  <h2>Around the compiler</h2>
+  <table>
+    <thead><tr><th scope="col">Component</th><th scope="col">Input</th><th scope="col">Output or role</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Preprocessor</th><td>C source</td><td>Expanded source (e.g. includes and macros).</td></tr>
+      <tr><th scope="row">Compiler proper</th><td>Expanded source</td><td>Assembly in this pipeline.</td></tr>
+      <tr><th scope="row">Assembler</th><td>Assembly</td><td>Relocatable object file.</td></tr>
+      <tr><th scope="row">Linker</th><td>Objects and libraries</td><td>Executable in this example; resolves external references.</td></tr>
+      <tr><th scope="row">Loader</th><td>Executable</td><td>Prepares process image at program launch, after the build.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Exam cue:</strong> Draw the diagram asked for. “Phases” means the six boxes <em>inside</em> one compiler; “cousins” means the build-and-run chain around it.</p>
+  <footer><p>Sources: <span>MAKAUT syllabus (private copy)</span> · <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-01.html">NYU §§1.1–1.2</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html">GCC manual</a></p></footer>
+</main></body></html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · Prune a game tree with alpha–beta</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Course links">
+    <a href="0007-minimax.html">← Minimax</a>
+    <a href="../../reference/unit2-search.html">Unit 2 revision and self-check →</a>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 2 / Lesson 08 / 8 minutes</p>
+    <h1>Prune a game tree with alpha–beta</h1>
+    <p>Skip a branch only when it cannot change the root decision value.</p>
+  </header>
+  <h2>Keep two bounds</h2>
+  <ul>
+    <li><strong>α (alpha):</strong> A lower bound MAX can secure from alternatives along the current search path. Start at −∞. At a MAX node, raise α when a better option is found.</li>
+    <li><strong>β (beta):</strong> An upper bound MIN can enforce from alternatives along the current path. Start at +∞. At a MIN node, lower β when a lower score is found.</li>
+  </ul>
+  <p>Pass the current bounds to the next child. Stop searching siblings once <strong>α ≥ β</strong>: a player already has an alternative at least as good as continuing down this branch. Alpha–beta returns the same root value as minimax on the same tree. Move order affects how much is pruned, not that value. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html">Berkeley CS188: Minimax and Alpha–Beta Pruning</a>.</p>
+  <figure class="diagram">
+    <img src="../../assets/minimax-tree.svg" alt="MAX has two MIN children, L with leaves 5 and 7 and R with leaves 3 and 9.">
+    <figcaption>Read left to right. On paper, cross out any leaf you can prove is unnecessary.</figcaption>
+  </figure>
+  <ol>
+    <li>Evaluate L first. MIN returns 5, so root MAX raises α to 5.</li>
+    <li>At R, the first leaf is 3, so β becomes 3. The minimum at R can only stay at 3 or fall.</li>
+    <li>Since 5 ≥ 3, prune R’s second leaf (9). Root MAX still chooses L at value 5.</li>
+  </ol>
+  <h2>When the full tree is too big</h2>
+  <p><strong>Depth cutoff and evaluation:</strong> Use actual utility at terminal nodes. At a nonterminal depth cutoff, estimate the position’s value with an evaluation function. This changes what game tree is being scored; pruning alone does not introduce that approximation.</p>
+  <p><strong>Iterative deepening:</strong> Search to depth 1, then 2, then 3, until the time budget runs out. Keep the best move from the last completed depth. Try it early in the next pass to improve move ordering and potentially prune earlier. A <strong>transposition table</strong> can reuse results when different move orders reach the same position; track the searched depth and whether the stored value is exact or a bound. <a href="https://aima.cs.berkeley.edu/3rd-ed/contents.html">AIMA, 3rd ed., §5.4</a>.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> Change only L’s first leaf from 5 to 2. What are α after L and β after the first leaf of R? Can you prune R’s second leaf? Which move wins the comparison?</p>
+  <details><summary>Reveal model answer</summary><p>L returns min(2, 7) = 2, so root α is 2. R’s first leaf sets its β to 3. Since α &lt; β, R’s second leaf must be examined. R returns min(3, 9) = 3, so the root chooses R at value 3.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://aima.cs.berkeley.edu/algorithms.pdf">Russell and Norvig, AIMA algorithm figures</a>, Fig. 5.7. Trace where MAX and MIN update different bounds.</p>
+    <p>Ask the teaching agent to check your first cutoff, then try the mixed prompts on the revision sheet tomorrow and again three days later.</p>
+  </footer>
+</main></body>
+</html>

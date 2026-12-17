@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PCB and context switch quick reference — PCC-CS502</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav aria-label="Unit navigation"><a href="../lessons/unit2/0007-process-control-block-and-context-switch.html">PCB and context-switch lesson</a><a href="process-states.html">Process-state quick reference</a></nav>
+<header><p class="meta">PCC-CS502 / Unit 2 / Quick reference</p><h1>Save one process, restore another</h1></header>
+<dl><dt><strong>Process control block (PCB)</strong></dt><dd>The OS record for one process. It holds or points to its state, saved CPU values, memory information, and information such as which files it has open.</dd><dt><strong>Registers and program counter (PC)</strong></dt><dd>Registers are small storage locations inside the CPU. The program counter tells it which instruction to execute next.</dd><dt><strong>Context switch</strong></dt><dd>Save the outgoing process’s CPU values; load the incoming process’s values. Neither process needs to restart.</dd></dl>
+<figure class="diagram"><img src="../assets/context-switch.svg" width="400" height="292" alt="CPU saves process A’s place to A’s OS record, then restores process B’s place from B’s OS record."><figcaption>Switching back from B to A reverses the roles, not the save-then-restore order.</figcaption></figure>
+<footer><p><strong>Past-paper practice:</strong> <span>2023–24, Q7: PCB (3 marks) and context switching (2 marks) (private copy)</span>.</p></footer>
+</main></body></html>

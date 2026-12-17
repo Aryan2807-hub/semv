@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 297" role="img" aria-labelledby="title">
+<title id="title">IPC: an app asks the kernel to deliver a file request to a separate server</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#174e83"/></marker><marker id="reply" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#805021"/></marker></defs>
+<rect x="1" y="1" width="398" height="295" rx="5" fill="#fff" stroke="#b5c6d5"/>
+<rect x="12" y="14" width="112" height="58" rx="5" fill="#eaf2f9" stroke="#174e83"/><text x="68.0" y="40.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">App</text><text x="68.0" y="60.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">User space</text>
+<rect x="144" y="14" width="112" height="58" rx="5" fill="#eaf2f9" stroke="#174e83"/><text x="200.0" y="40.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Kernel</text><text x="200.0" y="60.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Kernel space</text>
+<rect x="276" y="14" width="112" height="58" rx="5" fill="#eaf2f9" stroke="#174e83"/><text x="332.0" y="40.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">File server</text><text x="332.0" y="60.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">User space</text>
+<path d="M68 72L68 246" fill="none" stroke="#9aabba" stroke-dasharray="3 4"/>
+<path d="M200 72L200 246" fill="none" stroke="#9aabba" stroke-dasharray="3 4"/>
+<path d="M332 72L332 246" fill="none" stroke="#9aabba" stroke-dasharray="3 4"/>
+<text x="134" y="102" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">1  Read file</text>
+<path d="M68 111L200 111" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="266" y="142" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">2  Pass request</text>
+<path d="M200 151L332 151" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="266" y="182" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">3  Data or error</text>
+<path d="M332 191L200 191" fill="none" stroke="#805021" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+<text x="134" y="222" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">4  Pass reply</text>
+<path d="M200 231L68 231" fill="none" stroke="#805021" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+<path d="M26 267L53 267" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="61" y="272" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Request</text>
+<path d="M228 267L255 267" fill="none" stroke="#805021" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#reply)"/>
+<text x="263" y="272" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172838">Reply</text></svg>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>17 · Bottom-up parsing</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0016-nonrecursive-predictive-parsing.html">Previous: LL table</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0018-operator-precedence-parsing.html">Next: operator precedence</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 3 · Lesson 17 · 8 min</p><h1>Find the handle, not just a matching RHS</h1><p>Build upward from tokens by reversing a rightmost derivation.</p></header>
+<h2>One reduction undoes one expansion</h2>
+<p>If the rightmost derivation step was <code>α A w ⇒ α β w</code> using <code>A → β</code>, the <strong>handle</strong> is that occurrence of β, together with its production, in <code>α β w</code>. The suffix <code>w</code> consists of terminals. A matching RHS elsewhere is not necessarily the next handle.</p>
+<p>A <strong>viable prefix</strong> is a prefix of a right-sentential form that does not extend past the right end of its handle. It can appear as a grammar-symbol stack during a correct shift–reduce parse. The LR(0) item automaton recognizes viable prefixes, not complete source programs by itself.</p>
+<h2>Trace <code>id + id</code></h2>
+<p>With <code>E → E + T | T</code>, <code>T → id</code>, a rightmost derivation is <code>E ⇒ E + T ⇒ E + id ⇒ T + id ⇒ id + id</code>. The first handle in the final string is the <em>left</em> <code>id</code>, not the right one.</p>
+<pre>Stack (top right)  Input       Action
+$                  id + id $   shift id
+$ id               + id $      reduce T → id
+$ T                + id $      reduce E → T
+$ E                + id $      shift +
+$ E +              id $        shift id
+$ E + id           $           reduce T → id
+$ E + T            $           reduce E → E + T
+$ E                $           accept</pre>
+<p>Shift consumes one input token. Reduce replaces the RHS at the stack top with the LHS without consuming input. Accept finishes a valid parse; error means no action applies. With <code>S → S + S | id</code>, after <code>S + S</code> on the stack and <code>+</code> ahead, shift vs. reduce means two groupings. A reduce/reduce conflict offers two reductions for the same configuration.</p>
+<h2>Practice · distinguish two prefixes</h2>
+<p>In the right-sentential form <code>T + id</code> above, identify the handle. Is <code>T +</code> viable as a prefix of this form? Is <code>E +</code> viable in the trace?</p>
+<details><summary>Reveal model answer</summary><p>The handle is the initial <code>T</code> using <code>E → T</code>; <code>T +</code> extends past it. <code>E +</code> is viable in <code>E + id</code>, where the handle is the final <code>id</code> using <code>T → id</code>.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-06.html">NYU §4.5</a> and <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-08.html">§4.6.5</a>. Ask me to give you a sentential form with two RHS matches but only one next handle.</p></footer>
+</main></body></html>

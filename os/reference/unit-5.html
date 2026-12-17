@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 5 quick reference — PCC-CS502</title><link rel="stylesheet" href="../assets/course.css"></head><body><main>
+<nav aria-label="Course navigation"><a href="index.html">All six units</a><a href="unit-4.html">Unit 4</a><a href="unit-6.html">Unit 6</a><span>MAKAUT syllabus (private copy)</span></nav>
+<header><p class="meta">PCC-CS502 / Unit 5 / Revision sheet</p><h1>Memory management</h1><p>Keep three questions separate: what address is legal, where is the page, and which frame should be reused?</p></header>
+<table><caption>Unit 5 syllabus checklist</caption><thead><tr><th scope="col">Topic</th><th scope="col">Lesson</th></tr></thead><tbody>
+<tr><th scope="row">5a · Address mapping</th><td><a href="../lessons/unit5/0029-address-translation.html">29. Logical and physical addresses</a></td></tr>
+<tr><th scope="row">5b · Contiguous allocation</th><td><a href="../lessons/unit5/0030-contiguous-allocation.html">30. Partitions, fragmentation, compaction and placement</a></td></tr>
+<tr><th scope="row">5c · Paging</th><td><a href="../lessons/unit5/0031-paging-and-tlb.html">31. Frames, page tables, TLB, protection and sharing</a></td></tr>
+<tr><th scope="row">5d · Virtual memory</th><td><a href="../lessons/unit5/0032-demand-paging.html">32. Demand paging, faults, locality and working sets</a></td></tr>
+<tr><th scope="row">5e · Page replacement</th><td><a href="../lessons/unit5/0033-page-replacement.html">33. FIFO, LRU and Optimal</a> · <a href="../lessons/unit5/0034-clock-and-nru.html">34. Second Chance and NRU</a></td></tr>
+</tbody></table>
+<h2>Address and space calculations</h2>
+<ul><li><strong>Contiguous:</strong> if 0 ≤ offset &lt; limit, physical = base + offset; otherwise trap.</li><li><strong>Paging:</strong> page = floor(logical/page size); offset = logical mod page size; physical = frame × page size + offset. Page size 2<sup>b</sup> means b offset bits. The TLB caches translations; a TLB miss is not necessarily a page fault.</li><li><strong>Fragmentation:</strong> internal waste is inside an allocated region; external waste is free space split into unusable holes. Compaction merges separated free regions by relocating allocations. Paging can waste space in a partial final page.</li></ul>
+<h2>Page fault and victim rules</h2>
+<p>For a valid nonresident access: obtain a frame, preserve a modified victim if necessary, load or create the page, update mappings, and retry. Recent distinct referenced pages form the working set. If active working sets do not fit, repeated faults can cause thrashing.</p>
+<table><caption>Page-replacement decision rules</caption><thead><tr><th scope="col">Policy</th><th scope="col">Victim</th></tr></thead><tbody><tr><th scope="row">FIFO</th><td>Oldest load; hit does not move it.</td></tr><tr><th scope="row">LRU</th><td>Oldest last use; a hit updates recency.</td></tr><tr><th scope="row">Optimal</th><td>Farthest next use, or never used again.</td></tr><tr><th scope="row">Second Chance</th><td>Clear R=1 as the hand passes; evict the first R=0.</td></tr><tr><th scope="row">NRU</th><td>Choose the lowest nonempty (reference, modified) class: 00, 01, 10, 11.</td></tr></tbody></table>
+<footer><p><strong>Closed-book check:</strong> Redo Lesson 31’s address translation and Lesson 33’s fault trace. Explain why a write to a dirty page is not implied by every fault. Ask your teaching agent to check your steps.</p></footer>
+</main></body></html>

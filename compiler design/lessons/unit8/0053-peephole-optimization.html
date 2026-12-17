@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>53 · Peephole optimization</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0052-loops-in-flow-graphs.html">Previous: loops</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="0054-closed-book-check.html">Next: Unit 8 check</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 8 · Lesson 53 · 7 min</p><h1>Replace a short instruction sequence safely</h1><p>Match a pattern, name the equivalence condition, and check what the rest of the program can observe.</p></header>
+<h2>Inspect a small window</h2>
+<p><strong>Peephole optimization</strong> examines a short sequence of instructions and replaces a matched pattern with an equivalent, cheaper or shorter sequence. It is often applied to target code, though similar local rewrites can operate on IR. Repeat where a rewrite exposes another pattern.</p>
+<table><thead><tr><th scope="col">Pattern</th><th scope="col">Rewrite and precondition</th></tr></thead><tbody>
+<tr><th scope="row">Redundant reload</th><td><code>ST a,R0; LD R0,a</code> → keep only the store if it is ordinary memory, the value is unchanged, and removing the load changes no required effects (including flags, traps, or independent entry at the second instruction).</td></tr>
+<tr><th scope="row">Jump chaining</th><td>If <code>JMP L1</code> targets <code>L1: JMP L2</code>, redirect the first jump to L2, assuming no other effects. Do not remove L1 if still needed.</td></tr>
+<tr><th scope="row">Jump to next instruction</th><td>Remove <code>JMP L</code> directly before <code>L:</code> if falling through is equivalent; keep the label for other branches.</td></tr>
+<tr><th scope="row">Algebraic and machine idioms</th><td>Replace a multiply by 2 with a shift by 1 if the ISA yields the same required result, flags, and overflow/trap behavior, and the shift is cheaper. Use a target-specific compact instruction only when its behavior matches.</td></tr>
+</tbody></table>
+<p>Other candidates include unreachable instructions after an unconditional branch, provided there is no target into them. An apparently useless operation can matter: a zero addition that sets a condition flag is not equivalent to doing nothing when that flag is read.</p>
+<h2>Practice · explain the rejected rewrite</h2><p>Suppose <code>ADD R1,0</code> sets the zero flag and the next instruction branches on that flag. Can a peephole pass drop the addition simply because R1 is unchanged?</p>
+<details><summary>Reveal model answer</summary><p>No. It must preserve the flag consumed by the branch. Removing the addition could leave the old, unrelated zero flag and change control flow. It could use a cheaper test with equivalent relevant flag behavior if the target provides one.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">NYU §8.7: Peephole Optimization</a>. Ask me to find an overlooked side effect in your rewrite.</p></footer>
+</main></body></html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 255" role="img" aria-labelledby="title">
+<title id="title">Layered structure: each upper layer asks the next lower layer for work</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#174e83"/></marker><marker id="reply" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#805021"/></marker></defs>
+<rect x="1" y="1" width="398" height="253" rx="5" fill="#fff" stroke="#b5c6d5"/>
+<rect x="24" y="15" width="236" height="38" rx="5" fill="#f7fafc" stroke="#174e83"/><text x="142.0" y="40.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">User-facing interface</text>
+<rect x="24" y="75" width="236" height="38" rx="5" fill="#eaf2f9" stroke="#174e83"/><text x="142.0" y="100.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">File services</text>
+<rect x="24" y="135" width="236" height="38" rx="5" fill="#eaf2f9" stroke="#174e83"/><text x="142.0" y="160.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Disk access and control</text>
+<rect x="24" y="195" width="236" height="38" rx="5" fill="#f7fafc" stroke="#174e83"/><text x="142.0" y="220.0" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#172838">Hardware</text>
+<path d="M142 53L142 75" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M142 113L142 135" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M142 173L142 195" fill="none" stroke="#174e83" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="272" y="113" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172838">Each layer</text>
+<text x="272" y="135" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172838">uses the next</text>
+<text x="272" y="157" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172838">layer down.</text></svg>

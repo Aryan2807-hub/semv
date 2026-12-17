@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>47 · Unit 7 closed-book check</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0044-intermediate-languages.html">Start Unit 7</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="../unit8/0048-sources-of-optimization.html">Next: Unit 8</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 7 · Practice · 22 min · 20 suggested marks</p><h1>Draw, lower, encode</h1><p>Write before revealing. This is syllabus-based practice, not a past MAKAUT paper or an official marking scheme.</p></header>
+<h2>1. Compare graphical and linear forms · 5 marks</h2><p>For <code>(p+q)*(p+q)</code> under pure integer operations, draw the AST and DAG, write postfix, and give one advantage of using an IR.</p>
+<details><summary>Model answer and self-mark</summary><p>AST root <code>*</code> has two distinct <code>+</code> children, each with leaves <code>p,q</code>. DAG root <code>*</code> has both operand edges pointing to the same <code>+</code> node. Postfix: <code>p q + p q + *</code>. An IR lets optimization or analysis work on a common form rather than targeting each instruction set directly.</p><p>Score: 1 for AST, 2 for DAG including duplicate operand edges, 1 postfix, 1 purpose.</p></details>
+<h2>2. Lower an expression and encode it · 10 marks</h2><p>Give unoptimized TAC, quadruples, and triples for <code>r = -a + b*c</code>. Give an indirect-triple order that computes the product first.</p>
+<details><summary>Model answer and self-mark</summary><pre>#  TAC             Quadruple          Triple
+1  t1 = -a         (neg,a,—,t1)       (neg,a,—)
+2  t2 = b * c      (*,b,c,t2)         (*,b,c)
+3  t3 = t1 + t2    (+,t1,t2,t3)       (+,(1),(2))
+4  r = t3         (:=,t3,—,r)        (:=,(3),r)</pre><p>Order: 2, 1, 3, 4, referencing stable records. A consistent alternative ordering or notation is fine.</p><p>Score: 3 TAC, 3 quadruples, 3 triples, 1 order.</p></details>
+<h2>3. Lower a conditional array load · 5 marks</h2><p>Give TAC for <code>if i ≥ 0 then x = A[i] else x = -1</code>. The target IR's indexed load takes a byte offset; A has 4-byte elements indexed from zero. Assume an upper-bound check is not required in this exercise.</p>
+<details><summary>Model answer and self-mark</summary><pre>    if i ≥ 0 goto Lyes
+    x = -1
+    goto Lend
+Lyes:
+    off = i * 4
+    x = A[off]
+Lend:</pre><p>Score: 1 branch, 1 false assignment, 1 jump over true path, 1 offset, 1 indexed load on true path only.</p></details>
+<h2>Quick revision</h2><p>AST keeps structure; DAG can share equal values; TAC names simple steps. A quadruple names its result explicitly, a triple uses the producer identity, and an indirect triple adds a separate schedule.</p>
+<p>Tomorrow, redo Question 2 using a subtraction. Keep its operands in order even if you change the schedule.</p>
+<footer><p><strong>Primary reading after the check:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-10.html">NYU §6.2</a>. Ask me to mark one of your tables.</p></footer>
+</main></body></html>

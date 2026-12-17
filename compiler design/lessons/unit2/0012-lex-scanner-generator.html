@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 · Lex and scanner generation</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Unit navigation">
+    <a href="0011-direct-regex-to-dfa.html">Previous: direct DFA</a>
+    <a href="../../reference/unit2-quick-reference.html">Unit 2 reference</a>
+    <a href="0013-closed-book-check.html">Next: unit check</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS501 · Unit 2 · Lesson 12 · 8 min</p>
+    <h1>Read a Lex scanner specification</h1>
+    <p>Exam target: explain what the generator does and predict which action runs for an input.</p>
+  </header>
+  <p><strong>Lex</strong> is a scanner <em>generator</em>: it reads regular-expression rules with actions and produces scanner code. <strong>Flex</strong> is a widely used implementation of the Lex approach. Generation and scanning are different jobs: the generator makes the code once, while the compiled scanner reads the target program’s source whenever it runs. <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-04.html">[NYU §§3.5, 3.8]</a></p>
+  <p>Conceptually, build an NFA for each regex, label each accepting exit with its rule, and give one new start state ε-edges to the rule starts. Convert to a DFA with the subset method. Each accepting DFA state is labelled with the first rule represented in its subset, to break ties at that input position. The scanner remembers the last accepting position, so rule order cannot beat a longer match.</p>
+  <h2>Three sections, separated by <code>%%</code></h2>
+  <p><strong>Definitions:</strong> declarations and named regexes. <strong>Rules:</strong> a pattern and an action on each rule line. <strong>User code:</strong> helper functions, such as the <code>main</code> below. <code>yytext</code> holds the current matched text and <code>yyleng</code> its length. A scanner integrated with a parser would usually return token codes instead of printing them. <a href="https://westes.github.io/flex/manual/Format.html">[Flex format]</a> <a href="https://westes.github.io/flex/manual/Matching.html">[Flex matching]</a></p>
+  <pre><code id="flex-example">%option noyywrap
+%{
+#include &lt;stdio.h&gt;
+%}
+ID   [A-Za-z][A-Za-z0-9]*
+%%
+"if"        { puts("IF"); }
+{ID}        { printf("ID(%s)\n", yytext); }
+"&lt;"         { puts("LT"); }
+"&lt;="        { puts("LE"); }
+[0-9]+      { printf("INT(%s)\n", yytext); }
+[ \t\r\n]+   { /* skip whitespace */ }
+.           { fprintf(stderr, "Invalid character: %s\n", yytext); }
+%%
+int main(void) { return yylex(); }</code></pre>
+  <p>For input <code>if if2 &lt;= 7</code>, the scanner prints <code>IF</code>, <code>ID(if2)</code>, <code>LE</code>, and <code>INT(7)</code> on separate lines. The example prints the integer spelling rather than computing a numeric attribute. If saved as <code>scanner.l</code>, <code>flex scanner.l</code> generates <code>lex.yy.c</code>; <code>cc lex.yy.c -o scanner</code> builds the scanner. <code>%option noyywrap</code> is a Flex option; it makes end-of-input final without supplying a separate <code>yywrap</code> function.</p>
+  <h2>Change one rule ordering</h2>
+  <p>What changes if <code>{ID}</code> moves above <code>"if"</code>? Does moving <code>"&lt;"</code> ahead of <code>"&lt;="</code> have the same effect?</p>
+  <details><summary>Check your answer</summary><p>Now <code>if</code> prints <code>ID(if)</code> because equal-length matches go to the earlier rule. <code>if2</code> stays an identifier. <code>&lt;=</code> always picks <code>LE</code> with these two rules, even when the shorter rule is first, because length wins before rule order.</p></details>
+  <footer><p><strong>Primary reading:</strong> <a href="https://westes.github.io/flex/manual/Matching.html">Flex manual: How the Input Is Matched</a> and <a href="https://westes.github.io/flex/manual/Format.html">Format of the Input File</a>. Ask me to mark your answer to “How is a Lex scanner generated?”</p></footer>
+</main></body></html>

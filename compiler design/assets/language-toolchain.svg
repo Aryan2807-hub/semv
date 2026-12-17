@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 483" role="img" aria-labelledby="title desc">
+  <title id="title">Building and running a program are separate</title>
+  <desc id="desc">From top to bottom inside the build boundary: C source enters the preprocessor, expanded source enters the compiler, assembly enters the assembler, and object code enters the linker along with other objects and libraries. The executable leaves the build boundary for the loader, which prepares a process image for execution.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#355347"/></marker></defs>
+  <rect x="24" y="48" width="473" height="306" rx="9" fill="#f9fbf7" stroke="#597468" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#eaf3eb" stroke="#426857" stroke-width="1.6">
+    <rect x="48" y="74" width="177" height="36" rx="5"/><rect x="48" y="150" width="177" height="36" rx="5"/>
+    <rect x="48" y="226" width="177" height="36" rx="5"/><rect x="48" y="302" width="177" height="36" rx="5"/>
+    <rect x="48" y="395" width="177" height="36" rx="5"/>
+  </g>
+  <g fill="none" stroke="#355347" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M137 32V70"/><path d="M137 110V146"/><path d="M137 186V222"/><path d="M137 262V298"/>
+    <path d="M420 320H229"/><path d="M137 338V391"/><path d="M137 431V463"/>
+  </g>
+  <g fill="#21302b" font-family="system-ui,sans-serif" font-size="17">
+    <g text-anchor="middle">
+      <text x="137" y="23">C source</text><text x="137" y="98">Preprocessor</text><text x="137" y="174">Compiler</text>
+      <text x="137" y="250">Assembler</text><text x="137" y="326">Linker</text><text x="137" y="419">Loader</text>
+    </g>
+    <text x="155" y="135">Preprocessed source</text><text x="155" y="211">Assembly</text><text x="155" y="287">Relocatable object file</text>
+    <text x="249" y="311">Other objects / libraries</text><text x="155" y="378">Executable</text>
+    <text x="155" y="461">Process image ready to run</text>
+    <text x="474" y="74" text-anchor="end" font-weight="700">Build</text><text x="474" y="421" text-anchor="end" font-weight="700">Run</text>
+  </g>
+</svg>

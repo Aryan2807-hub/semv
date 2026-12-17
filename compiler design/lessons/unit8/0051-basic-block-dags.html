@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>51 · DAG representation of basic blocks</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0050-transforming-basic-blocks.html">Previous: transformations</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="0052-loops-in-flow-graphs.html">Next: loops</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 8 · Lesson 51 · 10 min</p><h1>Attach names to values, not to variable spellings</h1><p>Build a DAG that shares a product until an operand is redefined.</p></header>
+<h2>The construction for scalar assignments</h2>
+<ol><li>Use a leaf for each needed incoming value, such as <code>b₀</code>, and for each constant.</li><li>For <code>x = y op z</code>, use the nodes that currently hold y and z. Reuse a matching operator node with the same operand nodes in the same order, or create a new one. Treat a copy as another name on the source node.</li><li>Detach label x from its old node and attach x to the new result. The old node can still be needed by other nodes.</li><li>Preserve live-out values and required effects, and keep their needed dependencies. Re-emit computations in dependency order while respecting overwrites and any memory/effect constraints.</li></ol>
+<h2>Trace a redefinition</h2>
+<pre>TAC                 Node and current labels
+p = b * c           N1 = *(b₀,c₀)      [p]
+q = b * c           reuse N1          [p,q]
+a = p + q           N2 = +(N1,N1)     [a]
+c = 4               leaf 4            [c]; c₀ has no current c label
+d = b * c           N3 = *(b₀,4)      [d]</pre>
+<p>N2 points to N1 twice. N3 is different because its second child is now the constant 4, not the incoming c. If only a, c, and d are live on exit among assigned names, one valid re-emission is:</p>
+<pre>p = b * c      compute N1 while c still holds c₀
+a = p + p
+c = 4
+d = b * c</pre>
+<p>Do not rely on an arbitrary topological ordering if it overwrites a required input location. Memory makes the rule stricter: a store through a pointer, an array store, or a call may invalidate a cached load if it could modify the same location. Prove non-aliasing or conservatively stop sharing across the effect.</p>
+<h2>Practice · where does the old label go?</h2><p>For <code>x = a+b; a = 0; y = a+b; z = x</code>, which labels share nodes at the end? Are x and y the same value node?</p>
+<details><summary>Reveal model answer</summary><p><code>x,z</code> label <code>+(a₀,b₀)</code>; <code>a</code> labels the constant 0; <code>y</code> labels <code>+(0,b₀)</code>. x and y are distinct nodes because a's value changed.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">NYU §§8.5.1–8.5.7</a>. Ask me to check your node labels immediately after an overwrite.</p></footer>
+</main></body></html>

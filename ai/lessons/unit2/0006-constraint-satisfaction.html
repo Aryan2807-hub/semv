@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 · Repair conflicts in a CSP</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav aria-label="Course links">
+    <a href="0005-local-optimization.html">← Local optimization</a>
+    <a href="../../reference/unit2-search.html">Unit 2 revision</a>
+    <a href="0007-minimax.html">Next: minimax →</a>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 2 / Lesson 06 / 6 minutes</p>
+    <h1>Repair conflicts in a CSP</h1>
+    <p>Model a small constraint problem and solve it with one min-conflicts step.</p>
+  </header>
+  <h2>Write the three parts</h2>
+  <p>A <strong>constraint satisfaction problem (CSP)</strong> asks you to assign a value to each variable so every constraint is satisfied. For a map of three pairwise adjacent regions, a color is a value and neighboring regions must differ. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/csp/csps.html">Berkeley CS188: Constraint Satisfaction Problems</a>.</p>
+  <dl>
+    <dt>Variables</dt><dd>A, B, C: the three regions.</dd>
+    <dt>Domains</dt><dd>Each variable can be red, green, or blue.</dd>
+    <dt>Constraints</dt><dd>A ≠ B, B ≠ C, and A ≠ C.</dd>
+  </dl>
+  <h2>Change one variable at a time</h2>
+  <p><strong>Min-conflicts</strong> starts with a complete assignment that may violate constraints. Choose a variable in a violated constraint, try its possible values, and choose one that violates the fewest constraints. Stop when no constraint is violated or the run reaches its step limit. It can get stuck or cycle; a step limit or restart does not prove that the CSP is unsatisfiable.</p>
+  <table class="trace">
+    <caption>Worked example · Start at (A, B, C) = (red, red, green). Repair B.</caption>
+    <thead><tr><th scope="col">Try B =</th><th scope="col">Violated constraints</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Red</th><td>A ≠ B is violated.</td></tr>
+      <tr><th scope="row">Green</th><td>B ≠ C is violated.</td></tr>
+      <tr><th scope="row">Blue</th><td>None.</td></tr>
+    </tbody>
+  </table>
+  <p>Choose blue. This differs from backtracking, which builds a partial assignment and undoes choices that cannot be extended. Min-conflicts keeps all variables assigned and repairs violations.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> Keep the same CSP and start at (red, green, green). Write the domains and constraints, then find the min-conflicts repair if C is selected. Explain why the starting state is complete but not a solution.</p>
+  <details><summary>Reveal model answer</summary><p>Each region can be red, green, or blue; A ≠ B, B ≠ C, and A ≠ C. All three variables have values, so the assignment is complete. B and C are both green, so it is not a solution. For C, green conflicts with B and red conflicts with A. Blue has zero conflicts, giving (red, green, blue).</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/csp/local-search.html">UC Berkeley CS188, Local Search for CSPs</a>. Compare repair of a complete assignment with construction of a partial one.</p>
+    <p>Ask the teaching agent for another constraint puzzle once you can explain why a complete assignment need not be a solution.</p>
+  </footer>
+</main></body>
+</html>

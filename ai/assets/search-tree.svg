@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204" role="img" aria-labelledby="title desc">
+  <title id="title">Unit-cost search tree</title>
+  <desc id="desc">S has children A and B. A leads to C, which leads to H. B leads to G. Arrows point from parent to child.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#554e63"/></marker></defs>
+  <g fill="none" stroke="#554e63" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M164 30L117 55"/><path d="M196 30L243 55"/><path d="M100 83V106"/><path d="M260 83V106"/><path d="M100 134V157"/>
+  </g>
+  <g fill="#fcfaf7" stroke="#5a367a" stroke-width="1.4">
+    <circle cx="180" cy="22" r="14"/><circle cx="100" cy="68" r="14"/><circle cx="260" cy="68" r="14"/><circle cx="100" cy="119" r="14"/><circle cx="260" cy="119" r="14"/><circle cx="100" cy="170" r="14"/>
+  </g>
+  <g fill="#272638" text-anchor="middle" font-family="ui-monospace, monospace" font-size="15">
+    <text x="180" y="27">S</text><text x="100" y="73">A</text><text x="260" y="73">B</text><text x="100" y="124">C</text><text x="260" y="124">G</text><text x="100" y="175">H</text>
+  </g>
+  <g fill="#554e63" text-anchor="end" font-family="ui-monospace, monospace" font-size="12"><text x="60" y="26">Depth 0</text><text x="60" y="72">Depth 1</text><text x="60" y="123">Depth 2</text><text x="60" y="174">Depth 3</text></g>
+</svg>

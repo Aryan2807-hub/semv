@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>57 · Register allocation and assignment</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0056-simple-code-generator.html">Previous: simple generator</a><a href="../../reference/unit9-quick-reference.html">Unit 9 reference</a><a href="0058-closed-book-check.html">Next: Unit 9 check</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 9 · Lesson 57 · 11 min</p><h1>Choose what stays in registers and what spills</h1><p>Use liveness to distinguish a harmless eviction from losing a needed value.</p></header>
+<h2>Allocation versus assignment</h2>
+<p><strong>Register allocation</strong> decides which values to keep in registers (and where to leave them in memory). <strong>Register assignment</strong> chooses specific physical registers. A live value is one that may be used before being overwritten. A dead value can be discarded. A <strong>spill</strong> places a needed value in a memory slot, often in the frame, so it can be reloaded later.</p>
+<h2>Use next use within one block</h2>
+<p>Scan backward, starting with known live-outs. For <code>x = y op z</code>, record the after-instruction state; kill the old x, then mark y and z live with this instruction as their next use. The ordering handles <code>x = x+1</code> correctly. During forward code emission, prefer an empty register or a dead occupant; for needed occupants, an up-to-date memory copy avoids a store, and a distant next use is a useful eviction heuristic. A live-out can be needed even if its next local use is absent.</p>
+<pre>TAC with two registers:          One possible sequence:
+t1 = a + b                      LD R0,a ; LD R1,b ; ADD R0,R1
+t2 = c + d                      LD R1,c ; ST slot1,R0
+                                LD R0,d ; ADD R1,R0
+out = t1 * t2                   LD R0,slot1 ; MUL R0,R1 ; ST out,R0</pre>
+<p>While loading both c and d for t2, the dirty t1 cannot also stay in the two registers. Save it in <code>slot1</code>, then reload it for the multiply. The semicolons here separate instructions.</p>
+<h2>Reason across blocks</h2>
+<p>For a CFG block B, compute <code>OUT[B] = union of IN over successors</code>, and <code>IN[B] = USE[B] ∪ (OUT[B] − DEF[B])</code> to a fixed point. USE contains uses before a local definition; DEF contains names defined in the block. With an <strong>interference graph</strong>, values that must coexist get an edge; assign registers as colors so adjacent nodes differ. If the available colors do not suffice, spill or split live ranges and retry. <strong>Linear scan</strong> instead processes live intervals in start order, expiring those that end and spilling when no usable register is free. Real targets may reserve specific registers and have call clobbers.</p>
+<h2>Practice · two colors, three live values</h2><p>p, q, and r are all needed later at the same point. What graph do they form? Can they all stay in two registers with no splitting or spilling?</p>
+<details><summary>Reveal model answer</summary><p>A triangle: all pairs interfere. Two colors are insufficient, so at least one value cannot stay resident in those two registers at that point. Choose a candidate based on its cost (e.g. expected future uses or an easy reload).</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/regalloc/">Cornell: Register Allocation</a>, plus <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">NYU §§8.4.2, 8.8</a> for next use and the distinction between allocation and assignment. Ask me to check a live range or spill decision.</p></footer>
+</main></body></html>

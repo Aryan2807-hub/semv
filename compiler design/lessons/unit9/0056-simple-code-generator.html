@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>56 · A simple code generator</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0055-code-generator-design.html">Previous: design issues</a><a href="../../reference/unit9-quick-reference.html">Unit 9 reference</a><a href="0057-register-allocation-and-assignment.html">Next: register allocation</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 9 · Lesson 56 · 11 min</p><h1>Generate a block and track where each value lives</h1><p>Load on demand, retain useful results in registers, and store values that must survive the block.</p></header>
+<h2>Use a two-address toy machine</h2>
+<p><code>LD R,x</code> loads x's memory slot into R; <code>ST x,R</code> stores R into x's slot. <code>ADD R,S</code>, <code>SUB R,S</code>, and <code>MUL R,S</code> update R with <code>old(R) op old(S)</code>, reading both operands before writing. E.g. <code>ADD R0,R0</code> doubles the old value. Assume two general-purpose registers, pure scalar integer arithmetic, no aliases, named memory or spill slots as needed, live-ins in memory, and required live-outs in memory at exit.</p>
+<h2>Trace the descriptor-based algorithm</h2>
+<p>A <strong>register descriptor</strong> answers “which value is in this register?” An <strong>address descriptor</strong> answers “where is the current value of this name?” In this simplified version, track at most one name per register and record whether its memory copy is current.</p>
+<ol><li>For <code>x = y op z</code>, get the current operands in registers (reuse a current register copy, otherwise load). Protect the first operand while obtaining the second. If an unrelated register is needed, save its dirty live occupant to memory before eviction; a dirty value has no up-to-date memory copy.</li><li>Use y's register as the two-address destination. If y is different from x and its current value is still needed, save y first if memory is stale. Read both operands with the target operation, then mark the result register as holding x and mark x's memory stale. Invalidate any other register copy of the old x.</li><li>For a copy <code>x = y</code> with distinct names, one simple choice is to ensure y is in a register and store it directly to x's slot; invalidate any old register copy of x. Treat <code>x = x</code> as a no-op in this toy model.</li><li>At exit, store any dirty live-out values still held in registers. No store is needed for dead temporaries.</li></ol>
+<pre id="tac-example">t1 = b * c
+a  = t1 + t1</pre>
+<pre id="target-example">LD R0,b
+LD R1,c
+MUL R0,R1
+ADD R0,R0
+ST a,R0</pre>
+<p>After <code>MUL</code>, R0 holds t1 and t1's memory is stale. Both inputs to <code>ADD</code> are the same register value. t1 has no further use, so overwrite it with a and store a at exit. The optimized TAC from Units 7–8 now becomes five target instructions.</p>
+<h2>Practice · preserve subtraction order</h2><p>Generate instructions for <code>t = b+c; a = t-d</code> with a live out, t dead at exit, and b, c, d initially in memory.</p>
+<details><summary>Reveal model answer</summary><pre id="target-practice">LD R0,b
+LD R1,c
+ADD R0,R1
+LD R1,d
+SUB R0,R1
+ST a,R0</pre><p>R0 holds t before subtracting. Using <code>SUB R1,R0</code> would compute <code>d-t</code> instead.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/compilers/lectures/lecture-14.html">NYU §§8.6.1–8.6.3</a> for descriptors, the block algorithm, and <code>getReg</code>. Ask me to check your register and memory state after each instruction.</p></footer>
+</main></body></html>

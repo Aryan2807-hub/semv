@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>26 · Bottom-up evaluation of S-attributed definitions</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0025-constructing-syntax-trees.html">Previous: ASTs</a><a href="../../reference/unit4-quick-reference.html">Unit 4 reference</a><a href="0027-l-attributed-definitions.html">Next: L-attributed definitions</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 4 · Lesson 26 · 8 min</p><h1>Evaluate a synthesized value on reduction</h1><p>The parser already has the child values by the time it reduces their production.</p></header>
+<h2>Put values beside stack symbols</h2>
+<p>An <strong>S-attributed</strong> SDD uses only synthesized attributes. Its attributes can be evaluated by a postorder traversal of the parse tree, or during LR parsing as each production reduces. A postfix SDT puts each reduction action at the end of its RHS.</p>
+<pre>Production       Value computed on reduction
+E → E₁ + T       E.val = E₁.val + T.val
+E → T            E.val = T.val
+T → T₁ * F       T.val = T₁.val * F.val
+T → F            T.val = F.val
+F → num          F.val = num.lexval</pre>
+<ol><li>On shift, push the token and its lexer value (if any), along with the new parser state.</li><li>On reduce, read RHS values before removing the RHS entries, compute the LHS value, then push the LHS value with the GOTO state. For an ε production the RHS has zero entries.</li></ol>
+<h2>Trace <code>2+3*4</code></h2>
+<pre>Reduce                           Value stack after reduction
+F → num, T → F, E → T           E:2
+F → num, T → F                  E:2 + T:3
+F → num                         E:2 + T:3 * F:4
+T → T * F                       E:2 + T:12
+E → E + T                       E:14</pre>
+<p>The table abbreviates shifts and omits parser states. In a YACC action for <code>T → T * F</code>, the computation is <code>$$ = $1 * $3;</code>. There is no need to construct a parse tree if the final value is all you need.</p>
+<h2>Practice · predict the stack after a reduction</h2><p>For <code>5*2+1</code>, what values does a <code>T → T * F</code> action read and produce? What is the final value?</p>
+<details><summary>Reveal model answer</summary><p>It reads <code>T.val = 5</code> and <code>F.val = 2</code> and produces <code>T.val = 10</code>. Pass this to E via <code>E → T</code>; the final addition reduction gives <code>E.val = 11</code>.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-09.html">NYU §§5.4.1–5.4.2</a>. Ask me to give you a stack to trace with states and values together.</p></footer>
+</main></body></html>

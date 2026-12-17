@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 2 quick reference — PCC-CS502</title><link rel="stylesheet" href="../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="unit-1.html">Unit 1 reference</a><a href="unit-3.html">Unit 3 reference</a><span>MAKAUT syllabus (private copy)</span><span>Past-paper question bank (private copy)</span></nav>
+<header><p class="meta">PCC-CS502 / Unit 2 / Revision sheet</p><h1>Processes, threads, and scheduling</h1><p>Study in order. Before the exam, try to recreate the scheduling timeline and explain each policy without notes.</p></header>
+<table><caption>Unit 2 syllabus checklist and lesson map</caption><thead><tr><th scope="col">Topic</th><th scope="col">Lessons</th></tr></thead><tbody>
+<tr><th scope="row">2a · Processes</th><td><a href="../lessons/unit2/0006-process-states.html">6. Process definition and states</a> · <a href="../lessons/unit2/0007-process-control-block-and-context-switch.html">7. PCB and context switching</a> · <a href="../lessons/unit2/0008-process-relationships.html">8. Process relationships</a></td></tr>
+<tr><th scope="row">2b · Threads</th><td><a href="../lessons/unit2/0009-threads.html">9. Threads, states, benefits, types and multithreading</a></td></tr>
+<tr><th scope="row">2c · Scheduling foundations</th><td><a href="../lessons/unit2/0010-schedulers-and-metrics.html">10. Scheduler types, objectives and metrics</a></td></tr>
+<tr><th scope="row">2d · Scheduling policies</th><td><a href="../lessons/unit2/0011-fcfs-and-sjf.html">11. Preemption, FCFS and SJF</a> · <a href="../lessons/unit2/0012-round-robin.html">12. Round Robin</a></td></tr>
+<tr><th scope="row">2e · Multiple processors</th><td><a href="../lessons/unit2/0013-multiprocessor-scheduling.html">13. Queues, affinity and load balancing</a></td></tr>
+<tr><th scope="row">2f · Real-time scheduling</th><td><a href="../lessons/unit2/0014-real-time-scheduling.html">14. Rate Monotonic and Earliest Deadline First</a></td></tr>
+</tbody></table>
+<h2>Processes and threads</h2>
+<ul><li><strong>Ready</strong> needs a CPU; <strong>waiting</strong> needs an event; <strong>running</strong> has a CPU. When the event occurs, a waiting process becomes ready. <a href="process-states.html">Five-state diagram</a>.</li><li>A <strong>process control block (PCB)</strong> records process information. At a context switch, save the outgoing context and restore the incoming one. <a href="context-switch.html">Save/restore diagram</a>.</li><li><code>fork()</code> creates a child, <code>exec</code> replaces a program, and <code>wait()</code> collects child status. An orphan loses its parent; a zombie has exited but its status hasn't been collected.</li><li>A <strong>thread</strong> shares process code, data and open files, but has its own program counter, registers and stack. User-level threads are runtime-managed; kernel-level threads are kernel-scheduled. Many-to-one cannot run mapped threads on multiple cores simultaneously; one-to-one and many-to-many can.</li></ul>
+<h2>Schedulers and formulas</h2>
+<p><strong>Long-term:</strong> admit jobs. <strong>Medium-term:</strong> suspend or resume processes. <strong>Short-term:</strong> choose the next ready job. The dispatcher hands it the CPU.</p>
+<ul><li><strong>Utilization:</strong> busy CPU time / elapsed time × 100%. <strong>Throughput:</strong> jobs completed / elapsed time. Aim higher.</li><li><strong>Turnaround:</strong> completion − arrival. <strong>Response:</strong> first start − arrival. <strong>Waiting:</strong> sum of time spent ready but not running. For a single-burst exercise with no blocking, waiting = turnaround − burst. Aim lower.</li></ul>
+<h2>Pick the rule before drawing the timeline</h2>
+<table><caption>Scheduling policies at a glance</caption><thead><tr><th scope="col">Policy</th><th scope="col">Deciding rule</th><th scope="col">Watch out for</th></tr></thead><tbody>
+<tr><th scope="row">FCFS</th><td>Earliest ready-queue entry; nonpreemptive</td><td>Short jobs behind long jobs</td></tr>
+<tr><th scope="row">SJF</th><td>Shortest available next burst; nonpreemptive in these notes</td><td>Consider only ready jobs; long jobs can starve</td></tr>
+<tr><th scope="row">Round Robin</th><td>Front of ready queue, up to one quantum</td><td>Return unfinished runnable jobs to the back; state the boundary tie rule</td></tr>
+<tr><th scope="row">Rate Monotonic</th><td>Shorter period first; fixed priority</td><td>Period is not a job's absolute deadline</td></tr>
+<tr><th scope="row">Earliest Deadline First</th><td>Earliest absolute deadline first; dynamic priority</td><td>Compare release + relative deadline</td></tr>
+</tbody></table>
+<p><strong>Multiprocessor scheduling:</strong> a shared ready queue simplifies load sharing but may cause contention. Per-core queues help retain processor affinity but sometimes need migration to balance load.</p>
+<footer><p><strong>Closed-book check:</strong> For arrivals A=0, B=1, C=2 and bursts A=5, B=4, C=1, redraw FCFS, SJF, and RR with quantum 2. Then compute waiting and response independently. Check against Lessons 11–12 and ask your teaching agent to mark your working.</p></footer>
+</main></body></html>

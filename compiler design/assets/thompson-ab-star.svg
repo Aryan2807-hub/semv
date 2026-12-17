@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 164" role="img" aria-labelledby="title desc">
+  <title id="title">Thompson ε-NFA for ab*</title>
+  <desc id="desc">Start at 0. From 0 on a go to 1; from 1 by epsilon go to 4. From 4 by epsilon go to 2 or 5. From 2 on b go to 3. From 3 by epsilon go to 2 or 5. State 5 is accepting.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#355347"/></marker></defs>
+  <g fill="#eaf3eb" stroke="#426857" stroke-width="1.6">
+    <circle cx="51" cy="126" r="16"/><circle cx="131" cy="126" r="16"/><circle cx="218" cy="126" r="16"/>
+    <circle cx="300" cy="65" r="16"/><circle cx="394" cy="65" r="16"/><circle cx="468" cy="126" r="19"/><circle cx="468" cy="126" r="15"/>
+  </g>
+  <g fill="none" stroke="#355347" stroke-width="1.7" marker-end="url(#arrow)">
+    <path d="M7 126H32"/><path d="M67 126H112"/><path d="M147 126H199"/><path d="M231 116L285 77"/>
+    <path d="M234 126H446"/><path d="M316 65H375"/><path d="M386 51Q345 2 310 50"/><path d="M407 76L451 113"/>
+  </g>
+  <g fill="#21302b" font-size="16" text-anchor="middle" font-family="system-ui,sans-serif">
+    <text x="51" y="132">0</text><text x="131" y="132">1</text><text x="218" y="132">4</text>
+    <text x="300" y="71">2</text><text x="394" y="71">3</text><text x="468" y="132">5</text>
+    <text x="90" y="117">a</text><text x="174" y="117">ε</text><text x="252" y="92">ε</text><text x="341" y="118">ε</text>
+    <text x="345" y="57">b</text><text x="346" y="24">ε</text><text x="437" y="88">ε</text>
+  </g>
+</svg>

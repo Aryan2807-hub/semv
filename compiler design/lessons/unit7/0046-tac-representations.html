@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>46 · Quadruples, triples, and indirect triples</title><link rel="stylesheet" href="../../assets/course.css"></head>
+<body><main>
+<nav aria-label="Course navigation"><a href="0045-three-address-code.html">Previous: TAC</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="0047-closed-book-check.html">Next: Unit 7 check</a></nav>
+<header><p class="meta">PCC-CS501 · Unit 7 · Lesson 46 · 9 min</p><h1>Encode the same TAC three ways</h1><p>Find where each representation records the result and the execution order.</p></header>
+<h2>Explicit result versus instruction result</h2>
+<p>Use the unoptimized TAC for <code>a = b*c + b*c</code>. A <strong>quadruple</strong> stores <code>(op, arg1, arg2, result)</code>. A <strong>triple</strong> stores three fields and names an intermediate result by the producing record, e.g. <code>(1)</code> inside an operand means the value computed by triple 1. State the field convention for each non-binary instruction; here triple copy puts the destination last.</p>
+<table><thead><tr><th scope="col">#</th><th scope="col">TAC</th><th scope="col">Quadruple</th><th scope="col">Triple</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td><code>t1 = b * c</code></td><td><code>(*, b, c, t1)</code></td><td><code>(*, b, c)</code></td></tr>
+<tr><th scope="row">2</th><td><code>t2 = b * c</code></td><td><code>(*, b, c, t2)</code></td><td><code>(*, b, c)</code></td></tr>
+<tr><th scope="row">3</th><td><code>t3 = t1 + t2</code></td><td><code>(+, t1, t2, t3)</code></td><td><code>(+, (1), (2))</code></td></tr>
+<tr><th scope="row">4</th><td><code>a = t3</code></td><td><code>(:=, t3, —, a)</code></td><td><code>(:=, (3), a)</code></td></tr>
+</tbody></table>
+<h2>Separate order from identity</h2>
+<p>In a positional triple representation, physically moving triples can change references that use their row numbers. <strong>Indirect triples</strong> keep the triple records stable and add a separate ordered list of pointers to them. Initially it is <code>[&amp;1, &amp;2, &amp;3, &amp;4]</code>. To schedule the independent products in reverse order, change the list to <code>[&amp;2, &amp;1, &amp;3, &amp;4]</code>; triple 3 still names the same producer records. A consumer must still follow its producers, and real reorderings must honor all dependencies and side effects.</p>
+<h2>Practice · encode subtraction faithfully</h2><p>For <code>x = (a+b) - (c+d)</code>, write the triples and a valid indirect order that evaluates the right sum first. Which order is <em>not</em> allowed?</p>
+<details><summary>Reveal model answer</summary><pre>1  (+, a, b)
+2  (+, c, d)
+3  (-, (1), (2))
+4  (:=, (3), x)
+order: 2 → 1 → 3 → 4</pre><p>You cannot put triple 3 before either producer, nor swap its operands: right-sum-first scheduling does not change subtraction's operand positions.</p></details>
+<footer><p><strong>Primary reading:</strong> <a href="https://cs.nyu.edu/~gottlieb/courses/2000s/2007-08-fall/compilers/lectures/lecture-10.html">NYU §§6.2.2–6.2.3</a>. Ask me to check a triple table if your class uses another field convention.</p></footer>
+</main></body></html>
