@@ -1,7 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>27 · L-attributed definitions</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0026-bottom-up-synthesized-attributes.html">Previous: S-attributed evaluation</a><a href="../../reference/unit4-quick-reference.html">Unit 4 reference</a><a href="0028-bottom-up-inherited-attributes.html">Next: inherited values in LR</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 4 · Lesson 27</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+    <a rel="prev" href="0026-bottom-up-synthesized-attributes.html">Previous: Lesson 26: Bottom-up evaluation of S-attributed definitions</a>
+    <a rel="next" href="0028-bottom-up-inherited-attributes.html">Next: Lesson 28: Bottom-up evaluation of inherited attributes</a>
+  </div>
+  <ol start="24">
+    <li><a href="0024-syntax-directed-definitions.html"><span class="lesson-number">Lesson 24</span> Syntax-directed definitions</a></li>
+    <li><a href="0025-constructing-syntax-trees.html"><span class="lesson-number">Lesson 25</span> Constructing syntax trees</a></li>
+    <li><a href="0026-bottom-up-synthesized-attributes.html"><span class="lesson-number">Lesson 26</span> Bottom-up evaluation of S-attributed definitions</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 27</span> L-attributed definitions</span></li>
+    <li><a href="0028-bottom-up-inherited-attributes.html"><span class="lesson-number">Lesson 28</span> Bottom-up evaluation of inherited attributes</a></li>
+    <li><a href="0029-closed-book-check.html"><span class="lesson-number">Lesson 29</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 4 · Lesson 27 · 10 min</p><h1>Carry context from left to right</h1><p>Preserve left-associative subtraction even when the parser uses a right-recursive tail.</p></header>
 <h2>Apply the dependency test</h2>
 <p>For a production <code>A → X₁ … Xₙ</code>, an inherited attribute of <code>Xᵢ</code> in an <strong>L-attributed</strong> SDD may use inherited attributes of A and attributes of symbols strictly to its left. The fuller textbook definition also permits dependencies on attributes of <code>Xᵢ</code> itself if they create no cycle in that production. A dependency on a right sibling is not allowed. Every S-attributed definition is L-attributed because it has no inherited attributes to restrict.</p>

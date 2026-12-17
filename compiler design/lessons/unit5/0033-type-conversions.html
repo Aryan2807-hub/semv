@@ -1,7 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>33 · Type conversions</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0032-type-equivalence.html">Previous: equivalence</a><a href="../../reference/unit5-quick-reference.html">Unit 5 reference</a><a href="0034-closed-book-check.html">Next: Unit 5 check</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 5 · Lesson 33</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+    <a rel="prev" href="0032-type-equivalence.html">Previous: Lesson 32: Equivalence of type expressions</a>
+    <a rel="next" href="0034-closed-book-check.html">Next: Lesson 34: Closed-book check</a>
+  </div>
+  <ol start="30">
+    <li><a href="0030-type-systems.html"><span class="lesson-number">Lesson 30</span> Type systems</a></li>
+    <li><a href="0031-simple-type-checker.html"><span class="lesson-number">Lesson 31</span> A simple type checker</a></li>
+    <li><a href="0032-type-equivalence.html"><span class="lesson-number">Lesson 32</span> Equivalence of type expressions</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 33</span> Type conversions</span></li>
+    <li><a href="0034-closed-book-check.html"><span class="lesson-number">Lesson 34</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 5 · Lesson 33 · 8 min</p><h1>Insert the conversion at the right AST node</h1><p>Find where the types meet: at an operator, at an assignment, or at a cast.</p></header>
 <h2>Two distinctions to keep separate</h2>
 <ul><li><strong>Implicit conversion (coercion):</strong> the language rule calls for the compiler to insert it. <strong>Explicit conversion:</strong> the programmer requests it with a cast or conversion function.</li><li><strong>Widening:</strong> converts toward a broader numeric representation in the language's conversion rules. <strong>Narrowing:</strong> converts toward a more restricted representation; it may discard information or fail. Widening is not automatically exact on real machines: a large integer can round when represented in floating point.</li></ul>

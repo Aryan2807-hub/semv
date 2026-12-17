@@ -1,24 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 8 · Code Optimization quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
 <body><main>
-<nav aria-label="Compiler Design units">
-  <a href="../../index.html#compiler-design">All Compiler Design units</a>
-  <a rel="prev" href="unit7-quick-reference.html">Previous: Unit 7 — Intermediate Code Generation</a>
-  <a rel="next" href="unit9-quick-reference.html">Next: Unit 9 — Code Generation</a>
-</nav>
-<header><p class="meta">MAKAUT · PCC-CS501 · Unit 8 · Quick reference</p><h1>Code Optimization</h1><p>Prove equivalence first; then explain the cost improvement.</p></header>
-<nav class="study-order" aria-labelledby="study-order">
-  <h2 id="study-order">Unit 8 lesson order</h2>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 8 · Quick reference</p>
+  <div class="course-nav-links">
+    <a href="../../index.html#compiler-design">All Compiler Design units</a>
+    <a rel="prev" href="unit7-quick-reference.html">Previous: Unit 7 — Intermediate Code Generation</a>
+    <a rel="next" href="unit9-quick-reference.html">Next: Unit 9 — Code Generation</a>
+  </div>
   <ol start="48">
-    <li><a href="../lessons/unit8/0048-sources-of-optimization.html">Principal sources of optimization</a></li>
-    <li><a href="../lessons/unit8/0049-basic-blocks-and-flow-graphs.html">Basic blocks and flow graphs</a></li>
-    <li><a href="../lessons/unit8/0050-transforming-basic-blocks.html">Transformations of basic blocks</a></li>
-    <li><a href="../lessons/unit8/0051-basic-block-dags.html">DAG representation of basic blocks</a></li>
-    <li><a href="../lessons/unit8/0052-loops-in-flow-graphs.html">Loops in flow graphs</a></li>
-    <li><a href="../lessons/unit8/0053-peephole-optimization.html">Peephole optimization</a></li>
-    <li><a href="../lessons/unit8/0054-closed-book-check.html">Closed-book check</a></li>
+    <li><a href="../lessons/unit8/0048-sources-of-optimization.html"><span class="lesson-number">Lesson 48</span> Principal sources of optimization</a></li>
+    <li><a href="../lessons/unit8/0049-basic-blocks-and-flow-graphs.html"><span class="lesson-number">Lesson 49</span> Basic blocks and flow graphs</a></li>
+    <li><a href="../lessons/unit8/0050-transforming-basic-blocks.html"><span class="lesson-number">Lesson 50</span> Transformations of basic blocks</a></li>
+    <li><a href="../lessons/unit8/0051-basic-block-dags.html"><span class="lesson-number">Lesson 51</span> DAG representation of basic blocks</a></li>
+    <li><a href="../lessons/unit8/0052-loops-in-flow-graphs.html"><span class="lesson-number">Lesson 52</span> Loops in flow graphs</a></li>
+    <li><a href="../lessons/unit8/0053-peephole-optimization.html"><span class="lesson-number">Lesson 53</span> Peephole optimization</a></li>
+    <li><a href="../lessons/unit8/0054-closed-book-check.html"><span class="lesson-number">Lesson 54</span> Closed-book check</a></li>
   </ol>
 </nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 8 · Quick reference</p><h1>Code Optimization</h1><p>Prove equivalence first; then explain the cost improvement.</p></header>
 <h2>From listing to graph</h2><p><strong>Basic block:</strong> maximal sequence with entry at the first instruction and exit at the end. Leaders: first instruction, branch targets, and instructions after terminators. Split before each leader. <strong>CFG:</strong> conditional gives target and fall-through; unconditional gives target only; return exits. Ordinary last instructions fall through when there is a next block.</p>
 <h2>Principal sources and block transformations</h2>
 <table><thead><tr><th scope="col">Transform</th><th scope="col">What to prove</th></tr></thead><tbody>

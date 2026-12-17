@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>56 · A simple code generator</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0055-code-generator-design.html">Previous: design issues</a><a href="../../reference/unit9-quick-reference.html">Unit 9 reference</a><a href="0057-register-allocation-and-assignment.html">Next: register allocation</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 9 · Lesson 56</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit9-quick-reference.html">Unit 9 quick reference</a>
+    <a rel="prev" href="0055-code-generator-design.html">Previous: Lesson 55: Issues in code-generator design</a>
+    <a rel="next" href="0057-register-allocation-and-assignment.html">Next: Lesson 57: Register allocation and assignment</a>
+  </div>
+  <ol start="55">
+    <li><a href="0055-code-generator-design.html"><span class="lesson-number">Lesson 55</span> Issues in code-generator design</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 56</span> A simple code generator</span></li>
+    <li><a href="0057-register-allocation-and-assignment.html"><span class="lesson-number">Lesson 57</span> Register allocation and assignment</a></li>
+    <li><a href="0058-closed-book-check.html"><span class="lesson-number">Lesson 58</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 9 · Lesson 56 · 11 min</p><h1>Generate a block and track where each value lives</h1><p>Load on demand, retain useful results in registers, and store values that must survive the block.</p></header>
 <h2>Use a two-address toy machine</h2>
 <p><code>LD R,x</code> loads x's memory slot into R; <code>ST x,R</code> stores R into x's slot. <code>ADD R,S</code>, <code>SUB R,S</code>, and <code>MUL R,S</code> update R with <code>old(R) op old(S)</code>, reading both operands before writing. E.g. <code>ADD R0,R0</code> doubles the old value. Assume two general-purpose registers, pure scalar integer arithmetic, no aliases, named memory or spill slots as needed, live-ins in memory, and required live-outs in memory at exit.</p>

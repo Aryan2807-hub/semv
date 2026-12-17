@@ -1,7 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>28 · Bottom-up evaluation of inherited attributes</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0027-l-attributed-definitions.html">Previous: L-attributed definitions</a><a href="../../reference/unit4-quick-reference.html">Unit 4 reference</a><a href="0029-closed-book-check.html">Next: Unit 4 check</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 4 · Lesson 28</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+    <a rel="prev" href="0027-l-attributed-definitions.html">Previous: Lesson 27: L-attributed definitions</a>
+    <a rel="next" href="0029-closed-book-check.html">Next: Lesson 29: Closed-book check</a>
+  </div>
+  <ol start="24">
+    <li><a href="0024-syntax-directed-definitions.html"><span class="lesson-number">Lesson 24</span> Syntax-directed definitions</a></li>
+    <li><a href="0025-constructing-syntax-trees.html"><span class="lesson-number">Lesson 25</span> Constructing syntax trees</a></li>
+    <li><a href="0026-bottom-up-synthesized-attributes.html"><span class="lesson-number">Lesson 26</span> Bottom-up evaluation of S-attributed definitions</a></li>
+    <li><a href="0027-l-attributed-definitions.html"><span class="lesson-number">Lesson 27</span> L-attributed definitions</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 28</span> Bottom-up evaluation of inherited attributes</span></li>
+    <li><a href="0029-closed-book-check.html"><span class="lesson-number">Lesson 29</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 4 · Lesson 28 · 11 min</p><h1>Make inherited context available on the LR stack</h1><p>A declaration's type must reach the identifiers before the enclosing declaration reduces.</p></header>
 <h2>Why the parent reduction is too late</h2>
 <pre>D → T L        L.in = T.type

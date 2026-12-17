@@ -1,7 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>42 · Dynamic storage allocation</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0041-symbol-tables.html">Previous: symbol tables</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0043-closed-book-check.html">Next: Unit 6 check</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 6 · Lesson 42</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit6-quick-reference.html">Unit 6 quick reference</a>
+    <a rel="prev" href="0041-symbol-tables.html">Previous: Lesson 41: Symbol tables</a>
+    <a rel="next" href="0043-closed-book-check.html">Next: Lesson 43: Closed-book check</a>
+  </div>
+  <ol start="35">
+    <li><a href="0035-activation-trees-and-control-stack.html"><span class="lesson-number">Lesson 35</span> Activation trees and the control stack</a></li>
+    <li><a href="0036-scope-and-name-binding.html"><span class="lesson-number">Lesson 36</span> Scope and binding of names</a></li>
+    <li><a href="0037-storage-and-activation-records.html"><span class="lesson-number">Lesson 37</span> Storage organization and activation records</a></li>
+    <li><a href="0038-storage-allocation-strategies.html"><span class="lesson-number">Lesson 38</span> Storage allocation strategies</a></li>
+    <li><a href="0039-parameter-passing.html"><span class="lesson-number">Lesson 39</span> Value, reference, and copy-restore</a></li>
+    <li><a href="0040-call-by-name.html"><span class="lesson-number">Lesson 40</span> Call by name</a></li>
+    <li><a href="0041-symbol-tables.html"><span class="lesson-number">Lesson 41</span> Symbol tables</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 42</span> Dynamic storage allocation</span></li>
+    <li><a href="0043-closed-book-check.html"><span class="lesson-number">Lesson 43</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 6 · Lesson 42 · 11 min</p><h1>Choose a free block and explain fragmentation</h1><p>Trace a request, then say how unused storage can be reclaimed.</p></header>
 <h2>Allocate from a free list</h2>
 <p>A heap allocator tracks available blocks, for example with a free list. For a request, choose a large enough block. Use it whole or <strong>split</strong> it into an allocated part and a free remainder if the remainder is usable. When freeing a block, <strong>coalesce</strong> with physically adjacent free blocks to make a larger hole. Boundary metadata can help find those neighbors.</p>

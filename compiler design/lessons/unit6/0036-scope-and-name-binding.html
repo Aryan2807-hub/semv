@@ -1,7 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>36 · Scope and binding of names</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0035-activation-trees-and-control-stack.html">Previous: activation trees</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0037-storage-and-activation-records.html">Next: storage and frames</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 6 · Lesson 36</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit6-quick-reference.html">Unit 6 quick reference</a>
+    <a rel="prev" href="0035-activation-trees-and-control-stack.html">Previous: Lesson 35: Activation trees and the control stack</a>
+    <a rel="next" href="0037-storage-and-activation-records.html">Next: Lesson 37: Storage organization and activation records</a>
+  </div>
+  <ol start="35">
+    <li><a href="0035-activation-trees-and-control-stack.html"><span class="lesson-number">Lesson 35</span> Activation trees and the control stack</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 36</span> Scope and binding of names</span></li>
+    <li><a href="0037-storage-and-activation-records.html"><span class="lesson-number">Lesson 37</span> Storage organization and activation records</a></li>
+    <li><a href="0038-storage-allocation-strategies.html"><span class="lesson-number">Lesson 38</span> Storage allocation strategies</a></li>
+    <li><a href="0039-parameter-passing.html"><span class="lesson-number">Lesson 39</span> Value, reference, and copy-restore</a></li>
+    <li><a href="0040-call-by-name.html"><span class="lesson-number">Lesson 40</span> Call by name</a></li>
+    <li><a href="0041-symbol-tables.html"><span class="lesson-number">Lesson 41</span> Symbol tables</a></li>
+    <li><a href="0042-heap-allocation.html"><span class="lesson-number">Lesson 42</span> Dynamic storage allocation</a></li>
+    <li><a href="0043-closed-book-check.html"><span class="lesson-number">Lesson 43</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 6 · Lesson 36 · 9 min</p><h1>Find which declaration a name means</h1><p>Use the source nesting for lexical scope and the caller chain for dynamic scope.</p></header>
 <h2>Scope is not lifetime</h2>
 <p><strong>Scope of a declaration:</strong> the region where that declaration can be used, subject to rules such as shadowing. A <strong>binding</strong> is an association, for example between a name occurrence and a declaration, or between a variable instance and its storage location. <strong>Lifetime</strong> is how long an object or storage binding exists during execution.</p>

@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 5 · Type Checking quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
 <body><main>
-<nav aria-label="Compiler Design units">
-  <a href="../../index.html#compiler-design">All Compiler Design units</a>
-  <a rel="prev" href="unit4-quick-reference.html">Previous: Unit 4 — Syntax-Directed Translation</a>
-  <a rel="next" href="unit6-quick-reference.html">Next: Unit 6 — Run-Time Environments</a>
-</nav>
-<header><p class="meta">MAKAUT · PCC-CS501 · Unit 5 · Quick reference</p><h1>Type Checking</h1><p>Look up, infer, compare, then convert if the language allows it.</p></header>
-<nav class="study-order" aria-labelledby="study-order">
-  <h2 id="study-order">Unit 5 lesson order</h2>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 5 · Quick reference</p>
+  <div class="course-nav-links">
+    <a href="../../index.html#compiler-design">All Compiler Design units</a>
+    <a rel="prev" href="unit4-quick-reference.html">Previous: Unit 4 — Syntax-Directed Translation</a>
+    <a rel="next" href="unit6-quick-reference.html">Next: Unit 6 — Run-Time Environments</a>
+  </div>
   <ol start="30">
-    <li><a href="../lessons/unit5/0030-type-systems.html">Type systems</a></li>
-    <li><a href="../lessons/unit5/0031-simple-type-checker.html">A simple type checker</a></li>
-    <li><a href="../lessons/unit5/0032-type-equivalence.html">Equivalence of type expressions</a></li>
-    <li><a href="../lessons/unit5/0033-type-conversions.html">Type conversions</a></li>
-    <li><a href="../lessons/unit5/0034-closed-book-check.html">Closed-book check</a></li>
+    <li><a href="../lessons/unit5/0030-type-systems.html"><span class="lesson-number">Lesson 30</span> Type systems</a></li>
+    <li><a href="../lessons/unit5/0031-simple-type-checker.html"><span class="lesson-number">Lesson 31</span> A simple type checker</a></li>
+    <li><a href="../lessons/unit5/0032-type-equivalence.html"><span class="lesson-number">Lesson 32</span> Equivalence of type expressions</a></li>
+    <li><a href="../lessons/unit5/0033-type-conversions.html"><span class="lesson-number">Lesson 33</span> Type conversions</a></li>
+    <li><a href="../lessons/unit5/0034-closed-book-check.html"><span class="lesson-number">Lesson 34</span> Closed-book check</a></li>
   </ol>
 </nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 5 · Quick reference</p><h1>Type Checking</h1><p>Look up, infer, compare, then convert if the language allows it.</p></header>
 <h2>Type systems and type expressions</h2>
 <p>A <strong>type system</strong> defines how types are assigned and how typed constructs may be used. <strong>Static</strong> checking occurs before execution; <strong>dynamic</strong> checks use run-time values. <code>Γ ⊢ e : T</code> says expression <code>e</code> has type <code>T</code> in environment <code>Γ</code>.</p>
 <p><strong>Type expressions:</strong> basic <code>int</code>, <code>real</code>, <code>bool</code>; <code>array[0..3] of int</code>; product <code>int × bool</code>; <code>record {x:int, ok:bool}</code>; <code>ptr(int)</code>; function <code>(int × real) → bool</code>.</p>

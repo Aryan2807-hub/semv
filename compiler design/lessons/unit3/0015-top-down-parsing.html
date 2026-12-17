@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>15 · Top-down parsing</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0014-parser-and-grammars.html">Previous: grammars</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0016-nonrecursive-predictive-parsing.html">Next: LL table</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 3 · Lesson 15</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+    <a rel="prev" href="0014-parser-and-grammars.html">Previous: Lesson 14: Parser and context-free grammars</a>
+    <a rel="next" href="0016-nonrecursive-predictive-parsing.html">Next: Lesson 16: Nonrecursive predictive parsing</a>
+  </div>
+  <ol start="14">
+    <li><a href="0014-parser-and-grammars.html"><span class="lesson-number">Lesson 14</span> Parser and context-free grammars</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 15</span> Top-down parsing</span></li>
+    <li><a href="0016-nonrecursive-predictive-parsing.html"><span class="lesson-number">Lesson 16</span> Nonrecursive predictive parsing</a></li>
+    <li><a href="0017-bottom-up-parsing.html"><span class="lesson-number">Lesson 17</span> Bottom-up parsing</a></li>
+    <li><a href="0018-operator-precedence-parsing.html"><span class="lesson-number">Lesson 18</span> Operator-precedence parsing</a></li>
+    <li><a href="0019-slr-parsing.html"><span class="lesson-number">Lesson 19</span> SLR parsing</a></li>
+    <li><a href="0020-lalr-parsing.html"><span class="lesson-number">Lesson 20</span> LALR parsing</a></li>
+    <li><a href="0021-yacc-parser-generator.html"><span class="lesson-number">Lesson 21</span> YACC parser generator</a></li>
+    <li><a href="0022-syntax-error-recovery.html"><span class="lesson-number">Lesson 22</span> Syntax error recovery</a></li>
+    <li><a href="0023-closed-book-check.html"><span class="lesson-number">Lesson 23</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 3 · Lesson 15 · 8 min</p><h1>Make a grammar predictable</h1><p>Prepare productions so a top-down parser can make progress and postpone a decision when necessary.</p></header>
 <h2>Start at the root</h2>
 <p>Top-down parsing builds a tree from its root to its leaves, following a leftmost derivation. A recursive-descent implementation uses one procedure per nonterminal; it matches terminals and calls procedures for RHS nonterminals. General recursive descent may backtrack. Predictive parsing selects a production from lookahead without backtracking.</p>

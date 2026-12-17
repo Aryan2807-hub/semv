@@ -1,7 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>30 · Type systems</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="../unit4/0029-closed-book-check.html">Unit 4 check</a><a href="../../reference/unit5-quick-reference.html">Unit 5 reference</a><a href="0031-simple-type-checker.html">Next: simple type checker</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 5 · Lesson 30</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+    <a rel="prev" href="../unit4/0029-closed-book-check.html">Previous: Lesson 29: Closed-book check</a>
+    <a rel="next" href="0031-simple-type-checker.html">Next: Lesson 31: A simple type checker</a>
+  </div>
+  <ol start="30">
+    <li><span aria-current="page"><span class="lesson-number">Lesson 30</span> Type systems</span></li>
+    <li><a href="0031-simple-type-checker.html"><span class="lesson-number">Lesson 31</span> A simple type checker</a></li>
+    <li><a href="0032-type-equivalence.html"><span class="lesson-number">Lesson 32</span> Equivalence of type expressions</a></li>
+    <li><a href="0033-type-conversions.html"><span class="lesson-number">Lesson 33</span> Type conversions</a></li>
+    <li><a href="0034-closed-book-check.html"><span class="lesson-number">Lesson 34</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 5 · Lesson 30 · 7 min</p><h1>Tell valid syntax from valid types</h1><p>Explain why a parser can accept an expression that the type checker rejects.</p></header>
 <h2>What the type system decides</h2>
 <p>The parser can build the same-shaped addition tree for <code>7 + 2</code> and <code>7 + true</code>. The difference appears when the compiler asks which kinds of values the two children produce and whether <code>+</code> accepts them.</p>

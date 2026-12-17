@@ -1,7 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>35 · Activation trees and the control stack</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="../unit5/0034-closed-book-check.html">Unit 5 check</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0036-scope-and-name-binding.html">Next: scope and binding</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 6 · Lesson 35</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit6-quick-reference.html">Unit 6 quick reference</a>
+    <a rel="prev" href="../unit5/0034-closed-book-check.html">Previous: Lesson 34: Closed-book check</a>
+    <a rel="next" href="0036-scope-and-name-binding.html">Next: Lesson 36: Scope and binding of names</a>
+  </div>
+  <ol start="35">
+    <li><span aria-current="page"><span class="lesson-number">Lesson 35</span> Activation trees and the control stack</span></li>
+    <li><a href="0036-scope-and-name-binding.html"><span class="lesson-number">Lesson 36</span> Scope and binding of names</a></li>
+    <li><a href="0037-storage-and-activation-records.html"><span class="lesson-number">Lesson 37</span> Storage organization and activation records</a></li>
+    <li><a href="0038-storage-allocation-strategies.html"><span class="lesson-number">Lesson 38</span> Storage allocation strategies</a></li>
+    <li><a href="0039-parameter-passing.html"><span class="lesson-number">Lesson 39</span> Value, reference, and copy-restore</a></li>
+    <li><a href="0040-call-by-name.html"><span class="lesson-number">Lesson 40</span> Call by name</a></li>
+    <li><a href="0041-symbol-tables.html"><span class="lesson-number">Lesson 41</span> Symbol tables</a></li>
+    <li><a href="0042-heap-allocation.html"><span class="lesson-number">Lesson 42</span> Dynamic storage allocation</a></li>
+    <li><a href="0043-closed-book-check.html"><span class="lesson-number">Lesson 43</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 6 · Lesson 35 · 8 min</p><h1>Draw the call history and the live stack</h1><p>Distinguish all calls in one run from the calls that have not yet returned.</p></header>
 <h2>One call, one activation</h2>
 <p>An <strong>activation</strong> is one execution of a procedure or function. Recursive calls to the same function are different activations. In an <strong>activation tree</strong>, each node represents one activation, its children are calls it makes directly, and siblings are ordered by call time. It describes a particular run, not every possible caller relation in the source.</p>

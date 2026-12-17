@@ -1,7 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>31 · A simple type checker</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0030-type-systems.html">Previous: type systems</a><a href="../../reference/unit5-quick-reference.html">Unit 5 reference</a><a href="0032-type-equivalence.html">Next: type equivalence</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 5 · Lesson 31</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+    <a rel="prev" href="0030-type-systems.html">Previous: Lesson 30: Type systems</a>
+    <a rel="next" href="0032-type-equivalence.html">Next: Lesson 32: Equivalence of type expressions</a>
+  </div>
+  <ol start="30">
+    <li><a href="0030-type-systems.html"><span class="lesson-number">Lesson 30</span> Type systems</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 31</span> A simple type checker</span></li>
+    <li><a href="0032-type-equivalence.html"><span class="lesson-number">Lesson 32</span> Equivalence of type expressions</a></li>
+    <li><a href="0033-type-conversions.html"><span class="lesson-number">Lesson 33</span> Type conversions</a></li>
+    <li><a href="0034-closed-book-check.html"><span class="lesson-number">Lesson 34</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 5 · Lesson 31 · 10 min</p><h1>Check an AST from the leaves up</h1><p>Use a symbol table and one rule per AST form to annotate valid expressions and reject invalid ones.</p></header>
 <h2>Specify the rules before tracing</h2>
 <p>Our teaching language has <code>int</code>, <code>real</code>, <code>bool</code>, and arrays. The numeric types are <code>int</code> and <code>real</code>. The only implicit conversion is <code>int → real</code>; <code>bool</code> never counts as numeric. In Unit 4 terms, the typing environment is input to a visit and the computed type is its synthesized result.</p>

@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>47 · Unit 7 closed-book check</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0044-intermediate-languages.html">Start Unit 7</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="../unit8/0048-sources-of-optimization.html">Next: Unit 8</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 7 · Lesson 47</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit7-quick-reference.html">Unit 7 quick reference</a>
+    <a rel="prev" href="0046-tac-representations.html">Previous: Lesson 46: Quadruples, triples, and indirect triples</a>
+    <a rel="next" href="../unit8/0048-sources-of-optimization.html">Next: Lesson 48: Principal sources of optimization</a>
+  </div>
+  <ol start="44">
+    <li><a href="0044-intermediate-languages.html"><span class="lesson-number">Lesson 44</span> Intermediate languages and graphical IR</a></li>
+    <li><a href="0045-three-address-code.html"><span class="lesson-number">Lesson 45</span> Three-address code</a></li>
+    <li><a href="0046-tac-representations.html"><span class="lesson-number">Lesson 46</span> Quadruples, triples, and indirect triples</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 47</span> Closed-book check</span></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 7 · Practice · 22 min · 20 suggested marks</p><h1>Draw, lower, encode</h1><p>Write before revealing. This is syllabus-based practice, not a past MAKAUT paper or an official marking scheme.</p></header>
 <h2>1. Compare graphical and linear forms · 5 marks</h2><p>For <code>(p+q)*(p+q)</code> under pure integer operations, draw the AST and DAG, write postfix, and give one advantage of using an IR.</p>
 <details><summary>Model answer and self-mark</summary><p>AST root <code>*</code> has two distinct <code>+</code> children, each with leaves <code>p,q</code>. DAG root <code>*</code> has both operand edges pointing to the same <code>+</code> node. Postfix: <code>p q + p q + *</code>. An IR lets optimization or analysis work on a common form rather than targeting each instruction set directly.</p><p>Score: 1 for AST, 2 for DAG including duplicate operand edges, 1 postfix, 1 purpose.</p></details>

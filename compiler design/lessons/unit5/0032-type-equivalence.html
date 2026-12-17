@@ -1,7 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>32 · Equivalence of type expressions</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0031-simple-type-checker.html">Previous: checker</a><a href="../../reference/unit5-quick-reference.html">Unit 5 reference</a><a href="0033-type-conversions.html">Next: conversions</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 5 · Lesson 32</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+    <a rel="prev" href="0031-simple-type-checker.html">Previous: Lesson 31: A simple type checker</a>
+    <a rel="next" href="0033-type-conversions.html">Next: Lesson 33: Type conversions</a>
+  </div>
+  <ol start="30">
+    <li><a href="0030-type-systems.html"><span class="lesson-number">Lesson 30</span> Type systems</a></li>
+    <li><a href="0031-simple-type-checker.html"><span class="lesson-number">Lesson 31</span> A simple type checker</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 32</span> Equivalence of type expressions</span></li>
+    <li><a href="0033-type-conversions.html"><span class="lesson-number">Lesson 33</span> Type conversions</a></li>
+    <li><a href="0034-closed-book-check.html"><span class="lesson-number">Lesson 34</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 5 · Lesson 32 · 8 min</p><h1>Compare type identity with type structure</h1><p>Give both answers when the exam changes the equivalence policy.</p></header>
 <h2>Two ways to answer “same type?”</h2>
 <p>Suppose <code>A</code> and <code>B</code> are separately introduced named types, each with definition <code>array[0..3] of int</code>; <code>C</code> is explicitly declared as a transparent alias of <code>A</code>.</p>

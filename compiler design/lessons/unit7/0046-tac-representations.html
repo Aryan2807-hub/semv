@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>46 · Quadruples, triples, and indirect triples</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0045-three-address-code.html">Previous: TAC</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="0047-closed-book-check.html">Next: Unit 7 check</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 7 · Lesson 46</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit7-quick-reference.html">Unit 7 quick reference</a>
+    <a rel="prev" href="0045-three-address-code.html">Previous: Lesson 45: Three-address code</a>
+    <a rel="next" href="0047-closed-book-check.html">Next: Lesson 47: Closed-book check</a>
+  </div>
+  <ol start="44">
+    <li><a href="0044-intermediate-languages.html"><span class="lesson-number">Lesson 44</span> Intermediate languages and graphical IR</a></li>
+    <li><a href="0045-three-address-code.html"><span class="lesson-number">Lesson 45</span> Three-address code</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 46</span> Quadruples, triples, and indirect triples</span></li>
+    <li><a href="0047-closed-book-check.html"><span class="lesson-number">Lesson 47</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 7 · Lesson 46 · 9 min</p><h1>Encode the same TAC three ways</h1><p>Find where each representation records the result and the execution order.</p></header>
 <h2>Explicit result versus instruction result</h2>
 <p>Use the unoptimized TAC for <code>a = b*c + b*c</code>. A <strong>quadruple</strong> stores <code>(op, arg1, arg2, result)</code>. A <strong>triple</strong> stores three fields and names an intermediate result by the producing record, e.g. <code>(1)</code> inside an operand means the value computed by triple 1. State the field convention for each non-binary instruction; here triple copy puts the destination last.</p>

@@ -1,7 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>58 · Unit 9 closed-book check</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0055-code-generator-design.html">Start Unit 9</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="../../reference/unit9-quick-reference.html">Unit 9 reference</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 9 · Lesson 58</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit9-quick-reference.html">Unit 9 quick reference</a>
+    <a rel="prev" href="0057-register-allocation-and-assignment.html">Previous: Lesson 57: Register allocation and assignment</a>
+  </div>
+  <ol start="55">
+    <li><a href="0055-code-generator-design.html"><span class="lesson-number">Lesson 55</span> Issues in code-generator design</a></li>
+    <li><a href="0056-simple-code-generator.html"><span class="lesson-number">Lesson 56</span> A simple code generator</a></li>
+    <li><a href="0057-register-allocation-and-assignment.html"><span class="lesson-number">Lesson 57</span> Register allocation and assignment</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 58</span> Closed-book check</span></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 9 · Practice · 28 min · 22 suggested marks</p><h1>Go from source to registers</h1><p>Write before revealing. These are syllabus-based practice questions, not a past MAKAUT paper or an official marking scheme.</p></header>
 <h2>1. Name the design constraints · 5 marks</h2><p>Give the generator's input, two possible output forms, and three design issues. Explain why choosing an immediate instruction and choosing R1 for a value are separate choices.</p>
 <details><summary>Model answer and self-mark</summary><p>Input: IR and relevant type/storage information. Outputs: assembly or relocatable object code. Example issues: instruction selection, addressing and layout, evaluation order. The immediate opcode is an instruction-selection choice; R1 is a concrete register assignment. An opcode may constrain which register is legal.</p><p>Score: 1 input, 1 outputs, 2 for three issues, 1 distinction.</p></details>

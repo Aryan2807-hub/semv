@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>45 · Three-address code</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0044-intermediate-languages.html">Previous: intermediate languages</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="0046-tac-representations.html">Next: TAC records</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 7 · Lesson 45</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit7-quick-reference.html">Unit 7 quick reference</a>
+    <a rel="prev" href="0044-intermediate-languages.html">Previous: Lesson 44: Intermediate languages and graphical IR</a>
+    <a rel="next" href="0046-tac-representations.html">Next: Lesson 46: Quadruples, triples, and indirect triples</a>
+  </div>
+  <ol start="44">
+    <li><a href="0044-intermediate-languages.html"><span class="lesson-number">Lesson 44</span> Intermediate languages and graphical IR</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 45</span> Three-address code</span></li>
+    <li><a href="0046-tac-representations.html"><span class="lesson-number">Lesson 46</span> Quadruples, triples, and indirect triples</a></li>
+    <li><a href="0047-closed-book-check.html"><span class="lesson-number">Lesson 47</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 7 · Lesson 45 · 10 min</p><h1>Lower an expression one operation at a time</h1><p>Make the operands, order of evaluation, and control transfers visible.</p></header>
 <h2>Name intermediate results</h2>
 <p><strong>Three-address code</strong> (TAC) is a linear IR of simple instructions. In a typical binary instruction <code>x = y op z</code>, the three addresses name the result and two operands. An address here can be a source name, a temporary, or a constant; it need not be a physical memory address. Copies and unary operations use fewer.</p>

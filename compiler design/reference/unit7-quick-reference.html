@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 7 · Intermediate Code Generation quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
 <body><main>
-<nav aria-label="Compiler Design units">
-  <a href="../../index.html#compiler-design">All Compiler Design units</a>
-  <a rel="prev" href="unit6-quick-reference.html">Previous: Unit 6 — Run-Time Environments</a>
-  <a rel="next" href="unit8-quick-reference.html">Next: Unit 8 — Code Optimization</a>
-</nav>
-<header><p class="meta">MAKAUT · PCC-CS501 · Unit 7 · Quick reference</p><h1>Intermediate Code Generation</h1><p>Keep structure where it helps, then name the simple steps.</p></header>
-<nav class="study-order" aria-labelledby="study-order">
-  <h2 id="study-order">Unit 7 lesson order</h2>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 7 · Quick reference</p>
+  <div class="course-nav-links">
+    <a href="../../index.html#compiler-design">All Compiler Design units</a>
+    <a rel="prev" href="unit6-quick-reference.html">Previous: Unit 6 — Run-Time Environments</a>
+    <a rel="next" href="unit8-quick-reference.html">Next: Unit 8 — Code Optimization</a>
+  </div>
   <ol start="44">
-    <li><a href="../lessons/unit7/0044-intermediate-languages.html">Intermediate languages and graphical IR</a></li>
-    <li><a href="../lessons/unit7/0045-three-address-code.html">Three-address code</a></li>
-    <li><a href="../lessons/unit7/0046-tac-representations.html">Quadruples, triples, and indirect triples</a></li>
-    <li><a href="../lessons/unit7/0047-closed-book-check.html">Closed-book check</a></li>
+    <li><a href="../lessons/unit7/0044-intermediate-languages.html"><span class="lesson-number">Lesson 44</span> Intermediate languages and graphical IR</a></li>
+    <li><a href="../lessons/unit7/0045-three-address-code.html"><span class="lesson-number">Lesson 45</span> Three-address code</a></li>
+    <li><a href="../lessons/unit7/0046-tac-representations.html"><span class="lesson-number">Lesson 46</span> Quadruples, triples, and indirect triples</a></li>
+    <li><a href="../lessons/unit7/0047-closed-book-check.html"><span class="lesson-number">Lesson 47</span> Closed-book check</a></li>
   </ol>
 </nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 7 · Quick reference</p><h1>Intermediate Code Generation</h1><p>Keep structure where it helps, then name the simple steps.</p></header>
 <h2>IR at a glance</h2>
 <ul><li><strong>Intermediate language:</strong> compiler-internal form between source and target, useful for analysis, optimization, and retargeting.</li><li><strong>AST:</strong> operator nodes and operands, with grammatical scaffolding removed. <strong>DAG:</strong> can share identical computations with the same operand values and compatible semantics. <strong>Postfix:</strong> list children before their operator.</li><li><strong>Three-address code:</strong> simple linear instructions with named intermediate values. E.g. <code>x=y op z</code>, unary/copy, <code>if x relop y goto L</code>, <code>goto L</code>, indexed load/store, <code>param</code>, <code>call</code>, and <code>return</code>.</li></ul>
 <h2>Write TAC, then choose its representation</h2>

@@ -1,7 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>38 · Storage allocation strategies</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0037-storage-and-activation-records.html">Previous: frames</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0039-parameter-passing.html">Next: parameter passing</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 6 · Lesson 38</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit6-quick-reference.html">Unit 6 quick reference</a>
+    <a rel="prev" href="0037-storage-and-activation-records.html">Previous: Lesson 37: Storage organization and activation records</a>
+    <a rel="next" href="0039-parameter-passing.html">Next: Lesson 39: Value, reference, and copy-restore</a>
+  </div>
+  <ol start="35">
+    <li><a href="0035-activation-trees-and-control-stack.html"><span class="lesson-number">Lesson 35</span> Activation trees and the control stack</a></li>
+    <li><a href="0036-scope-and-name-binding.html"><span class="lesson-number">Lesson 36</span> Scope and binding of names</a></li>
+    <li><a href="0037-storage-and-activation-records.html"><span class="lesson-number">Lesson 37</span> Storage organization and activation records</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 38</span> Storage allocation strategies</span></li>
+    <li><a href="0039-parameter-passing.html"><span class="lesson-number">Lesson 39</span> Value, reference, and copy-restore</a></li>
+    <li><a href="0040-call-by-name.html"><span class="lesson-number">Lesson 40</span> Call by name</a></li>
+    <li><a href="0041-symbol-tables.html"><span class="lesson-number">Lesson 41</span> Symbol tables</a></li>
+    <li><a href="0042-heap-allocation.html"><span class="lesson-number">Lesson 42</span> Dynamic storage allocation</a></li>
+    <li><a href="0043-closed-book-check.html"><span class="lesson-number">Lesson 43</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 6 · Lesson 38 · 8 min</p><h1>Choose storage by lifetime, not by size alone</h1><p>Decide when an object must be created, when it dies, and whether it can outlive its call.</p></header>
 <h2>Three strategies</h2>
 <table><thead><tr><th scope="col">Strategy</th><th scope="col">When it fits</th><th scope="col">Example</th></tr></thead><tbody>

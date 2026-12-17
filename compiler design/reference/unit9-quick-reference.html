@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 9 · Code Generation quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
 <body><main>
-<nav aria-label="Compiler Design units">
-  <a href="../../index.html#compiler-design">All Compiler Design units</a>
-  <a rel="prev" href="unit8-quick-reference.html">Previous: Unit 8 — Code Optimization</a>
-</nav>
-<header><p class="meta">MAKAUT · PCC-CS501 · Unit 9 · Quick reference</p><h1>Code Generation</h1><p>Pick legal instructions and track each current copy of a value.</p></header>
-<nav class="study-order" aria-labelledby="study-order">
-  <h2 id="study-order">Unit 9 lesson order</h2>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 9 · Quick reference</p>
+  <div class="course-nav-links">
+    <a href="../../index.html#compiler-design">All Compiler Design units</a>
+    <a rel="prev" href="unit8-quick-reference.html">Previous: Unit 8 — Code Optimization</a>
+  </div>
   <ol start="55">
-    <li><a href="../lessons/unit9/0055-code-generator-design.html">Issues in code-generator design</a></li>
-    <li><a href="../lessons/unit9/0056-simple-code-generator.html">A simple code generator</a></li>
-    <li><a href="../lessons/unit9/0057-register-allocation-and-assignment.html">Register allocation and assignment</a></li>
-    <li><a href="../lessons/unit9/0058-closed-book-check.html">Closed-book check</a></li>
+    <li><a href="../lessons/unit9/0055-code-generator-design.html"><span class="lesson-number">Lesson 55</span> Issues in code-generator design</a></li>
+    <li><a href="../lessons/unit9/0056-simple-code-generator.html"><span class="lesson-number">Lesson 56</span> A simple code generator</a></li>
+    <li><a href="../lessons/unit9/0057-register-allocation-and-assignment.html"><span class="lesson-number">Lesson 57</span> Register allocation and assignment</a></li>
+    <li><a href="../lessons/unit9/0058-closed-book-check.html"><span class="lesson-number">Lesson 58</span> Closed-book check</a></li>
   </ol>
 </nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 9 · Quick reference</p><h1>Code Generation</h1><p>Pick legal instructions and track each current copy of a value.</p></header>
 <h2>Design issues</h2><p>Inputs: IR plus type, layout, and symbol information. Outputs: assembly, object code, or another target form. Consider target instruction constraints, addressing, calling conventions, instruction selection, register choices, evaluation order, correctness, and execution/size costs.</p>
 <h2>Simple block generator</h2><ol><li><strong>Descriptors:</strong> register → current value(s); name → location(s) containing its current value. A dirty register value lacks a current memory copy.</li><li>For <code>x = y op z</code>, get y and z in registers. Pin operands while obtaining them. Evict an unrelated value only after saving it if dirty and needed.</li><li>On a two-address machine, the first operand is overwritten. If y differs from x and its old value is needed, preserve it first. Emit the operation; record new x and invalidate stale copies.</li><li>For a copy, a simple approach loads y if needed and stores to x's slot; invalidate old x copies. At block exit store dirty live-outs; discard dead temporaries.</li></ol>
 <pre>Optimized TAC         Two-address target

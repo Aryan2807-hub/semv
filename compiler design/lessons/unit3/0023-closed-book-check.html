@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>23 · Unit 3 closed-book check</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0014-parser-and-grammars.html">Start Unit 3</a><a href="0022-syntax-error-recovery.html">Previous: recovery</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="../unit4/0024-syntax-directed-definitions.html">Next: Unit 4</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 3 · Lesson 23</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+    <a rel="prev" href="0022-syntax-error-recovery.html">Previous: Lesson 22: Syntax error recovery</a>
+    <a rel="next" href="../unit4/0024-syntax-directed-definitions.html">Next: Lesson 24: Syntax-directed definitions</a>
+  </div>
+  <ol start="14">
+    <li><a href="0014-parser-and-grammars.html"><span class="lesson-number">Lesson 14</span> Parser and context-free grammars</a></li>
+    <li><a href="0015-top-down-parsing.html"><span class="lesson-number">Lesson 15</span> Top-down parsing</a></li>
+    <li><a href="0016-nonrecursive-predictive-parsing.html"><span class="lesson-number">Lesson 16</span> Nonrecursive predictive parsing</a></li>
+    <li><a href="0017-bottom-up-parsing.html"><span class="lesson-number">Lesson 17</span> Bottom-up parsing</a></li>
+    <li><a href="0018-operator-precedence-parsing.html"><span class="lesson-number">Lesson 18</span> Operator-precedence parsing</a></li>
+    <li><a href="0019-slr-parsing.html"><span class="lesson-number">Lesson 19</span> SLR parsing</a></li>
+    <li><a href="0020-lalr-parsing.html"><span class="lesson-number">Lesson 20</span> LALR parsing</a></li>
+    <li><a href="0021-yacc-parser-generator.html"><span class="lesson-number">Lesson 21</span> YACC parser generator</a></li>
+    <li><a href="0022-syntax-error-recovery.html"><span class="lesson-number">Lesson 22</span> Syntax error recovery</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 23</span> Closed-book check</span></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 3 · Practice · 30 min · 24 suggested marks</p><h1>Choose, reduce, recover</h1><p>Write each answer before revealing the model. This is syllabus-based practice, not a past MAKAUT paper or an official marking scheme.</p></header>
 <h2>1. Rewrite and predict · 6 marks</h2>
 <p>Rewrite <code>L → L , id | id</code> for top-down parsing. Give FIRST and FOLLOW for the rewritten nonterminals, list the nonempty LL(1) cells, and say where the trace of <code>id , $</code> fails.</p>

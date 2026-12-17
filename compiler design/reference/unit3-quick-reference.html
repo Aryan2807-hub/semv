@@ -1,27 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unit 3 · Syntax Analysis quick reference</title><link rel="stylesheet" href="../assets/course.css"></head>
 <body><main>
-<nav aria-label="Compiler Design units">
-  <a href="../../index.html#compiler-design">All Compiler Design units</a>
-  <a rel="prev" href="unit2-quick-reference.html">Previous: Unit 2 — Lexical Analysis</a>
-  <a rel="next" href="unit4-quick-reference.html">Next: Unit 4 — Syntax-Directed Translation</a>
-</nav>
-<header><p class="meta">MAKAUT · PCC-CS501 · Unit 3 · Quick reference</p><h1>Syntax Analysis</h1><p>What to write, compute, and check on paper.</p></header>
-<nav class="study-order" aria-labelledby="study-order">
-  <h2 id="study-order">Unit 3 lesson order</h2>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 3 · Quick reference</p>
+  <div class="course-nav-links">
+    <a href="../../index.html#compiler-design">All Compiler Design units</a>
+    <a rel="prev" href="unit2-quick-reference.html">Previous: Unit 2 — Lexical Analysis</a>
+    <a rel="next" href="unit4-quick-reference.html">Next: Unit 4 — Syntax-Directed Translation</a>
+  </div>
   <ol start="14">
-    <li><a href="../lessons/unit3/0014-parser-and-grammars.html">Parser and context-free grammars</a></li>
-    <li><a href="../lessons/unit3/0015-top-down-parsing.html">Top-down parsing</a></li>
-    <li><a href="../lessons/unit3/0016-nonrecursive-predictive-parsing.html">Nonrecursive predictive parsing</a></li>
-    <li><a href="../lessons/unit3/0017-bottom-up-parsing.html">Bottom-up parsing</a></li>
-    <li><a href="../lessons/unit3/0018-operator-precedence-parsing.html">Operator-precedence parsing</a></li>
-    <li><a href="../lessons/unit3/0019-slr-parsing.html">SLR parsing</a></li>
-    <li><a href="../lessons/unit3/0020-lalr-parsing.html">LALR parsing</a></li>
-    <li><a href="../lessons/unit3/0021-yacc-parser-generator.html">YACC parser generator</a></li>
-    <li><a href="../lessons/unit3/0022-syntax-error-recovery.html">Syntax error recovery</a></li>
-    <li><a href="../lessons/unit3/0023-closed-book-check.html">Closed-book check</a></li>
+    <li><a href="../lessons/unit3/0014-parser-and-grammars.html"><span class="lesson-number">Lesson 14</span> Parser and context-free grammars</a></li>
+    <li><a href="../lessons/unit3/0015-top-down-parsing.html"><span class="lesson-number">Lesson 15</span> Top-down parsing</a></li>
+    <li><a href="../lessons/unit3/0016-nonrecursive-predictive-parsing.html"><span class="lesson-number">Lesson 16</span> Nonrecursive predictive parsing</a></li>
+    <li><a href="../lessons/unit3/0017-bottom-up-parsing.html"><span class="lesson-number">Lesson 17</span> Bottom-up parsing</a></li>
+    <li><a href="../lessons/unit3/0018-operator-precedence-parsing.html"><span class="lesson-number">Lesson 18</span> Operator-precedence parsing</a></li>
+    <li><a href="../lessons/unit3/0019-slr-parsing.html"><span class="lesson-number">Lesson 19</span> SLR parsing</a></li>
+    <li><a href="../lessons/unit3/0020-lalr-parsing.html"><span class="lesson-number">Lesson 20</span> LALR parsing</a></li>
+    <li><a href="../lessons/unit3/0021-yacc-parser-generator.html"><span class="lesson-number">Lesson 21</span> YACC parser generator</a></li>
+    <li><a href="../lessons/unit3/0022-syntax-error-recovery.html"><span class="lesson-number">Lesson 22</span> Syntax error recovery</a></li>
+    <li><a href="../lessons/unit3/0023-closed-book-check.html"><span class="lesson-number">Lesson 23</span> Closed-book check</a></li>
   </ol>
 </nav>
+<header><p class="meta">MAKAUT · PCC-CS501 · Unit 3 · Quick reference</p><h1>Syntax Analysis</h1><p>What to write, compute, and check on paper.</p></header>
 <h2>Grammar and top-down parsing</h2>
 <ul>
 <li><strong>Parser:</strong> receives tokens, identifies their grammatical structure, and reports syntax errors. CFG <code>(N,T,P,S)</code>: nonterminals, terminals, productions <code>A → α</code>, start symbol. Ambiguity means two distinct parse trees for some string.</li>

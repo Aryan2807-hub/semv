@@ -1,7 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>41 · Symbol tables</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0040-call-by-name.html">Previous: call by name</a><a href="../../reference/unit6-quick-reference.html">Unit 6 reference</a><a href="0042-heap-allocation.html">Next: heap allocation</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 6 · Lesson 41</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit6-quick-reference.html">Unit 6 quick reference</a>
+    <a rel="prev" href="0040-call-by-name.html">Previous: Lesson 40: Call by name</a>
+    <a rel="next" href="0042-heap-allocation.html">Next: Lesson 42: Dynamic storage allocation</a>
+  </div>
+  <ol start="35">
+    <li><a href="0035-activation-trees-and-control-stack.html"><span class="lesson-number">Lesson 35</span> Activation trees and the control stack</a></li>
+    <li><a href="0036-scope-and-name-binding.html"><span class="lesson-number">Lesson 36</span> Scope and binding of names</a></li>
+    <li><a href="0037-storage-and-activation-records.html"><span class="lesson-number">Lesson 37</span> Storage organization and activation records</a></li>
+    <li><a href="0038-storage-allocation-strategies.html"><span class="lesson-number">Lesson 38</span> Storage allocation strategies</a></li>
+    <li><a href="0039-parameter-passing.html"><span class="lesson-number">Lesson 39</span> Value, reference, and copy-restore</a></li>
+    <li><a href="0040-call-by-name.html"><span class="lesson-number">Lesson 40</span> Call by name</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 41</span> Symbol tables</span></li>
+    <li><a href="0042-heap-allocation.html"><span class="lesson-number">Lesson 42</span> Dynamic storage allocation</a></li>
+    <li><a href="0043-closed-book-check.html"><span class="lesson-number">Lesson 43</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 6 · Lesson 41 · 8 min</p><h1>Look up the nearest visible declaration</h1><p>Use a scope stack to connect a source name with its type and eventual storage.</p></header>
 <h2>What a symbol table stores</h2>
 <p>A <strong>symbol table</strong> maps names to information about their declarations. A typical entry can store the identifier, kind (variable, type, procedure), declared type or signature, scope, and layout information such as width and frame offset or static location. Different phases fill or read different parts. The type checker uses type and scope; code generation uses storage information.</p>

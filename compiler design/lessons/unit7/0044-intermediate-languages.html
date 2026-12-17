@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>44 · Intermediate languages and graphical IR</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="../unit6/0043-closed-book-check.html">Unit 6 check</a><a href="../../reference/unit7-quick-reference.html">Unit 7 reference</a><a href="0045-three-address-code.html">Next: TAC</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 7 · Lesson 44</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit7-quick-reference.html">Unit 7 quick reference</a>
+    <a rel="prev" href="../unit6/0043-closed-book-check.html">Previous: Lesson 43: Closed-book check</a>
+    <a rel="next" href="0045-three-address-code.html">Next: Lesson 45: Three-address code</a>
+  </div>
+  <ol start="44">
+    <li><span aria-current="page"><span class="lesson-number">Lesson 44</span> Intermediate languages and graphical IR</span></li>
+    <li><a href="0045-three-address-code.html"><span class="lesson-number">Lesson 45</span> Three-address code</a></li>
+    <li><a href="0046-tac-representations.html"><span class="lesson-number">Lesson 46</span> Quadruples, triples, and indirect triples</a></li>
+    <li><a href="0047-closed-book-check.html"><span class="lesson-number">Lesson 47</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 7 · Lesson 44 · 8 min</p><h1>Represent an expression without choosing a machine</h1><p>Draw the same computation as an AST and as a graph that shares repeated work.</p></header>
 <h2>Why use an intermediate language?</h2>
 <p>An <strong>intermediate representation</strong> (IR) is an internal form between source and target. A high-level IR can keep nesting and types; a lower-level IR can make temporary values, operations, and jumps explicit without fixing the physical registers. A compiler may use more than one IR. The middle end can transform the IR, and different back ends can translate it to different targets.</p>

@@ -7,29 +7,29 @@
   <link rel="stylesheet" href="../assets/course.css">
 </head>
 <body><main>
-  <nav aria-label="Compiler Design units">
-  <a href="../../index.html#compiler-design">All Compiler Design units</a>
-  <a rel="prev" href="unit1-quick-reference.html">Previous: Unit 1 — Introduction to Compiling</a>
-  <a rel="next" href="unit3-quick-reference.html">Next: Unit 3 — Syntax Analysis</a>
+  <nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 2 · Quick reference</p>
+  <div class="course-nav-links">
+    <a href="../../index.html#compiler-design">All Compiler Design units</a>
+    <a rel="prev" href="unit1-quick-reference.html">Previous: Unit 1 — Introduction to Compiling</a>
+    <a rel="next" href="unit3-quick-reference.html">Next: Unit 3 — Syntax Analysis</a>
+  </div>
+  <ol start="5">
+    <li><a href="../lessons/unit2/0005-lexer-tokens-patterns-lexemes.html"><span class="lesson-number">Lesson 05</span> Lexer, tokens, patterns, and lexemes</a></li>
+    <li><a href="../lessons/unit2/0006-input-buffering.html"><span class="lesson-number">Lesson 06</span> Input buffering and sentinels</a></li>
+    <li><a href="../lessons/unit2/0007-regular-expressions-and-token-specification.html"><span class="lesson-number">Lesson 07</span> Specify tokens with regular expressions</a></li>
+    <li><a href="../lessons/unit2/0008-finite-automata-and-token-recognition.html"><span class="lesson-number">Lesson 08</span> Finite automata and token recognition</a></li>
+    <li><a href="../lessons/unit2/0009-thompson-regex-to-nfa.html"><span class="lesson-number">Lesson 09</span> Thompson construction: regex to NFA</a></li>
+    <li><a href="../lessons/unit2/0010-subset-construction.html"><span class="lesson-number">Lesson 10</span> Subset construction: NFA to DFA</a></li>
+    <li><a href="../lessons/unit2/0011-direct-regex-to-dfa.html"><span class="lesson-number">Lesson 11</span> Direct regex-to-DFA construction</a></li>
+    <li><a href="../lessons/unit2/0012-lex-scanner-generator.html"><span class="lesson-number">Lesson 12</span> Lex and scanner generation</a></li>
+    <li><a href="../lessons/unit2/0013-closed-book-check.html"><span class="lesson-number">Lesson 13</span> Closed-book check</a></li>
+  </ol>
 </nav>
   <header>
     <p class="meta">MAKAUT · PCC-CS501 · Unit 2 · Quick reference</p>
     <h1>Lexical Analysis</h1>
   </header>
-<nav class="study-order" aria-labelledby="study-order">
-  <h2 id="study-order">Unit 2 lesson order</h2>
-  <ol start="5">
-    <li><a href="../lessons/unit2/0005-lexer-tokens-patterns-lexemes.html">Lexer, tokens, patterns, and lexemes</a></li>
-    <li><a href="../lessons/unit2/0006-input-buffering.html">Input buffering and sentinels</a></li>
-    <li><a href="../lessons/unit2/0007-regular-expressions-and-token-specification.html">Specify tokens with regular expressions</a></li>
-    <li><a href="../lessons/unit2/0008-finite-automata-and-token-recognition.html">Finite automata and token recognition</a></li>
-    <li><a href="../lessons/unit2/0009-thompson-regex-to-nfa.html">Thompson construction: regex to NFA</a></li>
-    <li><a href="../lessons/unit2/0010-subset-construction.html">Subset construction: NFA to DFA</a></li>
-    <li><a href="../lessons/unit2/0011-direct-regex-to-dfa.html">Direct regex-to-DFA construction</a></li>
-    <li><a href="../lessons/unit2/0012-lex-scanner-generator.html">Lex and scanner generation</a></li>
-    <li><a href="../lessons/unit2/0013-closed-book-check.html">Closed-book check</a></li>
-  </ol>
-</nav>
   <h2>From characters to tokens</h2>
   <ul>
     <li><strong>Lexer:</strong> reads characters and passes tokens to the parser. In <code>INT(9)</code> produced from decimal <code>009</code>, <code>INT</code> is the token name, <code>[0-9]+</code> its pattern, <code>009</code> the lexeme, and 9 the attribute.</li>

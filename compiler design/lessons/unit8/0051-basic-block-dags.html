@@ -1,7 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>51 · DAG representation of basic blocks</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="0050-transforming-basic-blocks.html">Previous: transformations</a><a href="../../reference/unit8-quick-reference.html">Unit 8 reference</a><a href="0052-loops-in-flow-graphs.html">Next: loops</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 8 · Lesson 51</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit8-quick-reference.html">Unit 8 quick reference</a>
+    <a rel="prev" href="0050-transforming-basic-blocks.html">Previous: Lesson 50: Transformations of basic blocks</a>
+    <a rel="next" href="0052-loops-in-flow-graphs.html">Next: Lesson 52: Loops in flow graphs</a>
+  </div>
+  <ol start="48">
+    <li><a href="0048-sources-of-optimization.html"><span class="lesson-number">Lesson 48</span> Principal sources of optimization</a></li>
+    <li><a href="0049-basic-blocks-and-flow-graphs.html"><span class="lesson-number">Lesson 49</span> Basic blocks and flow graphs</a></li>
+    <li><a href="0050-transforming-basic-blocks.html"><span class="lesson-number">Lesson 50</span> Transformations of basic blocks</a></li>
+    <li><span aria-current="page"><span class="lesson-number">Lesson 51</span> DAG representation of basic blocks</span></li>
+    <li><a href="0052-loops-in-flow-graphs.html"><span class="lesson-number">Lesson 52</span> Loops in flow graphs</a></li>
+    <li><a href="0053-peephole-optimization.html"><span class="lesson-number">Lesson 53</span> Peephole optimization</a></li>
+    <li><a href="0054-closed-book-check.html"><span class="lesson-number">Lesson 54</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 8 · Lesson 51 · 10 min</p><h1>Attach names to values, not to variable spellings</h1><p>Build a DAG that shares a product until an operand is redefined.</p></header>
 <h2>The construction for scalar assignments</h2>
 <ol><li>Use a leaf for each needed incoming value, such as <code>b₀</code>, and for each constant.</li><li>For <code>x = y op z</code>, use the nodes that currently hold y and z. Reuse a matching operator node with the same operand nodes in the same order, or create a new one. Treat a copy as another name on the source node.</li><li>Detach label x from its old node and attach x to the new result. The old node can still be needed by other nodes.</li><li>Preserve live-out values and required effects, and keep their needed dependencies. Re-emit computations in dependency order while respecting overwrites and any memory/effect constraints.</li></ol>

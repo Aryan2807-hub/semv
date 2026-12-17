@@ -1,7 +1,26 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>14 · Parser and context-free grammars</title><link rel="stylesheet" href="../../assets/course.css"></head>
 <body><main>
-<nav aria-label="Course navigation"><a href="../unit2/0013-closed-book-check.html">Unit 2 check</a><a href="../../reference/unit3-quick-reference.html">Unit 3 reference</a><a href="0015-top-down-parsing.html">Next: top-down parsing</a></nav>
+<nav class="course-nav" aria-label="Compiler Design navigation">
+  <p class="course-position">Unit 3 · Lesson 14</p>
+  <div class="course-nav-links">
+    <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+    <a rel="prev" href="../unit2/0013-closed-book-check.html">Previous: Lesson 13: Closed-book check</a>
+    <a rel="next" href="0015-top-down-parsing.html">Next: Lesson 15: Top-down parsing</a>
+  </div>
+  <ol start="14">
+    <li><span aria-current="page"><span class="lesson-number">Lesson 14</span> Parser and context-free grammars</span></li>
+    <li><a href="0015-top-down-parsing.html"><span class="lesson-number">Lesson 15</span> Top-down parsing</a></li>
+    <li><a href="0016-nonrecursive-predictive-parsing.html"><span class="lesson-number">Lesson 16</span> Nonrecursive predictive parsing</a></li>
+    <li><a href="0017-bottom-up-parsing.html"><span class="lesson-number">Lesson 17</span> Bottom-up parsing</a></li>
+    <li><a href="0018-operator-precedence-parsing.html"><span class="lesson-number">Lesson 18</span> Operator-precedence parsing</a></li>
+    <li><a href="0019-slr-parsing.html"><span class="lesson-number">Lesson 19</span> SLR parsing</a></li>
+    <li><a href="0020-lalr-parsing.html"><span class="lesson-number">Lesson 20</span> LALR parsing</a></li>
+    <li><a href="0021-yacc-parser-generator.html"><span class="lesson-number">Lesson 21</span> YACC parser generator</a></li>
+    <li><a href="0022-syntax-error-recovery.html"><span class="lesson-number">Lesson 22</span> Syntax error recovery</a></li>
+    <li><a href="0023-closed-book-check.html"><span class="lesson-number">Lesson 23</span> Closed-book check</a></li>
+  </ol>
+</nav>
 <header><p class="meta">PCC-CS501 · Unit 3 · Lesson 14 · 8 min</p><h1>Write a grammar that groups correctly</h1><p>Turn a token stream into a tree that shows what belongs together.</p></header>
 <h2>What the parser does</h2>
 <p>The lexer gives <code>id + id * id</code>; the parser uses a grammar to recognize the token sequence, recover its nesting, and report syntax errors. A parse tree shows every grammar step; a compiler may instead build a smaller syntax tree as it parses. Syntax alone does not decide whether the identifiers were declared.</p>
