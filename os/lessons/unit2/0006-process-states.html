@@ -10,7 +10,7 @@
 <h2>Write it from memory</h2>
 <p><strong>Self-check:</strong> The viewer is waiting for a disk read. The data arrives, but another process still has the CPU. What state is the viewer in now, and what would make it start running?</p>
 <details><summary>Check your reasoning</summary><p><strong>Ready.</strong> It no longer needs the disk to finish, so it can run as soon as the OS gives it the CPU. The part of the OS that chooses which ready process runs next is called the <strong>scheduler</strong>.</p></details>
-<p><strong>Past paper, 5 marks:</strong> Define a process and illustrate its states with a diagram. <a href="https://www.makautpyq.in/uploads/papers/btech/pcc-cs502/Operating_Systems_PCC_Cs502_2026.pdf">MAKAUT 2025–26, Q2, paraphrased</a>. Try closing the diagram before drawing it.</p>
+<p><strong>Past paper, 5 marks:</strong> Define a process and illustrate its states with a diagram. <a href="../../research/question-papers/btech-cs-5-sem-operating-systems-pcc-cs502-2026.pdf">MAKAUT 2025–26, Q2, paraphrased</a>. Try closing the diagram before drawing it.</p>
 <details><summary>Reveal the full 5-mark practice answer</summary>
 <p>A <strong>process</strong> is a program in execution. Unlike a program stored on disk, a process has a current execution state, including where it will resume and the data it is using.</p>
 <figure class="diagram"><img src="../../assets/process-states.svg" width="400" height="384" alt="New to Ready to Running to Terminated, with Running to Ready, Running to Waiting, and Waiting to Ready as additional transitions."><figcaption>For the exam, draw the four boxes down the left and add Waiting on the right. Label the arrows with the events that cause the changes.</figcaption></figure>
