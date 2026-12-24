@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22 · Scheduling and Gantt charts</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 4 · Lesson 22</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0021-ppc-need-and-functions.html">Previous: Lesson 21: PPC: need, functions and forms</a>
+      <a rel="next" href="0023-critical-ratio-scheduling.html">Next: Lesson 23: Critical ratio scheduling</a>
+    </div>
+    <ol start="20">
+      <li><a href="0020-types-of-production.html"><span class="lesson-number">Lesson 20</span> Types of production</a></li>
+      <li><a href="0021-ppc-need-and-functions.html"><span class="lesson-number">Lesson 21</span> PPC: need, functions and forms</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 22</span> Scheduling and Gantt charts</span></li>
+      <li><a href="0023-critical-ratio-scheduling.html"><span class="lesson-number">Lesson 23</span> Critical ratio scheduling</a></li>
+      <li><a href="0024-bottlenecks.html"><span class="lesson-number">Lesson 24</span> Bottlenecks</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 4 / Lesson 22 / 18 minutes</p>
+    <h1>Scheduling and Gantt charts</h1>
+    <p>Prepare a machine-wise Gantt chart for five components with five operations each, and read utilisation from it.</p>
+  </header>
+
+  <h2>Scheduling</h2>
+  <p><strong>Scheduling</strong> “involves specifying and controlling the time required for each step in the production process” (<a href="https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control">OpenStax §10.5</a>). <strong>Need:</strong> it sets due dates for each operation, keeps machines and workers busy (higher <em>utilisation</em> and <em>productivity</em>), avoids idle time and queues, reduces work-in-progress, and gives a basis for follow-up. <strong>Types:</strong> forward scheduling (start as soon as possible from today) and backward scheduling (work back from the due date).</p>
+  <h2>Gantt chart: format and method</h2>
+  <p>Named after Henry Gantt: a bar chart with time across and jobs or machines down. OpenStax notes it works best for a few tasks with simple routes; its weaknesses are that it is static and does not show how tasks depend on each other (<a href="https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control">§10.5</a>).</p>
+  <ol>
+    <li>List the components, their operation sequence (route), and set-up + operation time for each operation.</li>
+    <li>Draw a grid: machines (or jobs) as rows, time units as columns.</li>
+    <li>Take components in priority order (due date, or as given). Schedule each operation at the earliest time when <em>both</em> the component has finished its previous operation <em>and</em> the machine is free.</li>
+    <li>Draw the bar, label it with the component. Repeat for all operations.</li>
+    <li>Read off: completion time of each component, makespan (all work done), and idle time / utilisation of each machine.</li>
+  </ol>
+  <h2>Worked example (original)</h2>
+  <table class="trace"><caption>Route and hours (set-up included). L = lathe, M = milling, D = drilling, G = grinding, I = inspection</caption>
+    <thead><tr><th>Component</th><th>Op 1</th><th>Op 2</th><th>Op 3</th><th>Op 4</th><th>Op 5</th></tr></thead><tbody>
+    <tr><td>P1</td><td>L 3</td><td>M 2</td><td>D 2</td><td>G 1</td><td>I 1</td></tr>
+    <tr><td>P2</td><td>M 2</td><td>L 4</td><td>G 2</td><td>D 1</td><td>I 1</td></tr>
+    <tr><td>P3</td><td>L 2</td><td>D 3</td><td>M 2</td><td>G 2</td><td>I 1</td></tr>
+    <tr><td>P4</td><td>D 2</td><td>M 3</td><td>L 2</td><td>G 1</td><td>I 1</td></tr>
+    <tr><td>P5</td><td>M 1</td><td>G 2</td><td>L 3</td><td>D 2</td><td>I 1</td></tr></tbody></table>
+  <p>Priority P1 → P5; one machine of each type; an operation may fill an earlier gap on a machine if it fits.</p>
+  <figure class="diagram wide"><img src="../../assets/gantt-machine-loading.svg" alt="Gantt chart with five machine rows and hours 0 to 19."><figcaption>Machine-wise Gantt chart. Each bar is one operation; gaps are idle time.</figcaption></figure>
+  <table class="trace"><caption>Results</caption><thead><tr><th></th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th></tr></thead>
+  <tbody><tr><td>Completed at (h)</td><td>9</td><td>12</td><td>19</td><td>13</td><td>17</td></tr></tbody></table>
+  <table class="trace"><thead><tr><th>Machine</th><th>Lathe</th><th>Milling</th><th>Drilling</th><th>Grinding</th><th>Inspection</th></tr></thead>
+  <tbody><tr><td>Busy (h) of 19</td><td>14</td><td>10</td><td>10</td><td>8</td><td>5</td></tr>
+  <tr><td>Utilisation</td><td>74%</td><td>53%</td><td>53%</td><td>42%</td><td>26%</td></tr></tbody></table>
+  <p><strong>Read it:</strong> makespan 19 h. The lathe is the most loaded machine, so it is the <em>bottleneck</em> (Lesson 24); P3 waits for it and finishes last. Changing the priority order changes the chart, so try P3 first as practice.</p>
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Both conditions must hold."><legend>1. An operation can start only when the component is ready and:</legend>
+<label><input type="radio" name="q1" value="a"> the machine is free</label>
+<label><input type="radio" name="q1" value="b"> the batch is complete</label>
+<label><input type="radio" name="q1" value="c"> the shift has started</label>
+<label><input type="radio" name="q1" value="d"> all others are finished</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="14/19 = 0.74."><legend>2. Lathe busy 14 h out of a 19 h schedule. Utilisation is about:</legend>
+<label><input type="radio" name="q2" value="a"> 53 percent</label>
+<label><input type="radio" name="q2" value="b"> 74 percent</label>
+<label><input type="radio" name="q2" value="c"> 26 percent</label>
+<label><input type="radio" name="q2" value="d"> 86 percent</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="OpenStax: static, and does not show how tasks are related."><legend>3. A main limitation of the Gantt chart is that it:</legend>
+<label><input type="radio" name="q3" value="a"> needs a computer always</label>
+<label><input type="radio" name="q3" value="b"> cannot show any time</label>
+<label><input type="radio" name="q3" value="c"> does not show dependencies</label>
+<label><input type="radio" name="q3" value="d"> suits only mass production</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(viii)</strong> · 1 mark · What is a Gantt chart?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A bar chart, developed by Henry Gantt, with time on the horizontal axis and jobs or machines on the vertical axis. Each bar shows when an activity is scheduled; actual progress is shown against the plan.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ii)</strong> · 1 mark · Why is the Gantt chart mostly used?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Because it is simple to draw and read: it shows at a glance the planned schedule and the actual progress of each job or machine against time, so delays and idle capacity are seen immediately.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vi)</strong> · 1 mark · Which colour is used to illustrate actual progress in bar charts?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>There is no single official colour. By convention the <strong>planned</strong> time is drawn as an open (light) bar and the <strong>actual progress</strong> as a heavy, solid bar in a contrasting colour, drawn inside or below it. Many textbooks show it in <strong>red</strong> (or black); MS Project shows it as a dark bar through the task bar. Write “a thick solid line or bar in a contrasting colour (e.g. red)” in the exam.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> OpenStax, <a href="https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control"><cite>Introduction to Business</cite>, §10.5</a> (scheduling and Gantt charts). The syllabus asks for two examples; ask the agent for a second data set.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Redraw the chart with priority P3, P1, P2, P4, P5 and send it to the agent to check makespan and utilisation.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

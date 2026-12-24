@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">ERP implementation life cycle</title><desc id="d">Eleven phases arranged clockwise in a loop, from pre-evaluation screening to post-implementation, which feeds back into continuous improvement.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638"/></marker></defs>
+<rect width="840" height="540" fill="#fcfaf7"/>
+<ellipse cx="420" cy="270" rx="320" ry="220" fill="none" stroke="#d8c6b4" stroke-width="2"/>
+<text x="420" y="264" font-size="20" text-anchor="middle" fill="#8a4a12" font-weight="700">ERP life cycle</text><text x="420" y="286" font-size="13" text-anchor="middle" fill="#554e63">clockwise from the top</text>
+<line x1="503.3" y1="57.5" x2="517.0" y2="60.3" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="656.4" y1="121.6" x2="667.3" y2="130.3" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="735.3" y1="231.8" x2="738.2" y2="245.5" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="715.0" y1="355.6" x2="707.2" y2="367.2" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="599.4" y1="452.2" x2="586.6" y2="457.9" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="427.0" y1="490.0" x2="413.0" y2="490.0" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="253.4" y1="457.9" x2="240.6" y2="452.2" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="132.8" y1="367.2" x2="125.0" y2="355.6" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="101.8" y1="245.5" x2="104.7" y2="231.8" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="172.7" y1="130.3" x2="183.6" y2="121.6" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="323.0" y1="60.3" x2="336.7" y2="57.5" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="338.0" y="34.0" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="420.0" y="55.0" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">1</tspan> Pre-evaluation screening</text>
+<rect x="511.0" y="68.9" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="593.0" y="89.9" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">2</tspan> Package evaluation</text>
+<rect x="629.1" y="162.6" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="711.1" y="183.6" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">3</tspan> Project planning</text>
+<rect x="654.7" y="285.3" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="736.7" y="306.3" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">4</tspan> Gap analysis</text>
+<rect x="579.8" y="398.1" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="661.8" y="419.1" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">5</tspan> Re-engineering</text>
+<rect x="428.2" y="465.1" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="510.2" y="486.1" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">6</tspan> Configuration</text>
+<rect x="247.8" y="465.1" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="329.8" y="486.1" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">7</tspan> Team training</text>
+<rect x="96.2" y="398.1" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="178.2" y="419.1" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">8</tspan> Testing</text>
+<rect x="21.3" y="285.3" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="103.3" y="306.3" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">9</tspan> Going live</text>
+<rect x="46.9" y="162.6" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="128.9" y="183.6" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">10</tspan> End-user training</text>
+<rect x="165.0" y="68.9" width="164" height="32" rx="6" fill="#fcfaf7" stroke="#8a4a12" stroke-width="1.5"/><text x="247.0" y="89.9" font-size="13" text-anchor="middle" fill="#272638"><tspan font-weight="700">11</tspan> Post-implementation</text>
+</svg>

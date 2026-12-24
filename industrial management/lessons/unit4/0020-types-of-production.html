@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 · Types of production</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 4 · Lesson 20</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="next" href="0021-ppc-need-and-functions.html">Next: Lesson 21: PPC: need, functions and forms</a>
+    </div>
+    <ol start="20">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 20</span> Types of production</span></li>
+      <li><a href="0021-ppc-need-and-functions.html"><span class="lesson-number">Lesson 21</span> PPC: need, functions and forms</a></li>
+      <li><a href="0022-scheduling-and-gantt-charts.html"><span class="lesson-number">Lesson 22</span> Scheduling and Gantt charts</a></li>
+      <li><a href="0023-critical-ratio-scheduling.html"><span class="lesson-number">Lesson 23</span> Critical ratio scheduling</a></li>
+      <li><a href="0024-bottlenecks.html"><span class="lesson-number">Lesson 24</span> Bottlenecks</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 4 / Lesson 20 / 12 minutes</p>
+    <h1>Types of production</h1>
+    <p>Classify any factory as job, batch, mass or continuous production and give its features.</p>
+  </header>
+
+  <h2>Four types, by volume and variety</h2>
+  <table class="pair"><thead><tr><th>Type</th><th>Meaning</th><th>Features</th><th>Examples</th></tr></thead><tbody>
+<tr><td><strong>Job (job-shop / unit)</strong></td><td>One or a few units made to each customer's order</td><td>High variety, low volume; general-purpose machines; skilled workers; process layout; high unit cost; complex PPC for every order</td><td>Ships, special machine tools, dies, tailoring, repair shops</td></tr>
+<tr><td><strong>Batch</strong></td><td>A limited quantity (batch) of one product, then the machines are reset for the next</td><td>Medium variety and volume; general machines with jigs and fixtures; set-up time between batches; work-in-progress queues</td><td>Medicines, garments, bakery items, machine components</td></tr>
+<tr><td><strong>Mass (flow)</strong></td><td>Large quantities of a standard product on a dedicated line</td><td>Low variety, high volume; special-purpose machines; product (line) layout; line balancing; low unit cost; simple control</td><td>Cars, two-wheelers, fans, bulbs</td></tr>
+<tr><td><strong>Continuous (process)</strong></td><td>Round-the-clock flow of a homogeneous product through a fixed sequence</td><td>Very high volume, one product; highly automated; very high investment; stopping is costly</td><td>Steel, cement, oil refining, chemicals, paper, sugar</td></tr></tbody></table>
+<p>OpenStax adds: a <strong>continuous process</strong> uses long runs without shutdowns for high-volume, low-variety goods; an <strong>intermittent process</strong> uses short runs for batches of different products; a firm making goods to customer orders is a <strong>job shop</strong>. (<em>Project</em> production, such as bridges and dams, is a special one-off case scheduled with CPM/PERT.)</p>
+  <p class="mnemonic">Job → Batch → Mass → Continuous: volume ↑, variety ↓, special machines ↑, unit cost ↓, PPC simpler</p>
+  <h2>General approach of PPC for each type</h2>
+  <dl>
+    <dt>Job</dt><dd>Plan every order separately; route and schedule each job individually; detailed follow-up; load machines job by job.</dd>
+    <dt>Batch</dt><dd>Decide economic batch sizes; schedule batches through shared machines; control set-ups and work-in-progress queues.</dd>
+    <dt>Mass / continuous</dt><dd>Routing is fixed by the line; balance the line; schedule at a steady rate; control focuses on material flow, maintenance and avoiding stoppages.</dd>
+  </dl>
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="Homogeneous product, non-stop flow."><legend>1. A cement plant running round the clock on one product is:</legend>
+<label><input type="radio" name="q1" value="a"> job production</label>
+<label><input type="radio" name="q1" value="b"> batch production</label>
+<label><input type="radio" name="q1" value="c"> continuous production</label>
+<label><input type="radio" name="q1" value="d"> project production</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="One-off orders to specification."><legend>2. A shop making special dies to each customer's drawing is:</legend>
+<label><input type="radio" name="q2" value="a"> job-shop order production</label>
+<label><input type="radio" name="q2" value="b"> mass flow production</label>
+<label><input type="radio" name="q2" value="c"> continuous process production</label>
+<label><input type="radio" name="q2" value="d"> line balancing production</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="d" data-why="Every job has its own route and schedule."><legend>3. Which type usually needs the most detailed PPC per order?</legend>
+<label><input type="radio" name="q3" value="a"> Continuous</label>
+<label><input type="radio" name="q3" value="b"> Mass</label>
+<label><input type="radio" name="q3" value="c"> Flow</label>
+<label><input type="radio" name="q3" value="d"> Job</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B6</strong> · 5 marks · What is job-shop production?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Job-shop production</strong> is the manufacture of one or a few units of a product to a customer's specific order. Each job is usually different, and may never be repeated.</p>
+<p><strong>Features:</strong> high variety, low volume; general-purpose machines arranged by process (process layout); highly skilled, versatile workers; jobs follow different routes, so routing and scheduling must be done separately for every order; large work-in-progress and waiting; high unit cost; long manufacturing cycle.</p>
+<p><strong>Examples:</strong> special-purpose machine tools, dies and moulds, ships, turbines, repair workshops, tailoring.</p>
+<p><strong>Merits:</strong> flexibility, customer-specific products, low investment in special machines. <strong>Demerits:</strong> high cost per unit, difficult PPC, low machine utilisation, large inventory of work-in-progress.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7</strong> · 15 marks · Discuss various types of production techniques.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Production systems are classified by the volume and variety of output.</p><table class="pair"><thead><tr><th>Type</th><th>Meaning</th><th>Features</th><th>Examples</th></tr></thead><tbody>
+<tr><td><strong>Job (job-shop / unit)</strong></td><td>One or a few units made to each customer's order</td><td>High variety, low volume; general-purpose machines; skilled workers; process layout; high unit cost; complex PPC for every order</td><td>Ships, special machine tools, dies, tailoring, repair shops</td></tr>
+<tr><td><strong>Batch</strong></td><td>A limited quantity (batch) of one product, then the machines are reset for the next</td><td>Medium variety and volume; general machines with jigs and fixtures; set-up time between batches; work-in-progress queues</td><td>Medicines, garments, bakery items, machine components</td></tr>
+<tr><td><strong>Mass (flow)</strong></td><td>Large quantities of a standard product on a dedicated line</td><td>Low variety, high volume; special-purpose machines; product (line) layout; line balancing; low unit cost; simple control</td><td>Cars, two-wheelers, fans, bulbs</td></tr>
+<tr><td><strong>Continuous (process)</strong></td><td>Round-the-clock flow of a homogeneous product through a fixed sequence</td><td>Very high volume, one product; highly automated; very high investment; stopping is costly</td><td>Steel, cement, oil refining, chemicals, paper, sugar</td></tr></tbody></table>
+<p>OpenStax adds: a <strong>continuous process</strong> uses long runs without shutdowns for high-volume, low-variety goods; an <strong>intermittent process</strong> uses short runs for batches of different products; a firm making goods to customer orders is a <strong>job shop</strong>. (<em>Project</em> production, such as bridges and dams, is a special one-off case scheduled with CPM/PERT.)</p>
+<p><strong>Comparison.</strong> As we move from job to batch to mass to continuous production: volume rises; variety falls; machines become more special-purpose; layout changes from process layout to product (line) layout; skill required per worker falls; investment rises; unit cost falls; and PPC becomes simpler and more routine. Draw a volume–variety chart: job at high variety and low volume, continuous at low variety and high volume.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> OpenStax, <a href="https://openstax.org/books/introduction-business/pages/10-2-the-production-process-how-do-we-make-it"><cite>Introduction to Business</cite>, §10.2 The production process</a> (production types, continuous vs. intermittent). Also E. S. Buffa, <cite>Modern Production Management</cite> (syllabus text 2).</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Name five factories near you and ask the agent to check your classification.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

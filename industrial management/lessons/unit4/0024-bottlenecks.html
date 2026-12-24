@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 · Bottlenecks</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 4 · Lesson 24</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0023-critical-ratio-scheduling.html">Previous: Lesson 23: Critical ratio scheduling</a>
+      <a rel="next" href="0025-closed-book-check.html">Next: Lesson 25: Closed-book check</a>
+    </div>
+    <ol start="20">
+      <li><a href="0020-types-of-production.html"><span class="lesson-number">Lesson 20</span> Types of production</a></li>
+      <li><a href="0021-ppc-need-and-functions.html"><span class="lesson-number">Lesson 21</span> PPC: need, functions and forms</a></li>
+      <li><a href="0022-scheduling-and-gantt-charts.html"><span class="lesson-number">Lesson 22</span> Scheduling and Gantt charts</a></li>
+      <li><a href="0023-critical-ratio-scheduling.html"><span class="lesson-number">Lesson 23</span> Critical ratio scheduling</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 24</span> Bottlenecks</span></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 4 / Lesson 24 / 9 minutes</p>
+    <h1>Bottlenecks</h1>
+    <p>Find the bottleneck in a line or shop, explain its effect, and list ways to relieve it.</p>
+  </header>
+
+  <h2>Meaning and effect</h2>
+  <p>A <strong>bottleneck</strong> is the work centre with the least capacity relative to the load on it; it limits the output of the whole system, like the neck of a bottle. <strong>Effects:</strong> output falls to the bottleneck's rate; work-in-progress piles up before it; machines after it sit idle; due dates slip; overtime and cost rise. OpenStax notes that value-stream mapping helps find where bottlenecks occur (<a href="https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control">§10.5</a>).</p>
+  <h2>Worked example (original)</h2>
+  <table class="trace"><thead><tr><th>Station</th><th>Cutting</th><th>Welding</th><th>Painting</th><th>Packing</th></tr></thead>
+  <tbody><tr><td>Capacity (units/h)</td><td>40</td><td><strong>25</strong></td><td>35</td><td>50</td></tr></tbody></table>
+  <p>Line output = minimum = <strong>25 units/h</strong>; welding is the bottleneck. Adding a second welding set lifts welding to 50, and the new bottleneck becomes painting (35/h). Improving a non-bottleneck station adds nothing. In the Lesson 22 Gantt chart, the lathe (74% loaded) plays the same role.</p>
+  <h2>Ways to reduce bottlenecks</h2>
+  <ul>
+    <li>Add capacity at the bottleneck: another machine, overtime, an extra shift.</li>
+    <li>Never let it stand idle: keep a buffer of work before it, stagger breaks, do preventive maintenance.</li>
+    <li>Cut its set-up time (e.g. SMED) and avoid sending defective parts to it; inspect before it.</li>
+    <li>Off-load work to other machines or subcontract.</li>
+    <li>Balance the line: redistribute tasks between stations; improve methods (work study).</li>
+    <li>Schedule around it: plan the whole shop at the bottleneck's pace.</li>
+  </ul>
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="d" data-why="Output equals the slowest station."><legend>1. Stations at 30, 18, 24 and 40 units/h. Line output is:</legend>
+<label><input type="radio" name="q1" value="a"> 40 units per hour</label>
+<label><input type="radio" name="q1" value="b"> 28 units per hour</label>
+<label><input type="radio" name="q1" value="c"> 30 units per hour</label>
+<label><input type="radio" name="q1" value="d"> 18 units per hour</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="The bottleneck still limits flow."><legend>2. Speeding up a non-bottleneck station will:</legend>
+<label><input type="radio" name="q2" value="a"> not raise the output</label>
+<label><input type="radio" name="q2" value="b"> double the line output</label>
+<label><input type="radio" name="q2" value="c"> remove the bottleneck entirely</label>
+<label><input type="radio" name="q2" value="d"> reduce the WIP queue</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Work waits in front of the slowest station."><legend>3. Work-in-progress tends to pile up:</legend>
+<label><input type="radio" name="q3" value="a"> after the bottleneck</label>
+<label><input type="radio" name="q3" value="b"> before the bottleneck</label>
+<label><input type="radio" name="q3" value="c"> at packing end</label>
+<label><input type="radio" name="q3" value="d"> at final store</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <p>No bottleneck question has appeared in the four papers checked; prepare it for a 5-mark short note.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> OpenStax, <a href="https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control"><cite>Introduction to Business</cite>, §10.5</a> (routing and bottlenecks); E. S. Buffa, <cite>Modern Production Management</cite> (syllabus text 2).</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask the agent how the theory of constraints treats bottlenecks if you want to go deeper.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>
