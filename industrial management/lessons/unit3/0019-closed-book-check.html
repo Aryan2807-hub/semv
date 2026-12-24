@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 3 · Lesson 19</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0018-material-requirements-planning.html">Previous: Lesson 18: Material requirements planning (MRP)</a>
+    </div>
+    <ol start="13">
+      <li><a href="0013-materials-management-and-purchasing.html"><span class="lesson-number">Lesson 13</span> Materials management and purchasing</a></li>
+      <li><a href="0014-storekeeping.html"><span class="lesson-number">Lesson 14</span> Storekeeping</a></li>
+      <li><a href="0015-inventory-control-and-eoq.html"><span class="lesson-number">Lesson 15</span> Inventory control and EOQ</a></li>
+      <li><a href="0016-stock-levels-and-inventory-models.html"><span class="lesson-number">Lesson 16</span> Stock levels and inventory models</a></li>
+      <li><a href="0017-selective-inventory-control.html"><span class="lesson-number">Lesson 17</span> ABC and selective inventory control</a></li>
+      <li><a href="0018-material-requirements-planning.html"><span class="lesson-number">Lesson 18</span> Material requirements planning (MRP)</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 19</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 3 / Lesson 19 / 50 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Solve two past-paper numericals and write one theory answer from memory.</p>
+  </header>
+
+  <p>Close the other lessons. Use a timer and paper; formulas from memory. Open the checklist after writing, the model answer last. Repeat tomorrow and in three days.</p>
+
+  <h2>Question A (5 marks · 10 minutes) — past paper</h2>
+  <p>Calculate minimum stock level, maximum stock level and re-ordering level: maximum consumption 300 units/day; minimum consumption 180 units/day; normal consumption 190 units/day; reorder period 10–15 days; reorder quantity 2,000 units; normal reorder period 13 days. <a href="../../reference/past-papers.html#unit3">2022–23, B3</a>.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Three formulas stated correctly.</li><li>ROL 4,500; minimum 2,030; maximum 4,700.</li></ul></details>
+  <details><summary>Reveal practice model answer</summary><p><strong>Re-order level</strong> = maximum consumption × maximum reorder period = 300 × 15 = <strong>4,500 units</strong>.</p>
+<p><strong>Minimum level</strong> = ROL − (normal consumption × normal reorder period) = 4,500 − (190 × 13) = 4,500 − 2,470 = <strong>2,030 units</strong>.</p>
+<p><strong>Maximum level</strong> = ROL + ROQ − (minimum consumption × minimum reorder period) = 4,500 + 2,000 − (180 × 10) = 6,500 − 1,800 = <strong>4,700 units</strong>.</p>
+<p>(Optional) Average stock level = (minimum + maximum)/2 = (2,030 + 4,700)/2 = 3,365 units.</p></details>
+
+  <h2>Question B (15 marks · 20 minutes) — past paper</h2>
+  <p>ABC company needs 1,250 components per month. Ordering cost Rs 50 per order; unit cost Rs 5; annual carrying cost 10%. Find EOQ. If the company uses a back-order policy with back-order cost Rs 7.50 per unit per year, find the revised EOQ. <a href="../../reference/past-papers.html#unit3">2023–24, C7</a>.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>D converted to annual (15,000) and H to rupees (0.50).</li><li>EOQ 1,732.</li><li>Back-order formula stated; Q* ≈ 1,789.</li><li>Bonus: derivation of EOQ, max inventory and shortage.</li></ul></details>
+  <details><summary>Reveal practice model answer</summary><p><strong>Data.</strong> D = 1,250 × 12 = 15,000 units/year. S = Rs 50. H = 10% × 5 = Rs 0.50 per unit per year. B (shortage cost) = Rs 7.50 per unit per year.</p>
+<p><strong>EOQ</strong> = √(2DS/H) = √(2 × 15,000 × 50 / 0.5) = √3,000,000 = <strong>1,732 units</strong>. Orders per year = 15,000/1,732 ≈ 8.7. Minimum total cost = √(2DSH) = √750,000 ≈ Rs 866 per year.</p>
+<p><strong>With back orders</strong> (shortages allowed and filled later):</p>
+<p>Q* = √(2DS/H) × √((H + B)/B) = 1,732 × √(8.0/7.5) = 1,732 × 1.0328 = <strong>1,789 units</strong>.</p>
+<p>Maximum inventory = Q* × B/(H + B) = 1,789 × 7.5/8 ≈ 1,677 units, so the maximum back order is 1,789 − 1,677 ≈ 112 units. Total cost = √(2DSH) × √(B/(H + B)) = 866 × 0.968 ≈ Rs 838 per year, which is lower because some carrying cost is avoided.</p></details>
+
+  <h2>Question C (15 marks · 20 minutes) — past paper</h2>
+  <p>(a) Write the functions of storekeeping. (b) Write the advantages and disadvantages of centralized and decentralized storekeeping. <a href="../../reference/past-papers.html#unit3">2025–26, C11</a>.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>At least seven functions of storekeeping.</li><li>Definitions of centralized and decentralized stores.</li><li>Four advantages and four disadvantages of each, and a mixed-system conclusion.</li></ul></details>
+  <details><summary>Reveal practice model answer</summary><p><strong>(a) Functions of storekeeping.</strong></p>
+<ol>
+<li><strong>Receiving</strong> materials, checking them against the purchase order and preparing the goods received note (GRN).</li>
+<li>Arranging <strong>inspection</strong> and returning rejected material.</li>
+<li><strong>Storing</strong> materials safely in the right place, with proper identification (codification and bin location).</li>
+<li><strong>Issuing</strong> materials to departments against authorized material requisition slips (FIFO where relevant).</li>
+<li><strong>Record keeping</strong>: bin cards and stores ledger; reporting stock positions.</li>
+<li><strong>Protecting</strong> materials from damage, deterioration, fire and theft.</li>
+<li><strong>Stock control</strong>: watching maximum, minimum and re-order levels and raising purchase requisitions.</li>
+<li><strong>Stock verification</strong> (periodic and continuous) and disposal of surplus, obsolete and scrap material.</li>
+</ol>
+<p><strong>(b) Centralized vs. decentralized storekeeping.</strong> In a <em>centralized</em> store, all materials are kept in one main store that serves every department. In <em>decentralized</em> stores, each department or plant has its own store near the point of use.</p>
+<table class="pair"><thead><tr><th></th><th>Centralized</th><th>Decentralized</th></tr></thead><tbody>
+<tr><th>Advantages</th><td><ul><li>Lower total investment: less duplication and safety stock</li><li>Better supervision and control</li><li>Specialist staff and equipment can be used</li><li>Simple, uniform records; easier stock taking</li><li>Less space and lower overheads</li></ul></td>
+<td><ul><li>Material close to the point of use</li><li>Less handling and transport within the plant</li><li>Quick issue; less waiting by production</li><li>Lower risk of total loss from fire</li><li>Suits plants spread over a large area</li></ul></td></tr>
+<tr><th>Disadvantages</th><td><ul><li>Long internal transport and handling</li><li>Delay in issue to distant departments</li><li>Risk of total loss (fire)</li><li>Inconvenient for a widely spread plant</li></ul></td>
+<td><ul><li>Higher investment; duplicated stocks</li><li>More staff and overheads</li><li>Weaker overall control; uneven records</li><li>One store may hold a surplus while another runs short</li></ul></td></tr></tbody></table>
+<p><strong>In practice:</strong> a central store with small sub-stores (a mixed system) is common in large factories.</p></details>
+
+  <h2>Mixed recall</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Lesson 15."><legend>1. EOQ equals the square root of:</legend>
+<label><input type="radio" name="q1" value="a"> 2DS divided by H</label>
+<label><input type="radio" name="q1" value="b"> 2DH divided by S</label>
+<label><input type="radio" name="q1" value="c"> DS divided by 2H</label>
+<label><input type="radio" name="q1" value="d"> 2SH divided by D</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 16."><legend>2. Maximum level equals ROL plus ROQ minus:</legend>
+<label><input type="radio" name="q2" value="a"> max use × max period</label>
+<label><input type="radio" name="q2" value="b"> normal use × normal period</label>
+<label><input type="radio" name="q2" value="c"> min use × min period</label>
+<label><input type="radio" name="q2" value="d"> one half of the ROQ</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Lesson 17."><legend>3. VED analysis classifies items by:</legend>
+<label><input type="radio" name="q3" value="a"> unit price</label>
+<label><input type="radio" name="q3" value="b"> production criticality</label>
+<label><input type="radio" name="q3" value="c"> usage movement</label>
+<label><input type="radio" name="q3" value="d"> supply source</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, HSMC-501 Unit 3.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your workings to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

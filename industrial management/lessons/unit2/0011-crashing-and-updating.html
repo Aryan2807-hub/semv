@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · Crashing and updating</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 2 · Lesson 11</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0010-pert-time-estimates-probability.html">Previous: Lesson 10: PERT: time estimates and probability</a>
+      <a rel="next" href="0012-closed-book-check.html">Next: Lesson 12: Closed-book check</a>
+    </div>
+    <ol start="7">
+      <li><a href="0007-network-basics.html"><span class="lesson-number">Lesson 07</span> CPM, PERT and network basics</a></li>
+      <li><a href="0008-critical-path-forward-backward-pass.html"><span class="lesson-number">Lesson 08</span> Critical path: forward and backward pass</a></li>
+      <li><a href="0009-floats.html"><span class="lesson-number">Lesson 09</span> Floats</a></li>
+      <li><a href="0010-pert-time-estimates-probability.html"><span class="lesson-number">Lesson 10</span> PERT: time estimates and probability</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 11</span> Crashing and updating</span></li>
+      <li><a href="0012-closed-book-check.html"><span class="lesson-number">Lesson 12</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 2 / Lesson 11 / 14 minutes</p>
+    <h1>Crashing and updating</h1>
+    <p>Shorten a project at the least extra cost, find the optimum duration, and update a network mid-way.</p>
+  </header>
+
+  <h2>Time–cost trade-off</h2>
+  <p><strong>Direct cost</strong> (labour, materials, equipment of each activity) <em>rises</em> when an activity is speeded up. <strong>Indirect cost</strong> (supervision, overheads, penalties) <em>falls</em> as the project gets shorter. The <strong>optimum duration</strong> minimises their total.</p>
+  <p><strong>Crashing</strong> is shortening activity times by adding resources. <strong>Normal time/cost</strong>: the usual way. <strong>Crash time/cost</strong>: the shortest possible time, at higher cost.</p>
+  <p class="mnemonic">Cost slope = (crash cost − normal cost) / (normal time − crash time)</p>
+
+  <h2>Crashing procedure</h2>
+  <ol>
+    <li>Draw the network with normal times; find the critical path and total cost.</li>
+    <li>Compute the cost slope of every activity.</li>
+    <li>Crash the critical activity with the <strong>lowest cost slope</strong>, by 1 time unit (or as far as allowed before another path becomes critical).</li>
+    <li>Recompute paths. If there are several critical paths, crash all of them together (choose the cheapest combination).</li>
+    <li>Stop when the extra direct cost exceeds the indirect-cost saving, or when no further crashing is possible.</li>
+  </ol>
+
+  <h2>Worked example (original)</h2>
+  <p>Four activities, indirect cost Rs 500 per day.</p>
+  <table class="trace"><thead><tr><th>Act.</th><th>Events</th><th>Normal (days, Rs)</th><th>Crash (days, Rs)</th><th>Cost slope</th></tr></thead><tbody>
+    <tr><td>A</td><td>1–2</td><td>4, 1,000</td><td>3, 1,400</td><td>400</td></tr>
+    <tr><td>B</td><td>1–3</td><td>6, 2,000</td><td>4, 2,600</td><td>300</td></tr>
+    <tr><td>C</td><td>2–4</td><td>5, 1,500</td><td>3, 2,000</td><td>250</td></tr>
+    <tr><td>D</td><td>3–4</td><td>4, 1,200</td><td>3, 1,500</td><td>300</td></tr></tbody></table>
+  <table class="trace"><caption>Step by step</caption><thead><tr><th>Step</th><th>Paths A–C / B–D</th><th>Action</th><th>Direct</th><th>Indirect</th><th>Total</th></tr></thead><tbody>
+    <tr><td>0</td><td>9 / <strong>10</strong></td><td>Normal</td><td>5,700</td><td>5,000</td><td>10,700</td></tr>
+    <tr><td>1</td><td><strong>9 / 9</strong></td><td>Crash B by 1 day (slope 300, cheapest on B–D; D ties)</td><td>6,000</td><td>4,500</td><td><strong>10,500</strong></td></tr>
+    <tr><td>2?</td><td>8 / 8</td><td>Both paths now critical: cheapest pair C + B = 250 + 300 = 550 per day &gt; 500 saved</td><td>6,550</td><td>4,000</td><td>10,550 ✗</td></tr></tbody></table>
+  <p><strong>Optimum: 9 days at Rs 10,500.</strong> Crashing further is possible (down to 7 days) but raises total cost.</p>
+
+  <h2>Updating</h2>
+  <p>During execution, actual progress differs from the plan. At a review date, <strong>updating</strong> redraws the network: completed activities get their actual times, activities in progress get their <em>remaining</em> time, and new estimates or changed logic are entered. The passes are recomputed from the review date to get a revised completion date and a possibly new critical path. Applications: monthly project reviews, revising delivery dates, re-allocating resources.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="(2600 − 2000)/(6 − 4) = 300."><legend>1. Normal 6 days Rs 2,000; crash 4 days Rs 2,600. Cost slope:</legend>
+<label><input type="radio" name="q1" value="a"> Rs 600 per day</label>
+<label><input type="radio" name="q1" value="b"> Rs 300 per day</label>
+<label><input type="radio" name="q1" value="c"> Rs 150 per day</label>
+<label><input type="radio" name="q1" value="d"> Rs 433 per day</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Otherwise the project time does not fall."><legend>2. When two paths are both critical, crashing must:</legend>
+<label><input type="radio" name="q2" value="a"> shorten both paths together</label>
+<label><input type="radio" name="q2" value="b"> shorten cheaper path only</label>
+<label><input type="radio" name="q2" value="c"> stop at once always</label>
+<label><input type="radio" name="q2" value="d"> add a dummy activity</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Beyond that point total cost rises."><legend>3. Crashing should stop when the extra direct cost per day:</legend>
+<label><input type="radio" name="q3" value="a"> equals exactly zero rupees</label>
+<label><input type="radio" name="q3" value="b"> is below the overheads</label>
+<label><input type="radio" name="q3" value="c"> exceeds the indirect saving</label>
+<label><input type="radio" name="q3" value="d"> matches the normal cost</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <p>No crashing or updating question appears in the four past papers checked; learn the procedure and the cost-slope formula for a 5-mark answer.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> L. S. Srinath, <cite>PERT and CPM: Principles and Applications</cite> (syllabus text 1), chapters on time–cost trade-off and updating; O. P. Khanna, <cite>Industrial Engineering and Management</cite>, chapter on network techniques.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask the agent for a crashing problem with a penalty cost per day, a common variation.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 2 · Lesson 12</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0011-crashing-and-updating.html">Previous: Lesson 11: Crashing and updating</a>
+    </div>
+    <ol start="7">
+      <li><a href="0007-network-basics.html"><span class="lesson-number">Lesson 07</span> CPM, PERT and network basics</a></li>
+      <li><a href="0008-critical-path-forward-backward-pass.html"><span class="lesson-number">Lesson 08</span> Critical path: forward and backward pass</a></li>
+      <li><a href="0009-floats.html"><span class="lesson-number">Lesson 09</span> Floats</a></li>
+      <li><a href="0010-pert-time-estimates-probability.html"><span class="lesson-number">Lesson 10</span> PERT: time estimates and probability</a></li>
+      <li><a href="0011-crashing-and-updating.html"><span class="lesson-number">Lesson 11</span> Crashing and updating</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 12</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 2 / Lesson 12 / 50 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Solve one network from scratch and write two past-paper theory answers from memory.</p>
+  </header>
+
+  <p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+
+  <h2>Question A (15 marks · 25 minutes) — original practice</h2>
+  <p>Activities (days): A 1–2 (5), B 1–3 (4), C 2–4 (3), D 3–4 (6), E 2–5 (7), F 4–5 (2), G 4–6 (5), H 5–6 (4). (a) Draw the network. (b) Find E and L for every event. (c) Find the critical path(s) and project duration. (d) Find total and free float of every activity.</p>
+  <details><summary>Reveal marking checklist</summary><ul>
+    <li>Correct network with 6 events, no dummy needed.</li>
+    <li>E: 0, 5, 4, 10, 12, 16 for events 1–6. L: 0, 5, 4, 10, 12, 16.</li>
+    <li>Two critical paths, both 16 days. Floats correct for C and G.</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+    <p>Forward pass: E1 = 0, E2 = 5, E3 = 4, E4 = max(5 + 3, 4 + 6) = 10, E5 = max(5 + 7, 10 + 2) = 12, E6 = max(10 + 5, 12 + 4) = 16. Backward pass: L6 = 16, L5 = 12, L4 = min(12 − 2, 16 − 5) = 10, L3 = 10 − 6 = 4, L2 = min(10 − 3, 12 − 7) = 5, L1 = min(5 − 5, 4 − 4) = 0.</p>
+    <p><strong>Two critical paths, 16 days each:</strong> 1–2–5–6 (A–E–H) and 1–3–4–5–6 (B–D–F–H). Every event has zero slack.</p>
+    <table class="trace"><thead><tr><th>Act.</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th></tr></thead>
+    <tbody><tr><td>TF</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>FF</td><td>0</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+    <p>C: TF = 10 − 5 − 3 = 2. G: TF = 16 − 10 − 5 = 1.</p></details>
+
+  <h2>Question B (5 marks · 8 minutes) — past paper</h2>
+  <p>Define event, activity, critical activity, non-critical activity and dummy activity. <a href="../../reference/past-papers.html#unit2">2023–24, B5</a>.</p>
+  <details><summary>Reveal practice model answer</summary><ol type="a">
+<li><strong>Event</strong>: a point in time marking the start or completion of one or more activities; it consumes no time or resources. Shown as a circle (node).</li>
+<li><strong>Activity</strong>: a task that consumes time and resources and has a definite start and end. Shown as an arrow from its tail event to its head event.</li>
+<li><strong>Critical activity</strong>: an activity on the critical path, with zero total float; delaying it delays the project.</li>
+<li><strong>Non-critical activity</strong>: an activity with positive float, which can be delayed by up to that float without delaying the project.</li>
+<li><strong>Dummy activity</strong>: an imaginary activity of zero time and zero resources, drawn as a dotted arrow, used only to show a dependency correctly or to keep two activities from having the same start and end events.</li>
+</ol></details>
+
+  <h2>Question C (5 marks · 8 minutes) — past paper</h2>
+  <p>What are floats? What are the different types of floats? <a href="../../reference/past-papers.html#unit2">2025–26, B4</a>.</p>
+  <details><summary>Reveal practice model answer</summary><p><strong>Float</strong> (slack) is the amount of time a non-critical activity can be delayed without delaying the project or, for some types, a following activity. For activity i–j with duration t<sub>ij</sub>, E = earliest event time and L = latest event time:</p>
+<ol>
+<li><strong>Total float</strong> = L<sub>j</sub> − E<sub>i</sub> − t<sub>ij</sub> (= LS − ES). Delay possible without delaying the project.</li>
+<li><strong>Free float</strong> = E<sub>j</sub> − E<sub>i</sub> − t<sub>ij</sub>. Delay possible without delaying the earliest start of any following activity.</li>
+<li><strong>Independent float</strong> = E<sub>j</sub> − L<sub>i</sub> − t<sub>ij</sub> (taken as 0 if negative). Delay possible even if the preceding activities finish as late as possible and the following ones must start as early as possible.</li>
+<li><strong>Interfering float</strong> = total float − free float = L<sub>j</sub> − E<sub>j</sub> (head-event slack). Using it delays following activities.</li>
+</ol>
+<p>Always: total ≥ free ≥ independent. Critical activities have zero total float.</p></details>
+
+  <h2>Mixed recall</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Lesson 10."><legend>1. The expected time formula in PERT gives the most-likely time a weight of:</legend>
+<label><input type="radio" name="q1" value="a"> one</label>
+<label><input type="radio" name="q1" value="b"> four</label>
+<label><input type="radio" name="q1" value="c"> two</label>
+<label><input type="radio" name="q1" value="d"> six</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 09."><legend>2. Free float of activity i–j equals:</legend>
+<label><input type="radio" name="q2" value="a"> Lj − Ei − t</label>
+<label><input type="radio" name="q2" value="b"> Ej − Li − t</label>
+<label><input type="radio" name="q2" value="c"> Ej − Ei − t</label>
+<label><input type="radio" name="q2" value="d"> Lj − Ej − t</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Lesson 11."><legend>3. Crash first the critical activity with the:</legend>
+<label><input type="radio" name="q3" value="a"> lowest cost slope</label>
+<label><input type="radio" name="q3" value="b"> highest cost slope</label>
+<label><input type="radio" name="q3" value="c"> longest normal time</label>
+<label><input type="radio" name="q3" value="d"> largest total float</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, HSMC-501 Unit 2.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your network and answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

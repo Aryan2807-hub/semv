@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · CPM, PERT and network basics</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 2 · Lesson 07</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="next" href="0008-critical-path-forward-backward-pass.html">Next: Lesson 08: Critical path: forward and backward pass</a>
+    </div>
+    <ol start="7">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 07</span> CPM, PERT and network basics</span></li>
+      <li><a href="0008-critical-path-forward-backward-pass.html"><span class="lesson-number">Lesson 08</span> Critical path: forward and backward pass</a></li>
+      <li><a href="0009-floats.html"><span class="lesson-number">Lesson 09</span> Floats</a></li>
+      <li><a href="0010-pert-time-estimates-probability.html"><span class="lesson-number">Lesson 10</span> PERT: time estimates and probability</a></li>
+      <li><a href="0011-crashing-and-updating.html"><span class="lesson-number">Lesson 11</span> Crashing and updating</a></li>
+      <li><a href="0012-closed-book-check.html"><span class="lesson-number">Lesson 12</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 2 / Lesson 07 / 14 minutes</p>
+    <h1>CPM, PERT and network basics</h1>
+    <p>Learn the vocabulary and drawing rules every CPM/PERT question uses, and the CPM–PERT difference table.</p>
+  </header>
+
+  <h2>Why networks</h2>
+  <p>A project (building a plant, launching a product) is a set of activities, some of which must wait for others. A Gantt bar chart shows when each runs but, as OpenStax notes, it is static and does not show how tasks are related; <strong>CPM</strong> and <strong>PERT</strong> solve this by drawing the dependencies as a network (<a href="https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control">Intro to Business §10.5</a>).</p>
+  <p><strong>CPM</strong> (Critical Path Method; Du Pont, 1957) uses one known time per activity. <strong>PERT</strong> (Programme Evaluation and Review Technique; US Navy Polaris programme, 1958) uses three time estimates because times are uncertain. Both find the <strong>critical path</strong>: the longest path, which fixes the shortest possible project duration.</p>
+  <p><strong>Features:</strong> shows the whole project and its interdependencies; identifies critical activities that need close control; gives start and finish times and floats; supports resource allocation, crashing and updating. <strong>Applications:</strong> construction, plant installation and maintenance shutdowns, new-product launches, R&amp;D and defence projects, software projects, events.</p>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt>Activity</dt><dd>A task that takes time and resources. An <strong>arrow</strong> from tail event i to head event j; called activity i–j.</dd>
+    <dt>Event (node)</dt><dd>A point in time when activities start or finish. A <strong>circle</strong>. Takes no time.</dd>
+    <dt>Predecessor / successor</dt><dd>An activity that must finish before / may start after another.</dd>
+    <dt>Dummy activity</dt><dd>Zero time, zero resources, <strong>dotted arrow</strong>; only shows a dependency or keeps two activities from sharing both end events.</dd>
+    <dt>Path / critical path</dt><dd>A chain of activities from start to end / the longest such chain.</dd>
+    <dt>EPO / LPO (E and L)</dt><dd>Earliest and latest point of occurrence of an event (Lesson 08).</dd>
+  </dl>
+
+  <h2>Rules for drawing an activity-on-arrow network</h2>
+  <ol>
+    <li>Each activity is one arrow; arrow length means nothing.</li>
+    <li>One start event and one end event.</li>
+    <li>An activity starts only when all its predecessors are complete.</li>
+    <li>No two activities may have the same tail <em>and</em> head events; insert a dummy.</li>
+    <li>No loops and no dangling arrows (every arrow except the last leads to another).</li>
+    <li>Number events so the tail is lower than the head (Fulkerson's rule): number the start 1, delete its outgoing arrows, number the new start events, and repeat.</li>
+  </ol>
+  <p><strong>Dummy example:</strong> C needs A and B; D needs only B. Draw A and B to different events, then a dotted dummy from B's head to A's head. C starts after both; D starts from B's head alone.</p>
+
+  <h2>Six steps common to PERT and CPM</h2>
+  <p class="mnemonic">Define → Relate → Draw → Estimate → Critical path → Control</p>
+
+  <h2>CPM vs. PERT</h2>
+  <table class="pair"><thead><tr><th>Basis</th><th>CPM</th><th>PERT</th></tr></thead><tbody>
+<tr><td>Full form</td><td>Critical Path Method</td><td>Programme Evaluation and Review Technique</td></tr>
+<tr><td>Origin</td><td>1957, Du Pont and Remington Rand (Kelley and Walker)</td><td>1958, US Navy Polaris missile programme</td></tr>
+<tr><td>Time estimate</td><td>One (deterministic)</td><td>Three: t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub> (probabilistic, beta distribution)</td></tr>
+<tr><td>Orientation</td><td>Activity-oriented</td><td>Event-oriented</td></tr>
+<tr><td>Suited to</td><td>Repetitive projects with known times: construction, maintenance</td><td>New, non-repetitive R&amp;D projects with uncertain times</td></tr>
+<tr><td>Cost</td><td>Time–cost trade-off (crashing) is central</td><td>Mainly time; cost not considered directly</td></tr>
+<tr><td>Output</td><td>Critical path and floats</td><td>Expected time and probability of meeting a date</td></tr>
+<tr><td>Critical path term</td><td>Critical path</td><td>Critical (zero-slack) events</td></tr>
+</tbody></table>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Dummies use zero time and resources."><legend>1. A dotted arrow that takes no time in a network is a:</legend>
+<label><input type="radio" name="q1" value="a"> critical activity</label>
+<label><input type="radio" name="q1" value="b"> dummy activity</label>
+<label><input type="radio" name="q1" value="c"> merge event</label>
+<label><input type="radio" name="q1" value="d"> burst event</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="PERT: optimistic, most likely, pessimistic."><legend>2. Which technique uses three time estimates per activity?</legend>
+<label><input type="radio" name="q2" value="a"> PERT</label>
+<label><input type="radio" name="q2" value="b"> CPM</label>
+<label><input type="radio" name="q2" value="c"> Gantt</label>
+<label><input type="radio" name="q2" value="d"> Line</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="d" data-why="A dummy gives one of them its own head event."><legend>3. Two activities share the same tail and head events. You should:</legend>
+<label><input type="radio" name="q3" value="a"> delete one of them</label>
+<label><input type="radio" name="q3" value="b"> draw a loop instead</label>
+<label><input type="radio" name="q3" value="c"> merge both into one</label>
+<label><input type="radio" name="q3" value="d"> insert a dummy activity</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vii)</strong> · 1 mark · What is the symbol for an activity in a network diagram?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>arrow</strong> (→) in an activity-on-arrow network; events are circles. (In activity-on-node networks the activity is a box or node.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vi)</strong> · 1 mark · What is the full form of PERT in network analysis?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Programme (Program) Evaluation and Review Technique.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iii)</strong> · 1 mark · Write the full form of PERT.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Programme (Program) Evaluation and Review Technique.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xii)</strong> · 1 mark · What is PERT analysis?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>PERT (Programme Evaluation and Review Technique) is a network technique that plans and controls a project whose activity times are uncertain, using three time estimates per activity to find the expected completion time and the probability of finishing by a given date.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vi)</strong> · 1 mark · What is Critical Path Method?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>CPM is a network technique for planning and controlling a project with known (single-estimate) activity times. It finds the longest path, the critical path, which fixes the minimum project duration, and the floats of the other activities. It also allows a time–cost trade-off.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ix)</strong> · 1 mark · What is project scheduling?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Fixing the start and finish times of every activity of a project, consistent with their precedence and the resources available, so the project is completed on time. It is done with Gantt charts and CPM/PERT networks.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xii)</strong> · 1 mark · Mention any two differences between PERT and CPM.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>(1) PERT uses three time estimates (probabilistic); CPM uses one (deterministic). (2) PERT is event-oriented and suits uncertain R&amp;D projects; CPM is activity-oriented, suits repetitive projects, and includes time–cost trade-off (crashing).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xii)</strong> · 1 mark · Mention any two differences between CPM and PERT.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>(1) CPM uses a single, deterministic time estimate; PERT uses three (t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub>). (2) CPM is activity-oriented and considers cost (crashing); PERT is event-oriented and gives the probability of meeting a target date.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B4</strong> · 5 marks · Discuss the difference between CPM and PERT.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th>Basis</th><th>CPM</th><th>PERT</th></tr></thead><tbody>
+<tr><td>Full form</td><td>Critical Path Method</td><td>Programme Evaluation and Review Technique</td></tr>
+<tr><td>Origin</td><td>1957, Du Pont and Remington Rand (Kelley and Walker)</td><td>1958, US Navy Polaris missile programme</td></tr>
+<tr><td>Time estimate</td><td>One (deterministic)</td><td>Three: t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub> (probabilistic, beta distribution)</td></tr>
+<tr><td>Orientation</td><td>Activity-oriented</td><td>Event-oriented</td></tr>
+<tr><td>Suited to</td><td>Repetitive projects with known times: construction, maintenance</td><td>New, non-repetitive R&amp;D projects with uncertain times</td></tr>
+<tr><td>Cost</td><td>Time–cost trade-off (crashing) is central</td><td>Mainly time; cost not considered directly</td></tr>
+<tr><td>Output</td><td>Critical path and floats</td><td>Expected time and probability of meeting a date</td></tr>
+<tr><td>Critical path term</td><td>Critical path</td><td>Critical (zero-slack) events</td></tr>
+</tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B2</strong> · 5 marks · List, in order, the six steps basic to both PERT and CPM.</p>
+    <details><summary>Reveal practice model answer</summary>
+<ol>
+<li><strong>Define the project</strong> and all its significant activities or tasks.</li>
+<li><strong>Develop the relationships</strong> among the activities: decide which must precede and which must follow others.</li>
+<li><strong>Draw the network</strong> connecting all the activities (arrows for activities, circles for events; dummies where needed).</li>
+<li><strong>Assign time and/or cost estimates</strong> to each activity (one estimate in CPM, three in PERT).</li>
+<li><strong>Compute the longest time path</strong> through the network: the <em>critical path</em> (forward and backward pass).</li>
+<li><strong>Use the network to plan, schedule, monitor and control</strong> the project: watch critical activities, use floats, update and crash as needed.</li>
+</ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B5</strong> · 5 marks · Define: (a) event (b) activity (c) critical activity (d) non-critical activity (e) dummy activity.</p>
+    <details><summary>Reveal practice model answer</summary>
+<ol type="a">
+<li><strong>Event</strong>: a point in time marking the start or completion of one or more activities; it consumes no time or resources. Shown as a circle (node).</li>
+<li><strong>Activity</strong>: a task that consumes time and resources and has a definite start and end. Shown as an arrow from its tail event to its head event.</li>
+<li><strong>Critical activity</strong>: an activity on the critical path, with zero total float; delaying it delays the project.</li>
+<li><strong>Non-critical activity</strong>: an activity with positive float, which can be delayed by up to that float without delaying the project.</li>
+<li><strong>Dummy activity</strong>: an imaginary activity of zero time and zero resources, drawn as a dotted arrow, used only to show a dependency correctly or to keep two activities from having the same start and end events.</li>
+</ol>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> OpenStax, <a href="https://openstax.org/books/introduction-business/pages/10-5-production-and-operations-control"><cite>Introduction to Business</cite>, §10.5</a> (Gantt, CPM and PERT). For drawing rules, L. S. Srinath, <cite>PERT and CPM: Principles and Applications</cite> (syllabus text 1).</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask the agent for a precedence table to turn into a network; dummies are where most marks are lost.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

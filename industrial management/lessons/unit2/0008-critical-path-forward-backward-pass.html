@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · Critical path: forward and backward pass</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 2 · Lesson 08</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0007-network-basics.html">Previous: Lesson 07: CPM, PERT and network basics</a>
+      <a rel="next" href="0009-floats.html">Next: Lesson 09: Floats</a>
+    </div>
+    <ol start="7">
+      <li><a href="0007-network-basics.html"><span class="lesson-number">Lesson 07</span> CPM, PERT and network basics</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 08</span> Critical path: forward and backward pass</span></li>
+      <li><a href="0009-floats.html"><span class="lesson-number">Lesson 09</span> Floats</a></li>
+      <li><a href="0010-pert-time-estimates-probability.html"><span class="lesson-number">Lesson 10</span> PERT: time estimates and probability</a></li>
+      <li><a href="0011-crashing-and-updating.html"><span class="lesson-number">Lesson 11</span> Crashing and updating</a></li>
+      <li><a href="0012-closed-book-check.html"><span class="lesson-number">Lesson 12</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 2 / Lesson 08 / 15 minutes</p>
+    <h1>Critical path: forward and backward pass</h1>
+    <p>Compute the earliest and latest event times (EPO/LPO) for a 10-activity network and find the critical path.</p>
+  </header>
+
+  <h2>The worked network</h2>
+  <figure class="diagram wide"><img src="../../assets/cpm-network.svg" alt="Activity-on-arrow network with events 1 to 8 and activities A to J; earliest and latest times shown under each event; critical path 1-3-5-7-8."><figcaption>Ten activities, eight events. Each box shows E | L. The critical path is drawn thick.</figcaption></figure>
+  <table class="trace"><caption>Activities (days)</caption><thead><tr><th>A 1–2</th><th>B 1–3</th><th>C 2–4</th><th>D 3–4</th><th>E 3–5</th><th>F 4–6</th><th>G 5–6</th><th>H 5–7</th><th>I 6–8</th><th>J 7–8</th></tr></thead>
+  <tbody><tr><td>3</td><td>4</td><td>6</td><td>3</td><td>5</td><td>4</td><td>2</td><td>6</td><td>3</td><td>2</td></tr></tbody></table>
+
+  <h2>Forward pass: earliest event times (EPO)</h2>
+  <p>E<sub>1</sub> = 0. For each event, <strong>E<sub>j</sub> = max over incoming arrows of (E<sub>i</sub> + t<sub>ij</sub>)</strong>: take the <em>largest</em>, because the event cannot occur until every incoming activity is done.</p>
+  <table class="trace"><thead><tr><th>Event</th><th>Calculation</th><th>E</th></tr></thead><tbody>
+    <tr><td>2</td><td>0 + 3</td><td>3</td></tr>
+    <tr><td>3</td><td>0 + 4</td><td>4</td></tr>
+    <tr><td>4</td><td>max(3 + 6, 4 + 3) = max(9, 7)</td><td>9</td></tr>
+    <tr><td>5</td><td>4 + 5</td><td>9</td></tr>
+    <tr><td>6</td><td>max(9 + 4, 9 + 2) = max(13, 11)</td><td>13</td></tr>
+    <tr><td>7</td><td>9 + 6</td><td>15</td></tr>
+    <tr><td>8</td><td>max(13 + 3, 15 + 2) = max(16, 17)</td><td><strong>17</strong></td></tr></tbody></table>
+
+  <h2>Backward pass: latest event times (LPO)</h2>
+  <p>Set L<sub>end</sub> = E<sub>end</sub> = 17. Working backwards, <strong>L<sub>i</sub> = min over outgoing arrows of (L<sub>j</sub> − t<sub>ij</sub>)</strong>: take the <em>smallest</em>, so that no following activity is late.</p>
+  <table class="trace"><thead><tr><th>Event</th><th>Calculation</th><th>L</th></tr></thead><tbody>
+    <tr><td>7</td><td>17 − 2</td><td>15</td></tr>
+    <tr><td>6</td><td>17 − 3</td><td>14</td></tr>
+    <tr><td>5</td><td>min(14 − 2, 15 − 6) = min(12, 9)</td><td>9</td></tr>
+    <tr><td>4</td><td>14 − 4</td><td>10</td></tr>
+    <tr><td>3</td><td>min(10 − 3, 9 − 5) = min(7, 4)</td><td>4</td></tr>
+    <tr><td>2</td><td>10 − 6</td><td>4</td></tr>
+    <tr><td>1</td><td>min(4 − 3, 4 − 4) = min(1, 0)</td><td>0</td></tr></tbody></table>
+
+  <h2>Identify the critical path</h2>
+  <p>An activity i–j is critical when <strong>E<sub>i</sub> = L<sub>i</sub>, E<sub>j</sub> = L<sub>j</sub> and E<sub>j</sub> − E<sub>i</sub> = t<sub>ij</sub></strong>. Here: B (1–3), E (3–5), H (5–7), J (7–8). <strong>Critical path 1–3–5–7–8, 17 days.</strong> Check by listing the paths: A–C–F–I = 16, B–D–F–I = 14, B–E–G–I = 14, <strong>B–E–H–J = 17</strong>.</p>
+  <p>Activity times follow from event times: ES = E<sub>i</sub>, EF = ES + t, LF = L<sub>j</sub>, LS = LF − t.</p>
+  <p>A network can have more than one critical path; give all of them.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="The event waits for its slowest incoming activity."><legend>1. In the forward pass at a merge event, you take the:</legend>
+<label><input type="radio" name="q1" value="a"> smallest incoming total</label>
+<label><input type="radio" name="q1" value="b"> average incoming total</label>
+<label><input type="radio" name="q1" value="c"> largest incoming total</label>
+<label><input type="radio" name="q1" value="d"> latest outgoing total</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Take the minimum so no successor is late."><legend>2. In the backward pass at a burst event, you take the:</legend>
+<label><input type="radio" name="q2" value="a"> smallest outgoing difference</label>
+<label><input type="radio" name="q2" value="b"> largest outgoing difference</label>
+<label><input type="radio" name="q2" value="c"> average outgoing difference</label>
+<label><input type="radio" name="q2" value="d"> first outgoing difference</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Total float = 10 − 3 − 6 = 1."><legend>3. Activity C (2–4, 6 days) has E2 = 3, L2 = 4, E4 = 9, L4 = 10. It is:</legend>
+<label><input type="radio" name="q3" value="a"> critical with zero float</label>
+<label><input type="radio" name="q3" value="b"> non-critical with one-day float</label>
+<label><input type="radio" name="q3" value="c"> a zero-time dummy activity</label>
+<label><input type="radio" name="q3" value="d"> critical with two-day float</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xii)</strong> · 1 mark · Define critical path in a network diagram.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The longest-duration path from the start event to the end event. Its activities have zero total float, so any delay in them delays the whole project, and its length is the minimum project duration.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> J. E. Beasley, <a href="https://people.brunel.ac.uk/~mastjjb/jeb/or/netpert.html">OR-Notes: Network analysis (PERT)</a>, Brunel University: earliest/latest times and the critical path. Also L. S. Srinath, <cite>PERT and CPM: Principles and Applications</cite> (syllabus text 1).</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask for another precedence table with 12–15 activities to practise drawing and both passes; the syllabus asks for three real-life examples.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

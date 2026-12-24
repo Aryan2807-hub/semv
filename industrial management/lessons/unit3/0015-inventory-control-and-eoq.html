@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 · Inventory control and EOQ</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 3 · Lesson 15</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0014-storekeeping.html">Previous: Lesson 14: Storekeeping</a>
+      <a rel="next" href="0016-stock-levels-and-inventory-models.html">Next: Lesson 16: Stock levels and inventory models</a>
+    </div>
+    <ol start="13">
+      <li><a href="0013-materials-management-and-purchasing.html"><span class="lesson-number">Lesson 13</span> Materials management and purchasing</a></li>
+      <li><a href="0014-storekeeping.html"><span class="lesson-number">Lesson 14</span> Storekeeping</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 15</span> Inventory control and EOQ</span></li>
+      <li><a href="0016-stock-levels-and-inventory-models.html"><span class="lesson-number">Lesson 16</span> Stock levels and inventory models</a></li>
+      <li><a href="0017-selective-inventory-control.html"><span class="lesson-number">Lesson 17</span> ABC and selective inventory control</a></li>
+      <li><a href="0018-material-requirements-planning.html"><span class="lesson-number">Lesson 18</span> Material requirements planning (MRP)</a></li>
+      <li><a href="0019-closed-book-check.html"><span class="lesson-number">Lesson 19</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 3 / Lesson 15 / 16 minutes</p>
+    <h1>Inventory control and EOQ</h1>
+    <p>Derive the EOQ formula and solve the two EOQ numericals MAKAUT has set, including the back-order version.</p>
+  </header>
+
+  <h2>Inventory control</h2>
+  <p><strong>Inventory control</strong> is the systematic control of the quantity of materials held, so that production never stops for lack of material and the total cost of holding and ordering stock is minimized. <strong>Objectives:</strong> uninterrupted supply; minimum investment in stock; no over- or under-stocking; minimum ordering and carrying costs; less obsolescence and pilferage; information for planning.</p>
+  <p><strong>Costs:</strong> <em>ordering cost</em> S per order (paperwork, follow-up, receiving); <em>carrying cost</em> H per unit per year (interest on capital, storage, insurance, deterioration), usually a percentage of the unit price; <em>shortage cost</em> when stock runs out.</p>
+
+  <h2>Deriving EOQ (Wilson / Harris model)</h2>
+  <p>Assumptions: demand D per year known and constant; the whole order arrives at once; no shortages; S and H constant (<a href="https://people.brunel.ac.uk/~mastjjb/jeb/or/invent.html">Brunel OR-Notes, inventory</a>).</p>
+  <ol>
+    <li>Orders per year = D/Q, so annual ordering cost = (D/Q)·S.</li>
+    <li>Stock falls steadily from Q to 0, so average stock = Q/2 and annual carrying cost = (Q/2)·H.</li>
+    <li>Total cost TC(Q) = DS/Q + QH/2.</li>
+    <li>Minimise: dTC/dQ = −DS/Q² + H/2 = 0, so Q² = 2DS/H.</li>
+    <li><strong>EOQ = Q* = √(2DS/H)</strong>. (The second derivative 2DS/Q³ &gt; 0 confirms a minimum.)</li>
+  </ol>
+  <p>At EOQ, <strong>ordering cost = carrying cost</strong>, and the minimum total cost is √(2DSH). Draw the classic graph: carrying cost a rising straight line, ordering cost a falling curve, total cost U-shaped with its minimum where the two cross.</p>
+
+  <h2>Worked: 2023–24 C7</h2>
+  <p>D = 1,250 × 12 = 15,000; S = 50; H = 10% × 5 = 0.50. EOQ = √(2 × 15,000 × 50 / 0.5) = √3,000,000 = <strong>1,732 units</strong>.</p>
+  <p><strong>Back orders allowed</strong> (shortage cost B per unit per year): Q* = √(2DS/H) · √((H + B)/B). With B = 7.50: Q* = 1,732 × √(8/7.5) = <strong>1,789 units</strong>. Allowing planned shortages increases the order size slightly and lowers total cost.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="√(2 × 1000 × 20 / 4) = √10,000 = 100."><legend>1. D = 1,000, S = Rs 20, H = Rs 4. EOQ is:</legend>
+<label><input type="radio" name="q1" value="a"> 50 units</label>
+<label><input type="radio" name="q1" value="b"> 200 units</label>
+<label><input type="radio" name="q1" value="c"> 100 units</label>
+<label><input type="radio" name="q1" value="d"> 141 units</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="The two cost curves cross at the EOQ."><legend>2. At the EOQ, annual ordering cost is:</legend>
+<label><input type="radio" name="q2" value="a"> equal to carrying cost</label>
+<label><input type="radio" name="q2" value="b"> twice the carrying cost</label>
+<label><input type="radio" name="q2" value="c"> half the carrying cost</label>
+<label><input type="radio" name="q2" value="d"> always exactly zero rupees</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="d" data-why="H is in the denominator."><legend>3. If carrying cost per unit rises, EOQ:</legend>
+<label><input type="radio" name="q3" value="a"> rises sharply</label>
+<label><input type="radio" name="q3" value="b"> stays unchanged</label>
+<label><input type="radio" name="q3" value="c"> doubles exactly</label>
+<label><input type="radio" name="q3" value="d"> becomes smaller</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(i)</strong> · 1 mark · ___ is decided on the basis of ordering cost and carrying cost.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Economic Order Quantity (EOQ)</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ii)</strong> · 1 mark · What is EOQ?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Economic Order Quantity: the order size at which total annual inventory cost (ordering + carrying) is minimum; EOQ = √(2DS/H).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vii)</strong> · 1 mark · What is Economic Order Quantity? State its formula.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>EOQ is the order size that minimises the total of annual ordering and carrying costs. <strong>EOQ = √(2DS/H)</strong>, where D = annual demand, S = cost per order and H = carrying cost per unit per year (= unit price × carrying rate).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11</strong> · 15 marks · A manufacturing company places a semi-annual order of 24,000 units at Rs 20 per unit. Carrying cost 15%; order cost Rs 12 per order. (1) What is the most economical order quantity? (2) How many orders need to be placed?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data.</strong> Requirement 24,000 units per half-year, so annual demand D = 48,000 units. Ordering cost S = Rs 12 per order. Carrying cost H = 15% × Rs 20 = Rs 3 per unit per year.</p>
+<p><strong>(1)</strong> EOQ = √(2DS/H) = √(2 × 48,000 × 12 / 3) = √384,000 = <strong>619.7 ≈ 620 units</strong>.</p>
+<p><strong>(2)</strong> Number of orders = D / EOQ = 48,000 / 620 = 77.4, so <strong>about 77 orders a year</strong> (about 39 every half-year), instead of the present 2 orders of 24,000.</p>
+<p><strong>Check:</strong> at EOQ, annual ordering cost = (48,000/620) × 12 ≈ Rs 929 and annual carrying cost = (620/2) × 3 = Rs 930. They are equal, which is the property of the EOQ. Total ≈ Rs 1,859, compared with ordering 24,000 at a time: 2 × 12 + (24,000/2) × 3 = Rs 36,024.</p>
+<p><em>If the examiner intends 24,000 as the annual demand:</em> EOQ = √(2 × 24,000 × 12/3) = 438 units, with 24,000/438 ≈ 55 orders a year. State your assumption in the answer.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7</strong> · 15 marks · ABC company needs 1,250 components per month. Ordering cost Rs 50 per order; unit cost Rs 5; annual carrying cost 10%. Find EOQ. If the company uses a back-order policy with back-order cost Rs 7.50 per unit per year, find the revised EOQ.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data.</strong> D = 1,250 × 12 = 15,000 units/year. S = Rs 50. H = 10% × 5 = Rs 0.50 per unit per year. B (shortage cost) = Rs 7.50 per unit per year.</p>
+<p><strong>EOQ</strong> = √(2DS/H) = √(2 × 15,000 × 50 / 0.5) = √3,000,000 = <strong>1,732 units</strong>. Orders per year = 15,000/1,732 ≈ 8.7. Minimum total cost = √(2DSH) = √750,000 ≈ Rs 866 per year.</p>
+<p><strong>With back orders</strong> (shortages allowed and filled later):</p>
+<p>Q* = √(2DS/H) × √((H + B)/B) = 1,732 × √(8.0/7.5) = 1,732 × 1.0328 = <strong>1,789 units</strong>.</p>
+<p>Maximum inventory = Q* × B/(H + B) = 1,789 × 7.5/8 ≈ 1,677 units, so the maximum back order is 1,789 − 1,677 ≈ 112 units. Total cost = √(2DSH) × √(B/(H + B)) = 866 × 0.968 ≈ Rs 838 per year, which is lower because some carrying cost is avoided.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> J. E. Beasley, <a href="https://people.brunel.ac.uk/~mastjjb/jeb/or/invent.html">OR-Notes: Inventory control</a>, Brunel University, EOQ derivation and assumptions; O. P. Khanna, <cite>Industrial Engineering and Management</cite>, chapters on materials management and inventory control.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask the agent for an EOQ problem with a quantity discount; it is a common extension.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

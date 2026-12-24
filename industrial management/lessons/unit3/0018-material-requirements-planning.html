@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 · Material requirements planning (MRP)</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 3 · Lesson 18</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0017-selective-inventory-control.html">Previous: Lesson 17: ABC and selective inventory control</a>
+      <a rel="next" href="0019-closed-book-check.html">Next: Lesson 19: Closed-book check</a>
+    </div>
+    <ol start="13">
+      <li><a href="0013-materials-management-and-purchasing.html"><span class="lesson-number">Lesson 13</span> Materials management and purchasing</a></li>
+      <li><a href="0014-storekeeping.html"><span class="lesson-number">Lesson 14</span> Storekeeping</a></li>
+      <li><a href="0015-inventory-control-and-eoq.html"><span class="lesson-number">Lesson 15</span> Inventory control and EOQ</a></li>
+      <li><a href="0016-stock-levels-and-inventory-models.html"><span class="lesson-number">Lesson 16</span> Stock levels and inventory models</a></li>
+      <li><a href="0017-selective-inventory-control.html"><span class="lesson-number">Lesson 17</span> ABC and selective inventory control</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 18</span> Material requirements planning (MRP)</span></li>
+      <li><a href="0019-closed-book-check.html"><span class="lesson-number">Lesson 19</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 3 / Lesson 18 / 11 minutes</p>
+    <h1>Material requirements planning (MRP)</h1>
+    <p>Explain how MRP turns a production schedule into dated orders for every component.</p>
+  </header>
+
+  <h2>Concept</h2>
+  <p><strong>MRP</strong> is a computerized system that calculates the materials and components needed to meet the master production schedule, and when to order them. OpenStax: it “uses a master schedule to ensure that the materials, labor, and equipment needed for production are at the right places in the right amounts at the right times”, comparing production needs with materials on hand (<a href="https://openstax.org/books/introduction-business/pages/10-4-pulling-it-together-resource-planning">Intro to Business §10.4</a>). It treats component demand as <em>dependent</em> on the demand for the end product.</p>
+  <h2>Inputs → process → outputs</h2>
+  <table class="pair"><thead><tr><th>Inputs</th><th>Process</th><th>Outputs</th></tr></thead><tbody>
+    <tr><td><strong>Master production schedule</strong> (what end items, how many, when)<br><strong>Bill of materials</strong> (components per unit, structure levels)<br><strong>Inventory status file</strong> (on hand, on order, lead times)</td>
+    <td>Explode the BOM level by level: gross requirements − on hand − scheduled receipts = net requirements; offset by lead time</td>
+    <td>Planned order releases (what to buy or make, when)<br>Reschedule and cancel notices<br>Exception and performance reports</td></tr></tbody></table>
+  <p><strong>Example:</strong> 100 chairs needed in week 6; each needs 4 legs; 120 legs in stock; leg lead time 2 weeks. Gross = 400, net = 400 − 120 = 280, so release an order for 280 legs in week 4.</p>
+  <h2>Applications and benefits</h2>
+  <p>Assembly industries with many components (automobiles, electronics, machinery, furniture). Benefits: lower inventory, fewer shortages, better delivery performance, quick replanning when the schedule changes, and better purchase planning. MRP grew into <strong>MRP II</strong> (manufacturing resource planning: adds capacity, finance) and then <strong>ERP</strong> (Unit 6).</p>
+  <h2>Software packages</h2>
+  <p>MRP is now a module of ERP suites, for example SAP S/4HANA (production planning), Oracle (NetSuite, Fusion Cloud SCM), Microsoft Dynamics 365, Infor, and open-source Odoo and ERPNext. Smaller firms use stand-alone MRP tools. Name two or three in an exam answer; versions change often.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="d" data-why="Planned orders are an output."><legend>1. Which is NOT an input to MRP?</legend>
+<label><input type="radio" name="q1" value="a"> Master production schedule</label>
+<label><input type="radio" name="q1" value="b"> Bill of materials</label>
+<label><input type="radio" name="q1" value="c"> Inventory status file</label>
+<label><input type="radio" name="q1" value="d"> Planned order releases</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Component needs follow from the MPS and BOM."><legend>2. MRP treats component demand as:</legend>
+<label><input type="radio" name="q2" value="a"> dependent on end-product demand</label>
+<label><input type="radio" name="q2" value="b"> independent and purely random</label>
+<label><input type="radio" name="q2" value="c"> fixed for whole year</label>
+<label><input type="radio" name="q2" value="d"> set by supplier alone</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="400 − 120 = 280."><legend>3. Gross 400, on hand 120, nothing on order. Net requirement:</legend>
+<label><input type="radio" name="q3" value="a"> 400 units</label>
+<label><input type="radio" name="q3" value="b"> 520 units</label>
+<label><input type="radio" name="q3" value="c"> 280 units</label>
+<label><input type="radio" name="q3" value="d"> 120 units</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(i)</strong> · 1 mark · What is the full form of MRP in material management?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Material Requirements Planning</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(v)</strong> · 1 mark · What is MRP?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Material Requirements Planning: a computer-based system that uses the master production schedule, the bill of materials and inventory records to calculate how much of each component or material is needed, and when, to meet production.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> OpenStax, <a href="https://openstax.org/books/introduction-business/pages/10-4-pulling-it-together-resource-planning"><cite>Introduction to Business</cite>, §10.4 Resource planning</a> (MRP, bill of material, ERP).</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask for a two-level BOM explosion exercise to practise net requirements and lead-time offsetting.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

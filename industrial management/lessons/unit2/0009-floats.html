@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 · Floats</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 2 · Lesson 09</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0008-critical-path-forward-backward-pass.html">Previous: Lesson 08: Critical path: forward and backward pass</a>
+      <a rel="next" href="0010-pert-time-estimates-probability.html">Next: Lesson 10: PERT: time estimates and probability</a>
+    </div>
+    <ol start="7">
+      <li><a href="0007-network-basics.html"><span class="lesson-number">Lesson 07</span> CPM, PERT and network basics</a></li>
+      <li><a href="0008-critical-path-forward-backward-pass.html"><span class="lesson-number">Lesson 08</span> Critical path: forward and backward pass</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 09</span> Floats</span></li>
+      <li><a href="0010-pert-time-estimates-probability.html"><span class="lesson-number">Lesson 10</span> PERT: time estimates and probability</a></li>
+      <li><a href="0011-crashing-and-updating.html"><span class="lesson-number">Lesson 11</span> Crashing and updating</a></li>
+      <li><a href="0012-closed-book-check.html"><span class="lesson-number">Lesson 12</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 2 / Lesson 09 / 12 minutes</p>
+    <h1>Floats</h1>
+    <p>Compute total, free, independent and interfering float for every activity from the event times.</p>
+  </header>
+
+  <h2>Four floats, one table</h2>
+  <p>For activity i–j with duration t, using event times E and L from the passes:</p>
+  <table class="pair"><thead><tr><th>Float</th><th>Formula</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td><strong>Total</strong> (TF)</td><td>L<sub>j</sub> − E<sub>i</sub> − t</td><td>Delay possible without delaying the project</td></tr>
+    <tr><td><strong>Free</strong> (FF)</td><td>E<sub>j</sub> − E<sub>i</sub> − t</td><td>Delay possible without delaying any successor's earliest start</td></tr>
+    <tr><td><strong>Independent</strong> (IndF)</td><td>E<sub>j</sub> − L<sub>i</sub> − t (0 if negative)</td><td>Delay possible in the worst case: predecessors finish late, successors start early</td></tr>
+    <tr><td><strong>Interfering</strong> (IF)</td><td>TF − FF = L<sub>j</sub> − E<sub>j</sub></td><td>The part of total float that, if used, delays successors</td></tr></tbody></table>
+  <p class="mnemonic">TF ≥ FF ≥ IndF ≥ 0. Critical activity ⇔ TF = 0.</p>
+  <p><strong>Event slack</strong> = L − E for an event; on the critical path it is 0.</p>
+
+  <h2>Worked: the Lesson 08 network</h2>
+  <table class="trace"><thead><tr><th>Act.</th><th>i–j</th><th>t</th><th>E<sub>i</sub></th><th>L<sub>i</sub></th><th>E<sub>j</sub></th><th>L<sub>j</sub></th><th>TF</th><th>FF</th><th>IndF</th><th>IF</th></tr></thead><tbody>
+    <tr><td>A</td><td>1–2</td><td>3</td><td>0</td><td>0</td><td>3</td><td>4</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td><strong>B</strong></td><td>1–3</td><td>4</td><td>0</td><td>0</td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>C</td><td>2–4</td><td>6</td><td>3</td><td>4</td><td>9</td><td>10</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>D</td><td>3–4</td><td>3</td><td>4</td><td>4</td><td>9</td><td>10</td><td>3</td><td>2</td><td>2</td><td>1</td></tr>
+    <tr><td><strong>E</strong></td><td>3–5</td><td>5</td><td>4</td><td>4</td><td>9</td><td>9</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>F</td><td>4–6</td><td>4</td><td>9</td><td>10</td><td>13</td><td>14</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><td>G</td><td>5–6</td><td>2</td><td>9</td><td>9</td><td>13</td><td>14</td><td>3</td><td>2</td><td>2</td><td>1</td></tr>
+    <tr><td><strong>H</strong></td><td>5–7</td><td>6</td><td>9</td><td>9</td><td>15</td><td>15</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><td>I</td><td>6–8</td><td>3</td><td>13</td><td>14</td><td>17</td><td>17</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td><strong>J</strong></td><td>7–8</td><td>2</td><td>15</td><td>15</td><td>17</td><td>17</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+  <p>Read D: TF 3 (it can slip 3 days without delaying the project), FF 2 (2 of those days do not even delay F), IndF 2 (even in the worst case it has 2 days). For I, IndF = 17 − 14 − 3 = 0.</p>
+  <p><strong>Use:</strong> floats tell the manager where resources can be borrowed from (activities with large float) for critical activities, and which delays are harmless.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="d" data-why="TF = 14 − 9 − 4 = 1."><legend>1. Activity 4–6 (t = 4) has E4 = 9, L4 = 10, E6 = 13, L6 = 14. Its total float is:</legend>
+<label><input type="radio" name="q1" value="a"> 0 days</label>
+<label><input type="radio" name="q1" value="b"> 2 days</label>
+<label><input type="radio" name="q1" value="c"> 3 days</label>
+<label><input type="radio" name="q1" value="d"> 1 day</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Each is a more restrictive version of the one before."><legend>2. Which ordering of floats always holds?</legend>
+<label><input type="radio" name="q2" value="a"> Total ≥ free ≥ independent</label>
+<label><input type="radio" name="q2" value="b"> Free ≥ total ≥ independent</label>
+<label><input type="radio" name="q2" value="c"> Independent ≥ free ≥ total</label>
+<label><input type="radio" name="q2" value="d"> Free ≥ independent ≥ total</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="IF = TF − FF = slack of the head event."><legend>3. Interfering float equals:</legend>
+<label><input type="radio" name="q3" value="a"> free minus independent</label>
+<label><input type="radio" name="q3" value="b"> total minus free</label>
+<label><input type="radio" name="q3" value="c"> total minus independent</label>
+<label><input type="radio" name="q3" value="d"> head minus tail</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ix)</strong> · 1 mark · What are the different types of floats in network analysis?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Total float, free float, independent float and interfering float.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B4</strong> · 5 marks · What are floats? What are the different types of floats?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Float</strong> (slack) is the amount of time a non-critical activity can be delayed without delaying the project or, for some types, a following activity. For activity i–j with duration t<sub>ij</sub>, E = earliest event time and L = latest event time:</p>
+<ol>
+<li><strong>Total float</strong> = L<sub>j</sub> − E<sub>i</sub> − t<sub>ij</sub> (= LS − ES). Delay possible without delaying the project.</li>
+<li><strong>Free float</strong> = E<sub>j</sub> − E<sub>i</sub> − t<sub>ij</sub>. Delay possible without delaying the earliest start of any following activity.</li>
+<li><strong>Independent float</strong> = E<sub>j</sub> − L<sub>i</sub> − t<sub>ij</sub> (taken as 0 if negative). Delay possible even if the preceding activities finish as late as possible and the following ones must start as early as possible.</li>
+<li><strong>Interfering float</strong> = total float − free float = L<sub>j</sub> − E<sub>j</sub> (head-event slack). Using it delays following activities.</li>
+</ol>
+<p>Always: total ≥ free ≥ independent. Critical activities have zero total float.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> O. P. Khanna, <cite>Industrial Engineering and Management</cite>, chapter on network techniques; L. S. Srinath, <cite>PERT and CPM: Principles and Applications</cite> (syllabus text 1), chapter on floats.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask the agent to give you a network and only the event times, then compute all four floats in a table.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

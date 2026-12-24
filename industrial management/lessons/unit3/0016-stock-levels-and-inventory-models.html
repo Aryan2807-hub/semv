@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 · Stock levels and inventory models</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 3 · Lesson 16</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0015-inventory-control-and-eoq.html">Previous: Lesson 15: Inventory control and EOQ</a>
+      <a rel="next" href="0017-selective-inventory-control.html">Next: Lesson 17: ABC and selective inventory control</a>
+    </div>
+    <ol start="13">
+      <li><a href="0013-materials-management-and-purchasing.html"><span class="lesson-number">Lesson 13</span> Materials management and purchasing</a></li>
+      <li><a href="0014-storekeeping.html"><span class="lesson-number">Lesson 14</span> Storekeeping</a></li>
+      <li><a href="0015-inventory-control-and-eoq.html"><span class="lesson-number">Lesson 15</span> Inventory control and EOQ</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 16</span> Stock levels and inventory models</span></li>
+      <li><a href="0017-selective-inventory-control.html"><span class="lesson-number">Lesson 17</span> ABC and selective inventory control</a></li>
+      <li><a href="0018-material-requirements-planning.html"><span class="lesson-number">Lesson 18</span> Material requirements planning (MRP)</a></li>
+      <li><a href="0019-closed-book-check.html"><span class="lesson-number">Lesson 19</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 3 / Lesson 16 / 14 minutes</p>
+    <h1>Stock levels and inventory models</h1>
+    <p>Calculate re-order, minimum and maximum levels, and sketch the Wilson, replenishment and two-bin models.</p>
+  </header>
+
+  <h2>Stock levels</h2>
+  <figure class="diagram wide"><img src="../../assets/stock-levels.svg" alt="Sawtooth inventory graph with maximum, re-order and minimum levels marked."><figcaption>Wilson (EOQ) model: instant replenishment of Q, steady use. The order is placed at the re-order level and arrives after the lead time.</figcaption></figure>
+  <table class="pair"><thead><tr><th>Level</th><th>Formula</th></tr></thead><tbody>
+    <tr><td><strong>Re-order level (ROL)</strong></td><td>maximum consumption × maximum reorder period</td></tr>
+    <tr><td><strong>Minimum level</strong></td><td>ROL − (normal consumption × normal reorder period)</td></tr>
+    <tr><td><strong>Maximum level</strong></td><td>ROL + ROQ − (minimum consumption × minimum reorder period)</td></tr>
+    <tr><td>Average level</td><td>(minimum + maximum)/2, or minimum + ½ ROQ</td></tr>
+    <tr><td>Danger level</td><td>normal consumption × emergency lead time</td></tr></tbody></table>
+  <p>ACCA's simpler form: ROL = demand during lead time, and <strong>buffer (safety) stock</strong> is the amount by which ROL exceeds average lead-time demand (<a href="https://www.accaglobal.com/hk/en/student/exam-support-resources/fundamentals-exams-study-resources/f2/technical-articles/stock-control.html">ACCA, Stock control</a>).</p>
+
+  <h2>Three inventory models (sketch and understanding only)</h2>
+  <dl>
+    <dt>Wilson's model (classic EOQ)</dt><dd>Constant demand; the whole order Q arrives at once; no shortages. Sawtooth graph above. Order Q = EOQ whenever stock reaches the ROL.</dd>
+    <dt>Replenishment (production) model</dt><dd>The batch arrives gradually at production rate p while it is used at rate d. Stock rises at p − d, then falls at d; the maximum stock is Q(1 − d/p).</dd>
+  </dl>
+  <figure class="diagram wide"><img src="../../assets/replenishment.svg" alt="Triangular inventory graph rising at p minus d and falling at d."><figcaption>Replenishment model: gradual build-up during the production run, then depletion.</figcaption></figure>
+  <dl>
+    <dt>Two-bin model</dt><dd>Two bins per item. Use bin 1; when it is empty, place an order and use bin 2, which holds enough for the lead time plus safety stock. Refill bin 2 first when the order arrives. Simple and visual; used for low-value C items.</dd>
+  </dl>
+  <p>Other systems worth one line each: the <strong>fixed-order-quantity</strong> (Q) system, where EOQ is ordered at ROL; the <strong>periodic-review</strong> (P) system, where stock is reviewed at fixed intervals and topped up to a maximum.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="50 × 8 = 400."><legend>1. Max use 50/day, max lead time 8 days. Re-order level is:</legend>
+<label><input type="radio" name="q1" value="a"> 350 units</label>
+<label><input type="radio" name="q1" value="b"> 400 units</label>
+<label><input type="radio" name="q1" value="c"> 450 units</label>
+<label><input type="radio" name="q1" value="d"> 300 units</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Some of the batch is used while it is produced."><legend>2. In the replenishment model, maximum stock is:</legend>
+<label><input type="radio" name="q2" value="a"> less than the batch</label>
+<label><input type="radio" name="q2" value="b"> equal to the batch</label>
+<label><input type="radio" name="q2" value="c"> twice the batch size</label>
+<label><input type="radio" name="q2" value="d"> half the re-order level</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="The empty first bin is the reorder signal."><legend>3. In the two-bin system an order is placed when:</legend>
+<label><input type="radio" name="q3" value="a"> the calendar month ends</label>
+<label><input type="radio" name="q3" value="b"> the stores ledger closes</label>
+<label><input type="radio" name="q3" value="c"> the first bin empties</label>
+<label><input type="radio" name="q3" value="d"> the supplier next calls</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(viii)</strong> · 1 mark · ___ shows the minimum stock to be maintained.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>minimum stock level</strong> (safety or buffer stock): the stock below which inventory should not normally fall.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(i)</strong> · 1 mark · On which factors is the re-order level dependent?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>On the <strong>rate of consumption</strong> (maximum usage), the <strong>lead time</strong> (reorder period) and the <strong>safety stock</strong>: ROL = maximum consumption × maximum lead time (or average usage × lead time + safety stock).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B3</strong> · 5 marks · Calculate minimum stock level, maximum stock level and re-ordering level: maximum consumption 300 units/day; minimum consumption 180 units/day; normal consumption 190 units/day; reorder period 10–15 days; reorder quantity 2,000 units; normal reorder period 13 days.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Re-order level</strong> = maximum consumption × maximum reorder period = 300 × 15 = <strong>4,500 units</strong>.</p>
+<p><strong>Minimum level</strong> = ROL − (normal consumption × normal reorder period) = 4,500 − (190 × 13) = 4,500 − 2,470 = <strong>2,030 units</strong>.</p>
+<p><strong>Maximum level</strong> = ROL + ROQ − (minimum consumption × minimum reorder period) = 4,500 + 2,000 − (180 × 10) = 6,500 − 1,800 = <strong>4,700 units</strong>.</p>
+<p>(Optional) Average stock level = (minimum + maximum)/2 = (2,030 + 4,700)/2 = 3,365 units.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8</strong> · 15 total · (a) What is the replenishment model? (b) Write some objectives of the replenishment model. (c) What is two-bin inventory control?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Replenishment (production) model.</strong> An extension of Wilson's EOQ model in which an order (a production batch) is not received all at once but is <em>replenished gradually</em> at a production rate p while being consumed at a rate d (p &gt; d). Stock builds up at (p − d) during the production run, then falls at d until the next run.</p>
+<figure class="diagram wide"><img src="../../assets/replenishment.svg" alt="Replenishment model: stock rises at p minus d, then falls at d; maximum stock is Q(1 − d/p)."></figure>
+<p>Maximum inventory = Q(1 − d/p), which is less than Q, so carrying cost is lower than in the instantaneous model. The economic batch quantity is EBQ = √(2DS / (H(1 − d/p))) (sketch and understanding only; no derivation needed).</p>
+<p><strong>(b) Objectives.</strong> Decide the economic batch size and frequency of production runs; balance set-up cost against carrying cost; keep stock just sufficient for demand during the cycle; avoid stock-outs while keeping average inventory low; schedule production runs smoothly.</p>
+<p><strong>(c) Two-bin system.</strong> A simple visual inventory control, used mainly for low-value C-class items. Stock of each item is kept in two bins. Issues are made from the first bin; when it becomes empty, a replenishment order is placed, and issues continue from the second bin. The second bin holds the re-order quantity: enough to cover usage during the lead time plus safety stock. When the order arrives, the second bin is refilled first and the balance goes into the first bin. <em>Advantages:</em> simple, little paperwork, automatic reorder signal. <em>Limitations:</em> needs discipline; unsuitable for costly A items.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.accaglobal.com/hk/en/student/exam-support-resources/fundamentals-exams-study-resources/f2/technical-articles/stock-control.html">ACCA technical article: Stock control</a> (re-order level, buffer stock); O. P. Khanna, <cite>Industrial Engineering and Management</cite>, chapters on materials management and inventory control, stock levels.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask the agent for a stock-level numerical with an emergency lead time to add the danger level.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

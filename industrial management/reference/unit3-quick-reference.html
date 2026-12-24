@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 3 quick reference · Industrial Management</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Industrial Management navigation">
+    <a href="../../index.html#industrial-management">All Industrial Management units</a>
+    <a href="past-papers.html#unit3">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (HSMC-501)</a>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 3 / Quick reference</p>
+    <h1>Unit 3: Materials management</h1>
+    <p>Purchase, stores, EOQ, stock levels, inventory models, selective control and MRP, on one sheet.</p>
+  </header>
+  <h2>Study path</h2>
+  <ol>
+    <li><a href="../lessons/unit3/0013-materials-management-and-purchasing.html">Lesson 13 · Materials management and purchasing</a></li>
+    <li><a href="../lessons/unit3/0014-storekeeping.html">Lesson 14 · Storekeeping</a></li>
+    <li><a href="../lessons/unit3/0015-inventory-control-and-eoq.html">Lesson 15 · Inventory control and EOQ</a></li>
+    <li><a href="../lessons/unit3/0016-stock-levels-and-inventory-models.html">Lesson 16 · Stock levels and inventory models</a></li>
+    <li><a href="../lessons/unit3/0017-selective-inventory-control.html">Lesson 17 · ABC and selective inventory control</a></li>
+    <li><a href="../lessons/unit3/0018-material-requirements-planning.html">Lesson 18 · Material requirements planning (MRP)</a></li>
+    <li><a href="../lessons/unit3/0019-closed-book-check.html">Lesson 19 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked most in past papers</h2>
+  <p>EOQ (definition, formula, and a 15-mark numerical in 2022–23 and 2023–24); ABC analysis; MRP full form and meaning; definition and importance of materials management; stock levels numerical; storekeeping functions and centralized vs. decentralized stores; storage equipment; replenishment and two-bin models; GOLF.</p>
+  <h2>Materials management and purchasing</h2>
+  <p>Right material, quantity, quality, time, place, at lowest cost. <strong>Five rights of purchasing:</strong> quality, quantity, time, source, price. <strong>Systems:</strong> centralized/decentralized, hand-to-mouth, forward buying, scheduled, rate contract, tender, stockless.</p>
+  <p class="mnemonic">Requisition → enquiry → quotation → comparative statement → PO → follow-up → GRN → inspection → invoice → payment</p>
+  <h2>Stores</h2>
+  <p class="mnemonic">Receive → Inspect → Store → Issue → Record → Protect → Control → Verify</p>
+  <p><strong>Records:</strong> bin card (quantity), stores ledger (quantity + value), GRN, material requisition, return and transfer notes. <strong>Coding:</strong> alphabetical, numerical, decimal, alpha-numeric/mnemonic, colour. <strong>Centralized:</strong> cheaper, better control, but slow issue and long handling. <strong>Decentralized:</strong> quick issue, less handling, but duplicated stock and weaker control.</p>
+  <h2>EOQ</h2>
+  <p class="mnemonic">TC = DS/Q + QH/2 · EOQ = √(2DS/H) · TC<sub>min</sub> = √(2DSH) · with back orders Q* = EOQ·√((H + B)/B)</p>
+  <p>At EOQ, ordering cost = carrying cost. H = unit price × carrying %. Convert monthly or half-yearly demand to annual first.</p>
+  <h2>Stock levels</h2>
+  <table class="pair"><tbody>
+    <tr><td>Re-order level</td><td>max use × max reorder period</td></tr>
+    <tr><td>Minimum</td><td>ROL − normal use × normal period</td></tr>
+    <tr><td>Maximum</td><td>ROL + ROQ − min use × min period</td></tr>
+    <tr><td>Average</td><td>(min + max)/2</td></tr></tbody></table>
+  <p><strong>Models:</strong> Wilson (instant arrival, sawtooth) · Replenishment (gradual at p, use at d; max = Q(1 − d/p)) · Two-bin (order when bin 1 empties; bin 2 = lead-time use + safety).</p>
+  <h2>Selective control</h2>
+  <p><strong>ABC</strong> (consumption value: A ≈ 10% items/70% value, B ≈ 20/20, C ≈ 70/10) · <strong>VED</strong> (criticality) · <strong>FSN</strong> (movement) · <strong>HML</strong> (unit price) · <strong>SDE</strong> (procurement difficulty) · <strong>GOLF</strong> (Government, Ordinary, Local, Foreign source) · <strong>XYZ</strong> (stock value) · <strong>SOS</strong> (seasonality).</p>
+  <h2>MRP</h2>
+  <p>Inputs: master production schedule, bill of materials, inventory status. Net requirement = gross − on hand − on order; offset by lead time → planned order releases. Grows into MRP II and ERP. Packages: SAP, Oracle, Microsoft Dynamics 365, Odoo, ERPNext.</p>
+
+  <footer><p>Questions marked “Past paper” come from the four HSMC-501 papers on the <a href="past-papers.html#unit3">past-papers page</a>; worked examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

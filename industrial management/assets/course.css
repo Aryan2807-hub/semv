@@ -108,3 +108,5 @@ footer { color: var(--quiet); font-size: .94em; border-top: 1px solid var(--rule
 .pyq > p { margin: 0 0 .35rem; }
 .pyq details { margin: .35rem 0 .6rem; }
 .pyq details .pair { font-size: .95em; }
+.diagram.wide { max-width: 44rem; }
+.mnemonic sub { font-size: .75em; }

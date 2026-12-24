@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 2 quick reference · Industrial Management</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Industrial Management navigation">
+    <a href="../../index.html#industrial-management">All Industrial Management units</a>
+    <a href="past-papers.html#unit2">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (HSMC-501)</a>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 2 / Quick reference</p>
+    <h1>Unit 2: CPM and PERT</h1>
+    <p>Network vocabulary, the two passes, floats, PERT probability and crashing, on one sheet.</p>
+  </header>
+  <h2>Study path</h2>
+  <ol>
+    <li><a href="../lessons/unit2/0007-network-basics.html">Lesson 07 · CPM, PERT and network basics</a></li>
+    <li><a href="../lessons/unit2/0008-critical-path-forward-backward-pass.html">Lesson 08 · Critical path: forward and backward pass</a></li>
+    <li><a href="../lessons/unit2/0009-floats.html">Lesson 09 · Floats</a></li>
+    <li><a href="../lessons/unit2/0010-pert-time-estimates-probability.html">Lesson 10 · PERT: time estimates and probability</a></li>
+    <li><a href="../lessons/unit2/0011-crashing-and-updating.html">Lesson 11 · Crashing and updating</a></li>
+    <li><a href="../lessons/unit2/0012-closed-book-check.html">Lesson 12 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked most in past papers</h2>
+  <p>CPM vs. PERT (every year, 1 or 5 marks); full forms; network terms (event, activity, critical, dummy); floats and their types; T<sub>e</sub> formula; one 15-mark PERT probability numerical (2022–23). Crashing and updating have not been asked yet.</p>
+  <h2>Terms and rules</h2>
+  <p><strong>Activity</strong> = arrow (takes time); <strong>event</strong> = circle (no time); <strong>dummy</strong> = dotted arrow, zero time. One start and one end event; no loops or dangling arrows; no two activities with the same i and j (use a dummy); number tail &lt; head.</p>
+  <p class="mnemonic">Six steps: Define → Relate → Draw → Estimate → Critical path → Control</p>
+  <table class="pair"><thead><tr><th>CPM</th><th>PERT</th></tr></thead><tbody>
+    <tr><td>One time estimate, deterministic</td><td>Three estimates, probabilistic (beta)</td></tr>
+    <tr><td>Activity-oriented; repetitive projects</td><td>Event-oriented; R&amp;D, new projects</td></tr>
+    <tr><td>Time–cost trade-off (crashing)</td><td>Probability of meeting a date</td></tr></tbody></table>
+  <h2>Passes</h2>
+  <p><strong>Forward:</strong> E<sub>1</sub> = 0; E<sub>j</sub> = <em>max</em>(E<sub>i</sub> + t). <strong>Backward:</strong> L<sub>end</sub> = E<sub>end</sub>; L<sub>i</sub> = <em>min</em>(L<sub>j</sub> − t). <strong>Critical:</strong> E = L at both ends and E<sub>j</sub> − E<sub>i</sub> = t. ES = E<sub>i</sub>, LF = L<sub>j</sub>, LS = LF − t.</p>
+  <h2>Floats</h2>
+  <table class="pair"><tbody>
+    <tr><td>Total</td><td>L<sub>j</sub> − E<sub>i</sub> − t</td><td>without delaying the project</td></tr>
+    <tr><td>Free</td><td>E<sub>j</sub> − E<sub>i</sub> − t</td><td>without delaying successors' earliest start</td></tr>
+    <tr><td>Independent</td><td>E<sub>j</sub> − L<sub>i</sub> − t (≥ 0)</td><td>worst-case float</td></tr>
+    <tr><td>Interfering</td><td>TF − FF = L<sub>j</sub> − E<sub>j</sub></td><td>delays successors if used</td></tr></tbody></table>
+  <h2>PERT</h2>
+  <p class="mnemonic">t<sub>e</sub> = (t<sub>o</sub> + 4t<sub>m</sub> + t<sub>p</sub>)/6 · σ² = ((t<sub>p</sub> − t<sub>o</sub>)/6)² · Z = (T<sub>s</sub> − T<sub>e</sub>)/σ<sub>T</sub></p>
+  <p>T<sub>e</sub> and σ²<sub>T</sub> are sums over the <em>critical</em> path. Z: −1 → 0.1587 · 0 → 0.5 · 0.33 → 0.6293 · 1 → 0.8413 · 1.645 → 0.95 · 2 → 0.9772.</p>
+  <h2>Crashing</h2>
+  <p class="mnemonic">Cost slope = (crash cost − normal cost)/(normal time − crash time)</p>
+  <p>Crash the cheapest critical activity first; crash parallel critical paths together; stop when the slope exceeds the indirect cost saved per day. Optimum = minimum of direct + indirect cost. <strong>Updating:</strong> at a review date, enter actual and remaining times and recompute.</p>
+
+  <footer><p>Questions marked “Past paper” come from the four HSMC-501 papers on the <a href="past-papers.html#unit2">past-papers page</a>; worked examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

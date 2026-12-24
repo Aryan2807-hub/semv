@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 · PERT: time estimates and probability</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 2 · Lesson 10</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0009-floats.html">Previous: Lesson 09: Floats</a>
+      <a rel="next" href="0011-crashing-and-updating.html">Next: Lesson 11: Crashing and updating</a>
+    </div>
+    <ol start="7">
+      <li><a href="0007-network-basics.html"><span class="lesson-number">Lesson 07</span> CPM, PERT and network basics</a></li>
+      <li><a href="0008-critical-path-forward-backward-pass.html"><span class="lesson-number">Lesson 08</span> Critical path: forward and backward pass</a></li>
+      <li><a href="0009-floats.html"><span class="lesson-number">Lesson 09</span> Floats</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 10</span> PERT: time estimates and probability</span></li>
+      <li><a href="0011-crashing-and-updating.html"><span class="lesson-number">Lesson 11</span> Crashing and updating</a></li>
+      <li><a href="0012-closed-book-check.html"><span class="lesson-number">Lesson 12</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 2 / Lesson 10 / 15 minutes</p>
+    <h1>PERT: time estimates and probability</h1>
+    <p>Turn three time estimates into an expected time and variance, then find the probability of finishing by a date.</p>
+  </header>
+
+  <h2>Three estimates</h2>
+  <p>For each activity: <strong>t<sub>o</sub></strong> optimistic (everything goes right), <strong>t<sub>m</sub></strong> most likely, <strong>t<sub>p</sub></strong> pessimistic (things go wrong, but no catastrophe). PERT assumes a beta distribution and uses:</p>
+  <p class="mnemonic">t<sub>e</sub> = (t<sub>o</sub> + 4t<sub>m</sub> + t<sub>p</sub>) / 6 &nbsp;&nbsp; σ² = ((t<sub>p</sub> − t<sub>o</sub>) / 6)²</p>
+  <p>Find the critical path using t<sub>e</sub>. Then the project time T has mean <strong>T<sub>e</sub> = Σ t<sub>e</sub></strong> and variance <strong>σ²<sub>T</sub> = Σ σ²</strong>, summed over the <em>critical</em> activities only. Treat T as normal and compute <strong>Z = (T<sub>s</sub> − T<sub>e</sub>) / σ<sub>T</sub></strong> for the scheduled date T<sub>s</sub>; read P(Z ≤ z) from the normal table (<a href="https://people.brunel.ac.uk/~mastjjb/jeb/or/netpert.html">Brunel OR-Notes</a>).</p>
+
+  <h2>Worked: the 2022–23 paper's network</h2>
+  <figure class="diagram wide"><img src="../../assets/pert-network.svg" alt="PERT network with events 1 to 6, critical path 1-3-5-6 of 17 weeks."><figcaption>Expected times on each arrow; E | L under each event. Critical path 1–3–5–6.</figcaption></figure>
+  <ol>
+    <li>t<sub>e</sub>: 1–2 = 2, 1–3 = 4, 1–4 = 3, 2–5 = 1, 3–5 = 6, 4–6 = 5, 5–6 = 7.</li>
+    <li>Paths: 1–2–5–6 = 10, 1–3–5–6 = 17, 1–4–6 = 8. T<sub>e</sub> = 17 weeks.</li>
+    <li>σ² on the critical path: 1 + 4 + 4 = 9, so σ<sub>T</sub> = 3.</li>
+    <li>P(T ≤ 18): Z = (18 − 17)/3 = 0.33 → 0.6293 (63%).</li>
+  </ol>
+  <table class="pair"><caption>Normal-table values worth remembering</caption><thead><tr><th>Z</th><th>−2</th><th>−1</th><th>0</th><th>0.33</th><th>0.5</th><th>1</th><th>1.5</th><th>2</th></tr></thead>
+  <tbody><tr><td>P(Z ≤ z)</td><td>0.0228</td><td>0.1587</td><td>0.5</td><td>0.6293</td><td>0.6915</td><td>0.8413</td><td>0.9332</td><td>0.9772</td></tr></tbody></table>
+  <p>At T<sub>s</sub> = T<sub>e</sub>, the probability is exactly 50%: the expected date is a coin toss.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="(2 + 20 + 14)/6 = 6."><legend>1. t<sub>o</sub> = 2, t<sub>m</sub> = 5, t<sub>p</sub> = 14. The expected time t<sub>e</sub> is:</legend>
+<label><input type="radio" name="q1" value="a"> 5 weeks</label>
+<label><input type="radio" name="q1" value="b"> 7 weeks</label>
+<label><input type="radio" name="q1" value="c"> 6 weeks</label>
+<label><input type="radio" name="q1" value="d"> 8 weeks</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Only critical activities determine T."><legend>2. Project variance is the sum of variances of:</legend>
+<label><input type="radio" name="q2" value="a"> critical-path activities only</label>
+<label><input type="radio" name="q2" value="b"> all network activities</label>
+<label><input type="radio" name="q2" value="c"> three longest activities</label>
+<label><input type="radio" name="q2" value="d"> non-critical activities only</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="d" data-why="Z = 1, so P = 0.8413."><legend>3. T<sub>e</sub> = 20, σ<sub>T</sub> = 2. The probability of finishing by week 22 is about:</legend>
+<label><input type="radio" name="q3" value="a"> 50 percent</label>
+<label><input type="radio" name="q3" value="b"> 16 percent</label>
+<label><input type="radio" name="q3" value="c"> 98 percent</label>
+<label><input type="radio" name="q3" value="d"> 84 percent</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vi)</strong> · 1 mark · The expected time T<sub>e</sub> of a PERT activity in terms of T<sub>o</sub>, T<sub>p</sub> and T<sub>m</sub> is given by ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>T<sub>e</sub> = (T<sub>o</sub> + 4T<sub>m</sub> + T<sub>p</sub>) / 6.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C10</strong> · 15 marks · Seven-activity project (t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub> in weeks): 1–2 (1, 1, 7), 1–3 (1, 4, 7), 1–4 (2, 2, 8), 2–5 (1, 1, 1), 3–5 (2, 5, 14), 4–6 (2, 5, 8), 5–6 (3, 6, 15). (1) Draw the network. (2) Expected time and variance of each activity. (3) Expected project completion time. (4) Probability of finishing at least 3 weeks earlier than expected. (5) If the due date is 18 weeks, probability of not meeting it.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(1) Network.</strong> Events 1–6, activities as arrows (critical path thick):</p>
+<figure class="diagram wide"><img src="../../assets/pert-network.svg" alt="PERT network with events 1 to 6; critical path 1-3-5-6 of 17 weeks."></figure>
+<p><strong>(2)</strong> t<sub>e</sub> = (t<sub>o</sub> + 4t<sub>m</sub> + t<sub>p</sub>)/6 and σ² = ((t<sub>p</sub> − t<sub>o</sub>)/6)².</p>
+<table class="pair"><thead><tr><th>Activity</th><th>t<sub>o</sub></th><th>t<sub>m</sub></th><th>t<sub>p</sub></th><th>t<sub>e</sub></th><th>σ²</th></tr></thead><tbody>
+<tr><td>1–2</td><td>1</td><td>1</td><td>7</td><td>12/6 = 2</td><td>(6/6)² = 1</td></tr>
+<tr><td>1–3</td><td>1</td><td>4</td><td>7</td><td>24/6 = 4</td><td>1</td></tr>
+<tr><td>1–4</td><td>2</td><td>2</td><td>8</td><td>18/6 = 3</td><td>1</td></tr>
+<tr><td>2–5</td><td>1</td><td>1</td><td>1</td><td>6/6 = 1</td><td>0</td></tr>
+<tr><td>3–5</td><td>2</td><td>5</td><td>14</td><td>36/6 = 6</td><td>(12/6)² = 4</td></tr>
+<tr><td>4–6</td><td>2</td><td>5</td><td>8</td><td>30/6 = 5</td><td>1</td></tr>
+<tr><td>5–6</td><td>3</td><td>6</td><td>15</td><td>42/6 = 7</td><td>4</td></tr></tbody></table>
+<p><strong>(3)</strong> Paths: 1–2–5–6 = 2 + 1 + 7 = 10; <strong>1–3–5–6 = 4 + 6 + 7 = 17</strong>; 1–4–6 = 3 + 5 = 8. Critical path 1–3–5–6, so the expected completion time T<sub>e</sub> = <strong>17 weeks</strong>.</p>
+<p>Project variance = sum along the critical path = 1 + 4 + 4 = 9, so σ = 3 weeks.</p>
+<p><strong>(4)</strong> At least 3 weeks earlier means T ≤ 14. Z = (14 − 17)/3 = −1.0. P(Z ≤ −1) = 0.1587, about <strong>15.9%</strong>.</p>
+<p><strong>(5)</strong> Z = (18 − 17)/3 = 0.33. P(meeting) = P(Z ≤ 0.33) = 0.6293. P(not meeting) = 1 − 0.6293 = <strong>0.3707, about 37%</strong>.</p>
+<p>State the assumptions: activity times are independent and the project time is approximately normal (central-limit argument).</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> J. E. Beasley, <a href="https://people.brunel.ac.uk/~mastjjb/jeb/or/netpert.html">OR-Notes: Network analysis (PERT)</a>, the three-time-estimate section and the probability calculation.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask for a PERT problem with a different due date; practise both “probability of meeting” and “due date for 95% confidence” (Z = 1.645).</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17 · ABC and selective inventory control</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Industrial Management navigation">
+    <p class="course-position">Unit 3 · Lesson 17</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0016-stock-levels-and-inventory-models.html">Previous: Lesson 16: Stock levels and inventory models</a>
+      <a rel="next" href="0018-material-requirements-planning.html">Next: Lesson 18: Material requirements planning (MRP)</a>
+    </div>
+    <ol start="13">
+      <li><a href="0013-materials-management-and-purchasing.html"><span class="lesson-number">Lesson 13</span> Materials management and purchasing</a></li>
+      <li><a href="0014-storekeeping.html"><span class="lesson-number">Lesson 14</span> Storekeeping</a></li>
+      <li><a href="0015-inventory-control-and-eoq.html"><span class="lesson-number">Lesson 15</span> Inventory control and EOQ</a></li>
+      <li><a href="0016-stock-levels-and-inventory-models.html"><span class="lesson-number">Lesson 16</span> Stock levels and inventory models</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 17</span> ABC and selective inventory control</span></li>
+      <li><a href="0018-material-requirements-planning.html"><span class="lesson-number">Lesson 18</span> Material requirements planning (MRP)</a></li>
+      <li><a href="0019-closed-book-check.html"><span class="lesson-number">Lesson 19</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">HSMC-501 / Unit 3 / Lesson 17 / 12 minutes</p>
+    <h1>ABC and selective inventory control</h1>
+    <p>Classify items by ABC and name the other selective-control methods by their letters.</p>
+  </header>
+
+  <h2>ABC analysis</h2>
+  <p><strong>ABC analysis</strong> (Always Better Control) classifies inventory items by their <strong>annual consumption value</strong> (annual usage × unit cost), so that control effort goes where the money is. It applies the Pareto principle: a few items account for most of the value.</p>
+<table class="pair"><thead><tr><th>Class</th><th>Share of items (typical)</th><th>Share of value (typical)</th><th>Control</th></tr></thead><tbody>
+<tr><td>A</td><td>about 10%</td><td>about 70%</td><td>Tight: exact EOQ, frequent review, small safety stock, senior-level control</td></tr>
+<tr><td>B</td><td>about 20%</td><td>about 20%</td><td>Moderate: periodic review</td></tr>
+<tr><td>C</td><td>about 70%</td><td>about 10%</td><td>Loose: bulk orders, simple two-bin control, larger safety stock</td></tr></tbody></table>
+<p><strong>Steps:</strong> (1) find the annual usage value of each item; (2) rank in descending order; (3) compute cumulative % of items and of value; (4) draw the cut-offs for A, B and C. <strong>Advantages:</strong> lower inventory investment, focused control, less clerical work on C items. <strong>Limitation:</strong> it ignores how critical an item is, so a cheap but vital part can be classed C; combine it with VED analysis.</p>
+
+  <h2>Worked example (original)</h2>
+  <table class="trace"><thead><tr><th>Rank</th><th>Item</th><th>Annual value (Rs)</th><th>Cum. % items</th><th>Cum. % value</th><th>Class</th></tr></thead><tbody>
+    <tr><td>1</td><td>P1</td><td>45,000</td><td>10</td><td>45</td><td rowspan="2">A</td></tr>
+    <tr><td>2</td><td>P2</td><td>25,000</td><td>20</td><td>70</td></tr>
+    <tr><td>3</td><td>P3</td><td>9,000</td><td>30</td><td>79</td><td rowspan="3">B</td></tr>
+    <tr><td>4</td><td>P4</td><td>7,000</td><td>40</td><td>86</td></tr>
+    <tr><td>5</td><td>P5</td><td>5,000</td><td>50</td><td>91</td></tr>
+    <tr><td>6–10</td><td>P6–P10</td><td>3,500 + 2,500 + 1,500 + 1,000 + 500</td><td>100</td><td>100</td><td>C</td></tr></tbody></table>
+  <p>A = 20% of items, 70% of value; B = 30% of items, 21%; C = 50% of items, 9%.</p>
+
+  <h2>Other selective-control methods</h2>
+  <table class="pair"><thead><tr><th>Method</th><th>Basis</th><th>Classes</th></tr></thead><tbody>
+    <tr><td><strong>VED</strong></td><td>Criticality to production</td><td>Vital, Essential, Desirable (used for spares)</td></tr>
+    <tr><td><strong>FSN</strong></td><td>Rate of usage / movement</td><td>Fast-, Slow-, Non-moving (finds obsolete stock)</td></tr>
+    <tr><td><strong>HML</strong></td><td>Unit price</td><td>High, Medium, Low price</td></tr>
+    <tr><td><strong>SDE</strong></td><td>Ease of procurement</td><td>Scarce, Difficult, Easy to obtain</td></tr>
+    <tr><td><strong>GOLF</strong></td><td>Source of supply</td><td>Government, Ordinary, Local, Foreign</td></tr>
+    <tr><td><strong>XYZ</strong></td><td>Value of stock held</td><td>X high, Y medium, Z low closing-stock value</td></tr>
+    <tr><td><strong>SOS</strong></td><td>Seasonality</td><td>Seasonal, Off-Seasonal</td></tr></tbody></table>
+  <p>Combine methods: an <strong>A–V</strong> item (high value, vital) gets the closest control.</p>
+
+  <h2>Check yourself</h2>
+  <form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Usage × unit cost."><legend>1. ABC analysis classifies items by:</legend>
+<label><input type="radio" name="q1" value="a"> annual consumption value</label>
+<label><input type="radio" name="q1" value="b"> criticality to production</label>
+<label><input type="radio" name="q1" value="c"> source of supply</label>
+<label><input type="radio" name="q1" value="d"> speed of movement</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="d" data-why="Non-moving items are candidates for disposal."><legend>2. Which method finds obsolete stock?</legend>
+<label><input type="radio" name="q2" value="a"> VED analysis</label>
+<label><input type="radio" name="q2" value="b"> GOLF analysis</label>
+<label><input type="radio" name="q2" value="c"> HML analysis</label>
+<label><input type="radio" name="q2" value="d"> FSN analysis</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="VED measures criticality, not value."><legend>3. A cheap spare whose absence stops the plant is classed:</legend>
+<label><input type="radio" name="q3" value="a"> A in ABC</label>
+<label><input type="radio" name="q3" value="b"> Vital in VED</label>
+<label><input type="radio" name="q3" value="c"> Fast in FSN</label>
+<label><input type="radio" name="q3" value="d"> High in HML</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real HSMC-501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(x)</strong> · 1 mark · What is ABC analysis in inventory management?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Classifying inventory items into A, B and C classes by annual consumption value (about 10% of items carry 70% of value, and so on), so that the tightest control is applied to A items.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B5</strong> · 5 marks · What is ABC analysis in inventory control?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>ABC analysis</strong> (Always Better Control) classifies inventory items by their <strong>annual consumption value</strong> (annual usage × unit cost), so that control effort goes where the money is. It applies the Pareto principle: a few items account for most of the value.</p>
+<table class="pair"><thead><tr><th>Class</th><th>Share of items (typical)</th><th>Share of value (typical)</th><th>Control</th></tr></thead><tbody>
+<tr><td>A</td><td>about 10%</td><td>about 70%</td><td>Tight: exact EOQ, frequent review, small safety stock, senior-level control</td></tr>
+<tr><td>B</td><td>about 20%</td><td>about 20%</td><td>Moderate: periodic review</td></tr>
+<tr><td>C</td><td>about 70%</td><td>about 10%</td><td>Loose: bulk orders, simple two-bin control, larger safety stock</td></tr></tbody></table>
+<p><strong>Steps:</strong> (1) find the annual usage value of each item; (2) rank in descending order; (3) compute cumulative % of items and of value; (4) draw the cut-offs for A, B and C. <strong>Advantages:</strong> lower inventory investment, focused control, less clerical work on C items. <strong>Limitation:</strong> it ignores how critical an item is, so a cheap but vital part can be classed C; combine it with VED analysis.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+
+  <footer>
+    <p><strong>Primary reading:</strong> O. P. Khanna, <cite>Industrial Engineering and Management</cite>, chapters on materials management and inventory control, selective inventory control; N. K. Nair, <cite>Materials Management</cite> (syllabus text 3).</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Give the agent your own list of 10 items and values and ask it to check your ABC classification.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

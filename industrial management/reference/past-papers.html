@@ -11,12 +11,14 @@
   <nav aria-label="Industrial Management navigation">
     <a href="../../index.html#industrial-management">All Industrial Management units</a>
     <a href="unit1-quick-reference.html">Unit 1 quick reference</a>
+    <a href="unit2-quick-reference.html">Unit 2 quick reference</a>
+    <a href="unit3-quick-reference.html">Unit 3 quick reference</a>
     <a href="#papers">Scans</a>
   </nav>
   <header>
     <p class="meta">HSMC-501 / Past papers / four end-semester cycles</p>
     <h1>Past MAKAUT questions by unit</h1>
-    <p>Every question from the 2022–23, 2023–24, 2024–25 and 2025–26 end-semester papers, sorted into syllabus units. Wording is shortened; for exact wording and data, open the scan. <strong>Unit 1 questions have model answers in dropdowns</strong>; units 2–6 get theirs as those units are taught.</p>
+    <p>Every question from the 2022–23, 2023–24, 2024–25 and 2025–26 end-semester papers, sorted into syllabus units. Wording is shortened; for exact wording and data, open the scan. <strong>Units 1–3 have a model answer under every question</strong>; units 4–6 get theirs as those units are taught.</p>
   </header>
 
   <h2 id="papers">The scans</h2>
@@ -256,31 +258,320 @@
   <p><strong>Pattern:</strong> organization (definition, structure types, formal/informal, line vs. functional) appears every year. The Factories Act has not been asked directly in these four papers; only “strike vs. lockout” touches labour law.</p>
 
   <h2 id="unit2">Unit 2 · CPM and PERT</h2>
-  <ul>
-    <li><strong>2022–23 · A1(vii)</strong> (1) Symbol for an activity in a network diagram. <strong>A1(xii)</strong> (1) What is PERT analysis?</li>
-    <li><strong>2022–23 · B2</strong> (5) List in order the six steps common to PERT and CPM. <strong>B4</strong> (5) Difference between CPM and PERT.</li>
-    <li><strong>2022–23 · C10</strong> (15) Seven-activity PERT network (t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub> in weeks): draw the network, variances, expected completion time, probability of finishing 3 weeks early, probability of missing an 18-week due date.</li>
-    <li><strong>2023–24 · A1(vi)</strong> (1) Expected time T<sub>e</sub> in terms of T<sub>o</sub>, T<sub>p</sub>, T<sub>m</sub>. <strong>A1(xii)</strong> (1) Define critical path.</li>
-    <li><strong>2023–24 · B5</strong> (5) Define event, activity, critical activity, non-critical activity, dummy activity.</li>
-    <li><strong>2024–25 · A1(vi)</strong> (1) Full form of PERT. <strong>A1(ix)</strong> (1) Types of floats. <strong>A1(xii)</strong> (1) Two differences between PERT and CPM.</li>
-    <li><strong>2025–26 · A1(iii)</strong> (1) Full form of PERT. <strong>A1(vi)</strong> (1) What is CPM? <strong>A1(ix)</strong> (1) What is project scheduling? <strong>A1(xii)</strong> (1) Two differences between CPM and PERT.</li>
-    <li><strong>2025–26 · B4</strong> (5) What are floats? Their types.</li>
-  </ul>
+  <p>Try each question first, then open its dropdown.</p>
+  <!-- unit2-answers:start -->
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vii)</strong> · 1 mark · What is the symbol for an activity in a network diagram? <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>arrow</strong> (→) in an activity-on-arrow network; events are circles. (In activity-on-node networks the activity is a box or node.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xii)</strong> · 1 mark · What is PERT analysis? <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>PERT (Programme Evaluation and Review Technique) is a network technique that plans and controls a project whose activity times are uncertain, using three time estimates per activity to find the expected completion time and the probability of finishing by a given date.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B2</strong> · 5 marks · List, in order, the six steps basic to both PERT and CPM. <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ol>
+<li><strong>Define the project</strong> and all its significant activities or tasks.</li>
+<li><strong>Develop the relationships</strong> among the activities: decide which must precede and which must follow others.</li>
+<li><strong>Draw the network</strong> connecting all the activities (arrows for activities, circles for events; dummies where needed).</li>
+<li><strong>Assign time and/or cost estimates</strong> to each activity (one estimate in CPM, three in PERT).</li>
+<li><strong>Compute the longest time path</strong> through the network: the <em>critical path</em> (forward and backward pass).</li>
+<li><strong>Use the network to plan, schedule, monitor and control</strong> the project: watch critical activities, use floats, update and crash as needed.</li>
+</ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B4</strong> · 5 marks · Discuss the difference between CPM and PERT. <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th>Basis</th><th>CPM</th><th>PERT</th></tr></thead><tbody>
+<tr><td>Full form</td><td>Critical Path Method</td><td>Programme Evaluation and Review Technique</td></tr>
+<tr><td>Origin</td><td>1957, Du Pont and Remington Rand (Kelley and Walker)</td><td>1958, US Navy Polaris missile programme</td></tr>
+<tr><td>Time estimate</td><td>One (deterministic)</td><td>Three: t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub> (probabilistic, beta distribution)</td></tr>
+<tr><td>Orientation</td><td>Activity-oriented</td><td>Event-oriented</td></tr>
+<tr><td>Suited to</td><td>Repetitive projects with known times: construction, maintenance</td><td>New, non-repetitive R&amp;D projects with uncertain times</td></tr>
+<tr><td>Cost</td><td>Time–cost trade-off (crashing) is central</td><td>Mainly time; cost not considered directly</td></tr>
+<tr><td>Output</td><td>Critical path and floats</td><td>Expected time and probability of meeting a date</td></tr>
+<tr><td>Critical path term</td><td>Critical path</td><td>Critical (zero-slack) events</td></tr>
+</tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C10</strong> · 15 marks · Seven-activity project (t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub> in weeks): 1–2 (1, 1, 7), 1–3 (1, 4, 7), 1–4 (2, 2, 8), 2–5 (1, 1, 1), 3–5 (2, 5, 14), 4–6 (2, 5, 8), 5–6 (3, 6, 15). (1) Draw the network. (2) Expected time and variance of each activity. (3) Expected project completion time. (4) Probability of finishing at least 3 weeks earlier than expected. (5) If the due date is 18 weeks, probability of not meeting it. <a href="../lessons/unit2/0010-pert-time-estimates-probability.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(1) Network.</strong> Events 1–6, activities as arrows (critical path thick):</p>
+<figure class="diagram wide"><img src="../assets/pert-network.svg" alt="PERT network with events 1 to 6; critical path 1-3-5-6 of 17 weeks."></figure>
+<p><strong>(2)</strong> t<sub>e</sub> = (t<sub>o</sub> + 4t<sub>m</sub> + t<sub>p</sub>)/6 and σ² = ((t<sub>p</sub> − t<sub>o</sub>)/6)².</p>
+<table class="pair"><thead><tr><th>Activity</th><th>t<sub>o</sub></th><th>t<sub>m</sub></th><th>t<sub>p</sub></th><th>t<sub>e</sub></th><th>σ²</th></tr></thead><tbody>
+<tr><td>1–2</td><td>1</td><td>1</td><td>7</td><td>12/6 = 2</td><td>(6/6)² = 1</td></tr>
+<tr><td>1–3</td><td>1</td><td>4</td><td>7</td><td>24/6 = 4</td><td>1</td></tr>
+<tr><td>1–4</td><td>2</td><td>2</td><td>8</td><td>18/6 = 3</td><td>1</td></tr>
+<tr><td>2–5</td><td>1</td><td>1</td><td>1</td><td>6/6 = 1</td><td>0</td></tr>
+<tr><td>3–5</td><td>2</td><td>5</td><td>14</td><td>36/6 = 6</td><td>(12/6)² = 4</td></tr>
+<tr><td>4–6</td><td>2</td><td>5</td><td>8</td><td>30/6 = 5</td><td>1</td></tr>
+<tr><td>5–6</td><td>3</td><td>6</td><td>15</td><td>42/6 = 7</td><td>4</td></tr></tbody></table>
+<p><strong>(3)</strong> Paths: 1–2–5–6 = 2 + 1 + 7 = 10; <strong>1–3–5–6 = 4 + 6 + 7 = 17</strong>; 1–4–6 = 3 + 5 = 8. Critical path 1–3–5–6, so the expected completion time T<sub>e</sub> = <strong>17 weeks</strong>.</p>
+<p>Project variance = sum along the critical path = 1 + 4 + 4 = 9, so σ = 3 weeks.</p>
+<p><strong>(4)</strong> At least 3 weeks earlier means T ≤ 14. Z = (14 − 17)/3 = −1.0. P(Z ≤ −1) = 0.1587, about <strong>15.9%</strong>.</p>
+<p><strong>(5)</strong> Z = (18 − 17)/3 = 0.33. P(meeting) = P(Z ≤ 0.33) = 0.6293. P(not meeting) = 1 − 0.6293 = <strong>0.3707, about 37%</strong>.</p>
+<p>State the assumptions: activity times are independent and the project time is approximately normal (central-limit argument).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vi)</strong> · 1 mark · The expected time T<sub>e</sub> of a PERT activity in terms of T<sub>o</sub>, T<sub>p</sub> and T<sub>m</sub> is given by ___. <a href="../lessons/unit2/0010-pert-time-estimates-probability.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>T<sub>e</sub> = (T<sub>o</sub> + 4T<sub>m</sub> + T<sub>p</sub>) / 6.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xii)</strong> · 1 mark · Define critical path in a network diagram. <a href="../lessons/unit2/0008-critical-path-forward-backward-pass.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The longest-duration path from the start event to the end event. Its activities have zero total float, so any delay in them delays the whole project, and its length is the minimum project duration.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B5</strong> · 5 marks · Define: (a) event (b) activity (c) critical activity (d) non-critical activity (e) dummy activity. <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ol type="a">
+<li><strong>Event</strong>: a point in time marking the start or completion of one or more activities; it consumes no time or resources. Shown as a circle (node).</li>
+<li><strong>Activity</strong>: a task that consumes time and resources and has a definite start and end. Shown as an arrow from its tail event to its head event.</li>
+<li><strong>Critical activity</strong>: an activity on the critical path, with zero total float; delaying it delays the project.</li>
+<li><strong>Non-critical activity</strong>: an activity with positive float, which can be delayed by up to that float without delaying the project.</li>
+<li><strong>Dummy activity</strong>: an imaginary activity of zero time and zero resources, drawn as a dotted arrow, used only to show a dependency correctly or to keep two activities from having the same start and end events.</li>
+</ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vi)</strong> · 1 mark · What is the full form of PERT in network analysis? <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Programme (Program) Evaluation and Review Technique.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ix)</strong> · 1 mark · What are the different types of floats in network analysis? <a href="../lessons/unit2/0009-floats.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Total float, free float, independent float and interfering float.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xii)</strong> · 1 mark · Mention any two differences between PERT and CPM. <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>(1) PERT uses three time estimates (probabilistic); CPM uses one (deterministic). (2) PERT is event-oriented and suits uncertain R&amp;D projects; CPM is activity-oriented, suits repetitive projects, and includes time–cost trade-off (crashing).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iii)</strong> · 1 mark · Write the full form of PERT. <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Programme (Program) Evaluation and Review Technique.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vi)</strong> · 1 mark · What is Critical Path Method? <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>CPM is a network technique for planning and controlling a project with known (single-estimate) activity times. It finds the longest path, the critical path, which fixes the minimum project duration, and the floats of the other activities. It also allows a time–cost trade-off.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ix)</strong> · 1 mark · What is project scheduling? <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Fixing the start and finish times of every activity of a project, consistent with their precedence and the resources available, so the project is completed on time. It is done with Gantt charts and CPM/PERT networks.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xii)</strong> · 1 mark · Mention any two differences between CPM and PERT. <a href="../lessons/unit2/0007-network-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>(1) CPM uses a single, deterministic time estimate; PERT uses three (t<sub>o</sub>, t<sub>m</sub>, t<sub>p</sub>). (2) CPM is activity-oriented and considers cost (crashing); PERT is event-oriented and gives the probability of meeting a target date.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B4</strong> · 5 marks · What are floats? What are the different types of floats? <a href="../lessons/unit2/0009-floats.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Float</strong> (slack) is the amount of time a non-critical activity can be delayed without delaying the project or, for some types, a following activity. For activity i–j with duration t<sub>ij</sub>, E = earliest event time and L = latest event time:</p>
+<ol>
+<li><strong>Total float</strong> = L<sub>j</sub> − E<sub>i</sub> − t<sub>ij</sub> (= LS − ES). Delay possible without delaying the project.</li>
+<li><strong>Free float</strong> = E<sub>j</sub> − E<sub>i</sub> − t<sub>ij</sub>. Delay possible without delaying the earliest start of any following activity.</li>
+<li><strong>Independent float</strong> = E<sub>j</sub> − L<sub>i</sub> − t<sub>ij</sub> (taken as 0 if negative). Delay possible even if the preceding activities finish as late as possible and the following ones must start as early as possible.</li>
+<li><strong>Interfering float</strong> = total float − free float = L<sub>j</sub> − E<sub>j</sub> (head-event slack). Using it delays following activities.</li>
+</ol>
+<p>Always: total ≥ free ≥ independent. Critical activities have zero total float.</p>
+    </details>
+  </div>
+  <!-- unit2-answers:end -->
 
   <h2 id="unit3">Unit 3 · Materials management</h2>
-  <ul>
-    <li><strong>2022–23 · A1(i)</strong> (1) ___ is decided on the basis of ordering and carrying cost. <strong>A1(ii)</strong> (1) What is GOLF analysis? <strong>A1(viii)</strong> (1) ___ shows minimum stock to be maintained.</li>
-    <li><strong>2022–23 · B3</strong> (5) Numerical: minimum, maximum and re-order stock levels from consumption rates and reorder period.</li>
-    <li><strong>2022–23 · C11</strong> (15) Numerical: semi-annual demand 24,000 units, Rs 20/unit, carrying 15%, order cost Rs 12: EOQ and number of orders.</li>
-    <li><strong>2023–24 · A1(i)</strong> (1) Define material management; its objective. <strong>A1(vii)</strong> (1) What is EOQ? Formula.</li>
-    <li><strong>2023–24 · C7</strong> (15) Numerical: 1,250 units/month, order cost Rs 50, unit cost Rs 5, carrying 10%: EOQ, then revised EOQ with back-order cost Rs 7.50/unit/year.</li>
-    <li><strong>2024–25 · A1(i)</strong> (1) Full form of MRP. <strong>A1(ii)</strong> (1) What is EOQ? <strong>A1(vii)</strong> (1) Define materials management. <strong>A1(x)</strong> (1) What is ABC analysis?</li>
-    <li><strong>2024–25 · C7</strong> (7+8) Importance of materials management; types of storage equipment.</li>
-    <li><strong>2025–26 · A1(i)</strong> (1) Factors the re-order level depends on. <strong>A1(v)</strong> (1) What is MRP?</li>
-    <li><strong>2025–26 · B5</strong> (5) ABC analysis in inventory control.</li>
-    <li><strong>2025–26 · C8</strong> (15 total) Replenishment model; its objectives; two-bin inventory control.</li>
-    <li><strong>2025–26 · C11</strong> (15 total) Functions of storekeeping; advantages and disadvantages of centralized and decentralized storekeeping.</li>
-  </ul>
+  <p>Try each question first, then open its dropdown.</p>
+  <!-- unit3-answers:start -->
+  <div class="pyq">
+    <p><strong>2022–23 · A1(i)</strong> · 1 mark · ___ is decided on the basis of ordering cost and carrying cost. <a href="../lessons/unit3/0015-inventory-control-and-eoq.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Economic Order Quantity (EOQ)</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(ii)</strong> · 1 mark · What is GOLF analysis? <a href="../lessons/unit3/0013-materials-management-and-purchasing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Classification of materials by <strong>source of supply</strong>: <strong>G</strong>overnment (supplied through government agencies), <strong>O</strong>rdinary (open market), <strong>L</strong>ocal and <strong>F</strong>oreign (imported). It guides the purchase procedure and lead time for each class.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(viii)</strong> · 1 mark · ___ shows the minimum stock to be maintained. <a href="../lessons/unit3/0016-stock-levels-and-inventory-models.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>minimum stock level</strong> (safety or buffer stock): the stock below which inventory should not normally fall.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B3</strong> · 5 marks · Calculate minimum stock level, maximum stock level and re-ordering level: maximum consumption 300 units/day; minimum consumption 180 units/day; normal consumption 190 units/day; reorder period 10–15 days; reorder quantity 2,000 units; normal reorder period 13 days. <a href="../lessons/unit3/0016-stock-levels-and-inventory-models.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Re-order level</strong> = maximum consumption × maximum reorder period = 300 × 15 = <strong>4,500 units</strong>.</p>
+<p><strong>Minimum level</strong> = ROL − (normal consumption × normal reorder period) = 4,500 − (190 × 13) = 4,500 − 2,470 = <strong>2,030 units</strong>.</p>
+<p><strong>Maximum level</strong> = ROL + ROQ − (minimum consumption × minimum reorder period) = 4,500 + 2,000 − (180 × 10) = 6,500 − 1,800 = <strong>4,700 units</strong>.</p>
+<p>(Optional) Average stock level = (minimum + maximum)/2 = (2,030 + 4,700)/2 = 3,365 units.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11</strong> · 15 marks · A manufacturing company places a semi-annual order of 24,000 units at Rs 20 per unit. Carrying cost 15%; order cost Rs 12 per order. (1) What is the most economical order quantity? (2) How many orders need to be placed? <a href="../lessons/unit3/0015-inventory-control-and-eoq.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data.</strong> Requirement 24,000 units per half-year, so annual demand D = 48,000 units. Ordering cost S = Rs 12 per order. Carrying cost H = 15% × Rs 20 = Rs 3 per unit per year.</p>
+<p><strong>(1)</strong> EOQ = √(2DS/H) = √(2 × 48,000 × 12 / 3) = √384,000 = <strong>619.7 ≈ 620 units</strong>.</p>
+<p><strong>(2)</strong> Number of orders = D / EOQ = 48,000 / 620 = 77.4, so <strong>about 77 orders a year</strong> (about 39 every half-year), instead of the present 2 orders of 24,000.</p>
+<p><strong>Check:</strong> at EOQ, annual ordering cost = (48,000/620) × 12 ≈ Rs 929 and annual carrying cost = (620/2) × 3 = Rs 930. They are equal, which is the property of the EOQ. Total ≈ Rs 1,859, compared with ordering 24,000 at a time: 2 × 12 + (24,000/2) × 3 = Rs 36,024.</p>
+<p><em>If the examiner intends 24,000 as the annual demand:</em> EOQ = √(2 × 24,000 × 12/3) = 438 units, with 24,000/438 ≈ 55 orders a year. State your assumption in the answer.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(i)</strong> · 1 mark · Define material management. State its objective. <a href="../lessons/unit3/0013-materials-management-and-purchasing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Materials management</strong> is the planning, procurement, storage, movement and control of materials so that the right material, in the right quantity and quality, is available at the right time and place, at the lowest total cost. <strong>Objective:</strong> uninterrupted production with minimum investment in inventory.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vii)</strong> · 1 mark · What is Economic Order Quantity? State its formula. <a href="../lessons/unit3/0015-inventory-control-and-eoq.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>EOQ is the order size that minimises the total of annual ordering and carrying costs. <strong>EOQ = √(2DS/H)</strong>, where D = annual demand, S = cost per order and H = carrying cost per unit per year (= unit price × carrying rate).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7</strong> · 15 marks · ABC company needs 1,250 components per month. Ordering cost Rs 50 per order; unit cost Rs 5; annual carrying cost 10%. Find EOQ. If the company uses a back-order policy with back-order cost Rs 7.50 per unit per year, find the revised EOQ. <a href="../lessons/unit3/0015-inventory-control-and-eoq.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data.</strong> D = 1,250 × 12 = 15,000 units/year. S = Rs 50. H = 10% × 5 = Rs 0.50 per unit per year. B (shortage cost) = Rs 7.50 per unit per year.</p>
+<p><strong>EOQ</strong> = √(2DS/H) = √(2 × 15,000 × 50 / 0.5) = √3,000,000 = <strong>1,732 units</strong>. Orders per year = 15,000/1,732 ≈ 8.7. Minimum total cost = √(2DSH) = √750,000 ≈ Rs 866 per year.</p>
+<p><strong>With back orders</strong> (shortages allowed and filled later):</p>
+<p>Q* = √(2DS/H) × √((H + B)/B) = 1,732 × √(8.0/7.5) = 1,732 × 1.0328 = <strong>1,789 units</strong>.</p>
+<p>Maximum inventory = Q* × B/(H + B) = 1,789 × 7.5/8 ≈ 1,677 units, so the maximum back order is 1,789 − 1,677 ≈ 112 units. Total cost = √(2DSH) × √(B/(H + B)) = 866 × 0.968 ≈ Rs 838 per year, which is lower because some carrying cost is avoided.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(i)</strong> · 1 mark · What is the full form of MRP in material management? <a href="../lessons/unit3/0018-material-requirements-planning.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Material Requirements Planning</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ii)</strong> · 1 mark · What is EOQ? <a href="../lessons/unit3/0015-inventory-control-and-eoq.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Economic Order Quantity: the order size at which total annual inventory cost (ordering + carrying) is minimum; EOQ = √(2DS/H).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vii)</strong> · 1 mark · Define the term “materials management”. <a href="../lessons/unit3/0013-materials-management-and-purchasing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Materials management</strong> is the planning, procurement, storage, movement and control of materials so that the right material, in the right quantity and quality, is available at the right time and place, at the lowest total cost. <strong>Objective:</strong> uninterrupted production with minimum investment in inventory.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(x)</strong> · 1 mark · What is ABC analysis in inventory management? <a href="../lessons/unit3/0017-selective-inventory-control.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Classifying inventory items into A, B and C classes by annual consumption value (about 10% of items carry 70% of value, and so on), so that the tightest control is applied to A items.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C7</strong> · 7+8 · (a) Discuss the importance of materials management. (b) Discuss various types of storage equipment. <a href="../lessons/unit3/0014-storekeeping.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Importance (7).</strong> Materials are often 50–60% of the cost of a manufactured product, so managing them well:</p>
+<ol>
+<li>Ensures uninterrupted production: no stoppages for want of material.</li>
+<li>Reduces cost: buying at the right price, lower carrying and ordering costs (EOQ).</li>
+<li>Reduces investment in inventory, freeing working capital.</li>
+<li>Maintains quality through specification and inspection of incoming material.</li>
+<li>Cuts waste, obsolescence, pilferage and deterioration in stores.</li>
+<li>Helps customer service through on-time delivery.</li>
+<li>Coordinates purchase, stores, production and finance; gives information for planning and costing.</li>
+</ol>
+<p><strong>(b) Storage equipment (8).</strong></p>
+<ul>
+<li><strong>Racks and shelves</strong>: open steel frames for cartons, bars and parts; adjustable, with pallet racks for heavy loads.</li>
+<li><strong>Bins</strong>: small boxes or compartments for small parts (nuts, bolts); used in the two-bin system.</li>
+<li><strong>Drawers and cabinets</strong>: closed storage for small, costly or delicate items (tools, instruments).</li>
+<li><strong>Pallets and skids</strong>: platforms for unit loads that can be moved by fork-lift and stacked.</li>
+<li><strong>Stacking frames and cantilever racks</strong>: long items such as pipes, rods and sheets.</li>
+<li><strong>Tanks, silos and bunkers</strong>: liquids, gases and bulk materials (oil, cement, coal).</li>
+<li><strong>Special storage</strong>: cold rooms, fire-proof stores and lockers for perishable, hazardous or valuable items.</li>
+<li><strong>Handling equipment</strong> used with them: fork-lift trucks, hand trucks and trolleys, conveyors, cranes and hoists.</li>
+</ul>
+<p>The choice depends on the size, weight, shape, value and nature of the item and on the space available.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(i)</strong> · 1 mark · On which factors is the re-order level dependent? <a href="../lessons/unit3/0016-stock-levels-and-inventory-models.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>On the <strong>rate of consumption</strong> (maximum usage), the <strong>lead time</strong> (reorder period) and the <strong>safety stock</strong>: ROL = maximum consumption × maximum lead time (or average usage × lead time + safety stock).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(v)</strong> · 1 mark · What is MRP? <a href="../lessons/unit3/0018-material-requirements-planning.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Material Requirements Planning: a computer-based system that uses the master production schedule, the bill of materials and inventory records to calculate how much of each component or material is needed, and when, to meet production.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B5</strong> · 5 marks · What is ABC analysis in inventory control? <a href="../lessons/unit3/0017-selective-inventory-control.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>ABC analysis</strong> (Always Better Control) classifies inventory items by their <strong>annual consumption value</strong> (annual usage × unit cost), so that control effort goes where the money is. It applies the Pareto principle: a few items account for most of the value.</p>
+<table class="pair"><thead><tr><th>Class</th><th>Share of items (typical)</th><th>Share of value (typical)</th><th>Control</th></tr></thead><tbody>
+<tr><td>A</td><td>about 10%</td><td>about 70%</td><td>Tight: exact EOQ, frequent review, small safety stock, senior-level control</td></tr>
+<tr><td>B</td><td>about 20%</td><td>about 20%</td><td>Moderate: periodic review</td></tr>
+<tr><td>C</td><td>about 70%</td><td>about 10%</td><td>Loose: bulk orders, simple two-bin control, larger safety stock</td></tr></tbody></table>
+<p><strong>Steps:</strong> (1) find the annual usage value of each item; (2) rank in descending order; (3) compute cumulative % of items and of value; (4) draw the cut-offs for A, B and C. <strong>Advantages:</strong> lower inventory investment, focused control, less clerical work on C items. <strong>Limitation:</strong> it ignores how critical an item is, so a cheap but vital part can be classed C; combine it with VED analysis.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8</strong> · 15 total · (a) What is the replenishment model? (b) Write some objectives of the replenishment model. (c) What is two-bin inventory control? <a href="../lessons/unit3/0016-stock-levels-and-inventory-models.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Replenishment (production) model.</strong> An extension of Wilson's EOQ model in which an order (a production batch) is not received all at once but is <em>replenished gradually</em> at a production rate p while being consumed at a rate d (p &gt; d). Stock builds up at (p − d) during the production run, then falls at d until the next run.</p>
+<figure class="diagram wide"><img src="../assets/replenishment.svg" alt="Replenishment model: stock rises at p minus d, then falls at d; maximum stock is Q(1 − d/p)."></figure>
+<p>Maximum inventory = Q(1 − d/p), which is less than Q, so carrying cost is lower than in the instantaneous model. The economic batch quantity is EBQ = √(2DS / (H(1 − d/p))) (sketch and understanding only; no derivation needed).</p>
+<p><strong>(b) Objectives.</strong> Decide the economic batch size and frequency of production runs; balance set-up cost against carrying cost; keep stock just sufficient for demand during the cycle; avoid stock-outs while keeping average inventory low; schedule production runs smoothly.</p>
+<p><strong>(c) Two-bin system.</strong> A simple visual inventory control, used mainly for low-value C-class items. Stock of each item is kept in two bins. Issues are made from the first bin; when it becomes empty, a replenishment order is placed, and issues continue from the second bin. The second bin holds the re-order quantity: enough to cover usage during the lead time plus safety stock. When the order arrives, the second bin is refilled first and the balance goes into the first bin. <em>Advantages:</em> simple, little paperwork, automatic reorder signal. <em>Limitations:</em> needs discipline; unsuitable for costly A items.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11</strong> · 15 total · (a) Write the functions of storekeeping. (b) Write the advantages and disadvantages of centralized and decentralized storekeeping. <a href="../lessons/unit3/0014-storekeeping.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Functions of storekeeping.</strong></p>
+<ol>
+<li><strong>Receiving</strong> materials, checking them against the purchase order and preparing the goods received note (GRN).</li>
+<li>Arranging <strong>inspection</strong> and returning rejected material.</li>
+<li><strong>Storing</strong> materials safely in the right place, with proper identification (codification and bin location).</li>
+<li><strong>Issuing</strong> materials to departments against authorized material requisition slips (FIFO where relevant).</li>
+<li><strong>Record keeping</strong>: bin cards and stores ledger; reporting stock positions.</li>
+<li><strong>Protecting</strong> materials from damage, deterioration, fire and theft.</li>
+<li><strong>Stock control</strong>: watching maximum, minimum and re-order levels and raising purchase requisitions.</li>
+<li><strong>Stock verification</strong> (periodic and continuous) and disposal of surplus, obsolete and scrap material.</li>
+</ol>
+<p><strong>(b) Centralized vs. decentralized storekeeping.</strong> In a <em>centralized</em> store, all materials are kept in one main store that serves every department. In <em>decentralized</em> stores, each department or plant has its own store near the point of use.</p>
+<table class="pair"><thead><tr><th></th><th>Centralized</th><th>Decentralized</th></tr></thead><tbody>
+<tr><th>Advantages</th><td><ul><li>Lower total investment: less duplication and safety stock</li><li>Better supervision and control</li><li>Specialist staff and equipment can be used</li><li>Simple, uniform records; easier stock taking</li><li>Less space and lower overheads</li></ul></td>
+<td><ul><li>Material close to the point of use</li><li>Less handling and transport within the plant</li><li>Quick issue; less waiting by production</li><li>Lower risk of total loss from fire</li><li>Suits plants spread over a large area</li></ul></td></tr>
+<tr><th>Disadvantages</th><td><ul><li>Long internal transport and handling</li><li>Delay in issue to distant departments</li><li>Risk of total loss (fire)</li><li>Inconvenient for a widely spread plant</li></ul></td>
+<td><ul><li>Higher investment; duplicated stocks</li><li>More staff and overheads</li><li>Weaker overall control; uneven records</li><li>One store may hold a surplus while another runs short</li></ul></td></tr></tbody></table>
+<p><strong>In practice:</strong> a central store with small sub-stores (a mixed system) is common in large factories.</p>
+    </details>
+  </div>
+  <!-- unit3-answers:end -->
 
   <h2 id="unit4">Unit 4 · Production planning and control</h2>
   <ul>
