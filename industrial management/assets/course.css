@@ -104,3 +104,7 @@ footer { color: var(--quiet); font-size: .94em; border-top: 1px solid var(--rule
 .quiz .right { color: #1f6b3a; }
 .quiz .wrong { color: #a32424; }
 @media print { .quiz .feedback { display: none; } }
+.pyq { border-top: 1px solid var(--rule); padding: .55rem 0 .1rem; }
+.pyq > p { margin: 0 0 .35rem; }
+.pyq details { margin: .35rem 0 .6rem; }
+.pyq details .pair { font-size: .95em; }
