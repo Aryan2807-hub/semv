@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">National bodies for SC, ST, OBC and women</title><desc id="d">NCSC Article 338, NCST Article 338A, NCBC Article 338B are constitutional; NCW is statutory under the 1990 Act.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#5f5b10" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker></defs>
+<rect width="760" height="250" fill="#fcfcf8"/>
+<rect x="20.0" y="30.0" width="160" height="130" rx="4" fill="#f4f3e2" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="100.0" y="61.3" font-size="18" text-anchor="middle" fill="#5f5b10" font-weight="700">NCSC</text>
+<text x="100.0" y="89.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Article 338</text>
+<text x="100.0" y="121.5" font-size="14" text-anchor="middle" fill="#272638">Scheduled</text><text x="100.0" y="138.3" font-size="14" text-anchor="middle" fill="#272638">Castes</text>
+<rect x="207.0" y="30.0" width="160" height="130" rx="4" fill="#f4f3e2" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="287.0" y="61.3" font-size="18" text-anchor="middle" fill="#5f5b10" font-weight="700">NCST</text>
+<text x="287.0" y="89.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Article 338A</text>
+<text x="287.0" y="121.5" font-size="14" text-anchor="middle" fill="#272638">Scheduled</text><text x="287.0" y="138.3" font-size="14" text-anchor="middle" fill="#272638">Tribes</text>
+<rect x="394.0" y="30.0" width="160" height="130" rx="4" fill="#f4f3e2" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="474.0" y="61.3" font-size="18" text-anchor="middle" fill="#5f5b10" font-weight="700">NCBC</text>
+<text x="474.0" y="89.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Article 338B</text>
+<text x="474.0" y="121.5" font-size="14" text-anchor="middle" fill="#272638">Backward</text><text x="474.0" y="138.3" font-size="14" text-anchor="middle" fill="#272638">Classes</text>
+<rect x="581.0" y="30.0" width="160" height="130" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="661.0" y="61.3" font-size="18" text-anchor="middle" fill="#5f5b10" font-weight="700">NCW</text>
+<text x="661.0" y="89.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Act of 1990</text>
+<text x="661.0" y="129.9" font-size="14" text-anchor="middle" fill="#272638">Women</text>
+<path d="M22.0,180.0 L554.0,180.0" fill="none" stroke="#5f5b10" stroke-width="2"/>
+<text x="288.0" y="204.6" font-size="13" text-anchor="middle" fill="#272638">constitutional bodies · members appointed by the President</text>
+<path d="M582.0,180.0 L740.0,180.0" fill="none" stroke="#554e63" stroke-width="2"/>
+<text x="661.0" y="204.6" font-size="13" text-anchor="middle" fill="#272638">statutory body</text>
+<text x="661.0" y="222.2" font-size="12" text-anchor="middle" fill="#272638">nominated by the Union</text>
+</svg>

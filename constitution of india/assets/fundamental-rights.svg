@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">The six Fundamental Rights</title><desc id="d">Equality 14 to 18, freedom 19 to 22, against exploitation 23 to 24, religion 25 to 28, cultural and educational 29 to 30, constitutional remedies 32.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#5f5b10" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker></defs>
+<rect width="760" height="290" fill="#fcfcf8"/>
+<rect x="25.0" y="25.0" width="130" height="90" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="90.0" y="60.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Equality</text>
+<text x="90.0" y="102.5" font-size="13" text-anchor="middle" fill="#5f5b10">Art. 14–18</text>
+<rect x="170.0" y="25.0" width="130" height="90" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="235.0" y="60.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Freedom</text>
+<text x="235.0" y="102.5" font-size="13" text-anchor="middle" fill="#5f5b10">Art. 19–22</text>
+<rect x="315.0" y="25.0" width="130" height="90" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="380.0" y="52.8" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Against</text><text x="380.0" y="68.3" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">exploitation</text>
+<text x="380.0" y="102.5" font-size="13" text-anchor="middle" fill="#5f5b10">Art. 23–24</text>
+<rect x="460.0" y="25.0" width="130" height="90" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="525.0" y="52.8" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Freedom of</text><text x="525.0" y="68.3" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">religion</text>
+<text x="525.0" y="102.5" font-size="13" text-anchor="middle" fill="#5f5b10">Art. 25–28</text>
+<rect x="605.0" y="25.0" width="130" height="90" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="670.0" y="52.8" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Cultural and</text><text x="670.0" y="68.3" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">educational</text>
+<text x="670.0" y="102.5" font-size="13" text-anchor="middle" fill="#5f5b10">Art. 29–30</text>
+<rect x="25.0" y="185.0" width="710" height="70" rx="4" fill="#f4f3e2" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="380.0" y="212.2" font-size="15" text-anchor="middle" fill="#272638" font-weight="700">Constitutional remedies · Article 32</text>
+<text x="380.0" y="237.6" font-size="13" text-anchor="middle" fill="#272638">the right that enforces all the others, through writs</text>
+<path d="M90.0,185.0 L90.0,117.0" fill="none" stroke="#5f5b10" stroke-width="1.4" marker-end="url(#ac)"/>
+<path d="M235.0,185.0 L235.0,117.0" fill="none" stroke="#5f5b10" stroke-width="1.4" marker-end="url(#ac)"/>
+<path d="M380.0,185.0 L380.0,117.0" fill="none" stroke="#5f5b10" stroke-width="1.4" marker-end="url(#ac)"/>
+<path d="M525.0,185.0 L525.0,117.0" fill="none" stroke="#5f5b10" stroke-width="1.4" marker-end="url(#ac)"/>
+<path d="M670.0,185.0 L670.0,117.0" fill="none" stroke="#5f5b10" stroke-width="1.4" marker-end="url(#ac)"/>
+</svg>

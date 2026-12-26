@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Constitutional history of India, 1773 to 1950</title><desc id="d">Company rule Acts 1773 to 1853, Crown rule Acts 1858 to 1935, then making of the Constitution 1946 to 1950.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#5f5b10" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker></defs>
+<rect width="780" height="270" fill="#fcfcf8"/>
+<path d="M30.0,135.0 L755.0,135.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M65.0,135.0 L65.0,98.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="65.0" y="93.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1773</text>
+<text x="65.0" y="49.0" font-size="12" text-anchor="middle" fill="#272638">Regulating</text><text x="65.0" y="63.4" font-size="12" text-anchor="middle" fill="#272638">Act</text>
+<path d="M157.0,135.0 L157.0,172.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="157.0" y="189.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1858</text>
+<text x="157.0" y="211.0" font-size="12" text-anchor="middle" fill="#272638">Crown rule</text><text x="157.0" y="225.4" font-size="12" text-anchor="middle" fill="#272638">begins</text>
+<path d="M249.0,135.0 L249.0,98.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="249.0" y="93.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1909</text>
+<text x="249.0" y="49.0" font-size="12" text-anchor="middle" fill="#272638">Morley–Minto:</text><text x="249.0" y="63.4" font-size="12" text-anchor="middle" fill="#272638">separate electorates</text>
+<path d="M341.0,135.0 L341.0,172.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="341.0" y="189.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1919</text>
+<text x="341.0" y="211.0" font-size="12" text-anchor="middle" fill="#272638">Montagu–Chelmsford:</text><text x="341.0" y="225.4" font-size="12" text-anchor="middle" fill="#272638">dyarchy</text>
+<path d="M433.0,135.0 L433.0,98.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="433.0" y="93.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1935</text>
+<text x="433.0" y="49.0" font-size="12" text-anchor="middle" fill="#272638">GoI Act: provincial</text><text x="433.0" y="63.4" font-size="12" text-anchor="middle" fill="#272638">autonomy</text>
+<path d="M525.0,135.0 L525.0,172.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="525.0" y="189.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1946</text>
+<text x="525.0" y="211.0" font-size="12" text-anchor="middle" fill="#272638">Constituent</text><text x="525.0" y="225.4" font-size="12" text-anchor="middle" fill="#272638">Assembly meets</text>
+<path d="M617.0,135.0 L617.0,98.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="617.0" y="93.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1949</text>
+<text x="617.0" y="49.0" font-size="12" text-anchor="middle" fill="#272638">26 Nov:</text><text x="617.0" y="63.4" font-size="12" text-anchor="middle" fill="#272638">adopted</text>
+<path d="M709.0,135.0 L709.0,172.0" fill="none" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="709.0" y="189.2" font-size="15" text-anchor="middle" fill="#5f5b10" font-weight="700">1950</text>
+<text x="709.0" y="211.0" font-size="12" text-anchor="middle" fill="#272638">26 Jan:</text><text x="709.0" y="225.4" font-size="12" text-anchor="middle" fill="#272638">in force</text>
+<text x="150.0" y="259.2" font-size="12" text-anchor="middle" fill="#554e63" font-style="italic">Company, then Crown</text>
+<text x="640.0" y="259.2" font-size="12" text-anchor="middle" fill="#554e63" font-style="italic">Making of the Constitution</text>
+</svg>

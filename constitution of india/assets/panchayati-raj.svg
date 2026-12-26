@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Three-tier Panchayati Raj, with West Bengal names</title><desc id="d">Zilla Parishad at district, Panchayat Samiti at block, Gram Panchayat at village, and the Gram Sabha of all voters.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#5f5b10" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#5f5b10" stroke="#5f5b10" stroke-width="1"/></marker></defs>
+<rect width="780" height="330" fill="#fcfcf8"/>
+<text x="140.0" y="22.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Level</text>
+<text x="395.0" y="22.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Elected body and its head</text>
+<text x="665.0" y="22.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Executive officer</text>
+<rect x="65.0" y="42.0" width="150" height="46" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="140.0" y="69.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">District</text>
+<rect x="265.0" y="38.0" width="260" height="54" rx="4" fill="#f4f3e2" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="395.0" y="61.5" font-size="14" text-anchor="middle" fill="#272638">Zilla Parishad</text><text x="395.0" y="78.3" font-size="14" text-anchor="middle" fill="#272638">head: Sabhadhipati</text>
+<rect x="565.0" y="42.0" width="200" height="46" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="665.0" y="62.0" font-size="12" text-anchor="middle" fill="#272638">Executive Officer</text><text x="665.0" y="76.4" font-size="12" text-anchor="middle" fill="#272638">(CEO in many States)</text>
+<path d="M215.0,65.0 L265.0,65.0" fill="none" stroke="#554e63" stroke-width="1.2"/>
+<path d="M525.0,65.0 L565.0,65.0" fill="none" stroke="#554e63" stroke-width="1.2"/>
+<rect x="65.0" y="120.0" width="150" height="46" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="140.0" y="147.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Block</text>
+<rect x="265.0" y="116.0" width="260" height="54" rx="4" fill="#f4f3e2" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="395.0" y="139.5" font-size="14" text-anchor="middle" fill="#272638">Panchayat Samiti</text><text x="395.0" y="156.3" font-size="14" text-anchor="middle" fill="#272638">head: Sabhapati</text>
+<rect x="565.0" y="120.0" width="200" height="46" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="665.0" y="147.2" font-size="12" text-anchor="middle" fill="#272638">Block Development Officer</text>
+<path d="M215.0,143.0 L265.0,143.0" fill="none" stroke="#554e63" stroke-width="1.2"/>
+<path d="M525.0,143.0 L565.0,143.0" fill="none" stroke="#554e63" stroke-width="1.2"/>
+<path d="M395.0,116.0 L395.0,92.0" fill="none" stroke="#5f5b10" stroke-width="1.6" marker-end="url(#ac)"/>
+<rect x="65.0" y="198.0" width="150" height="46" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="140.0" y="225.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Village</text>
+<rect x="265.0" y="194.0" width="260" height="54" rx="4" fill="#f4f3e2" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="395.0" y="217.5" font-size="14" text-anchor="middle" fill="#272638">Gram Panchayat</text><text x="395.0" y="234.3" font-size="14" text-anchor="middle" fill="#272638">head: Pradhan</text>
+<rect x="565.0" y="198.0" width="200" height="46" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5"/>
+<text x="665.0" y="218.0" font-size="12" text-anchor="middle" fill="#272638">Panchayat secretary</text><text x="665.0" y="232.4" font-size="12" text-anchor="middle" fill="#272638">and staff</text>
+<path d="M215.0,221.0 L265.0,221.0" fill="none" stroke="#554e63" stroke-width="1.2"/>
+<path d="M525.0,221.0 L565.0,221.0" fill="none" stroke="#554e63" stroke-width="1.2"/>
+<path d="M395.0,194.0 L395.0,170.0" fill="none" stroke="#5f5b10" stroke-width="1.6" marker-end="url(#ac)"/>
+<rect x="115.0" y="277.0" width="560" height="42" rx="4" fill="#fcfcf8" stroke="#5f5b10" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="395.0" y="302.9" font-size="14" text-anchor="middle" fill="#272638">Gram Sabha: everyone on the electoral roll of the village area</text>
+<path d="M395.0,277.0 L395.0,248.0" fill="none" stroke="#5f5b10" stroke-width="1.6" marker-end="url(#ac)"/>
+</svg>
