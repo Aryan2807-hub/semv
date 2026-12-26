@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 · Decision tree, decision table and structured English</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 2 · Lesson 13</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0012-data-dictionary.html">Previous: Lesson 12: Data dictionary</a>
+      <a rel="next" href="0014-partitioning-top-down-bottom-up-structure-chart.html">Next: Lesson 14: Partitioning, top-down and bottom-up design, structure charts</a>
+    </div>
+    <ol start="10">
+      <li><a href="0010-context-diagram-and-dfd-basics.html"><span class="lesson-number">Lesson 10</span> Context diagram and DFD basics</a></li>
+      <li><a href="0011-dfd-worked-problems.html"><span class="lesson-number">Lesson 11</span> DFD worked problems</a></li>
+      <li><a href="0012-data-dictionary.html"><span class="lesson-number">Lesson 12</span> Data dictionary</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 13</span> Decision tree, decision table and structured English</span></li>
+      <li><a href="0014-partitioning-top-down-bottom-up-structure-chart.html"><span class="lesson-number">Lesson 14</span> Partitioning, top-down and bottom-up design, structure charts</a></li>
+      <li><a href="0015-coupling-and-cohesion.html"><span class="lesson-number">Lesson 15</span> Coupling and cohesion</a></li>
+      <li><a href="0016-function-vs-object-oriented.html"><span class="lesson-number">Lesson 16</span> Functional versus object-oriented approach</a></li>
+      <li><a href="0017-closed-book-check.html"><span class="lesson-number">Lesson 17</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 2 / Lesson 13 / 13 minutes</p>
+    <h1>Decision tree, decision table and structured English</h1>
+    <p>Express one business rule in three ways and know when to use each.</p>
+  </header>
+  <p><strong>Rule (original):</strong> regular customers get 15% discount on orders of ₹10,000 or more and 10% below that. New customers get 5% on orders of ₹10,000 or more and nothing below that.</p>
+  <h2>Decision tree</h2>
+  <figure class="diagram wide"><img src="../../assets/decision-tree-discount.svg" alt="Decision tree with customer type then order value."><figcaption>Conditions on the branches, actions at the leaves.</figcaption></figure>
+  <h2>Decision table</h2>
+  <table class="pair center"><thead><tr><th scope="col"></th><th scope="col">Rule 1</th><th scope="col">Rule 2</th><th scope="col">Rule 3</th><th scope="col">Rule 4</th></tr></thead><tbody>
+<tr><td>Regular customer?</td><td>Y</td><td>Y</td><td>N</td><td>N</td></tr>
+<tr><td>Order ≥ ₹10,000?</td><td>Y</td><td>N</td><td>Y</td><td>N</td></tr>
+<tr><td>15% discount</td><td>X</td><td></td><td></td><td></td></tr>
+<tr><td>10% discount</td><td></td><td>X</td><td></td><td></td></tr>
+<tr><td>5% discount</td><td></td><td></td><td>X</td><td></td></tr>
+<tr><td>No discount</td><td></td><td></td><td></td><td>X</td></tr></tbody></table>
+  <p>It has four parts: <strong>condition stub</strong> (the questions), <strong>condition entries</strong> (Y / N), <strong>action stub</strong> (the actions) and <strong>action entries</strong> (X). With n yes/no conditions there are 2<sup>n</sup> rules. A “–” means the condition does not matter, which merges two rules into one.</p>
+  <h2>Structured English</h2>
+  <pre>IF customer is regular
+   IF order-value &gt;= 10000 THEN discount = 15%
+   ELSE discount = 10%
+   ENDIF
+ELSE
+   IF order-value &gt;= 10000 THEN discount = 5%
+   ELSE discount = 0
+   ENDIF
+ENDIF</pre>
+  <p>It uses only sequence, selection (IF, CASE) and repetition (WHILE, REPEAT), strong verbs and names from the data dictionary.</p>
+  <h2>Which to use</h2>
+  <table class="pair"><thead><tr><th scope="col">Tool</th><th scope="col">Best when</th><th scope="col">Weakness</th></tr></thead><tbody>
+<tr><td>Decision tree</td><td>Order of conditions matters; few conditions</td><td>Grows large; may miss combinations</td></tr>
+<tr><td>Decision table</td><td>Many conditions; must check completeness</td><td>Does not show sequence; users need training</td></tr>
+<tr><td>Structured English</td><td>Sequences and loops with a few decisions</td><td>Hard to follow with many conditions</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="2 to the power 3."><legend>1. Three yes/no conditions give how many rules?</legend>
+<label><input type="radio" name="q1" value="a"> six</label>
+<label><input type="radio" name="q1" value="b"> eight</label>
+<label><input type="radio" name="q1" value="c"> nine</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Every combination gets a column."><legend>2. The best tool for checking completeness is the:</legend>
+<label><input type="radio" name="q2" value="a"> decision table</label>
+<label><input type="radio" name="q2" value="b"> decision tree</label>
+<label><input type="radio" name="q2" value="c"> structured English</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(v)</strong> · 1 mark · What is a decision table?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A table that lists all combinations of conditions and the action to take for each, one combination (rule) per column.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), representing complex processing logic. <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a> also lists decision tables as a design notation and a test technique.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Convert your college’s attendance rule into a decision table.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

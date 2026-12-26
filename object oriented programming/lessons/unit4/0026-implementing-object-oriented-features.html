@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26 · Implementing object-oriented language features</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 4 · Lesson 26</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0025-drawing-application-with-undo.html">Previous: Lesson 25: A drawing application with undo and redo</a>
+      <a rel="next" href="0027-memory-management.html">Next: Lesson 27: Memory management and garbage collection</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-model-view-controller.html"><span class="lesson-number">Lesson 23</span> The Model-View-Controller pattern</a></li>
+      <li><a href="0024-commands-as-methods-and-objects.html"><span class="lesson-number">Lesson 24</span> Commands as methods and as objects</a></li>
+      <li><a href="0025-drawing-application-with-undo.html"><span class="lesson-number">Lesson 25</span> A drawing application with undo and redo</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 26</span> Implementing object-oriented language features</span></li>
+      <li><a href="0027-memory-management.html"><span class="lesson-number">Lesson 27</span> Memory management and garbage collection</a></li>
+      <li><a href="0028-closed-book-check.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 4 / Lesson 26 / 13 minutes</p>
+    <h1>Implementing object-oriented language features</h1>
+    <p>Look under the language: how objects, inheritance and dispatch are represented.</p>
+  </header>
+  <table class="pair"><thead><tr><th scope="col">Feature</th><th scope="col">Usual implementation</th></tr></thead><tbody>
+<tr><td>Object</td><td>A block of heap memory: a header (link to its class) and the instance fields</td></tr>
+<tr><td>Method</td><td>One copy of code per class; the object is passed as a hidden first argument, <code>this</code></td></tr>
+<tr><td>Encapsulation</td><td>Checked by the compiler (and the JVM’s verifier), so it costs almost nothing at run time</td></tr>
+<tr><td>Inheritance of fields</td><td>Parent’s fields come first, so code written for the parent finds them at the same offset</td></tr>
+<tr><td>Overriding</td><td>Virtual method table</td></tr>
+<tr><td>Overloading</td><td>The compiler picks a method by its signature; each version is in effect a different name</td></tr>
+<tr><td>Interfaces</td><td>A separate interface table, or a search with a cache</td></tr>
+<tr><td><code>instanceof</code></td><td>Follow the class link and its chain of parents</td></tr></tbody></table>
+  <h2>Virtual method table</h2>
+  <p>A <strong>virtual method table (vtable)</strong> is a table of method addresses that a compiler or run-time system keeps <strong>for each class</strong>. It is the usual way to implement dynamic method dispatch.</p><figure class="diagram wide"><img src="../../assets/vtable.svg" alt="Two objects, two class tables and the method code."></figure><p><strong>How it works:</strong></p><ol><li>Each overridable method gets a fixed slot number. A subclass uses the same slots as its parent.</li><li>The subclass’s table starts as a copy of the parent’s. An overridden method replaces the address in its slot; new methods are added at the end.</li><li>Each object carries a hidden pointer to its class’s table.</li><li><code>a.sound()</code> means: follow the object to its table, read slot 0, jump to that address.</li></ol><p><strong>Cost:</strong> one table per class, one pointer per object, and one or two extra memory reads per call. Static, private and final methods need no table, because they are bound early. (The Java specification does not demand a vtable, but common JVMs use one.)</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Each object holds only a pointer to it."><legend>1. There is one method table per:</legend>
+<label><input type="radio" name="q1" value="a"> object</label>
+<label><input type="radio" name="q1" value="b"> class</label>
+<label><input type="radio" name="q1" value="c"> call</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="So the same call finds it."><legend>2. An overriding method takes the parent’s:</legend>
+<label><input type="radio" name="q2" value="a"> slot number</label>
+<label><input type="radio" name="q2" value="b"> source file</label>
+<label><input type="radio" name="q2" value="c"> object header</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="That is how the code knows which object."><legend>3. The hidden argument of an instance method is:</legend>
+<label><input type="radio" name="q3" value="a"> super</label>
+<label><input type="radio" name="q3" value="b"> static</label>
+<label><input type="radio" name="q3" value="c"> this</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(e)</strong> · 5 marks · Write a short note on: Virtual method table.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>virtual method table (vtable)</strong> is a table of method addresses that a compiler or run-time system keeps <strong>for each class</strong>. It is the usual way to implement dynamic method dispatch.</p><figure class="diagram wide"><img src="../../assets/vtable.svg" alt="Two objects, two class tables and the method code."></figure><p><strong>How it works:</strong></p><ol><li>Each overridable method gets a fixed slot number. A subclass uses the same slots as its parent.</li><li>The subclass’s table starts as a copy of the parent’s. An overridden method replaces the address in its slot; new methods are added at the end.</li><li>Each object carries a hidden pointer to its class’s table.</li><li><code>a.sound()</code> means: follow the object to its table, read slot 0, jump to that address.</li></ol><p><strong>Cost:</strong> one table per class, one pointer per object, and one or two extra memory reads per call. Static, private and final methods need no table, because they are bound early. (The Java specification does not demand a vtable, but common JVMs use one.)</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">Java Language Specification, chapter 8: Classes</a>, on overriding.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Draw the tables for Shape, Circle and Triangle.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

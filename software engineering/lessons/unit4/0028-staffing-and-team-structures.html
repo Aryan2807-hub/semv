@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28 · Staffing and team structures</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 4 · Lesson 28</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0027-scheduling-wbs-gantt-pert.html">Previous: Lesson 27: Project scheduling: WBS, Gantt chart and PERT</a>
+      <a rel="next" href="0029-software-configuration-management.html">Next: Lesson 29: Software configuration management</a>
+    </div>
+    <ol start="26">
+      <li><a href="0026-project-management-and-planning.html"><span class="lesson-number">Lesson 26</span> Project management, the 4 P’s and the project plan</a></li>
+      <li><a href="0027-scheduling-wbs-gantt-pert.html"><span class="lesson-number">Lesson 27</span> Project scheduling: WBS, Gantt chart and PERT</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 28</span> Staffing and team structures</span></li>
+      <li><a href="0029-software-configuration-management.html"><span class="lesson-number">Lesson 29</span> Software configuration management</a></li>
+      <li><a href="0030-quality-assurance-cmmi-and-monitoring.html"><span class="lesson-number">Lesson 30</span> Quality assurance, CMMI and project monitoring</a></li>
+      <li><a href="0031-closed-book-check.html"><span class="lesson-number">Lesson 31</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 4 / Lesson 28 / 11 minutes</p>
+    <h1>Staffing and team structures</h1>
+    <p>Match a team structure to a project, and explain why adding people late does not help.</p>
+  </header>
+  <h2>Three team structures</h2>
+  <figure class="diagram wide"><img src="../../assets/team-structures.svg" alt="Chief programmer, democratic and mixed control teams."><figcaption>Arrows show who directs whom; plain lines show who talks to whom.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Chief programmer</th><th scope="col">Democratic</th><th scope="col">Mixed control</th></tr></thead><tbody>
+<tr><td>Control</td><td>One senior engineer designs and assigns</td><td>Shared; leadership rotates</td><td>Senior engineers lead small groups</td></tr>
+<tr><td>Communication paths</td><td>Few</td><td>Many: n(n − 1)/2</td><td>Within a group and among seniors</td></tr>
+<tr><td>Best for</td><td>Small, simple, urgent projects</td><td>Research, hard problems, up to 5 or 6 people</td><td>Large projects</td></tr>
+<tr><td>Weakness</td><td>Depends on one person; low morale</td><td>Slow decisions; time lost in discussion</td><td>Problems pass through levels</td></tr></tbody></table>
+  <h2>Organization structure</h2>
+  <p><strong>Functional format:</strong> teams by phase (design, coding, testing) serve all projects: specialization and good documents. <strong>Project format:</strong> one team stays with one project from start to end: ownership, but uneven use of staff. <strong>Matrix format:</strong> staff belong to functions and are lent to projects.</p>
+  <h2>How many, and when</h2>
+  <p>Staff follow the <a href="../unit1/0008-cocomo-delphi-and-rayleigh.html">Rayleigh curve</a>: few at first, a peak around coding and testing, then fewer. <strong>Brooks’s law:</strong> adding people to a late software project makes it later, because newcomers need training and communication paths grow. Example: 5 people have 10 paths; 8 people have 28.</p>
+  <p><strong>A good software engineer has:</strong> technical knowledge, domain knowledge, programming ability, communication skill, motivation, and the ability to work in a team.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="6 x 5 / 2 = 15."><legend>1. Six people in a democratic team have how many paths?</legend>
+<label><input type="radio" name="q1" value="a"> twelve</label>
+<label><input type="radio" name="q1" value="b"> fifteen</label>
+<label><input type="radio" name="q1" value="c"> thirty</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Everything depends on one person."><legend>2. A single point of failure is the weakness of:</legend>
+<label><input type="radio" name="q2" value="a"> chief programmer</label>
+<label><input type="radio" name="q2" value="b"> democratic team</label>
+<label><input type="radio" name="q2" value="c"> mixed control</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xii)</strong> · 1 mark · The ___ team structure, as the name implies, does not enforce any formal team hierarchy.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Democratic</strong> team structure.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), organization and team structures.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Say which structure you would use for a 4-person college project, and why.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

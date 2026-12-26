@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Link, association and qualified association</title><desc id="d">Class diagram of Person works for Company, object diagram with links, and Bank qualified by account number to Account.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fafcfc" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fafcfc" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f646c" stroke="#0f646c" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#0f646c" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fafcfc" stroke="#0f646c" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fafcfc" stroke="#0f646c" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#0f646c" stroke="#0f646c" stroke-width="1"/></marker></defs>
+<rect width="760" height="270" fill="#fafcfc"/>
+<text x="190.0" y="22.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Association (between classes)</text>
+<rect x="20.0" y="40.0" width="100" height="40" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="70.0" y="64.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Person</text>
+<rect x="260.0" y="40.0" width="100" height="40" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="310.0" y="64.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Company</text>
+<path d="M120.0,60.0 Q190.0,60.0 260.0,60.0" fill="none" stroke="#272638" stroke-width="1.5"/>
+<text x="133.0" y="77.9" font-size="14" text-anchor="middle" fill="#272638">*</text>
+<text x="250.0" y="77.2" font-size="12" text-anchor="middle" fill="#272638">1</text>
+<text x="190.0" y="134.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Links (between objects)</text>
+<rect x="15.0" y="153.0" width="110" height="34" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="70.0" y="174.2" font-size="12" text-anchor="middle" fill="#272638">asha : Person</text>
+<rect x="15.0" y="213.0" width="110" height="34" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="70.0" y="234.2" font-size="12" text-anchor="middle" fill="#272638">ravi : Person</text>
+<rect x="255.0" y="183.0" width="110" height="34" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="310.0" y="204.2" font-size="12" text-anchor="middle" fill="#272638">tcs : Company</text>
+<path d="M125.0,176.9 Q190.0,185.0 255.0,193.1" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M125.0,223.1 Q190.0,215.0 255.0,206.9" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M395.0,15.0 L395.0,255.0" fill="none" stroke="#554e63" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="580.0" y="22.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Qualified association</text>
+<rect x="420.0" y="82.0" width="80" height="56" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="460.0" y="114.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Bank</text>
+<rect x="500.0" y="93.0" width="90" height="34" rx="0" fill="#e9f4f4" stroke="#0f646c" stroke-width="1.5"/>
+<text x="545.0" y="114.2" font-size="12" text-anchor="middle" fill="#272638">accountNo</text>
+<rect x="655.0" y="87.0" width="90" height="46" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="700.0" y="114.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Account</text>
+<path d="M590.0,110.0 Q622.5,110.0 655.0,110.0" fill="none" stroke="#272638" stroke-width="1.5"/>
+<text x="640.0" y="102.2" font-size="12" text-anchor="middle" fill="#272638">0..1</text>
+<text x="580.0" y="179.0" font-size="13" text-anchor="middle" fill="#272638">One bank has many accounts,</text><text x="580.0" y="194.6" font-size="13" text-anchor="middle" fill="#272638">but bank + accountNo</text><text x="580.0" y="210.2" font-size="13" text-anchor="middle" fill="#272638">selects at most one.</text>
+<rect x="161.0" y="39.2" width="58.0" height="16.4" fill="#fafcfc"/><text x="190.0" y="51.2" font-size="12" text-anchor="middle" fill="#554e63">works for</text>
+</svg>

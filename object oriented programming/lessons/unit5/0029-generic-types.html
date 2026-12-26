@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29 · Generic types</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 29</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="next" href="0030-collections.html">Next: Lesson 30: The collections framework</a>
+    </div>
+    <ol start="29">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 29</span> Generic types</span></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 29 / 13 minutes</p>
+    <h1>Generic types</h1>
+    <p>Write one class that works safely for many types.</p>
+  </header>
+  <p>Before generics (Java 5), a list held plain Objects: <code>Integer n = (Integer) list.get(0);</code> compiled even if the item was a String, and failed at run time. <strong>Generics</strong> make the type a parameter, so the compiler checks it.</p>
+  <pre>// generic class
+class Pair&lt;A, B&gt; {
+    private final A first; private final B second;
+    Pair(A first, B second) { this.first = first; this.second = second; }
+    A getFirst() { return first; }
+    B getSecond() { return second; }
+}
+
+public class GenericsDemo {
+    // bounded generic method
+    static &lt;T extends Comparable&lt;T&gt;&gt; T max(T a, T b) {
+        return a.compareTo(b) &gt;= 0 ? a : b;
+    }
+    // wildcard
+    static double sum(java.util.List&lt;? extends Number&gt; list) {
+        double s = 0;
+        for (Number n : list) s += n.doubleValue();
+        return s;
+    }
+    public static void main(String[] args) {
+        Pair&lt;String, Integer&gt; p = new Pair&lt;&gt;("Asha", 91);
+        // no cast needed
+        int marks = p.getSecond();
+        System.out.println(p.getFirst() + " " + marks);
+        System.out.println(max(3, 7) + " " + max("pen", "ink"));
+        System.out.println(sum(java.util.List.of(1, 2.5, 3)));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha 91
+7 pen
+6.5</pre>
+  <table class="pair"><thead><tr><th scope="col">Syntax</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td><code>class Pair&lt;A, B&gt;</code></td><td>Generic class with two type parameters</td></tr>
+<tr><td><code>&lt;T extends Comparable&lt;T&gt;&gt;</code></td><td>Bound: T must be comparable with itself</td></tr>
+<tr><td><code>List&lt;?&gt;</code></td><td>List of some unknown type</td></tr>
+<tr><td><code>List&lt;? extends Number&gt;</code></td><td>Number or any subtype: read from it</td></tr>
+<tr><td><code>List&lt;? super Integer&gt;</code></td><td>Integer or any supertype: put Integers in</td></tr></tbody></table>
+  <p><strong>Advantages:</strong> type safety at compile time, no casts, reusable code.</p>
+  <h2>Two traps</h2>
+  <ul><li><strong><code>List&lt;Integer&gt;</code> is not a <code>List&lt;Number&gt;</code></strong>, though Integer is a Number. Otherwise someone could add a Double to your list of Integers.</li><li><strong>Type erasure:</strong> the compiler removes type parameters after checking, so <code>new T()</code>, <code>List&lt;int&gt;</code> and <code>x instanceof List&lt;String&gt;</code> on a plain Object do not work.</li></ul>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="They are found before the program runs."><legend>1. Generics move type errors to:</legend>
+<label><input type="radio" name="q1" value="a"> run time</label>
+<label><input type="radio" name="q1" value="b"> compile time</label>
+<label><input type="radio" name="q1" value="c"> load time</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Primitives need their wrapper class."><legend>2. A legal type argument is:</legend>
+<label><input type="radio" name="q2" value="a"> Integer</label>
+<label><input type="radio" name="q2" value="b"> int</label>
+<label><input type="radio" name="q2" value="c"> double</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Bytecode mostly works with plain Objects and casts."><legend>3. Removing type parameters after checking is called:</legend>
+<label><input type="radio" name="q3" value="a"> boxing</label>
+<label><input type="radio" name="q3" value="b"> binding</label>
+<label><input type="radio" name="q3" value="c"> erasure</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/java/generics/index.html">Oracle Java Tutorials: Generics</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Turn ArrayStack from Lesson 01 into Stack&lt;T&gt; and send it.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

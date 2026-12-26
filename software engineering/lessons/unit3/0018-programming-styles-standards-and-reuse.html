@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 · Structured and OO programming, information hiding, reuse, standards</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 18</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="next" href="0019-system-documentation.html">Next: Lesson 19: System documentation</a>
+    </div>
+    <ol start="18">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</span></li>
+      <li><a href="0019-system-documentation.html"><span class="lesson-number">Lesson 19</span> System documentation</a></li>
+      <li><a href="0020-verification-validation-and-testing-process.html"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</a></li>
+      <li><a href="0021-levels-of-testing.html"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</a></li>
+      <li><a href="0022-black-box-testing.html"><span class="lesson-number">Lesson 22</span> Black-box testing</a></li>
+      <li><a href="0023-white-box-and-basis-path-testing.html"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</a></li>
+      <li><a href="0024-reliability-metrics-monitoring-control.html"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 18 / 15 minutes</p>
+    <h1>Structured and OO programming, information hiding, reuse, standards</h1>
+    <p>Write code others can maintain, and know what to do with code nobody can.</p>
+  </header>
+  <h2>Structured programming</h2>
+  <p>Build programs from three constructs only: <strong>sequence, selection and iteration</strong>. Each has one entry and one exit, and GOTO is avoided. Programs are split into modules and are easier to read, test and prove.</p>
+  <h2>Object-oriented programming</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Structured</th><th scope="col">Object-oriented</th></tr></thead><tbody>
+<tr><td>Unit</td><td>Function</td><td>Class and object</td></tr>
+<tr><td>Focus</td><td>Procedure</td><td>Data with its operations</td></tr>
+<tr><td>Data protection</td><td>Weak; globals are common</td><td>Strong; private data</td></tr>
+<tr><td>Reuse</td><td>Function calls</td><td>Inheritance, composition, polymorphism</td></tr>
+<tr><td>Languages</td><td>C, Pascal</td><td>Java, C++, Python</td></tr></tbody></table>
+  <h2>Information hiding</h2>
+  <p>A module hides its internal data and design decisions and shows only an interface (Parnas, 1972). Others can then use it without depending on its details, so those details can change safely. Example: a <code>Stack</code> offers <code>push()</code> and <code>pop()</code>; whether it uses an array or a list is hidden.</p>
+  <h2>Reuse</h2>
+  <p>Use existing assets instead of building again: code libraries, classes, components, design patterns, frameworks, specifications, test cases. <strong>Benefits:</strong> less cost and time, higher reliability because the part is already tested. <strong>Problems:</strong> finding, understanding and adapting parts; the extra cost of making a part reusable; “not invented here” attitude.</p>
+  <h2>Coding standards and legacy code</h2>
+  <p>Standards are compulsory rules; guidelines are advice. Code review (<strong>walkthrough</strong>: informal, led by the author; <strong>inspection</strong>: formal, checklist-based) checks that they are followed. Code that has become too hard to maintain is <strong>re-engineered</strong>: reverse engineering, restructuring, then forward engineering.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="One entry and one exit per construct."><legend>1. Structured programming avoids the use of:</legend>
+<label><input type="radio" name="q1" value="a"> loops</label>
+<label><input type="radio" name="q1" value="b"> functions</label>
+<label><input type="radio" name="q1" value="c"> GOTO</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="It is the first technical step of re-engineering."><legend>2. Recovering the design from code is called:</legend>
+<label><input type="radio" name="q2" value="a"> forward engineering</label>
+<label><input type="radio" name="q2" value="b"> reverse engineering</label>
+<label><input type="radio" name="q2" value="c"> concurrent engineering</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Only the interface is visible."><legend>3. Hiding how a stack stores data is:</legend>
+<label><input type="radio" name="q3" value="a"> information hiding</label>
+<label><input type="radio" name="q3" value="b"> code inspection</label>
+<label><input type="radio" name="q3" value="c"> control coupling</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B5</strong> · 5 marks · Write a short note on re-engineering legacy systems.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>legacy system</strong> is an old system that is still important to the business but is hard to maintain: old language, poor structure, missing documents, staff who have left. <strong>Re-engineering</strong> examines and rebuilds it in a better form, keeping its functions but improving its quality.</p><p class="mnemonic">Legacy system → reverse engineering → restructuring → forward engineering → new system</p><ol><li><strong>Inventory analysis:</strong> choose which systems are worth it.</li><li><strong>Document restructuring:</strong> recreate the needed documents.</li><li><strong>Reverse engineering:</strong> recover the design and specification from the code.</li><li><strong>Code restructuring:</strong> remove GOTOs, dead and duplicate code.</li><li><strong>Data restructuring:</strong> clean and redesign files or databases.</li><li><strong>Forward engineering:</strong> rebuild using modern design, language and platform.</li></ol><p><strong>Advantages:</strong> lower cost and risk than a new development, and business rules are preserved. <strong>Limits:</strong> costly when the code is very poor, and there is a limit to how far the old design can be improved.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(a)</strong> · 7 marks · Briefly explain the different coding standards and guidelines.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coding standards</strong> are rules every programmer in the organization must follow. <strong>Guidelines</strong> are advice that leaves the details to the programmer.</p><p><strong>Typical standards</strong></p><ol><li><strong>Limited use of globals:</strong> state which data may be global.</li><li><strong>Module header:</strong> name, author, date, purpose, functions with parameters, globals used, change history.</li><li><strong>Naming conventions:</strong> for example <code>MAX_SIZE</code> for constants, <code>totalMarks</code> for variables, <code>Student</code> for classes.</li><li><strong>Error handling:</strong> functions report errors in one uniform way, such as returning 0 for success and 1 for failure.</li><li><strong>Layout:</strong> fixed indentation, one statement per line, braces in a fixed style.</li></ol><p><strong>Typical guidelines</strong></p><ol><li>Do not write clever code that is hard to understand.</li><li>Avoid obscure side effects, such as changing a global inside a function without saying so.</li><li>Do not use one variable for several purposes.</li><li>Comment well: say why, not only what.</li><li>Keep functions short, doing one thing.</li><li>Avoid GOTO.</li></ol><p><strong>Benefits:</strong> uniform look, easier understanding, maintenance and reuse, and fewer errors.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), chapter on coding and testing; R. S. Pressman, <cite>Software Engineering: A Practitioner’s Approach</cite> (syllabus text 1), re-engineering.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Show the agent one of your own C functions and ask which guidelines it breaks.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 · The Iterator pattern</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 3 · Lesson 20</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0019-design-patterns-and-classification.html">Previous: Lesson 19: Design patterns and their classification</a>
+      <a rel="next" href="0021-observer-and-decorator.html">Next: Lesson 21: Observer and Decorator in one system</a>
+    </div>
+    <ol start="15">
+      <li><a href="0015-inheritance-super-and-final.html"><span class="lesson-number">Lesson 15</span> Inheritance, super and final</a></li>
+      <li><a href="0016-overriding-and-dynamic-dispatch.html"><span class="lesson-number">Lesson 16</span> Overriding and dynamic method dispatch</a></li>
+      <li><a href="0017-abstract-classes-and-interfaces.html"><span class="lesson-number">Lesson 17</span> Abstract classes and interfaces</a></li>
+      <li><a href="0018-links-and-associations.html"><span class="lesson-number">Lesson 18</span> Links, associations and qualified association</a></li>
+      <li><a href="0019-design-patterns-and-classification.html"><span class="lesson-number">Lesson 19</span> Design patterns and their classification</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 20</span> The Iterator pattern</span></li>
+      <li><a href="0021-observer-and-decorator.html"><span class="lesson-number">Lesson 21</span> Observer and Decorator in one system</a></li>
+      <li><a href="0022-closed-book-check.html"><span class="lesson-number">Lesson 22</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Lesson 20 / 13 minutes</p>
+    <h1>The Iterator pattern</h1>
+    <p>Write the pattern named in your syllabus: diagram, participants and program.</p>
+  </header>
+  <p>The <strong>Iterator</strong> pattern (behavioural) gives a way to access the elements of a collection <strong>one after another without exposing its internal representation</strong>.</p><figure class="diagram wide"><img src="../../assets/iterator-pattern.svg" alt="Iterator pattern class diagram."></figure><table class="pair"><thead><tr><th scope="col">Participant</th><th scope="col">Role</th><th scope="col">In the example</th></tr></thead><tbody>
+<tr><td>Iterator</td><td>Interface: hasNext(), next()</td><td><code>java.util.Iterator</code></td></tr>
+<tr><td>Concrete iterator</td><td>Keeps the current position</td><td>NameIterator</td></tr>
+<tr><td>Aggregate</td><td>Interface that creates an iterator</td><td><code>java.lang.Iterable</code></td></tr>
+<tr><td>Concrete aggregate</td><td>The collection</td><td>NameList</td></tr></tbody></table>
+  <h2>Program</h2>
+  <pre>import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+// concrete aggregate
+class NameList implements Iterable&lt;String&gt; {
+    // representation stays hidden
+    private final String[] names;
+    NameList(String... names) { this.names = names; }
+
+    public Iterator&lt;String&gt; iterator() { return new NameIterator(); }
+
+    // concrete iterator
+    private class NameIterator implements Iterator&lt;String&gt; {
+        // position of this traversal
+        private int next = 0;
+        public boolean hasNext() { return next &lt; names.length; }
+        public String next() {
+            if (!hasNext()) throw new NoSuchElementException();
+            return names[next++];
+        }
+    }
+}
+
+public class IteratorDemo {
+    public static void main(String[] args) {
+        NameList list = new NameList("Asha", "Ravi", "Tina");
+        Iterator&lt;String&gt; it = list.iterator();
+        while (it.hasNext()) System.out.print(it.next() + " ");
+        System.out.println();
+        // for-each uses iterator()
+        for (String s : list) System.out.print(s.length() + " ");
+        System.out.println();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha Ravi Tina 
+4 4 4</pre>
+  <h2>Why not just return the array?</h2>
+  <ul><li>The client could change it and break the collection’s invariant.</li><li>Changing the representation later would break the client.</li><li>Two loops at once need two positions; each iterator keeps its own.</li></ul>
+  <p>Java’s collections are <em>fail-fast</em>: changing a list while looping over it normally throws <code>ConcurrentModificationException</code>. Use the iterator’s own <code>remove()</code>.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="So several traversals can run together."><legend>1. The position in a traversal is kept by the:</legend>
+<label><input type="radio" name="q1" value="a"> client</label>
+<label><input type="radio" name="q1" value="b"> iterator</label>
+<label><input type="radio" name="q1" value="c"> collection</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="It calls iterator() behind the scenes."><legend>2. For-each works on any class that implements:</legend>
+<label><input type="radio" name="q2" value="a"> Iterable</label>
+<label><input type="radio" name="q2" value="b"> Runnable</label>
+<label><input type="radio" name="q2" value="c"> Comparable</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Only the elements are given out."><legend>3. The pattern hides the collection’s:</legend>
+<label><input type="radio" name="q3" value="a"> name</label>
+<label><input type="radio" name="q3" value="b"> size</label>
+<label><input type="radio" name="q3" value="c"> representation</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(a)</strong> · 4 marks · Explain the concept of the Iterator design pattern.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Iterator</strong> pattern (behavioural) gives a way to access the elements of a collection <strong>one after another without exposing its internal representation</strong>.</p><figure class="diagram wide"><img src="../../assets/iterator-pattern.svg" alt="Iterator pattern class diagram."></figure><table class="pair"><thead><tr><th scope="col">Participant</th><th scope="col">Role</th><th scope="col">In the example</th></tr></thead><tbody>
+<tr><td>Iterator</td><td>Interface: hasNext(), next()</td><td><code>java.util.Iterator</code></td></tr>
+<tr><td>Concrete iterator</td><td>Keeps the current position</td><td>NameIterator</td></tr>
+<tr><td>Aggregate</td><td>Interface that creates an iterator</td><td><code>java.lang.Iterable</code></td></tr>
+<tr><td>Concrete aggregate</td><td>The collection</td><td>NameList</td></tr></tbody></table><p><strong>Benefits:</strong> the collection stays encapsulated, several traversals can run at once, and all collections are used in the same way.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(b)</strong> · 7 marks · Explain its working with a suitable program.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Working:</strong></p><ol><li>The client asks the collection for an iterator: <code>list.iterator()</code>.</li><li>The iterator starts before the first element, with position 0.</li><li><code>hasNext()</code> says whether an element remains.</li><li><code>next()</code> returns the current element and moves forward.</li><li>The loop stops when <code>hasNext()</code> is false.</li></ol><pre>import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+// concrete aggregate
+class NameList implements Iterable&lt;String&gt; {
+    // representation stays hidden
+    private final String[] names;
+    NameList(String... names) { this.names = names; }
+
+    public Iterator&lt;String&gt; iterator() { return new NameIterator(); }
+
+    // concrete iterator
+    private class NameIterator implements Iterator&lt;String&gt; {
+        // position of this traversal
+        private int next = 0;
+        public boolean hasNext() { return next &lt; names.length; }
+        public String next() {
+            if (!hasNext()) throw new NoSuchElementException();
+            return names[next++];
+        }
+    }
+}
+
+public class IteratorDemo {
+    public static void main(String[] args) {
+        NameList list = new NameList("Asha", "Ravi", "Tina");
+        Iterator&lt;String&gt; it = list.iterator();
+        while (it.hasNext()) System.out.print(it.next() + " ");
+        System.out.println();
+        // for-each uses iterator()
+        for (String s : list) System.out.print(s.length() + " ");
+        System.out.println();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha Ravi Tina 
+4 4 4</pre><p>The client never sees that <code>names</code> is an array. If it became a linked list, the client would not change. The second loop shows that Java’s for-each is this pattern in the language.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Gamma, Helm, Johnson and Vlissides, <cite>Design Patterns</cite> (the “Gang of Four” book), Iterator. Java version: <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/innerclasses.html">Oracle tutorial, inner class example</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Change NameIterator so that it goes backwards. What else changes?</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

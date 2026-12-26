@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 25</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0024-reliability-metrics-monitoring-control.html">Previous: Lesson 24: Reliability, metrics, monitoring and control</a>
+    </div>
+    <ol start="18">
+      <li><a href="0018-programming-styles-standards-and-reuse.html"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</a></li>
+      <li><a href="0019-system-documentation.html"><span class="lesson-number">Lesson 19</span> System documentation</a></li>
+      <li><a href="0020-verification-validation-and-testing-process.html"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</a></li>
+      <li><a href="0021-levels-of-testing.html"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</a></li>
+      <li><a href="0022-black-box-testing.html"><span class="lesson-number">Lesson 22</span> Black-box testing</a></li>
+      <li><a href="0023-white-box-and-basis-path-testing.html"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</a></li>
+      <li><a href="0024-reliability-metrics-monitoring-control.html"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 25</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 25 / 55 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Solve the binary-search complexity question and write two testing answers from memory.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (15 marks · 25 minutes) — past paper</h2>
+  <p>Binary search: draw the control flow graph, define cyclomatic complexity, and compute it with steps. 2024–25, C10; code in <a href="0023-white-box-and-basis-path-testing.html">Lesson 23</a>.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>While, if and else-if as separate decision nodes</li><li>Both returns lead to the exit</li><li>V(G) = 4 by at least two methods</li><li>Four independent paths</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>The scan prints the second condition without “&lt; num”; it is restored here because the final else needs it.</p><p><strong>(i) Control flow graph</strong> (mid = (min+max)/2)</p><figure class="diagram wide"><img src="../../assets/cfg-binary-search.svg" alt="Flow graph with nine nodes, eleven edges and three decisions."></figure><p><strong>(ii) Cyclomatic complexity</strong> (McCabe) is a measure of the logical complexity of a program: the number of linearly independent paths through its control flow graph. It gives an upper bound on the number of tests needed for branch coverage and the number of basis paths to test.</p><p><strong>(iii) Computation</strong></p><ul><li><strong>Edges (11):</strong> 1–2, 2–3, 2–8, 3–4, 3–5, 4–2, 5–6, 5–7, 6–2, 7–9, 8–9. <strong>Nodes: 9.</strong></li><li><strong>Method 1:</strong> V(G) = E − N + 2 = 11 − 9 + 2 = <strong>4</strong>.</li><li><strong>Method 2:</strong> decision nodes are 2, 3 and 5, so V(G) = 3 + 1 = <strong>4</strong>.</li><li><strong>Method 3:</strong> bounded regions = 3, so V(G) = 3 + 1 = <strong>4</strong>.</li></ul><p><strong>Independent paths:</strong> 1–2–8–9; 1–2–3–5–7–9; 1–2–3–4–2–8–9; 1–2–3–5–6–2–8–9.</p><p><strong>Remark:</strong> the code has a bug. When max = min + 1 and arr[min] &lt; num, mid equals min, so <code>min = mid</code> changes nothing and the loop never ends. The usual fix is <code>min = mid + 1</code>. So the last path cannot be completed by a real input. The first path cannot be run either, because min = 0 and max = 100 always enter the loop. They still count as basis paths of the graph.</p>
+  </details><h2>Question B (8 marks · 13 minutes) — past paper</h2>
+  <p>With a block diagram, explain the overall testing process. 2023–24, C8(b).</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Diagram with a debugging loop</li><li>Test case as [I, S, O]</li><li>Regression and stopping criteria</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Testing</strong> runs a program with chosen inputs and compares the results with the expected ones, to find errors.</p><figure class="diagram wide"><img src="../../assets/testing-process.svg" alt="Testing process from test-case design to comparison, with a debugging loop."></figure><ol><li><strong>Test planning:</strong> decide scope, methods, people, schedule and stopping criteria.</li><li><strong>Design test cases:</strong> each is a triplet [I, S, O]: input, state of the system, expected output. Use black-box and white-box methods.</li><li><strong>Prepare test data</strong> and the environment, including stubs and drivers.</li><li><strong>Run</strong> the program with the test data and record the results.</li><li><strong>Compare</strong> with the expected results. A mismatch is a failure and is reported.</li><li><strong>Debug:</strong> locate and correct the error, then run regression tests.</li><li><strong>Report and stop</strong> when the criteria are met, such as coverage reached and failure rate low enough.</li></ol><p>The process is applied at each level: unit → integration → system → acceptance.</p>
+  </details><h2>Question C (5 marks · 8 minutes) — past paper</h2>
+  <p>Write a short note on Verification and Validation. 2024–25, B3.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Both one-line questions</li><li>Four comparison rows</li><li>An example of each</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Verification</strong> checks that the output of a phase conforms to that of the previous phase: “Are we building the product <em>right</em>?” <strong>Validation</strong> checks that the finished software meets the customer’s needs: “Are we building the <em>right</em> product?”</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Verification</th><th scope="col">Validation</th></tr></thead><tbody>
+<tr><td>Checks</td><td>Conformance to specification</td><td>Fitness for the user’s need</td></tr>
+<tr><td>When</td><td>During every phase</td><td>Mainly at the end, on working software</td></tr>
+<tr><td>How</td><td>Reviews, inspections, walkthroughs, static analysis</td><td>Testing: system, acceptance</td></tr>
+<tr><td>Runs the code?</td><td>Usually not (static)</td><td>Yes (dynamic)</td></tr>
+<tr><td>Aim</td><td>Phase containment of errors</td><td>Error-free final product</td></tr></tbody></table><p>Example: checking the design against the SRS is verification; a librarian trying the finished system is validation.</p>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Lesson 21."><legend>1. Stubs are used in:</legend>
+<label><input type="radio" name="q1" value="a"> bottom-up integration</label>
+<label><input type="radio" name="q1" value="b"> top-down integration</label>
+<label><input type="radio" name="q1" value="c"> acceptance testing</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Lesson 22."><legend>2. Equivalence partitioning is a technique of:</legend>
+<label><input type="radio" name="q2" value="a"> black-box testing</label>
+<label><input type="radio" name="q2" value="b"> white-box testing</label>
+<label><input type="radio" name="q2" value="c"> static testing</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 24."><legend>3. MTBF equals MTTF plus:</legend>
+<label><input type="radio" name="q3" value="a"> ROCOF</label>
+<label><input type="radio" name="q3" value="b"> POFOD</label>
+<label><input type="radio" name="q3" value="c"> MTTR</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, ESC501 Unit 3.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

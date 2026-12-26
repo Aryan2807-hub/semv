@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Agile development</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 05</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0004-spiral-model-and-comparison.html">Previous: Lesson 04: Spiral model and choosing a model</a>
+      <a rel="next" href="0006-feasibility-and-cost-benefit.html">Next: Lesson 06: Feasibility and cost–benefit analysis</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 05</span> Agile development</span></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 05 / 12 minutes</p>
+    <h1>Agile development</h1>
+    <p>Write the four Manifesto values exactly and explain what makes a process agile.</p>
+  </header>
+  <h2>The Manifesto</h2>
+  <p>Seventeen practitioners wrote the <a href="https://agilemanifesto.org/">Manifesto for Agile Software Development</a> in 2001. It values:</p>
+  <ol><li><strong>Individuals and interactions</strong> over processes and tools</li><li><strong>Working software</strong> over comprehensive documentation</li><li><strong>Customer collaboration</strong> over contract negotiation</li><li><strong>Responding to change</strong> over following a plan</li></ol><p>The items on the right still have value; those on the left are valued more.</p>
+  <p class="mnemonic">Individuals · Software · Collaboration · Change</p>
+  <h2>What makes a process agile</h2>
+  <p>Work is cut into short iterations. Each one plans, builds, tests and shows a working increment, then uses the feedback to choose the next. The <a href="https://agilemanifesto.org/principles.html">twelve principles</a> stress early and continuous delivery, welcoming late changes, daily contact with business people, and working software as the primary measure of progress.</p>
+  <table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Key ideas</th></tr></thead><tbody>
+<tr><td>Extreme Programming (XP)</td><td>User stories, pair programming, test-first, refactoring, continuous integration, small releases</td></tr>
+<tr><td>Scrum</td><td>Product owner, Scrum master, developers; product backlog, sprint, daily scrum, review, retrospective</td></tr></tbody></table>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Agile</th><th scope="col">Plan-driven (waterfall)</th></tr></thead><tbody>
+<tr><td>Planning</td><td>Rolling, per iteration</td><td>Up front</td></tr>
+<tr><td>Change</td><td>Expected</td><td>Controlled and costly</td></tr>
+<tr><td>Documents</td><td>Just enough</td><td>Extensive</td></tr>
+<tr><td>Delivery</td><td>Many small releases</td><td>One release at the end</td></tr>
+<tr><td>Team</td><td>Small, self-organizing</td><td>Role-based, any size</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Documentation still has value, only less."><legend>1. Agile values working software over:</legend>
+<label><input type="radio" name="q1" value="a"> comprehensive documentation</label>
+<label><input type="radio" name="q1" value="b"> customer collaboration</label>
+<label><input type="radio" name="q1" value="c"> motivated individuals</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="This is one of the twelve principles."><legend>2. The main measure of progress in agile is:</legend>
+<label><input type="radio" name="q2" value="a"> signed project documents</label>
+<label><input type="radio" name="q2" value="b"> working delivered software</label>
+<label><input type="radio" name="q2" value="c"> completed Gantt charts</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · C8</strong> · 15 marks · What is agility in the context of software engineering? What is an agile process? List the “Manifesto for Agile Software Development”.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Agility</strong> is the ability of a team to respond quickly and effectively to change: in requirements, technology or the team itself. It encourages close communication within the team and with the customer, frequent delivery of working software, and planning in small steps.</p><p><strong>Agile process:</strong> an iterative, incremental process that delivers software in short time-boxed iterations (often one to four weeks). It assumes that it is hard to predict which requirements will change, that design and construction are interleaved, and that analysis, design and testing are not fully predictable. So each iteration plans a little, builds a working increment, gets customer feedback and adapts.</p><ul><li>Small, self-organizing teams with the customer closely involved</li><li>Requirements kept as a prioritized list (user stories, product backlog)</li><li>Continuous testing and integration; light documentation</li><li>Examples: Extreme Programming (XP), Scrum, Crystal, Feature-Driven Development</li></ul><p><strong>Scrum in brief:</strong> the product owner orders the product backlog; the team picks items for a sprint; it meets daily; at the end it holds a sprint review and a retrospective.</p><p><strong>The Manifesto (2001)</strong> values:</p><ol><li><strong>Individuals and interactions</strong> over processes and tools</li><li><strong>Working software</strong> over comprehensive documentation</li><li><strong>Customer collaboration</strong> over contract negotiation</li><li><strong>Responding to change</strong> over following a plan</li></ol><p>The items on the right still have value; those on the left are valued more.</p><p><strong>Principles behind it (write six or so):</strong> satisfy the customer by early and continuous delivery; welcome changing requirements even late; deliver working software frequently; business people and developers work together daily; build projects around motivated individuals; prefer face-to-face conversation; working software is the main measure of progress; keep a sustainable pace; attend to technical excellence and simplicity; let teams self-organize; reflect and adjust regularly.</p><p><strong>Limits:</strong> weaker fit for very large, distributed or safety-critical projects that need heavy documentation, and it depends on an available customer.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://agilemanifesto.org/">agilemanifesto.org</a> and its <a href="https://agilemanifesto.org/principles.html">principles page</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Recite the four values without looking, then check the order.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

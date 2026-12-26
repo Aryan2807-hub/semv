@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · DFD worked problems</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 2 · Lesson 11</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0010-context-diagram-and-dfd-basics.html">Previous: Lesson 10: Context diagram and DFD basics</a>
+      <a rel="next" href="0012-data-dictionary.html">Next: Lesson 12: Data dictionary</a>
+    </div>
+    <ol start="10">
+      <li><a href="0010-context-diagram-and-dfd-basics.html"><span class="lesson-number">Lesson 10</span> Context diagram and DFD basics</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 11</span> DFD worked problems</span></li>
+      <li><a href="0012-data-dictionary.html"><span class="lesson-number">Lesson 12</span> Data dictionary</a></li>
+      <li><a href="0013-decision-tree-table-structured-english.html"><span class="lesson-number">Lesson 13</span> Decision tree, decision table and structured English</a></li>
+      <li><a href="0014-partitioning-top-down-bottom-up-structure-chart.html"><span class="lesson-number">Lesson 14</span> Partitioning, top-down and bottom-up design, structure charts</a></li>
+      <li><a href="0015-coupling-and-cohesion.html"><span class="lesson-number">Lesson 15</span> Coupling and cohesion</a></li>
+      <li><a href="0016-function-vs-object-oriented.html"><span class="lesson-number">Lesson 16</span> Functional versus object-oriented approach</a></li>
+      <li><a href="0017-closed-book-check.html"><span class="lesson-number">Lesson 17</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 2 / Lesson 11 / 20 minutes</p>
+    <h1>DFD worked problems</h1>
+    <p>Turn a paragraph of requirements into a DFD with a fixed method.</p>
+  </header>
+  <h2>Method</h2>
+  <ol><li><strong>Nouns outside the system</strong> that send or receive data become external entities.</li><li><strong>Verbs</strong> become processes.</li><li><strong>“is stored”, “maintained”</strong> become data stores.</li><li>Draw the context diagram: one bubble, entities, flows.</li><li>Draw Level 1: one bubble per main verb, then stores, then flows.</li><li>Check every bubble has input and output, and check balancing.</li><li>Write your assumptions under the diagram.</li></ol>
+  <h2>Apply it to the paint store (2022–23)</h2>
+  <table class="pair"><thead><tr><th scope="col">Words in the question</th><th scope="col">Becomes</th></tr></thead><tbody>
+<tr><td>Companies supply items; suppliers register; customer places order</td><td>Entities: Supplier company, Customer</td></tr>
+<tr><td>Register, order, discount, scheme, places order with company</td><td>Processes 1 to 5</td></tr>
+<tr><td>Stored in database, daily transactions maintained, past schemes, item details</td><td>Stores: Customers, Suppliers, Transactions, Schemes, Items</td></tr></tbody></table>
+  <p>Now draw both levels yourself before opening the first answer below. Allow 15 minutes. Then do the job portal in 12.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Maintained or stored data needs a data store."><legend>1. “Past schemes are maintained” tells you to draw a:</legend>
+<label><input type="radio" name="q1" value="a"> process</label>
+<label><input type="radio" name="q1" value="b"> store</label>
+<label><input type="radio" name="q1" value="c"> entity</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Information leaves the system to the customer."><legend>2. “The customer is informed” tells you to draw a flow to an:</legend>
+<label><input type="radio" name="q2" value="a"> entity</label>
+<label><input type="radio" name="q2" value="b"> store</label>
+<label><input type="radio" name="q2" value="c"> process</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(b)</strong> · part of 15 marks · Draw the context-level DFD and Level 1 DFD for a store selling paints and hardware: companies supply items; new suppliers register; customers order by phone or in person and are told if items are not available; new customers’ details are stored; regular customers get discounts; daily transactions are kept; suppliers send schemes, and if a scheme is attractive the store places an order; past schemes and item details (code, quantity) are kept.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Context diagram (Level 0)</strong></p><figure class="diagram wide"><img src="../../assets/dfd-store-context.svg" alt="Context diagram: Customer and Supplier company around the Store Management System."></figure><p><strong>Level 1 DFD</strong></p><figure class="diagram wide"><img src="../../assets/dfd-store-level1.svg" alt="Level 1 DFD with five processes and five data stores."></figure><p><strong>Assumptions:</strong> delivery of items updates the Items store when a purchase order is fulfilled; the discount is applied inside process 2 using the customer’s record. The context diagram’s “items” flow is part of that delivery and is not expanded here.</p><p><strong>Balance check:</strong> customer details, order, bill and not-available notice, supplier details, scheme and purchase order appear at both levels.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(c)</strong> · 8 marks · Create a Level 1 DFD for an online job portal: jobseekers create a profile (name, email, qualification, dob, gender, resume, photo); the system validates the data and generates a unique ID; jobseekers search jobs by title, profile, company, package; the admin adds jobs; applications are stored with jobseeker ID, job ID and date; jobseekers view the selection list.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/dfd-job-portal.svg" alt="Level 1 DFD of the job portal with six processes and four data stores."></figure><ul><li><strong>External entities:</strong> Jobseeker, System admin.</li><li><strong>Processes:</strong> validate profile, generate ID, search job, apply for job, add job, manage selection list.</li><li><strong>Stores:</strong> Jobseekers, Jobs, Applications, Selection list.</li></ul><p><strong>Assumption:</strong> the admin supplies the selected applicants, because the problem does not say who prepares the selection list.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), DFD examples.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Photograph your Level 1 diagram; the agent will check balancing and labels.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

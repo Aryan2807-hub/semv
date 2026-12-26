@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 · Functional versus object-oriented approach</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 2 · Lesson 16</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0015-coupling-and-cohesion.html">Previous: Lesson 15: Coupling and cohesion</a>
+      <a rel="next" href="0017-closed-book-check.html">Next: Lesson 17: Closed-book check</a>
+    </div>
+    <ol start="10">
+      <li><a href="0010-context-diagram-and-dfd-basics.html"><span class="lesson-number">Lesson 10</span> Context diagram and DFD basics</a></li>
+      <li><a href="0011-dfd-worked-problems.html"><span class="lesson-number">Lesson 11</span> DFD worked problems</a></li>
+      <li><a href="0012-data-dictionary.html"><span class="lesson-number">Lesson 12</span> Data dictionary</a></li>
+      <li><a href="0013-decision-tree-table-structured-english.html"><span class="lesson-number">Lesson 13</span> Decision tree, decision table and structured English</a></li>
+      <li><a href="0014-partitioning-top-down-bottom-up-structure-chart.html"><span class="lesson-number">Lesson 14</span> Partitioning, top-down and bottom-up design, structure charts</a></li>
+      <li><a href="0015-coupling-and-cohesion.html"><span class="lesson-number">Lesson 15</span> Coupling and cohesion</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 16</span> Functional versus object-oriented approach</span></li>
+      <li><a href="0017-closed-book-check.html"><span class="lesson-number">Lesson 17</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 2 / Lesson 16 / 10 minutes</p>
+    <h1>Functional versus object-oriented approach</h1>
+    <p>Compare the two design approaches in a table with one common example.</p>
+  </header>
+  <p>Take a library. A <strong>function-oriented</strong> designer asks what the system does: issue book, return book, collect fine. These functions share central files. An <strong>object-oriented</strong> designer asks what things exist: Book, Member, Loan. Each object keeps its own data and offers operations on it.</p>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Function-oriented design</th><th scope="col">Object-oriented design</th></tr></thead><tbody>
+<tr><td>Basic unit</td><td>Function (does an activity)</td><td>Object / class (models an entity)</td></tr>
+<tr><td>Approach</td><td>Top-down decomposition</td><td>Mainly bottom-up, from objects</td></tr>
+<tr><td>Data</td><td>Centralized, shared by functions</td><td>Distributed, hidden inside objects</td></tr>
+<tr><td>Access to data</td><td>Functions read shared data directly</td><td>Only through methods or messages</td></tr>
+<tr><td>Tools</td><td>DFD, data dictionary, structure chart</td><td>UML class, sequence, use-case diagrams</td></tr>
+<tr><td>Reuse</td><td>Low: function libraries</td><td>High: inheritance, polymorphism</td></tr>
+<tr><td>Change</td><td>A data change affects many functions</td><td>Change is confined to a class</td></tr>
+<tr><td>Suits</td><td>Computation-heavy, small systems</td><td>Large, evolving, interactive systems</td></tr>
+<tr><td>Example</td><td><code>issue_book()</code>, <code>return_book()</code> on shared files</td><td><code>Book</code> and <code>Member</code> objects with their own methods</td></tr></tbody></table>
+  <h2>Object-oriented terms</h2>
+  <table class="pair"><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Class / object</td><td>Template / a particular instance</td></tr>
+<tr><td>Encapsulation</td><td>Data and methods kept together, data hidden</td></tr>
+<tr><td>Inheritance</td><td>A subclass gets the features of its superclass</td></tr>
+<tr><td>Polymorphism</td><td>Same message, different behaviour by class</td></tr>
+<tr><td>Abstraction</td><td>Show essentials, hide detail</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Functions work on centralized data."><legend>1. In function-oriented design, data is mostly:</legend>
+<label><input type="radio" name="q1" value="a"> hidden</label>
+<label><input type="radio" name="q1" value="b"> shared</label>
+<label><input type="radio" name="q1" value="c"> inherited</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Followed by the structure chart."><legend>2. The usual tool of the functional approach is the:</legend>
+<label><input type="radio" name="q2" value="a"> flow diagram</label>
+<label><input type="radio" name="q2" value="b"> class diagram</label>
+<label><input type="radio" name="q2" value="c"> sequence diagram</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2025–26 · B4</strong> · 5 marks · Differentiate between object-oriented and function-oriented design approaches.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Function-oriented design</th><th scope="col">Object-oriented design</th></tr></thead><tbody>
+<tr><td>Basic unit</td><td>Function (does an activity)</td><td>Object / class (models an entity)</td></tr>
+<tr><td>Approach</td><td>Top-down decomposition</td><td>Mainly bottom-up, from objects</td></tr>
+<tr><td>Data</td><td>Centralized, shared by functions</td><td>Distributed, hidden inside objects</td></tr>
+<tr><td>Access to data</td><td>Functions read shared data directly</td><td>Only through methods or messages</td></tr>
+<tr><td>Tools</td><td>DFD, data dictionary, structure chart</td><td>UML class, sequence, use-case diagrams</td></tr>
+<tr><td>Reuse</td><td>Low: function libraries</td><td>High: inheritance, polymorphism</td></tr>
+<tr><td>Change</td><td>A data change affects many functions</td><td>Change is confined to a class</td></tr>
+<tr><td>Suits</td><td>Computation-heavy, small systems</td><td>Large, evolving, interactive systems</td></tr>
+<tr><td>Example</td><td><code>issue_book()</code>, <code>return_book()</code> on shared files</td><td><code>Book</code> and <code>Member</code> objects with their own methods</td></tr></tbody></table>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), function-oriented versus object-oriented design.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Unit 5 develops the object-oriented side with UML.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

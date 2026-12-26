@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · Concrete state, invariant and abstraction function</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 1 · Lesson 02</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0001-abstract-data-types-and-specification.html">Previous: Lesson 01: Abstract data types and their specification</a>
+      <a rel="next" href="0003-the-text-example.html">Next: Lesson 03: Implementing operations: the Text example</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-abstract-data-types-and-specification.html"><span class="lesson-number">Lesson 01</span> Abstract data types and their specification</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 02</span> Concrete state, invariant and abstraction function</span></li>
+      <li><a href="0003-the-text-example.html"><span class="lesson-number">Lesson 03</span> Implementing operations: the Text example</a></li>
+      <li><a href="0004-complexity-and-optimization-of-adts.html"><span class="lesson-number">Lesson 04</span> Complexity and optimization of ADT operations</a></li>
+      <li><a href="0005-closed-book-check.html"><span class="lesson-number">Lesson 05</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 1 / Lesson 02 / 16 minutes</p>
+    <h1>Concrete state, invariant and abstraction function</h1>
+    <p>Learn the three ideas that connect code to its specification.</p>
+  </header>
+  <table class="pair"><thead><tr><th scope="col">Idea</th><th scope="col">Meaning</th><th scope="col">For ArrayStack</th></tr></thead><tbody>
+<tr><td><strong>Abstract state</strong></td><td>The value the client imagines</td><td>A sequence such as ⟨10, 20⟩</td></tr>
+<tr><td><strong>Concrete state space</strong></td><td>All values the fields could hold</td><td>Every pair (a, n)</td></tr>
+<tr><td><strong>Concrete invariant</strong> (rep invariant)</td><td>The condition that valid states satisfy</td><td>0 ≤ n ≤ a.length</td></tr>
+<tr><td><strong>Abstraction function</strong></td><td>Maps a valid concrete state to its abstract state</td><td>⟨a[0], …, a[n−1]⟩</td></tr></tbody></table>
+  <p>The <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/13-abstraction-functions-rep-invariants/">MIT reading</a> writes these as RI : R → boolean and AF : R → A, where R is the set of representation values and A the set of abstract values.</p>
+  <h2>Two facts examiners like</h2>
+  <ul><li><strong>Many to one.</strong> [10, 20, 7, 0] with n = 2 and [10, 20, 0, 0] with n = 2 both mean ⟨10, 20⟩: what lies beyond n is ignored.</li><li><strong>Partial.</strong> It is defined only where the invariant holds. n = −1 means nothing.</li></ul>
+  <h2>Proving an operation correct</h2>
+  <figure class="diagram wide"><img src="../../assets/commuting-diagram.svg" alt="Commuting square for push(30)."><figcaption>Up then across must equal across then up.</figcaption></figure>
+  <ol><li><strong>Constructor:</strong> establishes the invariant, and abs gives the initial abstract value.</li><li><strong>Each operation:</strong> if the invariant and the precondition hold before, the invariant holds after; and abs(after) is what the specification says.</li></ol>
+  <p><strong>push(x):</strong> before, abs = ⟨a[0..n−1]⟩. The code makes room, sets a[n] = x and adds 1 to n. After, 0 ≤ n ≤ a.length still holds and abs = ⟨a[0..n−1]⟩ with x last, which is “old s followed by x”. Correct.</p>
+  <p>By induction every reachable state is valid, provided the fields are private. If clients could change <code>n</code> directly, the proof would fail. That is why information hiding matters for correctness.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="AF : R to A."><legend>1. The abstraction function maps:</legend>
+<label><input type="radio" name="q1" value="a"> abstract to concrete</label>
+<label><input type="radio" name="q1" value="b"> concrete to abstract</label>
+<label><input type="radio" name="q1" value="c"> client to server</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="It holds before and after each public operation."><legend>2. The condition true of every valid representation is the:</legend>
+<label><input type="radio" name="q2" value="a"> invariant</label>
+<label><input type="radio" name="q2" value="b"> postcondition</label>
+<label><input type="radio" name="q2" value="c"> signature</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Any client could change the state."><legend>3. If fields are public, the invariant can be:</legend>
+<label><input type="radio" name="q3" value="a"> proved faster</label>
+<label><input type="radio" name="q3" value="b"> ignored safely</label>
+<label><input type="radio" name="q3" value="c"> broken outside</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xi)</strong> · 1 mark · Explain how the abstraction function can be used to ensure the correctness of an ADT implementation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It maps each valid concrete state to the abstract value it represents. An operation is correct if <strong>running the code and then applying the function gives the same result as applying the function and then the specified operation</strong> (the commuting diagram).</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/13-abstraction-functions-rep-invariants/">MIT 6.005, Reading 13: Abstraction Functions and Rep Invariants</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>State the invariant and abstraction function of a circular queue.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

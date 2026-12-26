@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 370" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">V-model</title><desc id="d">Development phases go down the left arm, coding is at the bottom, test levels go up the right arm. Dashed lines link each phase to the test level planned from it.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="740" height="370" fill="#fdfafa"/>
+<rect x="20.0" y="39.0" width="160" height="42" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="100.0" y="64.5" font-size="13" text-anchor="middle" fill="#272638">Requirements analysis</text>
+<rect x="560.0" y="39.0" width="160" height="42" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="640.0" y="64.5" font-size="13" text-anchor="middle" fill="#272638">Acceptance testing</text>
+<path d="M180.0,60.0 Q370.0,60.0 560.0,60.0" fill="none" stroke="#272638" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="78.0" y="105.0" width="160" height="42" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="158.0" y="130.6" font-size="13" text-anchor="middle" fill="#272638">System design</text>
+<rect x="502.0" y="105.0" width="160" height="42" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="582.0" y="130.6" font-size="13" text-anchor="middle" fill="#272638">System testing</text>
+<path d="M238.0,126.0 Q370.0,126.0 502.0,126.0" fill="none" stroke="#272638" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="136.0" y="171.0" width="160" height="42" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="216.0" y="188.8" font-size="13" text-anchor="middle" fill="#272638">Architecture design</text><text x="216.0" y="204.3" font-size="13" text-anchor="middle" fill="#272638">(high level)</text>
+<rect x="444.0" y="171.0" width="160" height="42" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="524.0" y="196.6" font-size="13" text-anchor="middle" fill="#272638">Integration testing</text>
+<path d="M296.0,192.0 Q370.0,192.0 444.0,192.0" fill="none" stroke="#272638" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="194.0" y="237.0" width="160" height="42" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="274.0" y="254.8" font-size="13" text-anchor="middle" fill="#272638">Module design</text><text x="274.0" y="270.4" font-size="13" text-anchor="middle" fill="#272638">(low level)</text>
+<rect x="386.0" y="237.0" width="160" height="42" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="466.0" y="262.6" font-size="13" text-anchor="middle" fill="#272638">Unit testing</text>
+<path d="M354.0,258.0 Q370.0,258.0 386.0,258.0" fill="none" stroke="#272638" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="305.0" y="315.0" width="130" height="40" rx="4" fill="#8c2340" stroke="#8c2340" stroke-width="1.5"/>
+<text x="370.0" y="339.6" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">Coding</text>
+<path d="M118.5,81.0 Q129.0,93.0 139.5,105.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M600.5,105.0 Q611.0,93.0 621.5,81.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M176.5,147.0 Q187.0,159.0 197.5,171.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M542.5,171.0 Q553.0,159.0 563.5,147.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M234.5,213.0 Q245.0,225.0 255.5,237.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M484.5,237.0 Q495.0,225.0 505.5,213.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M300.2,279.0 Q322.6,297.0 345.1,315.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<path d="M394.9,315.0 Q417.4,297.0 439.8,279.0" fill="none" stroke="#272638" stroke-width="2" marker-end="url(#a)"/>
+<text x="100.0" y="22.9" font-size="14" text-anchor="middle" fill="#8c2340" font-weight="700">Verification (build)</text>
+<text x="640.0" y="22.9" font-size="14" text-anchor="middle" fill="#8c2340" font-weight="700">Validation (test)</text>
+<rect x="341.0" y="52.2" width="58.0" height="16.4" fill="#fdfafa"/><text x="370.0" y="64.2" font-size="12" text-anchor="middle" fill="#554e63">test plan</text>
+<rect x="341.0" y="118.2" width="58.0" height="16.4" fill="#fdfafa"/><text x="370.0" y="130.2" font-size="12" text-anchor="middle" fill="#554e63">test plan</text>
+<rect x="341.0" y="184.2" width="58.0" height="16.4" fill="#fdfafa"/><text x="370.0" y="196.2" font-size="12" text-anchor="middle" fill="#554e63">test plan</text>
+</svg>

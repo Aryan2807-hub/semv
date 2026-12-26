@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27 · Memory management and garbage collection</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 4 · Lesson 27</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0026-implementing-object-oriented-features.html">Previous: Lesson 26: Implementing object-oriented language features</a>
+      <a rel="next" href="0028-closed-book-check.html">Next: Lesson 28: Closed-book check</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-model-view-controller.html"><span class="lesson-number">Lesson 23</span> The Model-View-Controller pattern</a></li>
+      <li><a href="0024-commands-as-methods-and-objects.html"><span class="lesson-number">Lesson 24</span> Commands as methods and as objects</a></li>
+      <li><a href="0025-drawing-application-with-undo.html"><span class="lesson-number">Lesson 25</span> A drawing application with undo and redo</a></li>
+      <li><a href="0026-implementing-object-oriented-features.html"><span class="lesson-number">Lesson 26</span> Implementing object-oriented language features</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 27</span> Memory management and garbage collection</span></li>
+      <li><a href="0028-closed-book-check.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 4 / Lesson 27 / 14 minutes</p>
+    <h1>Memory management and garbage collection</h1>
+    <p>Explain where objects live and when they die.</p>
+  </header>
+  <table class="pair"><thead><tr><th scope="col">Area</th><th scope="col">Holds</th><th scope="col">Freed</th></tr></thead><tbody>
+<tr><td>Stack (one per thread)</td><td>Method frames: parameters, local variables, references</td><td>When the method returns</td></tr>
+<tr><td>Heap</td><td>All objects and arrays, including the string pool</td><td>By the garbage collector</td></tr>
+<tr><td>Method area / metaspace</td><td>Class data, method code; static variables belong to the class</td><td>When the class is unloaded</td></tr></tbody></table>
+  <h2>Garbage collection</h2>
+  <p>An object is <strong>garbage when no live part of the program can reach it</strong>. Oracle’s guide defines it the same way: an object is garbage when <a href="https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html">it can no longer be reached from any reference of any other live object</a> in the running program.</p>
+  <figure class="diagram wide"><img src="../../assets/garbage-collection.svg" alt="Reachable and unreachable objects."></figure>
+  <table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Idea</th><th scope="col">Weak point</th></tr></thead><tbody>
+<tr><td>Reference counting</td><td>Count the references; free at zero</td><td>Cannot free cycles such as D ↔ E</td></tr>
+<tr><td>Mark and sweep</td><td>Mark everything reachable from the roots, then free the rest</td><td>Pauses; leaves holes in memory</td></tr>
+<tr><td>Copying / compacting</td><td>Move live objects together</td><td>Copying cost</td></tr>
+<tr><td>Generational</td><td>Most objects die young, so collect the young area often</td><td>More complex; used in common JVMs</td></tr></tbody></table>
+  <h2>In practice</h2>
+  <ul><li>An object becomes collectable when its last reference is set to null, reassigned, or goes out of scope.</li><li><code>System.gc()</code> is only a request.</li><li><code>finalize()</code> may be called before reclaiming, with no guarantee; it is deprecated. Use <code>try</code>-with-resources.</li><li>Leaks are still possible: a static list that keeps growing holds every object in it.</li></ul>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Manual (C++ new/delete)</th><th scope="col">Automatic (Java)</th></tr></thead><tbody>
+<tr><td>Dangling pointers, double free</td><td>Possible</td><td>Not possible</td></tr>
+<tr><td>Forgotten memory</td><td>Common</td><td>Rare, by unwanted references</td></tr>
+<tr><td>Control of timing</td><td>Full</td><td>Little; pauses</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="References to them may be on the stack."><legend>1. Java objects are stored in the:</legend>
+<label><input type="radio" name="q1" value="a"> heap</label>
+<label><input type="radio" name="q1" value="b"> stack</label>
+<label><input type="radio" name="q1" value="c"> register</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Each object in a cycle keeps the other’s count above zero."><legend>2. Reference counting cannot reclaim:</legend>
+<label><input type="radio" name="q2" value="a"> arrays</label>
+<label><input type="radio" name="q2" value="b"> strings</label>
+<label><input type="radio" name="q2" value="c"> cycles</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="The JVM may ignore it."><legend>3. The call System.gc() is a:</legend>
+<label><input type="radio" name="q3" value="a"> command</label>
+<label><input type="radio" name="q3" value="b"> request</label>
+<label><input type="radio" name="q3" value="c"> constructor</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xii)</strong> · 1 mark · When is the finalize() method called in Java?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>By the garbage collector, just before it reclaims an unreachable object. The time is not guaranteed, nor that it is called at all; the method is deprecated since Java 9.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/en/java/javase/21/gctuning/introduction-garbage-collection-tuning.html">Oracle: Introduction to Garbage Collection Tuning</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>After <code>a = b;</code> what happens to the object a referred to before?</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

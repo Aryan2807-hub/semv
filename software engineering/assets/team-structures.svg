@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Three team structures</title><desc id="d">Chief programmer team as a hierarchy, democratic team as a fully connected ring, mixed control team as a two-level hierarchy.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="780" height="250" fill="#fdfafa"/>
+<text x="120.0" y="22.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Chief programmer</text>
+<text x="385.0" y="22.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Democratic</text>
+<text x="632.0" y="22.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Mixed control</text>
+<ellipse cx="120" cy="75" rx="15.0" ry="15.0" fill="#8c2340" stroke="#8c2340" stroke-width="1.5"/>
+<ellipse cx="40" cy="175" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M110.6,86.7 Q80.0,125.0 49.4,163.3" fill="none" stroke="#272638" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="93" cy="175" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M116.1,89.5 Q106.5,125.0 96.9,160.5" fill="none" stroke="#272638" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="147" cy="175" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M123.9,89.5 Q133.5,125.0 143.1,160.5" fill="none" stroke="#272638" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="200" cy="175" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M129.4,86.7 Q160.0,125.0 190.6,163.3" fill="none" stroke="#272638" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="385.0" cy="50.0" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<ellipse cx="459.182408271022" cy="103.8966744387541" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<ellipse cx="430.8472496788129" cy="191.1033255612459" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<ellipse cx="339.1527503211871" cy="191.10332556124592" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<ellipse cx="310.817591728978" cy="103.89667443875412" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M397.1,58.8 Q422.1,76.9 447.0,95.1" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M389.6,64.3 Q407.9,120.6 426.2,176.8" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M380.4,64.3 Q362.1,120.6 343.8,176.8" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M372.9,58.8 Q347.9,76.9 323.0,95.1" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M454.5,118.2 Q445.0,147.5 435.5,176.8" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M447.0,112.7 Q399.2,147.5 351.3,182.3" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M444.2,103.9 Q385.0,103.9 325.8,103.9" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M415.8,191.1 Q385.0,191.1 354.2,191.1" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M418.7,182.3 Q370.8,147.5 323.0,112.7" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M334.5,176.8 Q325.0,147.5 315.5,118.2" fill="none" stroke="#272638" stroke-width="1.1"/>
+<ellipse cx="632" cy="60" rx="15.0" ry="15.0" fill="#8c2340" stroke="#8c2340" stroke-width="1.5"/>
+<ellipse cx="550" cy="120" rx="15.0" ry="15.0" fill="#d79aaa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M619.9,68.9 Q591.0,90.0 562.1,111.1" fill="none" stroke="#272638" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="508" cy="195" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M542.7,133.1 Q529.0,157.5 515.3,181.9" fill="none" stroke="#272638" stroke-width="1.1" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="550" cy="195" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M550.0,135.0 Q550.0,157.5 550.0,180.0" fill="none" stroke="#272638" stroke-width="1.1" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="592" cy="195" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M557.3,133.1 Q571.0,157.5 584.7,181.9" fill="none" stroke="#272638" stroke-width="1.1" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M523.0,195.0 Q529.0,195.0 535.0,195.0" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M565.0,195.0 Q571.0,195.0 577.0,195.0" fill="none" stroke="#272638" stroke-width="1.1"/>
+<ellipse cx="715" cy="120" rx="15.0" ry="15.0" fill="#d79aaa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M644.2,68.8 Q673.5,90.0 702.8,111.2" fill="none" stroke="#272638" stroke-width="1.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="673" cy="195" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M707.7,133.1 Q694.0,157.5 680.3,181.9" fill="none" stroke="#272638" stroke-width="1.1" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="715" cy="195" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M715.0,135.0 Q715.0,157.5 715.0,180.0" fill="none" stroke="#272638" stroke-width="1.1" marker-end="url(#a)" marker-start="url(#a)"/>
+<ellipse cx="757" cy="195" rx="15.0" ry="15.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M722.3,133.1 Q736.0,157.5 749.7,181.9" fill="none" stroke="#272638" stroke-width="1.1" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M688.0,195.0 Q694.0,195.0 700.0,195.0" fill="none" stroke="#272638" stroke-width="1.1"/>
+<path d="M730.0,195.0 Q736.0,195.0 742.0,195.0" fill="none" stroke="#272638" stroke-width="1.1"/>
+<text x="120.0" y="239.2" font-size="12" text-anchor="middle" fill="#272638">centralized control</text>
+<text x="385.0" y="239.2" font-size="12" text-anchor="middle" fill="#272638">decentralized, no fixed leader</text>
+<text x="632.0" y="239.2" font-size="12" text-anchor="middle" fill="#272638">senior engineers lead small groups</text>
+</svg>

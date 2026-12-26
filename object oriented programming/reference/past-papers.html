@@ -1,0 +1,1970 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past papers · Object Oriented Programming</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Object Oriented Programming navigation">
+    <a href="../../index.html#object-oriented-programming">All Object Oriented Programming units</a>
+    <a href="unit1-quick-reference.html">Unit 1 quick reference</a>
+    <a href="unit2-quick-reference.html">Unit 2 quick reference</a>
+    <a href="unit3-quick-reference.html">Unit 3 quick reference</a>
+    <a href="unit4-quick-reference.html">Unit 4 quick reference</a>
+    <a href="unit5-quick-reference.html">Unit 5 quick reference</a>
+    <a href="#papers">Scans</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Past papers / four end-semester cycles</p>
+    <h1>Past MAKAUT questions by unit</h1>
+    <p>Every question from the 2022–23 to 2025–26 end-semester papers, sorted into syllabus units (124 entries; long questions are split where their parts belong to different topics). Some wording is shortened; open the scan for the exact text. <strong>Every entry has a practice model answer in a dropdown.</strong></p>
+  </header>
+  <h2 id="papers">The scans</h2>
+  <p>All four: 3 hours, 70 marks. <strong>Group A</strong> answer 10 of 12 × 1 mark · <strong>Group B</strong> 3 of 5 × 5 marks · <strong>Group C</strong> 3 of 5 × 15 marks.</p>
+  <ul>
+    <li><a href="../research/question-papers/btech-pcc-cse-5-sem-object-oriented-programming-pcc-cs503-2023.pdf">2022–23 (PDF)</a></li>
+    <li><a href="../research/question-papers/btech-cse-5-sem-object-oriented-programming-pcc-cs503-2024.pdf">2023–24 (PDF)</a></li>
+    <li><a href="../research/question-papers/btech-cse-5-sem-object-oriented-programming-pcc-cs503-2025.pdf">2024–25 (PDF)</a></li>
+    <li><a href="../research/question-papers/btech-cs-5-sem-object-oriected-programming-pcc-cs503-2026.pdf">2025–26 (PDF)</a></li>
+  </ul>
+  <p>Source: <a href="https://www.makaut.com/btech-cse-question-papers.html">MAKAUT.com question-paper archive</a>; each header was checked against the PCC-CS503 code and session. Handwritten ticks on the 2022–23 and 2025–26 scans are a previous owner’s, not an answer key: several on the 2022–23 paper are wrong.</p>
+  <h2>What gets asked, by unit</h2>
+  <table class="pair"><caption>Entries per unit across the four papers</caption><thead><tr><th scope="col">Unit</th><th scope="col">Group A entries</th><th scope="col">Group B entries</th><th scope="col">Group C entries</th><th scope="col">Cycles seen</th></tr></thead><tbody>
+<tr><td><a href="#unit1">1 Abstract data types</a></td><td>3</td><td>2</td><td>2</td><td>1/4</td></tr>
+<tr><td><a href="#unit2">2 Object-oriented features in Java</a></td><td>27</td><td>9</td><td>21</td><td>4/4</td></tr>
+<tr><td><a href="#unit3">3 Inheritance and design patterns</a></td><td>8</td><td>6</td><td>17</td><td>4/4</td></tr>
+<tr><td><a href="#unit4">4 MVC, commands and implementation</a></td><td>3</td><td>0</td><td>4</td><td>3/4</td></tr>
+<tr><td><a href="#unit5">5 Generics, GUIs and the software process</a></td><td>7</td><td>3</td><td>12</td><td>4/4</td></tr></tbody></table>
+
+  <h2 id="unit1">Unit 1 · Abstract data types</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(i)</strong> · 1 mark · What is an Abstract Data Type (ADT)? <a href="../lessons/unit1/0001-abstract-data-types-and-specification.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A type defined by its <strong>set of values and the operations on them</strong>, with the representation and implementation hidden. Example: Stack with push, pop, top, isEmpty.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B3</strong> · 5 marks · Explain the concept of information hiding in the context of ADTs, and discuss its importance in software engineering. <a href="../lessons/unit1/0001-abstract-data-types-and-specification.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Information hiding</strong> means a module shows only its interface and keeps its design decisions secret. In an ADT, clients see the operations and their specification; the <em>representation</em> (fields, arrays, pointers) and algorithms are hidden, usually with <code>private</code>.</p><figure class="diagram wide"><img src="../assets/adt-wall.svg" alt="Client calls operations; the representation is behind a wall."></figure><p>Example: a client calls <code>s.push(10)</code>. Whether the stack uses an array or a linked list is hidden.</p><p><strong>Importance:</strong></p><ul><li><strong>Change safely:</strong> the array inside a stack can become a linked list without touching client code.</li><li><strong>Protects correctness:</strong> outsiders cannot put the data into an invalid state.</li><li><strong>Easier to understand:</strong> a client learns a few operations, not the internals.</li><li><strong>Parallel work and reuse:</strong> teams agree on the interface and work separately.</li><li><strong>Easier testing:</strong> each ADT is tested alone, against its specification.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B6</strong> · 5 marks · Explain the concept of data abstraction and its relationship with ADTs. Provide examples to illustrate the benefits of data abstraction in software design. <a href="../lessons/unit1/0001-abstract-data-types-and-specification.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data abstraction</strong> means describing data by what can be done with it, not by how it is stored. An <strong>ADT</strong> is data abstraction made precise: a named set of values, operations and their specification. A class with private fields and public methods is the usual way to implement one.</p><table class="pair"><thead><tr><th scope="col">ADT</th><th scope="col">Client sees</th><th scope="col">Hidden choice</th></tr></thead><tbody>
+<tr><td>Stack</td><td>push, pop, top</td><td>Array or linked list</td></tr>
+<tr><td>Bank account</td><td>deposit, withdraw, balance</td><td>Paise in a long, or a database row</td></tr>
+<tr><td>Map</td><td>put, get</td><td>Hash table or tree</td></tr></tbody></table><p><strong>Benefits, by example:</strong></p><ul><li><strong>Replaceable:</strong> change the Map from a tree to a hash table for speed; clients are unchanged.</li><li><strong>Safe:</strong> an account’s balance changes only through <code>withdraw()</code>, which refuses an overdraft.</li><li><strong>Simple:</strong> client code reads in terms of the problem.</li><li><strong>Reusable:</strong> the same Stack serves an undo list and an expression evaluator.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xi)</strong> · 1 mark · Explain how the abstraction function can be used to ensure the correctness of an ADT implementation. <a href="../lessons/unit1/0002-concrete-state-invariant-abstraction-function.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It maps each valid concrete state to the abstract value it represents. An operation is correct if <strong>running the code and then applying the function gives the same result as applying the function and then the specified operation</strong> (the commuting diagram).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vi)</strong> · 1 mark · What is the significance of the Text example in understanding ADTs? <a href="../lessons/unit1/0003-the-text-example.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It shows one abstract value, a sequence of characters, implemented by a very different concrete state (an array with a gap), so it makes the <strong>invariant, the abstraction function and the hiding of representation</strong> visible in a practical type used by editors.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C10(a)</strong> · 8 marks · Analyze the time and space complexity of the operations in the ADTs you have implemented. <a href="../lessons/unit1/0004-complexity-and-optimization-of-adts.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>State the ADTs you use. Here: a stack (array and linked versions) and the Text type with a gap buffer.</p><table class="pair"><thead><tr><th scope="col">Operation</th><th scope="col">Array stack</th><th scope="col">Linked stack</th><th scope="col">Gap-buffer Text (length n)</th></tr></thead><tbody>
+<tr><td>Add</td><td>push: O(1) amortized, O(n) when it grows</td><td>push: O(1)</td><td>insert at the gap O(1) amortized; elsewhere O(distance moved), worst O(n)</td></tr>
+<tr><td>Remove</td><td>pop: O(1)</td><td>pop: O(1)</td><td>delete at the gap O(1); elsewhere worst O(n)</td></tr>
+<tr><td>Read</td><td>top: O(1)</td><td>top: O(1)</td><td>charAt: O(1)</td></tr>
+<tr><td>Whole value</td><td>print: O(n)</td><td>print: O(n)</td><td>toString: O(n)</td></tr>
+<tr><td>Space</td><td>O(n), up to half the array unused</td><td>O(n) plus one pointer per item</td><td>O(n) plus the gap</td></tr></tbody></table><p><strong>Why push is O(1) amortized.</strong> The array doubles when full. For n pushes the copying costs 1 + 2 + 4 + … &lt; 2n steps in total, so the average per push is constant, although one single push may cost O(n).</p><p><strong>Why Text insertion depends on position.</strong> The gap must move to the insertion point, copying one character per step. Typing at one place costs O(1) per character, because the gap is already there.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C10(b)</strong> · 7 marks · Identify potential areas for optimization and propose improvements to enhance efficiency. <a href="../lessons/unit1/0004-complexity-and-optimization-of-adts.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Weak point</th><th scope="col">Improvement</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td>Growing the array by a fixed amount: n pushes cost O(n²)</td><td>Double the capacity</td><td>O(1) amortized push</td></tr>
+<tr><td>Array never shrinks</td><td>Halve it when only a quarter is used</td><td>Space stays O(n) without repeated resizing</td></tr>
+<tr><td>pop leaves an old reference in an object stack</td><td>Set the slot to null</td><td>Lets the garbage collector free it</td></tr>
+<tr><td>Moving the gap one character at a time</td><td>Use <code>System.arraycopy</code> for the block</td><td>Same order, much faster in practice</td></tr>
+<tr><td>Very long text with edits far apart</td><td>Use a list of lines, a rope or a piece table</td><td>Edits near O(log n) or per line</td></tr>
+<tr><td>Linear search in a list</td><td>Keep it sorted, or use a hash table</td><td>O(log n) or O(1) average</td></tr></tbody></table><p>Because the representation is hidden, all these changes leave client code untouched. Measure first (profile), then improve the operation used most.</p>
+    </details>
+  </div>
+  <h2 id="unit2">Unit 2 · Object-oriented features in Java</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(ii)</strong> · 1 mark · ___ is an abstract machine: a specification that provides the runtime environment in which Java bytecode can be executed. <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>JVM (Java Virtual Machine).</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vii)</strong> · 1 mark · Which is a valid array declaration? (a) int number() (b) float average[] (c) int marks (d) count int[] <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) float average[]</strong> (written as a statement: <code>float average[];</code>).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(viii)</strong> · 1 mark · The Java virtual machine is ___: (a) platform dependent totally (b) independent (c) depends on machine architecture only (d) depends on OS only. <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Platform dependent.</strong> Each combination of OS and processor needs its own JVM; it is the <em>bytecode</em> that is platform independent. The tick on (c) in the scan is a previous owner’s.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(x)</strong> · 1 mark · Java is robust because ___: (a) it is object oriented (b) garbage collection is present (c) inheritance is present (d) exception handling. <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Both (b) and (d) contribute to robustness, so the question is ambiguous. <strong>(d) Exception handling</strong> is the safer single choice, since it deals directly with errors at run time. Confirm with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xi)</strong> · 1 mark · S1: C++ uses compiler only. S2: Java uses compiler and interpreter both. True or false? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Both are true.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(v)</strong> · 1 mark · Which one is not correctly matched? (a) Java – object oriented (b) FORTRAN – object oriented (c) C++ – object oriented (d) BASIC – procedural. <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) FORTRAN – object oriented.</strong> Classic FORTRAN is procedural.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B3</strong> · 5 marks · What is an object? Why is Java called an object-oriented language? Write the difference between procedural and object-oriented programming. <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>object</strong> is a run-time instance of a class. It has <strong>state</strong> (fields), <strong>behaviour</strong> (methods) and <strong>identity</strong>. Example: <code>Student s = new Student();</code></p><p><strong>Java is object-oriented</strong> because all code is written in classes and it supports encapsulation, abstraction, inheritance and polymorphism. (It is not <em>purely</em> so: primitives such as <code>int</code> are not objects.)</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(iii)</strong> · 5 marks · Write a short note on: Abstraction. <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Abstraction</strong> shows the essential features of something and hides the details of how it works. A driver uses the steering wheel and pedals, not the engine’s internals.</p><p><strong>In Java</strong> it is achieved with:</p><ul><li><strong>Abstract classes:</strong> partial abstraction, since they may contain finished methods too.</li><li><strong>Interfaces:</strong> only the contract (default and static methods apart).</li></ul><pre>abstract class Payment {
+    abstract void pay(double amount);   // what
+}
+class UpiPayment extends Payment {
+    void pay(double amount) { System.out.println("UPI " + amount); }   // how
+}</pre><p><strong>Advantages:</strong> less complexity, freedom to change the implementation, reuse, and security because inner details are not exposed. <strong>Abstraction and encapsulation differ:</strong> abstraction decides <em>what to show</em>; encapsulation is the <em>wrapping and protecting</em> that hides the rest.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B4</strong> · 5 marks · Explain the static keyword with suitable Java code. <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>static</code> makes a member belong to the <strong>class</strong>, not to any object.</p><table class="pair"><thead><tr><th scope="col">Use</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Static variable</td><td>One copy shared by all objects; created when the class is loaded</td></tr>
+<tr><td>Static method</td><td>Called as <code>ClassName.method()</code> without an object; cannot use <code>this</code>, <code>super</code> or instance members directly</td></tr>
+<tr><td>Static block</td><td>Runs once when the class is loaded; initializes static data</td></tr>
+<tr><td>Static nested class</td><td>Nested class that needs no outer object</td></tr></tbody></table><pre>class Student {
+    // one copy, shared by all objects
+    static String college = "MAKAUT";
+    static int count;
+    String name;                        // one copy per object
+
+    // static block: runs once, at class loading
+    static { count = 0; }
+
+    Student(String name) {
+        this.name = name;
+        count++;
+    }
+    // static method: called through the class
+    static void showCount() {
+        System.out.println("Students: " + count);
+        // name cannot be used here: there is no current object
+    }
+    void show() { System.out.println(name + ", " + college); }
+}
+
+public class StaticDemo {
+    public static void main(String[] args) {
+        Student.showCount();
+        Student a = new Student("Asha"), b = new Student("Ravi");
+        a.show();
+        b.show();
+        Student.showCount();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Students: 0
+Asha, MAKAUT
+Ravi, MAKAUT
+Students: 2</pre><p><code>main()</code> is static so that the JVM can call it without creating an object.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iii)</strong> · 1 mark · Which keyword is used to control access to a class member? (a) new (b) abstract (c) public (d) interface. <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) public.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vi)</strong> · 1 mark · “A package is a collection of classes, interfaces and sub-packages.” True or false? <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(iii)</strong> · 5 marks · Write a short note on: Encapsulation. <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Encapsulation</strong> binds data and the methods that work on it into one unit, the class, and protects the data from direct outside access.</p><p><strong>How in Java:</strong> make fields <code>private</code>; give <code>public</code> methods that check before they change anything.</p><pre>class Account {
+    private double balance;                 // hidden
+    public double getBalance() { return balance; }
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("invalid amount");
+        balance += amount;
+    }
+}</pre><p><code>acc.balance = -500;</code> outside the class is a compile-time error, so the balance can never be set to nonsense.</p><p><strong>Advantages:</strong> data hiding, control and validation, read-only or write-only fields, easier change and testing. A capsule holding medicine is the usual picture.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C10</strong> · 15 marks · Create a package and write a Java file with four methods for addition, subtraction, multiplication and division. Write one more program that imports the package and uses the four methods. <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>package</strong> is a named group of related classes, interfaces and sub-packages. It prevents name clashes, controls access and organizes code. It matches a folder of the same name.</p><p><strong>File 1: <code>arith/Arithmetic.java</code></strong></p><pre>// first statement in the file
+package arith;
+
+// public: visible outside the package
+public class Arithmetic {
+    public double add(double a, double b) { return a + b; }
+    public double subtract(double a, double b) { return a - b; }
+    public double multiply(double a, double b) { return a * b; }
+    public double divide(double a, double b) {
+        if (b == 0) throw new ArithmeticException("division by zero");
+        return a / b;
+    }
+}</pre><p><strong>File 2: <code>PackageDemo.java</code></strong> (in the folder that contains <code>arith</code>)</p><pre>import arith.Arithmetic;
+
+public class PackageDemo {
+    public static void main(String[] args) {
+        Arithmetic m = new Arithmetic();
+        System.out.println("Sum = " + m.add(20, 5));
+        System.out.println("Difference = " + m.subtract(20, 5));
+        System.out.println("Product = " + m.multiply(20, 5));
+        System.out.println("Quotient = " + m.divide(20, 5));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Sum = 25.0
+Difference = 15.0
+Product = 100.0
+Quotient = 4.0</pre><p><strong>Compile and run</strong></p><pre>javac -d . arith/Arithmetic.java
+javac PackageDemo.java
+java PackageDemo</pre><p><strong>Points that earn marks:</strong> <code>package</code> is the first statement; the class and methods are <code>public</code>; the folder name matches the package; <code>import arith.*;</code> would also work; division by zero is handled.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(i)</strong> · 1 mark · In which memory is a String stored when we create it using the new operator? <a href="../lessons/unit2/0010-object-identity-and-equality.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>In the <strong>heap</strong>, as a new object outside the string pool. (The literal itself is also kept in the pool, which is part of the heap.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11(c)</strong> · 3 marks · Difference between the “==” operator and the “equals” method in the context of String objects. <a href="../lessons/unit2/0010-object-identity-and-equality.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">==</th><th scope="col">equals()</th></tr></thead><tbody>
+<tr><td>Compares</td><td>References: same object?</td><td>Contents: same characters?</td></tr>
+<tr><td>Kind</td><td>Operator</td><td>Method of Object, overridden in String</td></tr>
+<tr><td>Use for text</td><td>Wrong</td><td>Right</td></tr></tbody></table><pre>public class EqualsDemo {
+    public static void main(String[] args) {
+        String a = "Java";
+        String b = "Java";               // same pooled object
+        String c = new String("Java");   // a new object on the heap
+        System.out.println(a == b);
+        System.out.println(a == c);
+        System.out.println(a.equals(c));
+        System.out.println(a == c.intern());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">true
+false
+true
+true</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(i)</strong> · 5 marks · Difference between the ‘throw’ and ‘throws’ clauses. <a href="../lessons/unit2/0012-exception-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">throw</th><th scope="col">throws</th></tr></thead><tbody>
+<tr><td>Purpose</td><td>Raises an exception</td><td>Declares that a method may raise one</td></tr>
+<tr><td>Place</td><td>Inside a method body</td><td>In the method header</td></tr>
+<tr><td>Followed by</td><td>An exception object</td><td>Exception class names</td></tr>
+<tr><td>How many</td><td>One at a time</td><td>Several, separated by commas</td></tr>
+<tr><td>After it</td><td>Normal flow stops</td><td>The caller must handle or declare it, if checked</td></tr></tbody></table><pre>void vote(int age) throws InvalidAgeException {        // declares
+    if (age &lt; 18)
+        throw new InvalidAgeException("Under 18");     // raises
+    System.out.println("Vote accepted");
+}</pre><p>(<code>InvalidAgeException</code> is a user-defined class extending <code>Exception</code>.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(ii)</strong> · 5 marks · Difference between final and finally. <a href="../lessons/unit2/0012-exception-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">final</th><th scope="col">finally</th></tr></thead><tbody>
+<tr><td>What it is</td><td>A modifier</td><td>A block</td></tr>
+<tr><td>Used with</td><td>Variables, methods, classes</td><td>try–catch</td></tr>
+<tr><td>Meaning</td><td>Constant variable; method cannot be overridden; class cannot be extended</td><td>Code that runs whether or not an exception occurs</td></tr>
+<tr><td>Typical use</td><td><code>final double PI = 3.14159;</code></td><td>Closing files and connections</td></tr>
+<tr><td>When it matters</td><td>Checked at compile time</td><td>Executed at run time</td></tr></tbody></table><pre>final int MAX = 10;           // MAX = 11; would be a compile-time error
+try {
+    System.out.println(MAX / 0);
+} catch (ArithmeticException e) {
+    System.out.println("caught");
+} finally {
+    System.out.println("always runs");
+}</pre><p>Only something like <code>System.exit()</code> or a JVM crash stops <code>finally</code>. A third similar name, <code>finalize()</code>, belongs to garbage collection.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11(a)</strong> · 8 marks · What are exceptions? Explain user-defined and system-defined exceptions with suitable examples. <a href="../lessons/unit2/0012-exception-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>exception</strong> is an abnormal event during execution that breaks the normal flow of a program, such as dividing by zero. Java represents it as an object, which is thrown and can be caught.</p><p><strong>System-defined (built-in)</strong> exceptions are already in the Java library and are usually thrown by the JVM or library:</p><table class="pair"><thead><tr><th scope="col">Exception</th><th scope="col">Cause</th></tr></thead><tbody>
+<tr><td>ArithmeticException</td><td><code>10 / 0</code></td></tr>
+<tr><td>NullPointerException</td><td>Calling a method on <code>null</code></td></tr>
+<tr><td>ArrayIndexOutOfBoundsException</td><td><code>a[5]</code> in an array of 3</td></tr>
+<tr><td>NumberFormatException</td><td><code>Integer.parseInt("abc")</code></td></tr>
+<tr><td>IOException, ClassNotFoundException</td><td>Checked: must be caught or declared</td></tr></tbody></table><p><strong>User-defined</strong> exceptions are classes the programmer writes for the application’s own error conditions, by extending <code>Exception</code> (checked) or <code>RuntimeException</code> (unchecked), and raises with <code>throw</code>.</p><pre>// user-defined, checked
+class LowBalanceException extends Exception {
+    LowBalanceException(String message) { super(message); }
+}
+
+class Bank {
+    private int balance = 1000;
+    // throws: declares
+    void withdraw(int amount) throws LowBalanceException {
+        if (amount &gt; balance)
+            // throw: raises
+            throw new LowBalanceException("Short by " + (amount - balance));
+        balance -= amount;
+    }
+}
+
+public class ExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[3];
+            // system-defined exception
+            System.out.println(10 / a[0]);
+        } catch (ArithmeticException e) {
+            System.out.println("System: " + e.getMessage());
+        } finally {
+            System.out.println("finally always runs");
+        }
+        try {
+            new Bank().withdraw(1500);
+        } catch (LowBalanceException e) {
+            System.out.println("User: " + e.getMessage());
+        }
+        System.out.println("Program continues");
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">System: / by zero
+finally always runs
+User: Short by 500
+Program continues</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(ii)</strong> · 5 marks · Write a short note on: Thread life cycle. <a href="../lessons/unit2/0013-multithreading.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/thread-life-cycle.svg" alt="Thread states and transitions."></figure><ol><li><strong>New:</strong> the Thread object exists, <code>start()</code> has not been called.</li><li><strong>Runnable:</strong> after <code>start()</code>, ready and waiting for the CPU.</li><li><strong>Running:</strong> the scheduler has given it the CPU; <code>run()</code> executes. (Java’s own <code>Thread.State</code> counts this as RUNNABLE.)</li><li><strong>Blocked / Waiting / Timed waiting:</strong> paused by <code>sleep()</code>, <code>wait()</code>, <code>join()</code>, I/O or a lock held by another thread. It then returns to Runnable, not directly to Running.</li><li><strong>Terminated (dead):</strong> <code>run()</code> has finished or an uncaught exception ended it. A dead thread cannot be started again.</li></ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(i)</strong> · 1 mark · Give an example of an illegal identifier. <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>2marks</code> (starts with a digit). Others: <code>total-marks</code>, <code>class</code>, <code>my name</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ii)</strong> · 1 mark · What is bytecode in the context of Java? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The platform-independent intermediate code that <code>javac</code> produces from source and stores in a <code>.class</code> file; the JVM executes it.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iv)</strong> · 1 mark · Arrays in Java are objects or classes? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Objects</strong>: they are created on the heap and are instances of <code>Object</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(v)</strong> · 1 mark · The Java compiler is written in which language? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Java</strong> (<code>javac</code> is itself a Java program; the usual JVM is written mostly in C++).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vi)</strong> · 1 mark · What cannot be used for a variable name in Java? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>Java keyword</strong> (reserved word), such as <code>int</code> or <code>class</code>; nor may a name start with a digit.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(viii)</strong> · 1 mark · Why is Java called a robust programming language? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Strong type checking, automatic garbage collection, exception handling and no explicit pointers reduce crashes and memory errors.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ix)</strong> · 1 mark · Is the JVM platform independent or not? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>No.</strong> The JVM is platform dependent; bytecode is platform independent.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B4</strong> · 5 marks · What does the JVM do? Why is Java called a compiler-interpreter language? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Java Virtual Machine</strong> is an abstract machine that runs bytecode. It:</p><ol><li><strong>Loads</strong> the class files (class loader).</li><li><strong>Verifies</strong> the bytecode for safety.</li><li><strong>Executes</strong> it, by interpreting and by just-in-time (JIT) compiling frequently used parts to machine code.</li><li><strong>Manages memory:</strong> heap, stacks and garbage collection.</li><li>Provides the runtime environment: threads, exceptions, access to the OS.</li></ol><figure class="diagram wide"><img src="../assets/java-execution.svg" alt="Source to bytecode to JVM on each platform."></figure><p><strong>Why compiler-interpreter:</strong> Java uses both. First <code>javac</code> <em>compiles</em> the source into bytecode. Then the JVM <em>interprets</em> that bytecode on the target machine. The result is “write once, run anywhere”.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B3</strong> · 5 marks · Write down the differences between procedure-oriented and object-oriented programming. <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(b)</strong> · 5 marks · Write a short note on: Abstraction. <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Abstraction</strong> shows the essential features of something and hides the details of how it works. A driver uses the steering wheel and pedals, not the engine’s internals.</p><p><strong>In Java</strong> it is achieved with:</p><ul><li><strong>Abstract classes:</strong> partial abstraction, since they may contain finished methods too.</li><li><strong>Interfaces:</strong> only the contract (default and static methods apart).</li></ul><pre>abstract class Payment {
+    abstract void pay(double amount);   // what
+}
+class UpiPayment extends Payment {
+    void pay(double amount) { System.out.println("UPI " + amount); }   // how
+}</pre><p><strong>Advantages:</strong> less complexity, freedom to change the implementation, reuse, and security because inner details are not exposed. <strong>Abstraction and encapsulation differ:</strong> abstraction decides <em>what to show</em>; encapsulation is the <em>wrapping and protecting</em> that hides the rest.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(b)</strong> · part of 15 marks · What is a class? How does it accomplish data hiding? <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>class</strong> is a user-defined type: a template that defines the fields and methods its objects will have. It takes no object memory itself; <code>new</code> creates objects from it.</p><p><strong>Data hiding</strong> is done with access modifiers. Fields declared <code>private</code> can be used only inside the class, and outsiders must go through its public methods.</p><pre>class Student {
+    private int marks;                       // hidden
+    public void setMarks(int m) {            // controlled access
+        if (m &gt;= 0 &amp;&amp; m &lt;= 100) marks = m;
+    }
+    public int getMarks() { return marks; }
+}</pre><p><code>s.marks = 500;</code> gives a compile-time error, and <code>s.setMarks(500)</code> is ignored, so the object always stays valid.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(c)</strong> · part of 15 marks · What is a constructor? What does the finalize() method do? <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>constructor</strong> is a special member that initializes a new object. It has the class’s name, has no return type, and is called automatically by <code>new</code>. If you write none, the compiler supplies a default no-argument constructor.</p><table class="pair"><thead><tr><th scope="col"></th><th scope="col">Constructor</th><th scope="col">Method</th></tr></thead><tbody>
+<tr><td>Name</td><td>Same as the class</td><td>Any</td></tr>
+<tr><td>Return type</td><td>None, not even void</td><td>Required</td></tr>
+<tr><td>Called</td><td>Automatically by <code>new</code></td><td>Explicitly</td></tr>
+<tr><td>Inherited</td><td>No</td><td>Yes, unless private</td></tr></tbody></table><p><strong>finalize()</strong> is a method of <code>Object</code> that the garbage collector <em>may</em> call before it reclaims an unreachable object. It was meant for releasing resources such as files.</p><pre>protected void finalize() throws Throwable {
+    System.out.println("cleaning up");
+}</pre><p>There is no guarantee when, or even whether, it runs, so it has been deprecated since Java 9. Use <code>try</code>-with-resources or <code>close()</code> instead.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vii)</strong> · 1 mark · What is a package in Java? <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A named group of related classes, interfaces and sub-packages, e.g. <code>java.util</code>, that avoids name clashes and controls access.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(d)</strong> · 5 marks · Write a short note on: Encapsulation. <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Encapsulation</strong> binds data and the methods that work on it into one unit, the class, and protects the data from direct outside access.</p><p><strong>How in Java:</strong> make fields <code>private</code>; give <code>public</code> methods that check before they change anything.</p><pre>class Account {
+    private double balance;                 // hidden
+    public double getBalance() { return balance; }
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("invalid amount");
+        balance += amount;
+    }
+}</pre><p><code>acc.balance = -500;</code> outside the class is a compile-time error, so the balance can never be set to nonsense.</p><p><strong>Advantages:</strong> data hiding, control and validation, read-only or write-only fields, easier change and testing. A capsule holding medicine is the usual picture.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(a)</strong> · part of 15 marks · Explain method overloading with an example. <a href="../lessons/unit2/0011-polymorphism-without-inheritance.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Method overloading</strong> means several methods of one class share a name but have different parameter lists: a different number, types or order of parameters. The compiler picks the version from the arguments, so it is <strong>compile-time (static) polymorphism</strong>. Changing only the return type is not overloading; it is an error.</p><pre>class Calculator {
+    int add(int a, int b) { return a + b; }
+    // number differs
+    int add(int a, int b, int c) { return a + b + c; }
+    // types differ
+    double add(double a, double b) { return a + b; }
+    String add(String a, String b) { return a + b; }
+}
+
+public class OverloadDemo {
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+        System.out.println(c.add(2, 3));
+        System.out.println(c.add(2, 3, 4));
+        System.out.println(c.add(2.5, 3.5));
+        System.out.println(c.add("Ob", "ject"));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">5
+9
+6.0
+Object</pre><p>Advantage: one meaningful name for one idea, as in <code>println()</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(c)</strong> · part of 15 marks · What are wrapper classes? Why do we need them? What is byte code? <a href="../lessons/unit2/0011-polymorphism-without-inheritance.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>wrapper class</strong> wraps a primitive value in an object. Each primitive has one: byte–Byte, short–Short, int–Integer, long–Long, float–Float, double–Double, char–Character, boolean–Boolean.</p><p><strong>Why needed:</strong></p><ul><li>Collections such as <code>ArrayList</code> store only objects.</li><li>Useful methods: <code>Integer.parseInt("75")</code>, <code>Integer.toBinaryString(5)</code>.</li><li>Constants such as <code>Integer.MAX_VALUE</code>.</li><li>An object can be <code>null</code> to mean “no value”.</li><li>Generics work only with objects: <code>List&lt;Integer&gt;</code>.</li></ul><pre>import java.util.ArrayList;
+
+public class WrapperDemo {
+    public static void main(String[] args) {
+        // autoboxing: int to Integer
+        Integer boxed = 25;
+        // unboxing: Integer to int
+        int plain = boxed;
+        int parsed = Integer.parseInt("75");    // string to int
+        // collections hold objects only
+        ArrayList&lt;Integer&gt; marks = new ArrayList&lt;&gt;();
+        marks.add(plain);
+        marks.add(parsed);
+        System.out.println(marks + " max int = " + Integer.MAX_VALUE);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">[25, 75] max int = 2147483647</pre><p><strong>Bytecode</strong> is the platform-independent instruction set that <code>javac</code> writes to a <code>.class</code> file and the JVM executes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xi)</strong> · 1 mark · An exception created by the try block is caught in which block? <a href="../lessons/unit2/0012-exception-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>catch</strong> block.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(a)</strong> · part of 15 marks · What are exceptions? Explain user-defined and system-defined exceptions with suitable examples. <a href="../lessons/unit2/0012-exception-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>exception</strong> is an abnormal event during execution that breaks the normal flow of a program, such as dividing by zero. Java represents it as an object, which is thrown and can be caught.</p><figure class="diagram wide"><img src="../assets/exception-hierarchy.svg" alt="Throwable, Error, Exception and RuntimeException."></figure><p><strong>System-defined (built-in)</strong> exceptions are already in the Java library and are usually thrown by the JVM or library:</p><table class="pair"><thead><tr><th scope="col">Exception</th><th scope="col">Cause</th></tr></thead><tbody>
+<tr><td>ArithmeticException</td><td><code>10 / 0</code></td></tr>
+<tr><td>NullPointerException</td><td>Calling a method on <code>null</code></td></tr>
+<tr><td>ArrayIndexOutOfBoundsException</td><td><code>a[5]</code> in an array of 3</td></tr>
+<tr><td>NumberFormatException</td><td><code>Integer.parseInt("abc")</code></td></tr>
+<tr><td>IOException, ClassNotFoundException</td><td>Checked: must be caught or declared</td></tr></tbody></table><p><strong>User-defined</strong> exceptions are classes the programmer writes for the application’s own error conditions, by extending <code>Exception</code> (checked) or <code>RuntimeException</code> (unchecked), and raises with <code>throw</code>.</p><pre>// user-defined, checked
+class LowBalanceException extends Exception {
+    LowBalanceException(String message) { super(message); }
+}
+
+class Bank {
+    private int balance = 1000;
+    // throws: declares
+    void withdraw(int amount) throws LowBalanceException {
+        if (amount &gt; balance)
+            // throw: raises
+            throw new LowBalanceException("Short by " + (amount - balance));
+        balance -= amount;
+    }
+}
+
+public class ExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[3];
+            // system-defined exception
+            System.out.println(10 / a[0]);
+        } catch (ArithmeticException e) {
+            System.out.println("System: " + e.getMessage());
+        } finally {
+            System.out.println("finally always runs");
+        }
+        try {
+            new Bank().withdraw(1500);
+        } catch (LowBalanceException e) {
+            System.out.println("User: " + e.getMessage());
+        }
+        System.out.println("Program continues");
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">System: / by zero
+finally always runs
+User: Short by 500
+Program continues</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(b)</strong> · part of 15 marks · How do we define try and catch blocks? Is it essential to catch all types of exceptions? <a href="../lessons/unit2/0012-exception-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Put the risky statements in <code>try</code>, and follow it with one or more <code>catch</code> blocks, each naming the exception it handles. An optional <code>finally</code> always runs.</p><pre>try {
+    // statements that may fail
+} catch (ArithmeticException e) {      // specific types first
+    // handle it
+} catch (Exception e) {                // general type last
+    // handle the rest
+} finally {
+    // clean up
+}</pre><p>If an exception occurs, the rest of the try block is skipped and the first matching catch runs.</p><p><strong>Is it essential to catch all?</strong> No.</p><ul><li><strong>Checked</strong> exceptions (IOException) must be caught <em>or</em> declared with <code>throws</code>; otherwise the program does not compile.</li><li><strong>Unchecked</strong> exceptions (RuntimeException and its subclasses) need not be caught. Most show programming mistakes, which should be fixed.</li><li><strong>Errors</strong> (OutOfMemoryError) should normally not be caught.</li></ul><p>An exception that nobody catches ends its thread and prints a stack trace.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B2</strong> · 5 marks · What is a thread? Explain thread creation methods. <a href="../lessons/unit2/0013-multithreading.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>thread</strong> is a lightweight, independent path of execution inside a process. Threads of one process share its memory, so several tasks can progress together.</p><p><strong>Two ways to create one:</strong> (1) extend <code>Thread</code> and override <code>run()</code>; (2) implement <code>Runnable</code> and pass the object to a <code>Thread</code>. In both, call <code>start()</code>, which creates the new thread and makes it call <code>run()</code>. Calling <code>run()</code> directly starts no new thread.</p><pre>// way 1: extend Thread
+class Hello extends Thread {
+    public void run() { System.out.println("Hello from a Thread subclass"); }
+}
+// way 2: implement Runnable
+class Task implements Runnable {
+    public void run() { System.out.println("Hello from a Runnable"); }
+}
+
+public class ThreadDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Hello();
+        // start() creates the new thread
+        t1.start();
+        // wait until it finishes
+        t1.join();
+        Thread t2 = new Thread(new Task());
+        t2.start();
+        t2.join();
+        System.out.println("main ends, t2 is " + t2.getState());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Hello from a Thread subclass
+Hello from a Runnable
+main ends, t2 is TERMINATED</pre><p>Runnable is usually better: the class can still extend another class, and the task is kept separate from the thread.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(b)</strong> · part of 15 marks · How are threads made to communicate with each other? Explain with an example. <a href="../lessons/unit2/0013-multithreading.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Threads that share an object cooperate with three methods of <code>Object</code>, called only inside <code>synchronized</code> code:</p><table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td>wait()</td><td>Releases the lock and waits until notified</td></tr>
+<tr><td>notify()</td><td>Wakes one waiting thread</td></tr>
+<tr><td>notifyAll()</td><td>Wakes all threads waiting on the object</td></tr></tbody></table><p>This avoids <em>polling</em>, where a thread wastes CPU time by checking again and again. Example, producer and consumer with a one-item buffer:</p><pre>class Buffer {
+    private int item;
+    private boolean full = false;
+
+    synchronized void put(int x) throws InterruptedException {
+        while (full) wait();            // release the lock and wait
+        item = x;
+        full = true;
+        System.out.println("Put " + x);
+        notifyAll();                    // wake the consumer
+    }
+    synchronized void get() throws InterruptedException {
+        while (!full) wait();
+        System.out.println("Got " + item);
+        full = false;
+        notifyAll();                    // wake the producer
+    }
+}
+
+public class ProducerConsumer {
+    public static void main(String[] args) {
+        Buffer b = new Buffer();
+        new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 3; i++) b.put(i); } catch (InterruptedException e) { }
+        }).start();
+        new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 3; i++) b.get(); } catch (InterruptedException e) { }
+        }).start();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Put 1
+Got 1
+Put 2
+Got 2
+Put 3
+Got 3</pre><p><code>wait()</code> is inside a <code>while</code>, not an <code>if</code>, so the condition is checked again after waking.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(a)</strong> · part of 15 marks · Explain the thread life cycle. <a href="../lessons/unit2/0013-multithreading.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/thread-life-cycle.svg" alt="Thread states and transitions."></figure><ol><li><strong>New:</strong> the Thread object exists, <code>start()</code> has not been called.</li><li><strong>Runnable:</strong> after <code>start()</code>, ready and waiting for the CPU.</li><li><strong>Running:</strong> the scheduler has given it the CPU; <code>run()</code> executes. (Java’s own <code>Thread.State</code> counts this as RUNNABLE.)</li><li><strong>Blocked / Waiting / Timed waiting:</strong> paused by <code>sleep()</code>, <code>wait()</code>, <code>join()</code>, I/O or a lock held by another thread. It then returns to Runnable, not directly to Running.</li><li><strong>Terminated (dead):</strong> <code>run()</code> has finished or an uncaught exception ended it. A dead thread cannot be started again.</li></ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ii)</strong> · 1 mark · What is the purpose of the ‘this’ keyword in object-oriented programming? <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It refers to the <strong>current object</strong>: used to separate fields from parameters of the same name, to call another constructor, and to pass or return the current object.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vii)</strong> · 1 mark · How does encapsulation help in achieving data abstraction? <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It hides the fields behind public methods, so users depend only on what the object does and not on how its data is stored.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(viii)</strong> · 1 mark · Explain the concept of encapsulation in object-oriented programming. <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Binding data and the methods that use it into one class, and restricting direct access to the data (private fields, public methods).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B4</strong> · 5 marks · Explain the different types of polymorphism with examples. Discuss the advantages and disadvantages of each type. <a href="../lessons/unit2/0011-polymorphism-without-inheritance.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Polymorphism</strong>: one interface, many forms.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Compile-time (static)</th><th scope="col">Run-time (dynamic)</th></tr></thead><tbody>
+<tr><td>Achieved by</td><td>Method overloading</td><td>Method overriding with inheritance or interfaces</td></tr>
+<tr><td>Chosen by</td><td>Compiler, from the argument types</td><td>JVM, from the actual object</td></tr>
+<tr><td>Example</td><td><code>add(int,int)</code>, <code>add(double,double)</code></td><td><code>Animal a = new Dog(); a.sound();</code></td></tr>
+<tr><td>Advantages</td><td>Fast; errors found early; readable names</td><td>Flexible: new subclasses work with old code</td></tr>
+<tr><td>Disadvantages</td><td>Not extensible at run time; too many versions confuse</td><td>Slight overhead; harder to trace which body runs</td></tr></tbody></table><p>A third kind, <strong>parametric</strong> polymorphism, is provided by generics: <code>List&lt;T&gt;</code> works for any type T. Advantage: type-safe reuse. Disadvantage: in Java it does not work directly with primitives.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ix)</strong> · 1 mark · The main() method can be overloaded in Java. True or false? <a href="../lessons/unit2/0006-java-platform-and-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> The program still starts from the standard <code>main(String[] args)</code>; other versions must be called.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B2</strong> · 5 marks · Explain different features of object oriented programming. <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Class and object:</strong> a class is a template; an object is an instance with its own state, behaviour and identity.</li><li><strong>Encapsulation:</strong> data and methods are bound together and the data is protected: <code>private balance</code> with <code>deposit()</code>.</li><li><strong>Abstraction:</strong> only essential features are shown: you call <code>car.start()</code> without knowing the engine.</li><li><strong>Inheritance:</strong> a class acquires the features of another: <code>class Dog extends Animal</code>.</li><li><strong>Polymorphism:</strong> one name, many forms: overloading and overriding.</li><li><strong>Dynamic binding:</strong> the method body is chosen at run time by the object.</li><li><strong>Message passing:</strong> objects work together by calling each other’s methods.</li></ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B3</strong> · 5 marks · What are the differences between a procedural programming language and an object oriented programming language? <a href="../lessons/unit2/0007-classes-objects-and-oop-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(viii)</strong> · 1 mark · What happens if a constructor is declared with a return type? (a) compilation error (b) runtime error (c) compiles and runs successfully (d) only String is allowed. <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) Compiles and runs successfully.</strong> It is then treated as an ordinary method, not a constructor, so <code>new</code> does not call it.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xii)</strong> · 1 mark · Class Test has fields a = 4, b = 1. In getSum(int a, int b) it runs a = a; b = b; then prints this.a + this.b. What does getSum(3, 5) print? <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>5.</strong> <code>a = a</code> assigns the parameter to itself, so the fields stay 4 and 1, and 4 + 1 = 5.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B4</strong> · 5 marks · What is the use of the static keyword in Java? Write a program to explain the use of a static variable and a static method. <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>static</code> makes a member belong to the <strong>class</strong>, not to any object.</p><table class="pair"><thead><tr><th scope="col">Use</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Static variable</td><td>One copy shared by all objects; created when the class is loaded</td></tr>
+<tr><td>Static method</td><td>Called as <code>ClassName.method()</code> without an object; cannot use <code>this</code>, <code>super</code> or instance members directly</td></tr>
+<tr><td>Static block</td><td>Runs once when the class is loaded; initializes static data</td></tr>
+<tr><td>Static nested class</td><td>Nested class that needs no outer object</td></tr></tbody></table><pre>class Student {
+    // one copy, shared by all objects
+    static String college = "MAKAUT";
+    static int count;
+    String name;                        // one copy per object
+
+    // static block: runs once, at class loading
+    static { count = 0; }
+
+    Student(String name) {
+        this.name = name;
+        count++;
+    }
+    // static method: called through the class
+    static void showCount() {
+        System.out.println("Students: " + count);
+        // name cannot be used here: there is no current object
+    }
+    void show() { System.out.println(name + ", " + college); }
+}
+
+public class StaticDemo {
+    public static void main(String[] args) {
+        Student.showCount();
+        Student a = new Student("Asha"), b = new Student("Ravi");
+        a.show();
+        b.show();
+        Student.showCount();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Students: 0
+Asha, MAKAUT
+Ravi, MAKAUT
+Students: 2</pre><p><code>main()</code> is static so that the JVM can call it without creating an object.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(a)</strong> · 5 marks · What is a parametric and a non-parametric constructor? Explain with a suitable example. <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>non-parametric (no-argument)</strong> constructor takes no arguments and gives every object the same starting values. A <strong>parametric</strong> constructor takes arguments, so each object can start with its own values.</p><pre>class Student {
+    String name; int roll;
+    Student() { name = "Unknown"; roll = 0; }                      // non-parametric
+    Student(String name, int roll) { this.name = name; this.roll = roll; }   // parametric
+}
+Student a = new Student();             // Unknown, 0
+Student b = new Student("Asha", 7);    // Asha, 7</pre><p>If a class has only a parametric constructor, <code>new Student()</code> is a compile-time error, because the compiler no longer supplies the default one.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(b)</strong> · 5 marks · Illustrate the use of the this keyword with a suitable program. <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>this</code> refers to the current object. The numbered comments show four uses.</p><pre>class Account {
+    private String owner;
+    private double balance;
+
+    // 1. call another constructor
+    Account(String owner) { this(owner, 0); }
+    Account(String owner, double balance) {
+        // 2. field hidden by a parameter
+        this.owner = owner;
+        this.balance = balance;
+    }
+    Account deposit(double amount) {
+        balance += amount;
+        // 3. return the current object
+        return this;
+    }
+    // 4. pass the current object
+    void print() { Printer.show(this); }
+    public String toString() { return owner + ": " + balance; }
+}
+
+class Printer {
+    static void show(Account a) { System.out.println(a); }
+}
+
+public class ThisDemo {
+    public static void main(String[] args) {
+        new Account("Asha").deposit(500).deposit(250).print();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha: 750.0</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(c)</strong> · 5 marks · What is constructor overloading? Explain it with a suitable example. <a href="../lessons/unit2/0008-constructors-this-and-static.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Constructor overloading</strong> means having several constructors in one class with different parameter lists. The compiler picks one by the number, types and order of the arguments. It lets objects be created in different ways.</p><pre>class Box {
+    int length, width, height;
+
+    // non-parametric (no-argument) constructor
+    Box() {
+        this(1, 1, 1);                  // calls another constructor
+    }
+    Box(int side) {                     // overloaded: one parameter
+        this(side, side, side);
+    }
+    // parametric constructor
+    Box(int length, int width, int height) {
+        // this.x = field, x = parameter
+        this.length = length;
+        this.width = width;
+        this.height = height;
+    }
+    int volume() { return length * width * height; }
+}
+
+public class ConstructorDemo {
+    public static void main(String[] args) {
+        System.out.println(new Box().volume());
+        System.out.println(new Box(3).volume());
+        System.out.println(new Box(2, 3, 4).volume());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">1
+27
+24</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iii)</strong> · 1 mark · A class member declared protected becomes a member of the subclass of which type? <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>In Java it stays <strong>protected</strong> in the subclass, because inheritance does not change a member’s access level. Some multiple-choice banks print “private” for this question; that is not how Java works, so check with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iv)</strong> · 1 mark · Which keyword is used to access the features of a package? <a href="../lessons/unit2/0009-encapsulation-access-control-and-packages.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>import</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xi)</strong> · 1 mark · Class Paint has Color(int x), Color(int x, int y) and Color(int x, int y, int z). What type of polymorphism is used? <a href="../lessons/unit2/0011-polymorphism-without-inheritance.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Compile-time (static) polymorphism</strong>: method overloading.</p>
+    </details>
+  </div>
+  <h2 id="unit3">Unit 3 · Inheritance and design patterns</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C11(b)</strong> · 4 marks · Write a short note on: this and super keyword. <a href="../lessons/unit3/0015-inheritance-super-and-final.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">this</th><th scope="col">super</th></tr></thead><tbody>
+<tr><td>Refers to</td><td>Current object</td><td>Superclass part of the current object</td></tr>
+<tr><td>Fields</td><td><code>this.x</code>: own field, when a parameter hides it</td><td><code>super.x</code>: parent’s field, when the child hides it</td></tr>
+<tr><td>Methods</td><td><code>this.show()</code></td><td><code>super.show()</code>: parent’s version after overriding</td></tr>
+<tr><td>Constructors</td><td><code>this(…)</code>: another constructor of this class</td><td><code>super(…)</code>: parent’s constructor</td></tr>
+<tr><td>Static methods</td><td>Not allowed</td><td>Not allowed</td></tr></tbody></table><pre>class A { int x = 1; A(int x) { this.x = x; } }
+class B extends A {
+    int x = 2;
+    B() { super(10); }
+    void show() { System.out.println(this.x + " " + super.x); }   // 2 10
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B5</strong> · 5 marks · Explain dynamic method dispatch with a suitable example. <a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Dynamic method dispatch</strong> is the mechanism by which a call to an <em>overridden</em> method is resolved at <strong>run time</strong> instead of compile time. A superclass reference can refer to a subclass object (<em>upcasting</em>), and the version that runs depends on the <strong>type of the object</strong>, not of the reference.</p><pre>class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    // overriding: same signature
+    @Override void sound() { System.out.println("Bark"); }
+    // overloading: new parameter list
+    void sound(int times) {
+        for (int i = 0; i &lt; times; i++) sound();
+    }
+}
+class Cat extends Animal {
+    @Override void sound() { System.out.println("Meow"); }
+}
+
+public class OverrideDemo {
+    public static void main(String[] args) {
+        // superclass reference, subclass object
+        Animal a = new Dog();
+        // chosen at run time by the object
+        a.sound();
+        a = new Cat();
+        a.sound();
+        // chosen at compile time by the arguments
+        new Dog().sound(2);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Bark
+Meow
+Bark
+Bark</pre><p><strong>Steps:</strong> the compiler checks that the method exists in the reference type; at run time the JVM looks at the object’s class and calls its version. <strong>Conditions:</strong> inheritance (or an interface), overriding, and a superclass reference. <strong>Not dispatched this way:</strong> fields, static, private and final methods.</p><p><strong>Use:</strong> code written for <code>Animal</code> works with subclasses added later.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(i)</strong> · 5 marks · Write a short note on: Dynamic method dispatch. <a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Dynamic method dispatch</strong> is the mechanism by which a call to an <em>overridden</em> method is resolved at <strong>run time</strong> instead of compile time. A superclass reference can refer to a subclass object (<em>upcasting</em>), and the version that runs depends on the <strong>type of the object</strong>, not of the reference.</p><pre>class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    // overriding: same signature
+    @Override void sound() { System.out.println("Bark"); }
+    // overloading: new parameter list
+    void sound(int times) {
+        for (int i = 0; i &lt; times; i++) sound();
+    }
+}
+class Cat extends Animal {
+    @Override void sound() { System.out.println("Meow"); }
+}
+
+public class OverrideDemo {
+    public static void main(String[] args) {
+        // superclass reference, subclass object
+        Animal a = new Dog();
+        // chosen at run time by the object
+        a.sound();
+        a = new Cat();
+        a.sound();
+        // chosen at compile time by the arguments
+        new Dog().sound(2);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Bark
+Meow
+Bark
+Bark</pre><p><strong>Steps:</strong> the compiler checks that the method exists in the reference type; at run time the JVM looks at the object’s class and calls its version. <strong>Conditions:</strong> inheritance (or an interface), overriding, and a superclass reference. <strong>Not dispatched this way:</strong> fields, static, private and final methods.</p><p><strong>Use:</strong> code written for <code>Animal</code> works with subclasses added later.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(ii)</strong> · 5 marks · Write a short note on: Dynamic binding. <a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Binding</strong> connects a method call to the method body. In <strong>dynamic (late) binding</strong> this happens at <strong>run time</strong>, according to the actual object.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Static (early) binding</th><th scope="col">Dynamic (late) binding</th></tr></thead><tbody>
+<tr><td>When</td><td>Compile time</td><td>Run time</td></tr>
+<tr><td>Based on</td><td>Type of the reference</td><td>Type of the object</td></tr>
+<tr><td>Applies to</td><td>static, private and final methods, overloading, fields</td><td>Overridden instance methods</td></tr>
+<tr><td>Speed</td><td>Slightly faster</td><td>Slightly slower</td></tr>
+<tr><td>Flexibility</td><td>Less</td><td>More</td></tr></tbody></table><pre>class Shape  { void draw() { System.out.println("shape"); } }
+class Circle extends Shape { void draw() { System.out.println("circle"); } }
+Shape s = new Circle();
+s.draw();        // circle: decided at run time</pre><p>Dynamic method dispatch is the mechanism that carries out dynamic binding in Java. Typically it is implemented with a virtual method table.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iv)</strong> · 1 mark · An abstract class, declared with the “abstract” keyword, cannot be instantiated. True or false? <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> The “False” underlined in the scan is wrong: <code>new Shape()</code> does not compile when Shape is abstract.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(iii)</strong> · 5 marks · Difference between abstract classes and interfaces. <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Abstract class</th><th scope="col">Interface</th></tr></thead><tbody>
+<tr><td>Keyword</td><td><code>abstract class</code>, <code>extends</code></td><td><code>interface</code>, <code>implements</code></td></tr>
+<tr><td>Methods</td><td>Abstract and ordinary</td><td>Abstract, default, static (private since Java 9)</td></tr>
+<tr><td>Fields</td><td>Any kind</td><td>Only <code>public static final</code> constants</td></tr>
+<tr><td>Constructor</td><td>Yes</td><td>No</td></tr>
+<tr><td>How many</td><td>A class extends one</td><td>A class implements many</td></tr>
+<tr><td>Access of methods</td><td>Any</td><td>public by default</td></tr>
+<tr><td>Use when</td><td>Closely related classes share state or code</td><td>Unrelated classes share an ability</td></tr>
+<tr><td>Example</td><td>Shape with area field</td><td>Printable, Comparable</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B2</strong> · 5 marks · Explain qualified association with an example. <a href="../lessons/unit3/0018-links-and-associations.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>qualified association</strong> is an association with a <strong>qualifier</strong>: an attribute that selects a particular object from the “many” end. It reduces the effective multiplicity, usually from many to one. It is drawn as a small box attached to the class that does the looking up.</p><figure class="diagram wide"><img src="../assets/link-association.svg" alt="Association, links and a qualified association."></figure><p><strong>Example:</strong> a Bank has many Accounts. Without a qualifier, Bank to Account is one-to-many. With the qualifier <code>accountNo</code>, a bank and an account number together identify at most one account, 0..1.</p><p><strong>In Java</strong> it becomes a map:</p><pre>class Bank {
+    private Map&lt;Integer, Account&gt; accounts = new HashMap&lt;&gt;();
+    Account find(int accountNo) { return accounts.get(accountNo); }
+}</pre><p>Another example: Directory qualified by file name gives one File.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(i)</strong> · 5 marks · Write a short note on: Link and Association. <a href="../lessons/unit3/0018-links-and-associations.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>link</strong> is a physical or conceptual connection between objects. An <strong>association</strong> describes a set of links with a common structure and meaning.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Link</th><th scope="col">Association</th></tr></thead><tbody>
+<tr><td>Between</td><td>Objects</td><td>Classes</td></tr>
+<tr><td>Meaning</td><td>One actual connection</td><td>A description of a group of links with the same structure and meaning</td></tr>
+<tr><td>Relation</td><td>Instance of an association</td><td>Template for links</td></tr>
+<tr><td>Diagram</td><td>Object diagram</td><td>Class diagram</td></tr>
+<tr><td>Example</td><td>Asha works for TCS</td><td>Person works for Company</td></tr></tbody></table><figure class="diagram wide"><img src="../assets/link-association.svg" alt="Class diagram and object diagram."></figure><p><strong>Properties of an association:</strong> name, role names, <strong>multiplicity</strong> (1, 0..1, *), direction. It can be unary, binary or ternary. Special forms: <strong>aggregation</strong> (whole–part, part can live alone) and <strong>composition</strong> (part dies with the whole). In Java an association becomes a reference field: <code>class Person { Company employer; }</code></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B5</strong> · 5 marks · How is inheritance incorporated in Java? Is it possible in Java to implement multiple inheritance? <a href="../lessons/unit3/0015-inheritance-super-and-final.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Through the keyword <code>extends</code> for classes and <code>implements</code> for interfaces.</p><pre>class Animal { void eat() { System.out.println("eats"); } }
+class Dog extends Animal { void bark() { System.out.println("barks"); } }</pre><p>A Dog object can call both <code>eat()</code> and <code>bark()</code>. Java supports single, multilevel and hierarchical inheritance of classes.</p><p><strong>Multiple inheritance:</strong> not with classes, because of the diamond problem; <strong>yes through interfaces</strong>:</p><pre>interface Printable { void print(); }
+interface Scannable { void scan(); }
+class Copier implements Printable, Scannable {
+    public void print() { System.out.println("printing"); }
+    public void scan()  { System.out.println("scanning"); }
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(c)</strong> · 5 marks · Write a short note on: Inheritance. <a href="../lessons/unit3/0015-inheritance-super-and-final.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Inheritance</strong> lets a class (subclass) acquire the fields and methods of another (superclass), using <code>extends</code>. It models an <strong>IS-A</strong> relationship: a Dog is an Animal. The subclass can add members and override methods.</p><pre>class Animal {
+    void eat() { System.out.println("eats"); }
+}
+class Dog extends Animal {              // Dog IS-A Animal
+    void bark() { System.out.println("barks"); }
+}
+Dog d = new Dog();
+d.eat();     // inherited
+d.bark();    // own</pre><figure class="diagram wide"><img src="../assets/inheritance-types.svg" alt="Five types of inheritance."></figure><p><strong>Advantages:</strong> code reuse, easy extension, run-time polymorphism. <strong>Not inherited:</strong> constructors; private members are not directly accessible. Every class finally inherits from <code>Object</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(a)</strong> · 5 marks · Write a short note on: Interface. <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>interface</strong> is a reference type that specifies <em>what</em> a class must do, not how. It is a contract.</p><ul><li>Methods are <code>public abstract</code> by default; <code>default</code> and <code>static</code> methods may have bodies since Java 8.</li><li>Fields are <code>public static final</code> constants.</li><li>It has no constructor and cannot be instantiated.</li><li>A class uses <code>implements</code>, and may implement many. An interface <code>extends</code> other interfaces.</li></ul><pre>interface Printable { void print(); }
+interface Scannable {
+    void scan();
+    default void status() { System.out.println("ready"); }
+}
+
+// multiple inheritance of type
+class Copier implements Printable, Scannable {
+    public void print() { System.out.println("printing"); }
+    public void scan() { System.out.println("scanning"); }
+}
+class Plotter implements Printable {
+    public void print() { System.out.println("plotting"); }
+}
+
+public class InterfaceDemo {
+    // works with any Printable
+    static void run(Printable p) { p.print(); }
+
+    public static void main(String[] args) {
+        Copier c = new Copier();
+        c.scan();
+        c.status();
+        run(c);
+        run(new Plotter());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">scanning
+ready
+printing
+plotting</pre><p><strong>Uses:</strong> multiple inheritance of type, loose coupling, and a common ability for unrelated classes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(x)</strong> · 1 mark · The relation between classes is represented by what? <a href="../lessons/unit3/0018-links-and-associations.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>association</strong> (a line between the classes in a class diagram). The corresponding relation between objects is a link.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xii)</strong> · 1 mark · Explain dynamic method dispatch in the context of polymorphism. <a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A call to an overridden method through a superclass reference is resolved at <strong>run time by the type of the actual object</strong>; this gives run-time polymorphism.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B5</strong> · 5 marks · Describe method overriding and method overloading. Provide examples to illustrate their differences. <a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Overloading:</strong> same name, different parameter lists, usually in one class. <strong>Overriding:</strong> a subclass redefines an inherited method with the same signature.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Overloading</th><th scope="col">Overriding</th></tr></thead><tbody>
+<tr><td>Parameters</td><td>Must differ</td><td>Must be the same</td></tr>
+<tr><td>Classes</td><td>One class (or a subclass adding a version)</td><td>Superclass and subclass</td></tr>
+<tr><td>Return type</td><td>Any</td><td>Same, or a subtype</td></tr>
+<tr><td>Binding</td><td>Compile time</td><td>Run time</td></tr>
+<tr><td>Access</td><td>Any</td><td>Cannot be more restrictive</td></tr>
+<tr><td>static / final methods</td><td>Can be overloaded</td><td>Cannot be overridden</td></tr>
+<tr><td>Purpose</td><td>Convenience, readability</td><td>Specialized behaviour</td></tr></tbody></table><pre>class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    // overriding: same signature
+    @Override void sound() { System.out.println("Bark"); }
+    // overloading: new parameter list
+    void sound(int times) {
+        for (int i = 0; i &lt; times; i++) sound();
+    }
+}
+class Cat extends Animal {
+    @Override void sound() { System.out.println("Meow"); }
+}
+
+public class OverrideDemo {
+    public static void main(String[] args) {
+        // superclass reference, subclass object
+        Animal a = new Dog();
+        // chosen at run time by the object
+        a.sound();
+        a = new Cat();
+        a.sound();
+        // chosen at compile time by the arguments
+        new Dog().sound(2);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Bark
+Meow
+Bark
+Bark</pre><p><code>sound()</code> in Dog overrides; <code>sound(int)</code> overloads.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(iv)</strong> · 1 mark · What is the difference between abstract classes and interfaces? <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An abstract class can hold state, constructors and finished methods, and a class extends only one; an interface is mainly a contract with constants only, and a class can implement many.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(iii)</strong> · 1 mark · What is the purpose of design patterns in software engineering? <a href="../lessons/unit3/0019-design-patterns-and-classification.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>To provide proven, reusable solutions to common design problems, and a shared vocabulary for discussing them.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C7(a)</strong> · 8 marks · Design and implement a software system that demonstrates the use of inheritance and several design patterns, such as the Iterator, Observer and Decorator patterns. <a href="../lessons/unit3/0021-observer-and-decorator.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>System: café order.</strong> A customer orders drinks with add-ons; the kitchen and the billing desk are informed at once; the order can be listed.</p><pre>import java.util.*;
+
+// ---- Inheritance
+abstract class Item {
+    abstract String name();
+    abstract double price();
+}
+class Coffee extends Item {
+    String name() { return "Coffee"; }
+    double price() { return 50; }
+}
+class Tea extends Item {
+    String name() { return "Tea"; }
+    double price() { return 20; }
+}
+
+// ---- Decorator: wraps an Item and is itself an Item
+abstract class AddOn extends Item {
+    protected final Item inner;
+    AddOn(Item inner) { this.inner = inner; }
+}
+class Milk extends AddOn {
+    Milk(Item i) { super(i); }
+    String name() { return inner.name() + "+Milk"; }
+    double price() { return inner.price() + 10; }
+}
+class Sugar extends AddOn {
+    Sugar(Item i) { super(i); }
+    String name() { return inner.name() + "+Sugar"; }
+    double price() { return inner.price() + 5; }
+}
+
+// ---- Observer: told whenever an item is added
+interface OrderListener { void itemAdded(Item item); }
+class Kitchen implements OrderListener {
+    public void itemAdded(Item i) { System.out.println("Kitchen: make " + i.name()); }
+}
+class Billing implements OrderListener {
+    private double total;
+    public void itemAdded(Item i) {
+        total += i.price();
+        System.out.println("Billing: total " + total);
+    }
+}
+
+// ---- Subject and Iterator (aggregate)
+class Order implements Iterable&lt;Item&gt; {
+    private final List&lt;Item&gt; items = new ArrayList&lt;&gt;();
+    private final List&lt;OrderListener&gt; listeners = new ArrayList&lt;&gt;();
+    void addListener(OrderListener l) { listeners.add(l); }
+    void add(Item i) {
+        items.add(i);
+        for (OrderListener l : listeners) l.itemAdded(i);
+    }
+    public Iterator&lt;Item&gt; iterator() { return items.iterator(); }
+}
+
+public class PatternsDemo {
+    public static void main(String[] args) {
+        Order order = new Order();
+        order.addListener(new Kitchen());
+        order.addListener(new Billing());
+        order.add(new Sugar(new Milk(new Coffee())));
+        order.add(new Tea());
+        for (Item i : order) System.out.println(i.name() + " " + i.price());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Kitchen: make Coffee+Milk+Sugar
+Billing: total 65.0
+Kitchen: make Tea
+Billing: total 85.0
+Coffee+Milk+Sugar 65.0
+Tea 20.0</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C7(b)</strong> · 7 marks · Provide a detailed explanation of your design choices, class diagrams, and the rationale behind your implementation decisions. <a href="../lessons/unit3/0021-observer-and-decorator.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/observer-decorator.svg" alt="Class diagram of the café order system."></figure><table class="pair"><thead><tr><th scope="col">Need</th><th scope="col">Choice</th><th scope="col">Rationale</th></tr></thead><tbody>
+<tr><td>Drinks share name and price</td><td><strong>Inheritance:</strong> abstract Item</td><td>Common type; polymorphic price()</td></tr>
+<tr><td>Any mix of add-ons</td><td><strong>Decorator:</strong> AddOn wraps an Item</td><td>With 2 drinks and 5 add-ons, subclassing every combination would need 2 × 2⁵ = 64 classes; wrapping needs 2 + 5 plus one base</td></tr>
+<tr><td>Kitchen and billing react</td><td><strong>Observer:</strong> OrderListener</td><td>Order does not know who listens; an SMS service can be added later</td></tr>
+<tr><td>List items safely</td><td><strong>Iterator:</strong> Iterable&lt;Item&gt;</td><td>The internal list stays private; for-each works</td></tr></tbody></table><p><strong>Principles:</strong> program to an interface; favour composition over inheritance; open for extension, closed for modification; one responsibility per class. <strong>Cost:</strong> more small classes, and the order of notification should not be relied on.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(i)</strong> · 1 mark · The inheritance property is used when there is an IS-A relationship between classes: TRUE or FALSE? <a href="../lessons/unit3/0015-inheritance-super-and-final.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>TRUE.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(c)</strong> · 4 marks · What is the super keyword? Explain its use with an example program. <a href="../lessons/unit3/0015-inheritance-super-and-final.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>super</code> refers to the immediate superclass part of the current object. Its three uses are numbered in the program.</p><pre>class Person {
+    String title = "Person";
+    Person(String name) { System.out.println("Person constructor: " + name); }
+    void work() { System.out.println("Person works"); }
+}
+class Teacher extends Person {
+    String title = "Teacher";
+    Teacher(String name) {
+        // 1. parent constructor, first statement
+        super(name);
+        System.out.println("Teacher constructor");
+    }
+    @Override void work() {
+        // 2. parent version of the method
+        super.work();
+        System.out.println("Teacher teaches");
+    }
+    // 3. parent field
+    void titles() { System.out.println(super.title + " / " + this.title); }
+}
+
+public class SuperDemo {
+    public static void main(String[] args) {
+        Teacher t = new Teacher("Mitra");
+        t.work();
+        t.titles();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Person constructor: Mitra
+Teacher constructor
+Person works
+Teacher teaches
+Person / Teacher</pre><p><code>super(…)</code> must be the first statement of the constructor. If you leave it out, the compiler inserts <code>super()</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(c)</strong> · 4 marks · What is a final method? Explain with an example. <a href="../lessons/unit3/0015-inheritance-super-and-final.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>final method</strong> is a method declared with <code>final</code>. A subclass <strong>inherits it and can call it but cannot override it</strong>. Use it when the behaviour must stay the same in every subclass, as with an interest rule or a security check.</p><pre>class Bank {
+    final double RATE = 7.5;                        // constant
+    // cannot be overridden
+    final double interest(double principal) {
+        return principal * RATE / 100;
+    }
+}
+class BranchBank extends Bank {
+    // double interest(double p) { return 0; }      // compile-time error if uncommented
+    // but inherited
+    double yearEnd(double principal) { return principal + interest(principal); }
+}
+
+public class FinalDemo {
+    public static void main(String[] args) {
+        System.out.println(new BranchBank().yearEnd(1000));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">1075.0</pre><p>Uncommenting the marked line gives a compile-time error saying that the overridden method is final. A final method can still be overloaded. A <code>final</code> class, such as String, cannot be extended at all.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(a)</strong> · 6 marks · Create a class shape with data members dimension1, dimension2, area. Write an abstract method calculate_area in it. Create two child classes, circle and triangle, and override calculate_area in them. <a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A class with an abstract method must itself be declared <code>abstract</code>.</p><pre>abstract class Shape {
+    double dimension1, dimension2, area;
+    Shape(double d1, double d2) { dimension1 = d1; dimension2 = d2; }
+    // no body: children must define it
+    abstract void calculate_area();
+    void show() {
+        System.out.printf("%s area = %.2f%n", getClass().getSimpleName(), area);
+    }
+}
+class Circle extends Shape {
+    Circle(double radius) { super(radius, 0); }
+    @Override void calculate_area() { area = Math.PI * dimension1 * dimension1; }
+}
+class Triangle extends Shape {
+    Triangle(double base, double height) { super(base, height); }
+    @Override void calculate_area() { area = 0.5 * dimension1 * dimension2; }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(7), new Triangle(10, 6) };
+        for (Shape s : shapes) {
+            // run-time polymorphism
+            s.calculate_area();
+            s.show();
+        }
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Circle area = 153.94
+Triangle area = 30.00</pre><p>Circle: π × 7² = 153.94. Triangle: ½ × 10 × 6 = 30.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(b)</strong> · 5 marks · How is run-time polymorphism achieved by using method overriding? Explain with respect to the problem in part (a). <a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Run-time polymorphism needs three things, all present in part (a):</p><ol><li><strong>Inheritance:</strong> Circle and Triangle extend Shape.</li><li><strong>Overriding:</strong> each defines its own <code>calculate_area()</code>.</li><li><strong>A superclass reference to a subclass object:</strong> <code>Shape s = new Circle(7);</code></li></ol><p>In the loop, the same statement <code>s.calculate_area();</code> executes twice. The compiler only checks that Shape has such a method. At run time the JVM looks at the object:</p><table class="pair"><thead><tr><th scope="col">Pass</th><th scope="col">Object in s</th><th scope="col">Method that runs</th><th scope="col">Area</th></tr></thead><tbody>
+<tr><td>1</td><td>Circle</td><td>Circle.calculate_area()</td><td>153.94</td></tr>
+<tr><td>2</td><td>Triangle</td><td>Triangle.calculate_area()</td><td>30.00</td></tr></tbody></table><p>One call, two behaviours. A Square added later would work in the same loop with no change to it.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(v)</strong> · 1 mark · Which statements are true for interfaces in Java? (i) Objects of an interface cannot be created. (ii) All methods are either abstract or default or static. (iii) It does not contain constructors. <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>All three are true</strong>, by Java 8 rules. (Java 9 also allows private methods.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(x)</strong> · 1 mark · A class inheriting an abstract class that does not implement all of its abstract methods is called ___ class. <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Abstract</strong> class: it must be declared <code>abstract</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B5</strong> · 5 marks · Explain the benefit of using an interface in Java with the help of an example. <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>Multiple inheritance of type:</strong> Copier is both Printable and Scannable.</li><li><strong>Loose coupling:</strong> <code>run(Printable p)</code> depends on the contract, not on any class.</li><li><strong>Extensible:</strong> Plotter was added without changing <code>run()</code>.</li><li><strong>Common ability for unrelated classes.</strong></li><li><strong>Total abstraction and easy testing</strong> with a dummy implementation.</li></ul><pre>interface Printable { void print(); }
+interface Scannable {
+    void scan();
+    default void status() { System.out.println("ready"); }
+}
+
+// multiple inheritance of type
+class Copier implements Printable, Scannable {
+    public void print() { System.out.println("printing"); }
+    public void scan() { System.out.println("scanning"); }
+}
+class Plotter implements Printable {
+    public void print() { System.out.println("plotting"); }
+}
+
+public class InterfaceDemo {
+    // works with any Printable
+    static void run(Printable p) { p.print(); }
+
+    public static void main(String[] args) {
+        Copier c = new Copier();
+        c.scan();
+        c.status();
+        run(c);
+        run(new Plotter());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">scanning
+ready
+printing
+plotting</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B6</strong> · 5 marks · Why can multiple inheritance be implemented by using interfaces but not by classes? Explain with an example. <a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>With classes it is not allowed.</strong> If B and C both override <code>show()</code> from A, and D could extend both, a call to <code>d.show()</code> would be ambiguous. This is the <strong>diamond problem</strong>. Java avoids it: <code>class D extends B, C</code> is a compile-time error.</p><figure class="diagram wide"><img src="../assets/diamond-problem.svg" alt="Ambiguity with classes, none with interfaces."></figure><p><strong>With interfaces it is allowed</strong>, because an abstract interface method has no body. D must supply the one and only body, so there is nothing ambiguous. (If two interfaces give <em>default</em> bodies for the same method, the compiler forces D to override it.) Interfaces also carry no instance fields, so no duplicate state arises.</p><pre>interface I { void show(); }
+interface J { void show(); }
+class D implements I, J {
+    public void show() { System.out.println("D’s own body"); }   // serves both
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(a)</strong> · 3 marks · What are the advantages of using design patterns in an organization? <a href="../lessons/unit3/0019-design-patterns-and-classification.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>Proven solutions:</strong> less risk and less design time.</li><li><strong>Shared vocabulary:</strong> “use an Observer here” is understood at once.</li><li><strong>Reusable and flexible designs</strong> with loose coupling.</li><li><strong>Easier maintenance and training:</strong> new members recognise the structure.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(b)</strong> · 6 marks · Explain different types of design patterns with their use. <a href="../lessons/unit3/0019-design-patterns-and-classification.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The Gang of Four describe 23 patterns in three categories.</p><table class="pair"><thead><tr><th scope="col">Category</th><th scope="col">About</th><th scope="col">Examples and use</th></tr></thead><tbody>
+<tr><td><strong>Creational</strong> (5)</td><td>How objects are created</td><td><strong>Singleton:</strong> one instance, e.g. a configuration object. <strong>Factory Method:</strong> subclass decides which object to make. Also Abstract Factory, Builder, Prototype.</td></tr>
+<tr><td><strong>Structural</strong> (7)</td><td>How classes and objects are composed</td><td><strong>Adapter:</strong> makes one interface fit another. <strong>Decorator:</strong> adds behaviour by wrapping. <strong>Composite:</strong> treats parts and wholes alike. Also Bridge, Facade, Flyweight, Proxy.</td></tr>
+<tr><td><strong>Behavioural</strong> (11)</td><td>How objects interact and share responsibility</td><td><strong>Iterator:</strong> walks a collection. <strong>Observer:</strong> notifies dependents of a change. <strong>Command:</strong> a request as an object, for undo. <strong>Strategy:</strong> interchangeable algorithms. Also State, Template Method and others.</td></tr></tbody></table><p>They also divide patterns by <strong>scope</strong>: class patterns use inheritance (Factory Method, Template Method); object patterns use composition (most of the others).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(a)</strong> · 4 marks · Explain the concept of the Iterator design pattern. <a href="../lessons/unit3/0020-iterator-pattern.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Iterator</strong> pattern (behavioural) gives a way to access the elements of a collection <strong>one after another without exposing its internal representation</strong>.</p><figure class="diagram wide"><img src="../assets/iterator-pattern.svg" alt="Iterator pattern class diagram."></figure><table class="pair"><thead><tr><th scope="col">Participant</th><th scope="col">Role</th><th scope="col">In the example</th></tr></thead><tbody>
+<tr><td>Iterator</td><td>Interface: hasNext(), next()</td><td><code>java.util.Iterator</code></td></tr>
+<tr><td>Concrete iterator</td><td>Keeps the current position</td><td>NameIterator</td></tr>
+<tr><td>Aggregate</td><td>Interface that creates an iterator</td><td><code>java.lang.Iterable</code></td></tr>
+<tr><td>Concrete aggregate</td><td>The collection</td><td>NameList</td></tr></tbody></table><p><strong>Benefits:</strong> the collection stays encapsulated, several traversals can run at once, and all collections are used in the same way.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(b)</strong> · 7 marks · Explain its working with a suitable program. <a href="../lessons/unit3/0020-iterator-pattern.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Working:</strong></p><ol><li>The client asks the collection for an iterator: <code>list.iterator()</code>.</li><li>The iterator starts before the first element, with position 0.</li><li><code>hasNext()</code> says whether an element remains.</li><li><code>next()</code> returns the current element and moves forward.</li><li>The loop stops when <code>hasNext()</code> is false.</li></ol><pre>import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+// concrete aggregate
+class NameList implements Iterable&lt;String&gt; {
+    // representation stays hidden
+    private final String[] names;
+    NameList(String... names) { this.names = names; }
+
+    public Iterator&lt;String&gt; iterator() { return new NameIterator(); }
+
+    // concrete iterator
+    private class NameIterator implements Iterator&lt;String&gt; {
+        // position of this traversal
+        private int next = 0;
+        public boolean hasNext() { return next &lt; names.length; }
+        public String next() {
+            if (!hasNext()) throw new NoSuchElementException();
+            return names[next++];
+        }
+    }
+}
+
+public class IteratorDemo {
+    public static void main(String[] args) {
+        NameList list = new NameList("Asha", "Ravi", "Tina");
+        Iterator&lt;String&gt; it = list.iterator();
+        while (it.hasNext()) System.out.print(it.next() + " ");
+        System.out.println();
+        // for-each uses iterator()
+        for (String s : list) System.out.print(s.length() + " ");
+        System.out.println();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha Ravi Tina 
+4 4 4</pre><p>The client never sees that <code>names</code> is an array. If it became a linked list, the client would not change. The second loop shows that Java’s for-each is this pattern in the language.</p>
+    </details>
+  </div>
+  <h2 id="unit4">Unit 4 · MVC, commands and implementation</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(e)</strong> · 5 marks · Write a short note on: Virtual method table. <a href="../lessons/unit4/0026-implementing-object-oriented-features.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>virtual method table (vtable)</strong> is a table of method addresses that a compiler or run-time system keeps <strong>for each class</strong>. It is the usual way to implement dynamic method dispatch.</p><figure class="diagram wide"><img src="../assets/vtable.svg" alt="Two objects, two class tables and the method code."></figure><p><strong>How it works:</strong></p><ol><li>Each overridable method gets a fixed slot number. A subclass uses the same slots as its parent.</li><li>The subclass’s table starts as a copy of the parent’s. An overridden method replaces the address in its slot; new methods are added at the end.</li><li>Each object carries a hidden pointer to its class’s table.</li><li><code>a.sound()</code> means: follow the object to its table, read slot 0, jump to that address.</li></ol><p><strong>Cost:</strong> one table per class, one pointer per object, and one or two extra memory reads per call. Static, private and final methods need no table, because they are bound early. (The Java specification does not demand a vtable, but common JVMs use one.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xii)</strong> · 1 mark · When is the finalize() method called in Java? <a href="../lessons/unit4/0027-memory-management.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>By the garbage collector, just before it reclaims an unreachable object. The time is not guaranteed, nor that it is called at all; the method is deprecated since Java 9.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ix)</strong> · 1 mark · Give an example of how commands can be implemented as objects in an object-oriented language. <a href="../lessons/unit4/0024-commands-as-methods-and-objects.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Define <code>interface Command { void execute(); void undo(); }</code>. A class such as <code>InsertCommand</code> stores the position and text, and its object can be run, stored in a list, and undone later.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C8(a)</strong> · 9 marks · Implement a drawing application using object-oriented principles and design patterns. It should support different shapes (rectangles, circles, lines), allow users to draw and manipulate them, and provide undo and redo. <a href="../lessons/unit4/0025-drawing-application-with-undo.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Design:</strong> Shape hierarchy; each user action is a Command; two stacks give undo and redo; Swing draws the model. Choose a tool, then drag on the canvas. “Move” drags an existing shape.</p><pre>import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import java.util.List;
+import javax.swing.*;
+
+// inheritance + polymorphism
+abstract class Shape {
+    int x, y, w, h;
+    Shape(int x, int y, int w, int h) { this.x = x; this.y = y; this.w = w; this.h = h; }
+    abstract void draw(Graphics g);
+    void move(int dx, int dy) { x += dx; y += dy; }
+    boolean contains(int px, int py) {
+        return px &gt;= Math.min(x, x + w) &amp;&amp; px &lt;= Math.max(x, x + w)
+            &amp;&amp; py &gt;= Math.min(y, y + h) &amp;&amp; py &lt;= Math.max(y, y + h);
+    }
+}
+class RectShape extends Shape {
+    RectShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawRect(Math.min(x, x + w), Math.min(y, y + h), Math.abs(w), Math.abs(h)); }
+}
+class CircleShape extends Shape {
+    CircleShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) {
+        int d = Math.min(Math.abs(w), Math.abs(h));
+        g.drawOval(Math.min(x, x + w), Math.min(y, y + h), d, d);
+    }
+}
+class LineShape extends Shape {
+    LineShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawLine(x, y, x + w, y + h); }
+}
+
+// Command pattern
+interface Command { void execute(); void undo(); }
+
+class Drawing {                                            // model
+    final List&lt;Shape&gt; shapes = new ArrayList&lt;&gt;();
+    private final Deque&lt;Command&gt; undo = new ArrayDeque&lt;&gt;(), redo = new ArrayDeque&lt;&gt;();
+
+    private void run(Command c) { c.execute(); undo.push(c); redo.clear(); }
+    void add(Shape s) {
+        run(new Command() {
+            public void execute() { shapes.add(s); }
+            public void undo() { shapes.remove(s); }
+        });
+    }
+    void move(Shape s, int dx, int dy) {
+        run(new Command() {
+            public void execute() { s.move(dx, dy); }
+            public void undo() { s.move(-dx, -dy); }
+        });
+    }
+    void undo() { if (!undo.isEmpty()) { Command c = undo.pop(); c.undo(); redo.push(c); } }
+    void redo() { if (!redo.isEmpty()) { Command c = redo.pop(); c.execute(); undo.push(c); } }
+    Shape at(int x, int y) {
+        for (int i = shapes.size() - 1; i &gt;= 0; i--)
+            if (shapes.get(i).contains(x, y)) return shapes.get(i);
+        return null;
+    }
+}
+
+// view and controller
+public class DrawApp extends JFrame {
+    private final Drawing d = new Drawing();
+    private final JComboBox&lt;String&gt; tool = new JComboBox&lt;&gt;(new String[] {"Rectangle", "Circle", "Line", "Move"});
+    private int sx, sy;
+
+    DrawApp() {
+        super("Drawing");
+        JPanel canvas = new JPanel() {
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                // dynamic dispatch
+                for (Shape s : d.shapes) s.draw(g);
+            }
+        };
+        canvas.addMouseListener(new MouseAdapter() {
+            public void mousePressed(MouseEvent e) { sx = e.getX(); sy = e.getY(); }
+            public void mouseReleased(MouseEvent e) {
+                int w = e.getX() - sx, h = e.getY() - sy;
+                switch ((String) tool.getSelectedItem()) {
+                    case "Rectangle": d.add(new RectShape(sx, sy, w, h)); break;
+                    case "Circle": d.add(new CircleShape(sx, sy, w, h)); break;
+                    case "Line": d.add(new LineShape(sx, sy, w, h)); break;
+                    default: Shape s = d.at(sx, sy); if (s != null) d.move(s, w, h);
+                }
+                canvas.repaint();
+            }
+        });
+        JButton u = new JButton("Undo"), r = new JButton("Redo");
+        u.addActionListener(e -&gt; { d.undo(); canvas.repaint(); });
+        r.addActionListener(e -&gt; { d.redo(); canvas.repaint(); });
+        JPanel bar = new JPanel();
+        bar.add(tool); bar.add(u); bar.add(r);
+        add(bar, BorderLayout.NORTH);
+        add(canvas, BorderLayout.CENTER);
+        setSize(500, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new DrawApp().setVisible(true));
+    }
+}</pre><p>In a 9-mark answer, write the Shape hierarchy, Command, <code>run/undo/redo</code> and the mouse listener in full; the window set-up can be shortened.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C8(b)</strong> · 6 marks · Explain the object-oriented design principles and patterns used in your implementation. <a href="../lessons/unit4/0025-drawing-application-with-undo.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Principle</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td>Abstraction</td><td>Shape declares <code>draw()</code>; Command declares <code>execute()</code> and <code>undo()</code></td></tr>
+<tr><td>Encapsulation</td><td>The two stacks are private to Drawing; only its methods change them</td></tr>
+<tr><td>Inheritance</td><td>RectShape, CircleShape and LineShape reuse position and <code>move()</code></td></tr>
+<tr><td>Polymorphism</td><td><code>s.draw(g)</code> in one loop draws every kind of shape</td></tr>
+<tr><td>Open–closed</td><td>An Ellipse needs one new class and one menu entry</td></tr></tbody></table><table class="pair"><thead><tr><th scope="col">Pattern</th><th scope="col">Where</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>Command</td><td>Anonymous Command objects in <code>add</code> and <code>move</code></td><td>Each action knows how to undo itself</td></tr>
+<tr><td>Observer</td><td>Mouse and action listeners</td><td>Swing calls our code when something happens</td></tr>
+<tr><td>MVC (simplified)</td><td>Drawing is the model; the canvas is the view; listeners control</td><td>The model can be tested without a window</td></tr></tbody></table><figure class="diagram wide"><img src="../assets/command-stacks.svg" alt="Undo and redo stacks."></figure>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vi)</strong> · 1 mark · In the model-view-controller (MVC) architecture, the model defines the ___ layer. <a href="../lessons/unit4/0023-model-view-controller.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data</strong> layer (the data and business logic).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(c)</strong> · 6 marks · Explain the concept of the model view controller pattern. What are the advantages of using it? <a href="../lessons/unit4/0023-model-view-controller.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>MVC</strong> divides an interactive application into three parts so that data, display and input handling can change separately.</p><figure class="diagram wide"><img src="../assets/mvc.svg" alt="Controller updates model, model notifies view."></figure><table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Responsibility</th><th scope="col">In a marks-entry screen</th></tr></thead><tbody>
+<tr><td><strong>Model</strong></td><td>Data and business rules; tells listeners when it changes. Knows nothing about the screen</td><td>Student marks, rule 0–100, average</td></tr>
+<tr><td><strong>View</strong></td><td>Shows the model to the user</td><td>Table and bar chart</td></tr>
+<tr><td><strong>Controller</strong></td><td>Turns user input into calls on the model</td><td>Handles the Save button</td></tr></tbody></table><p><strong>Flow:</strong> the user acts → the controller interprets the action → the model changes → the model notifies its views → the views read the new data and redraw.</p><p><strong>Advantages:</strong></p><ul><li><strong>Separation of concerns:</strong> each part is simpler to write and test.</li><li><strong>Many views, one model:</strong> a table and a chart stay in step.</li><li><strong>Parallel development:</strong> designers and programmers work separately.</li><li><strong>Easy change:</strong> a new screen leaves the business rules alone.</li><li><strong>Reuse</strong> of the model in a web or mobile version.</li></ul>
+    </details>
+  </div>
+  <h2 id="unit5">Unit 5 · Generics, GUIs and the software process</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B6</strong> · 5 marks · What is AWT? Write a short note on Event Listener. <a href="../lessons/unit5/0031-awt-and-swing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>AWT (Abstract Window Toolkit)</strong> is Java’s original library for graphical interfaces, in <code>java.awt</code>. It offers components (Button, Label, TextField), containers (Frame, Panel), layout managers, graphics and events. Its components are <em>heavyweight</em>: each uses a native component of the operating system.</p><p>An <strong>event listener</strong> is an object that waits for an event and handles it. It implements a listener interface from <code>java.awt.event</code> and is registered with the source.</p><table class="pair"><thead><tr><th scope="col">Listener</th><th scope="col">Event</th><th scope="col">Method</th></tr></thead><tbody>
+<tr><td>ActionListener</td><td>Button click</td><td>actionPerformed()</td></tr>
+<tr><td>KeyListener</td><td>Key press</td><td>keyPressed(), keyReleased(), keyTyped()</td></tr>
+<tr><td>MouseListener</td><td>Mouse click, enter, exit</td><td>mouseClicked() and four others</td></tr>
+<tr><td>WindowListener</td><td>Window closing</td><td>windowClosing() and six others</td></tr></tbody></table><pre>button.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) { label.setText("Clicked"); }
+});</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(ix)</strong> · 1 mark · Which method is used to set the graphics current color to the specified color in the Graphics class? <a href="../lessons/unit5/0033-applets.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>setColor(Color c)</code></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xii)</strong> · 1 mark · What is the length of the application box made by a program that draws “A Simple Applet” with drawString at 20, 20? Options: 20, 50, 100, system dependent. <a href="../lessons/unit5/0033-applets.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>System dependent</strong> is the technically sound choice. The numbers 20, 20 are only the position of the text; the applet’s size comes from the <code>width</code> and <code>height</code> given in the HTML tag or by the viewer. Some keys may give 20, so confirm with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(c)</strong> · part of 15 marks · Explain any three events with a suitable example. <a href="../lessons/unit5/0032-event-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Event</th><th scope="col">Generated when</th><th scope="col">Listener</th><th scope="col">Method used</th></tr></thead><tbody>
+<tr><td>ActionEvent</td><td>A button is clicked, or Enter pressed in a text field</td><td>ActionListener</td><td>actionPerformed()</td></tr>
+<tr><td>KeyEvent</td><td>A key is pressed, released or typed</td><td>KeyListener</td><td>keyTyped()</td></tr>
+<tr><td>MouseEvent</td><td>The mouse is clicked, enters or leaves</td><td>MouseListener</td><td>mouseEntered()</td></tr></tbody></table><pre>import java.awt.FlowLayout;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class EventsDemo extends JFrame {
+    EventsDemo() {
+        super("Three events");
+        setLayout(new FlowLayout());
+        JButton ok = new JButton("OK");
+        JTextField field = new JTextField(12);
+        JLabel out = new JLabel("...");
+        add(ok); add(field); add(out);
+
+        // 1. ActionEvent
+        ok.addActionListener(e -&gt; out.setText("Button clicked"));
+        // 2. KeyEvent
+        field.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) { out.setText("Key: " + e.getKeyChar()); }
+        });
+        // 3. MouseEvent
+        out.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent e) { out.setText("Mouse at " + e.getX() + "," + e.getY()); }
+        });
+        setSize(400, 100);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new EventsDemo().setVisible(true));
+    }
+}</pre><p>KeyAdapter and MouseAdapter are <strong>adapter classes</strong>: they give empty bodies for all methods, so we override only what we need.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iii)</strong> · 1 mark · Is an applet used to create a static or a dynamic web page? <a href="../lessons/unit5/0033-applets.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Dynamic</strong> (interactive) web pages.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B6</strong> · 5 marks · Discuss the applet life cycle indicating the functions. <a href="../lessons/unit5/0033-applets.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/applet-life-cycle.svg" alt="Applet states and methods."></figure><table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Called</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td>init()</td><td>Once, when the applet is loaded</td><td>Initialize variables, add components</td></tr>
+<tr><td>start()</td><td>After init() and each time the page is shown again</td><td>Start or resume work, threads</td></tr>
+<tr><td>paint(Graphics g)</td><td>Whenever the applet must be drawn</td><td>Drawing, e.g. <code>g.drawString()</code></td></tr>
+<tr><td>stop()</td><td>When the user leaves the page</td><td>Pause work</td></tr>
+<tr><td>destroy()</td><td>Once, before the applet is removed</td><td>Release resources</td></tr></tbody></table><p>The first call order is init → start → paint; at the end stop → destroy. All except <code>paint()</code> come from <code>java.applet.Applet</code>; <code>paint()</code> comes from the AWT.</p><pre>import java.applet.Applet;
+import java.awt.Color;
+import java.awt.Graphics;
+
+/* &lt;applet code="LifeApplet" width="300" height="100"&gt;&lt;/applet&gt; */
+public class LifeApplet extends Applet {
+    private String log = "";
+    // once, when loaded
+    public void init()    { log += "init "; }
+    // each time the page is shown
+    public void start()   { log += "start "; }
+    // whenever it must be drawn
+    public void paint(Graphics g) {
+        g.setColor(Color.BLUE);
+        g.drawString(log, 20, 40);
+    }
+    // when the page is left
+    public void stop()    { log += "stop "; }
+    // once, before unloading
+    public void destroy() { }
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(a)</strong> · part of 15 marks · How is an applet different from a frame and a panel? Explain. <a href="../lessons/unit5/0033-applets.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Applet</th><th scope="col">Frame</th><th scope="col">Panel</th></tr></thead><tbody>
+<tr><td>What it is</td><td>Small program run inside a web page</td><td>Top-level window</td><td>Simple container</td></tr>
+<tr><td>Superclass</td><td>Panel</td><td>Window</td><td>Container</td></tr>
+<tr><td>Title bar, border, menu</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Stands alone</td><td>No: needs a browser or viewer</td><td>Yes</td><td>No: placed inside another container</td></tr>
+<tr><td>Starts from</td><td>init(), start()</td><td>main()</td><td>Added with add()</td></tr>
+<tr><td>Life cycle methods</td><td>init, start, stop, destroy</td><td>None</td><td>None</td></tr>
+<tr><td>Default layout</td><td>FlowLayout</td><td>BorderLayout</td><td>FlowLayout</td></tr>
+<tr><td>Security</td><td>Sandbox restrictions</td><td>Normal application</td><td>Same as its container</td></tr></tbody></table><figure class="diagram wide"><img src="../assets/gui-hierarchy.svg" alt="AWT and Swing hierarchy."></figure>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(b)</strong> · part of 15 marks · Discuss the applet life cycle indicating the functions. <a href="../lessons/unit5/0033-applets.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/applet-life-cycle.svg" alt="Applet states and methods."></figure><table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Called</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td>init()</td><td>Once, when the applet is loaded</td><td>Initialize variables, add components</td></tr>
+<tr><td>start()</td><td>After init() and each time the page is shown again</td><td>Start or resume work, threads</td></tr>
+<tr><td>paint(Graphics g)</td><td>Whenever the applet must be drawn</td><td>Drawing, e.g. <code>g.drawString()</code></td></tr>
+<tr><td>stop()</td><td>When the user leaves the page</td><td>Pause work</td></tr>
+<tr><td>destroy()</td><td>Once, before the applet is removed</td><td>Release resources</td></tr></tbody></table><p>The first call order is init → start → paint; at the end stop → destroy. All except <code>paint()</code> come from <code>java.applet.Applet</code>; <code>paint()</code> comes from the AWT.</p><pre>import java.applet.Applet;
+import java.awt.Color;
+import java.awt.Graphics;
+
+/* &lt;applet code="LifeApplet" width="300" height="100"&gt;&lt;/applet&gt; */
+public class LifeApplet extends Applet {
+    private String log = "";
+    // once, when loaded
+    public void init()    { log += "init "; }
+    // each time the page is shown
+    public void start()   { log += "start "; }
+    // whenever it must be drawn
+    public void paint(Graphics g) {
+        g.setColor(Color.BLUE);
+        g.drawString(log, 20, 40);
+    }
+    // when the page is left
+    public void stop()    { log += "stop "; }
+    // once, before unloading
+    public void destroy() { }
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(v)</strong> · 1 mark · What is the purpose of the Swing library in Java? <a href="../lessons/unit5/0031-awt-and-swing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>To build platform-independent graphical interfaces from lightweight components such as JFrame, JButton and JTable.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B2</strong> · 5 marks · Write a Java program to create a simple GUI application with a button and a label. When the button is clicked, the label should display the current date and time. <a href="../lessons/unit5/0031-awt-and-swing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<pre>import java.awt.FlowLayout;
+import java.awt.event.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.*;
+
+public class ClockGui extends JFrame implements ActionListener {
+    private final JButton button = new JButton("Show date and time");
+    private final JLabel label = new JLabel("Click the button");
+
+    ClockGui() {
+        super("Clock");
+        setLayout(new FlowLayout());
+        add(button);
+        add(label);
+        // register the listener
+        button.addActionListener(this);
+        setSize(360, 100);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    @Override public void actionPerformed(ActionEvent e) {
+        DateTimeFormatter f = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        label.setText(LocalDateTime.now().format(f));
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new ClockGui().setVisible(true));
+    }
+}</pre><p>The window shows a button and a label; each click writes the time, for example <code>15-12-2026 10:30:05</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(x)</strong> · 1 mark · What is the purpose of the Waterfall model in software development? <a href="../lessons/unit5/0035-software-development-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>To develop software in a fixed sequence of phases, each finished and documented before the next begins; it suits projects with clear, stable requirements.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9(a)</strong> · 5 marks · Explain the Unified Process (UP) in software development. <a href="../lessons/unit5/0035-software-development-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Unified Process</strong> is an <strong>iterative and incremental</strong> process framework for object-oriented software, developed by Jacobson, Booch and Rumbaugh. It uses UML for its models. The Rational Unified Process (RUP) is its best-known version.</p><p><strong>Main characteristics:</strong></p><ul><li><strong>Use-case driven:</strong> use cases guide requirements, design and testing.</li><li><strong>Architecture-centric:</strong> a stable architecture is built early.</li><li><strong>Iterative and incremental:</strong> work proceeds in short iterations, each giving a tested increment.</li><li><strong>Risk-focused:</strong> the greatest risks are attacked first.</li></ul><p>It is organized in two dimensions: <strong>phases</strong> over time, and <strong>disciplines</strong> by kind of work.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9(b)</strong> · 5 marks · Discuss its phases, disciplines, and best practices. <a href="../lessons/unit5/0035-software-development-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/unified-process.svg" alt="Phases across, disciplines down."></figure><table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">Goal</th><th scope="col">Ends with</th></tr></thead><tbody>
+<tr><td>Inception</td><td>Scope, vision, business case, main risks</td><td>Lifecycle objectives milestone</td></tr>
+<tr><td>Elaboration</td><td>Most requirements, stable architecture, major risks removed</td><td>Lifecycle architecture milestone</td></tr>
+<tr><td>Construction</td><td>Build the system in iterations</td><td>Initial operational capability</td></tr>
+<tr><td>Transition</td><td>Deploy to users, train, correct</td><td>Product release</td></tr></tbody></table><p><strong>Disciplines (RUP):</strong> six engineering: business modelling, requirements, analysis and design, implementation, test, deployment; three supporting: configuration and change management, project management, environment.</p><p><strong>Six best practices:</strong> develop iteratively · manage requirements · use component-based architecture · model visually (UML) · verify quality continuously · control changes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9(c)</strong> · 5 marks · Provide examples of how UP can be applied to a software project. <a href="../lessons/unit5/0035-software-development-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Example: online library system</strong> (iteration counts are illustrative).</p><table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">What the team does</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Inception (1 iteration)</td><td>Vision; list use cases: search, issue, return, pay fine; note the risk of linking to the old database</td><td>Go-ahead decision</td></tr>
+<tr><td>Elaboration (2)</td><td>Write the main use cases in detail; draw class and sequence diagrams; build a working skeleton that issues one book through the old database</td><td>Tested architecture, biggest risk removed</td></tr>
+<tr><td>Construction (4)</td><td>Add return, fines, reservation and reports, testing each iteration</td><td>Beta version</td></tr>
+<tr><td>Transition (2)</td><td>Pilot in one department, train librarians, move data, fix defects</td><td>Release 1.0</td></tr></tbody></table><p><strong>A second example:</strong> for a mobile banking app, security and payment-gateway integration are the high risks, so they are built and tested in elaboration, before screens such as the branch locator.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C11(a)</strong> · 3 marks · Discuss the importance of software documentation in the software development process. <a href="../lessons/unit5/0036-software-documentation.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>Communication</strong> among users, developers, testers and managers.</li><li><strong>Maintenance:</strong> others can change the software after its authors leave.</li><li><strong>Agreement and testing:</strong> requirements documents show what must be built and checked.</li><li><strong>Training and support</strong> for users.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C11(b)</strong> · 6 marks · Explain different types of documentation (e.g., requirements, design, user manuals) and their purposes. <a href="../lessons/unit5/0036-software-documentation.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Type</th><th scope="col">Contents</th><th scope="col">Purpose and reader</th></tr></thead><tbody>
+<tr><td>Requirements (SRS)</td><td>Functions, constraints, quality needs</td><td>Agreement between customer and developer; basis of tests</td></tr>
+<tr><td>Design</td><td>Architecture, UML diagrams, database, interfaces</td><td>Guides programmers and maintainers</td></tr>
+<tr><td>Code / API</td><td>Comments, Javadoc, README</td><td>Helps programmers use and change the code</td></tr>
+<tr><td>Test</td><td>Plan, cases, results</td><td>Shows what was checked</td></tr>
+<tr><td>User manual</td><td>How to do each task, screenshots, help</td><td>End users</td></tr>
+<tr><td>Installation / system manual</td><td>Set-up, configuration, backup</td><td>Administrators</td></tr>
+<tr><td>Project</td><td>Plans, schedules, minutes</td><td>Managers</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C11(c)</strong> · 6 marks · Provide examples of how documentation can be effectively developed and maintained throughout the project lifecycle. <a href="../lessons/unit5/0036-software-documentation.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Stage</th><th scope="col">Develop</th><th scope="col">Maintain</th></tr></thead><tbody>
+<tr><td>Requirements</td><td>Write the SRS with the customer; number each requirement</td><td>Record every approved change</td></tr>
+<tr><td>Design</td><td>UML diagrams beside the code</td><td>Update the diagram in the same change as the design</td></tr>
+<tr><td>Coding</td><td>Javadoc written with the method</td><td>Generate HTML automatically at each build</td></tr>
+<tr><td>Testing</td><td>Link each test to a requirement number</td><td>Re-run and update when requirements change</td></tr>
+<tr><td>Release</td><td>User manual and release notes tried out by a real user</td><td>Issue a new version with every release</td></tr>
+<tr><td>Maintenance</td><td>Record fixes and known problems</td><td>Review yearly; delete what is out of date</td></tr></tbody></table><p><strong>Good practices:</strong> keep documents under version control with the code; give each an owner; use templates; review them like code; write little but keep it true.</p><pre>/**
+ * Returns the fine for a late book.
+ * @param daysLate days after the due date, not negative
+ * @return fine in rupees
+ */
+int fine(int daysLate) { return 2 * daysLate; }</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vii)</strong> · 1 mark · All collection classes are available in ___ package. <a href="../lessons/unit5/0030-collections.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>java.util</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ii)</strong> · 1 mark · Which container class doesn’t contain a title bar and menu bars but can have other components like buttons and text fields? <a href="../lessons/unit5/0031-awt-and-swing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Panel</strong> (JPanel in Swing).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(a)</strong> · 7 marks · Write a program using Swing to add two numbers and display the result. <a href="../lessons/unit5/0031-awt-and-swing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<pre>import java.awt.GridLayout;
+import javax.swing.*;
+
+public class AddSwing extends JFrame {
+    private final JTextField a = new JTextField(), b = new JTextField();
+    private final JLabel result = new JLabel("-");
+
+    AddSwing() {
+        super("Add two numbers");
+        setLayout(new GridLayout(4, 2, 5, 5));
+        JButton add = new JButton("Add");
+        add(new JLabel("First number"));   add(a);
+        add(new JLabel("Second number"));  add(b);
+        add(new JLabel("Result"));         add(result);
+        add(add);
+        // runs when the button is clicked
+        add.addActionListener(e -&gt; {
+            try {
+                double sum = Double.parseDouble(a.getText()) + Double.parseDouble(b.getText());
+                result.setText("" + sum);
+            } catch (NumberFormatException ex) {
+                result.setText("Enter numbers only");
+            }
+        });
+        pack();
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new AddSwing().setVisible(true));
+    }
+}</pre><p>Entering 2.5 and 4 and clicking <em>Add</em> shows 6.5. Letters show “Enter numbers only”.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(c)</strong> · 3 marks · Write some differences between Swing and AWT. <a href="../lessons/unit5/0031-awt-and-swing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">AWT</th><th scope="col">Swing</th></tr></thead><tbody>
+<tr><td>Package</td><td><code>java.awt</code></td><td><code>javax.swing</code></td></tr>
+<tr><td>Components</td><td>Heavyweight: drawn by the operating system</td><td>Lightweight: drawn in Java (except top-level windows)</td></tr>
+<tr><td>Look</td><td>Follows the platform</td><td>Same everywhere; pluggable look and feel</td></tr>
+<tr><td>Range</td><td>Basic: Button, Label</td><td>Rich: JTable, JTree, JTabbedPane</td></tr>
+<tr><td>MVC</td><td>Not used</td><td>Component models follow it</td></tr>
+<tr><td>Names</td><td>Button</td><td>JButton</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(b)</strong> · 5 marks · Explain the working mechanism of the Event delegation model. <a href="../lessons/unit5/0032-event-handling.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/event-delegation.svg" alt="Source, event object and listener."></figure><p>In the <strong>event delegation model</strong> a component does not handle its own events. It <em>delegates</em> them to separate listener objects.</p><table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Role</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Event source</td><td>Generates the event</td><td>JButton</td></tr>
+<tr><td>Event object</td><td>Describes what happened</td><td>ActionEvent</td></tr>
+<tr><td>Event listener</td><td>Receives and handles it</td><td>Object implementing ActionListener</td></tr></tbody></table><p><strong>Working:</strong></p><ol><li>The listener class implements the listener interface.</li><li>It is registered with the source: <code>button.addActionListener(listener)</code>.</li><li>The user acts; the source creates an event object.</li><li>The source calls the listener’s method, passing the event: <code>actionPerformed(e)</code>.</li><li>The listener uses the event (<code>e.getSource()</code>) and responds.</li></ol><p><strong>Advantage:</strong> interface code and handling code are separate, and only registered listeners are called.</p>
+    </details>
+  </div>
+  <footer><p>Model answers are practice answers written for this course, not official MAKAUT marking schemes.</p></footer>
+</main>
+</body>
+</html>

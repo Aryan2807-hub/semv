@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>32 · Event handling</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 32</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0031-awt-and-swing.html">Previous: Lesson 31: AWT and Swing</a>
+      <a rel="next" href="0033-applets.html">Next: Lesson 33: Applets</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 32</span> Event handling</span></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 32 / 13 minutes</p>
+    <h1>Event handling</h1>
+    <p>Explain the delegation model and handle three kinds of event.</p>
+  </header>
+  <figure class="diagram wide"><img src="../../assets/event-delegation.svg" alt="Source, event object and listener."></figure><p>In the <strong>event delegation model</strong> a component does not handle its own events. It <em>delegates</em> them to separate listener objects.</p><table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Role</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Event source</td><td>Generates the event</td><td>JButton</td></tr>
+<tr><td>Event object</td><td>Describes what happened</td><td>ActionEvent</td></tr>
+<tr><td>Event listener</td><td>Receives and handles it</td><td>Object implementing ActionListener</td></tr></tbody></table><p><strong>Working:</strong></p><ol><li>The listener class implements the listener interface.</li><li>It is registered with the source: <code>button.addActionListener(listener)</code>.</li><li>The user acts; the source creates an event object.</li><li>The source calls the listener’s method, passing the event: <code>actionPerformed(e)</code>.</li><li>The listener uses the event (<code>e.getSource()</code>) and responds.</li></ol>
+  <h2>Three ways to write a listener</h2>
+  <pre>class W extends JFrame implements ActionListener { … }          // 1. the window itself
+button.addActionListener(new ActionListener() { … });           // 2. anonymous class
+button.addActionListener(e -&gt; label.setText("Clicked"));         // 3. lambda</pre>
+  <h2>Program with three events</h2>
+  <pre>import java.awt.FlowLayout;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class EventsDemo extends JFrame {
+    EventsDemo() {
+        super("Three events");
+        setLayout(new FlowLayout());
+        JButton ok = new JButton("OK");
+        JTextField field = new JTextField(12);
+        JLabel out = new JLabel("...");
+        add(ok); add(field); add(out);
+
+        // 1. ActionEvent
+        ok.addActionListener(e -&gt; out.setText("Button clicked"));
+        // 2. KeyEvent
+        field.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) { out.setText("Key: " + e.getKeyChar()); }
+        });
+        // 3. MouseEvent
+        out.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent e) { out.setText("Mouse at " + e.getX() + "," + e.getY()); }
+        });
+        setSize(400, 100);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new EventsDemo().setVisible(true));
+    }
+}</pre>
+  <p><strong>Adapter classes</strong> exist for listener interfaces with several methods. ActionListener has only one, so it has no adapter and can be a lambda.</p>
+  <p>Handlers run on the <strong>event dispatch thread</strong>. A slow handler freezes the window.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="The source only passes it on."><legend>1. In the delegation model, the event is handled by the:</legend>
+<label><input type="radio" name="q1" value="a"> listener</label>
+<label><input type="radio" name="q1" value="b"> source</label>
+<label><input type="radio" name="q1" value="c"> layout</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="With an addXListener call."><legend>2. A listener is connected to a source by:</legend>
+<label><input type="radio" name="q2" value="a"> overloading</label>
+<label><input type="radio" name="q2" value="b"> registration</label>
+<label><input type="radio" name="q2" value="c"> compilation</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="It implements them all with empty bodies."><legend>3. MouseAdapter saves writing:</legend>
+<label><input type="radio" name="q3" value="a"> event objects</label>
+<label><input type="radio" name="q3" value="b"> source components</label>
+<label><input type="radio" name="q3" value="c"> empty methods</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(c)</strong> · part of 15 marks · Explain any three events with a suitable example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Event</th><th scope="col">Generated when</th><th scope="col">Listener</th><th scope="col">Method used</th></tr></thead><tbody>
+<tr><td>ActionEvent</td><td>A button is clicked, or Enter pressed in a text field</td><td>ActionListener</td><td>actionPerformed()</td></tr>
+<tr><td>KeyEvent</td><td>A key is pressed, released or typed</td><td>KeyListener</td><td>keyTyped()</td></tr>
+<tr><td>MouseEvent</td><td>The mouse is clicked, enters or leaves</td><td>MouseListener</td><td>mouseEntered()</td></tr></tbody></table><pre>import java.awt.FlowLayout;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class EventsDemo extends JFrame {
+    EventsDemo() {
+        super("Three events");
+        setLayout(new FlowLayout());
+        JButton ok = new JButton("OK");
+        JTextField field = new JTextField(12);
+        JLabel out = new JLabel("...");
+        add(ok); add(field); add(out);
+
+        // 1. ActionEvent
+        ok.addActionListener(e -&gt; out.setText("Button clicked"));
+        // 2. KeyEvent
+        field.addKeyListener(new KeyAdapter() {
+            public void keyTyped(KeyEvent e) { out.setText("Key: " + e.getKeyChar()); }
+        });
+        // 3. MouseEvent
+        out.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent e) { out.setText("Mouse at " + e.getX() + "," + e.getY()); }
+        });
+        setSize(400, 100);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new EventsDemo().setVisible(true));
+    }
+}</pre><p>KeyAdapter and MouseAdapter are <strong>adapter classes</strong>: they give empty bodies for all methods, so we override only what we need.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(b)</strong> · 5 marks · Explain the working mechanism of the Event delegation model.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/event-delegation.svg" alt="Source, event object and listener."></figure><p>In the <strong>event delegation model</strong> a component does not handle its own events. It <em>delegates</em> them to separate listener objects.</p><table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Role</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Event source</td><td>Generates the event</td><td>JButton</td></tr>
+<tr><td>Event object</td><td>Describes what happened</td><td>ActionEvent</td></tr>
+<tr><td>Event listener</td><td>Receives and handles it</td><td>Object implementing ActionListener</td></tr></tbody></table><p><strong>Working:</strong></p><ol><li>The listener class implements the listener interface.</li><li>It is registered with the source: <code>button.addActionListener(listener)</code>.</li><li>The user acts; the source creates an event object.</li><li>The source calls the listener’s method, passing the event: <code>actionPerformed(e)</code>.</li><li>The listener uses the event (<code>e.getSource()</code>) and responds.</li></ol><p><strong>Advantage:</strong> interface code and handling code are separate, and only registered listeners are called.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/uiswing/index.html">Oracle Java Tutorials: Swing</a>, trail “Writing Event Listeners”.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write a listener that closes a program only after the user confirms.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

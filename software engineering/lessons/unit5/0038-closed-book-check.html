@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>38 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 5 · Lesson 38</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0037-implementation-diagrams.html">Previous: Lesson 37: Implementation diagrams: component and deployment</a>
+    </div>
+    <ol start="32">
+      <li><a href="0032-why-modelling-and-uml-overview.html"><span class="lesson-number">Lesson 32</span> Why modelling, static and dynamic models, UML</a></li>
+      <li><a href="0033-use-case-diagram.html"><span class="lesson-number">Lesson 33</span> Use-case diagram</a></li>
+      <li><a href="0034-class-diagram.html"><span class="lesson-number">Lesson 34</span> Class diagram</a></li>
+      <li><a href="0035-interaction-diagrams.html"><span class="lesson-number">Lesson 35</span> Interaction diagrams: sequence and collaboration</a></li>
+      <li><a href="0036-state-chart-and-activity-diagrams.html"><span class="lesson-number">Lesson 36</span> State chart and activity diagrams</a></li>
+      <li><a href="0037-implementation-diagrams.html"><span class="lesson-number">Lesson 37</span> Implementation diagrams: component and deployment</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 38</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 5 / Lesson 38 / 55 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Draw four UML diagrams from memory and mark them yourself.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Short note on UML. (5) (b) Weak and strong aggregation. (6) (c) Binary and n-ary association. (4) 2025–26, C8.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>UML: definition, three authors, building blocks, diagram groups</li><li>Hollow and filled diamonds at the whole end</li><li>Lifetime difference with examples</li><li>Ternary diamond drawn</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>UML (Unified Modeling Language)</strong> is a standard graphical language for specifying, visualizing, constructing and documenting software systems. It was created by Booch, Rumbaugh and Jacobson by merging their methods, and has been standardized by the Object Management Group (OMG) since 1997. It is a notation, not a method or a programming language.</p><p><strong>Building blocks:</strong></p><ul><li><strong>Things:</strong> structural (class, interface, use case, node), behavioural (interaction, state machine), grouping (package), annotational (note).</li><li><strong>Relationships:</strong> dependency, association, generalization, realization.</li><li><strong>Diagrams:</strong> structure and behaviour diagrams.</li></ul><table class="pair"><thead><tr><th scope="col">Group</th><th scope="col">Diagrams</th><th scope="col">Shows</th></tr></thead><tbody>
+<tr><td>Structure (static)</td><td>Class, object, component, deployment, package</td><td>What the system is made of; no time</td></tr>
+<tr><td>Behaviour (dynamic)</td><td>Use case, activity, state chart, and interaction diagrams: sequence, collaboration (communication)</td><td>What happens over time</td></tr></tbody></table><p><strong>Advantages:</strong> common vocabulary, several views of one system, independent of language and process, tool support.</p><p>Both are whole–part (“has-a”) associations. They differ in ownership and lifetime.</p><figure class="diagram wide"><img src="../../assets/uml-aggregation.svg" alt="Hollow diamond for weak aggregation, filled diamond for composition."></figure><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Weak (shared) aggregation</th><th scope="col">Strong aggregation (composition)</th></tr></thead><tbody>
+<tr><td>Symbol</td><td>Hollow diamond at the whole</td><td>Filled diamond at the whole</td></tr>
+<tr><td>Ownership</td><td>Part may be shared by several wholes</td><td>Part belongs to one whole at a time</td></tr>
+<tr><td>Lifetime</td><td>Part survives without the whole</td><td>Part is destroyed with the whole</td></tr>
+<tr><td>Example</td><td>Department and Teacher; Team and Player</td><td>Order and OrderLine; House and Room</td></tr>
+<tr><td>In code</td><td>Part passed in from outside</td><td>Part created inside the whole</td></tr></tbody></table><figure class="diagram wide"><img src="../../assets/uml-associations.svg" alt="Binary association between Student and Course; ternary association through a diamond."></figure><p>A <strong>binary association</strong> links two classes and is drawn as a line between them: Student enrols in Course. If both ends are the same class it is <em>reflexive</em>: Employee manages Employee.</p><p>An <strong>n-ary association</strong> links three or more classes at once and is drawn as a diamond joined to each class. Example (ternary): a Teacher teaches a Subject to a Section. One link names one object of each class, which three separate binary links could not record.</p>
+  </details><h2>Question B (7 marks · 12 minutes) — past paper</h2>
+  <p>Draw a use-case diagram for a mobile service system: it provides phone calls and internet; a customer logs in and must register at the first login; a logged-in customer pays monthly by credit card or net banking; the customer may optionally print the receipt; money is paid through an external banking system. 2023–24, C10(a).</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Bank drawn as an actor outside the boundary</li><li>Extend arrows point to the base use case</li><li>Payment specialized in two ways</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/usecase-mobile.svg" alt="Use-case diagram with Customer and Banking System actors."></figure><ul><li><strong>Actors:</strong> Customer (primary), Banking System (external, secondary).</li><li><strong>«extend»:</strong> Register extends Login (only the first time); Print receipt extends Pay monthly bill (optional).</li><li><strong>«include»:</strong> Pay monthly bill includes Login, because login is always needed.</li><li><strong>Generalization:</strong> credit card and net banking are kinds of Pay monthly bill.</li></ul><p>State your reading: some teachers accept Login as a precondition instead of «include».</p>
+  </details><h2>Question C (5 marks · 8 minutes) — past paper</h2>
+  <p>What is a UML activity diagram? How is the activity partition shown? 2025–26, B5.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Definition</li><li>At least five symbols</li><li>Swimlanes drawn with headings</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>A <strong>UML activity diagram</strong> models the flow of work from one activity to the next, including decisions and parallel paths. It is a dynamic model, similar to a flow chart but able to show concurrency.</p><p><strong>Symbols:</strong> filled circle (start), rounded box (action), arrow (flow), diamond (decision or merge, with [guards]), thick bar (fork or join), circled dot (end).</p><p><strong>Activity partitions</strong> are shown as <strong>swimlanes</strong>: the diagram is divided by parallel vertical (or horizontal) lines into lanes. Each lane is headed by the person, department or system responsible, and every action is placed in the lane of whoever performs it. Flows may cross lanes.</p><figure class="diagram wide"><img src="../../assets/uml-activity.svg" alt="Order handling with Customer, Sales and Warehouse swimlanes."></figure>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Lesson 32."><legend>1. Class diagrams are part of the:</legend>
+<label><input type="radio" name="q1" value="a"> static model</label>
+<label><input type="radio" name="q1" value="b"> dynamic model</label>
+<label><input type="radio" name="q1" value="c"> process model</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 34."><legend>2. A dashed line with a hollow triangle is:</legend>
+<label><input type="radio" name="q2" value="a"> generalization</label>
+<label><input type="radio" name="q2" value="b"> composition</label>
+<label><input type="radio" name="q2" value="c"> realization</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Lesson 36. It can also be a join."><legend>3. A thick bar in an activity diagram is a:</legend>
+<label><input type="radio" name="q3" value="a"> decision</label>
+<label><input type="radio" name="q3" value="b"> fork</label>
+<label><input type="radio" name="q3" value="c"> swimlane</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, ESC501 Unit 5.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

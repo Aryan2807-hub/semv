@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 · Feasibility and cost–benefit analysis</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 06</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0005-agile-development.html">Previous: Lesson 05: Agile development</a>
+      <a rel="next" href="0007-size-estimation-loc-and-function-points.html">Next: Lesson 07: Size estimation: LOC and function points</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</span></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 06 / 14 minutes</p>
+    <h1>Feasibility and cost–benefit analysis</h1>
+    <p>Decide whether a project is worth doing, with numbers.</p>
+  </header>
+  <h2>Types of feasibility</h2>
+  <table class="pair"><thead><tr><th scope="col">Type</th><th scope="col">Question</th><th scope="col">Library-system example</th></tr></thead><tbody>
+<tr><td>Technical</td><td>Can we build it with available technology and skill?</td><td>Do we have a server and a Java developer?</td></tr>
+<tr><td>Economic</td><td>Do benefits exceed costs?</td><td>Do savings in staff time repay the cost?</td></tr>
+<tr><td>Operational (behavioural)</td><td>Will people use it?</td><td>Will librarians accept barcode scanning?</td></tr>
+<tr><td>Schedule</td><td>Can it be ready in time?</td><td>Before the new session?</td></tr>
+<tr><td>Legal</td><td>Is it lawful?</td><td>Are borrower records kept private?</td></tr></tbody></table>
+  <p class="mnemonic">TEOSL: Technical · Economic · Operational · Schedule · Legal</p>
+  <p><strong>Steps:</strong> form a team, study the present system, list candidate systems, evaluate each for performance and cost, choose the best, and write the feasibility report.</p>
+  <h2>Cost–benefit analysis</h2>
+  <dl>
+    <dt>Costs</dt><dd>Development (one time: staff, hardware, training) and operating (recurring: salaries, power, maintenance).</dd>
+    <dt>Tangible benefits</dt><dd>Measurable in money: fewer clerks, less stock.</dd>
+    <dt>Intangible benefits</dt><dd>Hard to price: goodwill, better decisions.</dd>
+  </dl>
+  <h2>Worked example (original)</h2>
+  <p>A system costs ₹1,00,000 now and gives net benefits of ₹40,000 a year for 4 years. Discount rate 10%.</p>
+  <ul>
+    <li><strong>Net profit</strong> = 4 × 40,000 − 1,00,000 = ₹60,000.</li>
+    <li><strong>Payback period</strong> = 1,00,000 / 40,000 = 2.5 years.</li>
+    <li><strong>Return on investment</strong> = average annual profit / investment = 15,000 / 1,00,000 = 15% a year.</li>
+    <li><strong>Net present value:</strong> PV = 40,000/1.1 + 40,000/1.1² + 40,000/1.1³ + 40,000/1.1⁴ = 36,364 + 33,058 + 30,053 + 27,321 = 1,26,795. NPV = 1,26,795 − 1,00,000 = <strong>₹26,795</strong>.</li>
+  </ul>
+  <p>NPV is positive, so the project is economically feasible at 10%. Payback ignores the time value of money and any benefit after payback; NPV does not.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Also called behavioural feasibility."><legend>1. User acceptance of a system is checked by:</legend>
+<label><input type="radio" name="q1" value="a"> technical feasibility</label>
+<label><input type="radio" name="q1" value="b"> operational feasibility</label>
+<label><input type="radio" name="q1" value="c"> economic feasibility</label>
+<label><input type="radio" name="q1" value="d"> legal feasibility</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Discounted benefits then exceed the cost."><legend>2. Accept a project when its NPV is:</legend>
+<label><input type="radio" name="q2" value="a"> positive</label>
+<label><input type="radio" name="q2" value="b"> negative</label>
+<label><input type="radio" name="q2" value="c"> zero</label>
+<label><input type="radio" name="q2" value="d"> undefined</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="It is real but hard to price."><legend>3. Better customer goodwill is an example of:</legend>
+<label><input type="radio" name="q3" value="a"> recurring cost</label>
+<label><input type="radio" name="q3" value="b"> tangible benefit</label>
+<label><input type="radio" name="q3" value="c"> intangible benefit</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ix)</strong> · 1 mark · What type of feasibility study is required for the user-friendliness of a system?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Operational (behavioural) feasibility</strong>: whether users will accept the system and can use it easily.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B2</strong> · 5 marks · What is a feasibility study? Briefly explain the different types of feasibility study.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>feasibility study</strong> is a short, early study that decides whether a proposed system is worth developing, by checking whether it can be built, used and paid for. Its output is a feasibility report with a go / no-go recommendation.</p><ol><li><strong>Technical:</strong> are the hardware, software and skills available to build it?</li><li><strong>Economic:</strong> do the benefits exceed the costs? Uses cost–benefit analysis.</li><li><strong>Operational (behavioural):</strong> will users accept it, and does it fit the way the organization works?</li><li><strong>Schedule:</strong> can it be ready by the required date?</li><li><strong>Legal:</strong> does it obey laws, licences, contracts and data-protection rules?</li></ol>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), feasibility study; R. S. Pressman, <cite>Software Engineering: A Practitioner’s Approach</cite> (syllabus text 1), economic analysis.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Change the discount rate to 20% and recompute the NPV; ask the agent to check it.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

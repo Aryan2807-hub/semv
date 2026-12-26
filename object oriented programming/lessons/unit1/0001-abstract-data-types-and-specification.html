@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 · Abstract data types and their specification</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 1 · Lesson 01</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="next" href="0002-concrete-state-invariant-abstraction-function.html">Next: Lesson 02: Concrete state, invariant and abstraction function</a>
+    </div>
+    <ol start="1">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 01</span> Abstract data types and their specification</span></li>
+      <li><a href="0002-concrete-state-invariant-abstraction-function.html"><span class="lesson-number">Lesson 02</span> Concrete state, invariant and abstraction function</a></li>
+      <li><a href="0003-the-text-example.html"><span class="lesson-number">Lesson 03</span> Implementing operations: the Text example</a></li>
+      <li><a href="0004-complexity-and-optimization-of-adts.html"><span class="lesson-number">Lesson 04</span> Complexity and optimization of ADT operations</a></li>
+      <li><a href="0005-closed-book-check.html"><span class="lesson-number">Lesson 05</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 1 / Lesson 01 / 14 minutes</p>
+    <h1>Abstract data types and their specification</h1>
+    <p>Describe a type by what it does, so that how it works can change.</p>
+  </header>
+  <p><strong>Abstraction</strong> keeps the essential and leaves out the detail. An <strong>abstract data type</strong> is a set of values with operations, described without saying how the values are stored. <code>int</code> already works this way: you use + without knowing about bits.</p>
+  <figure class="diagram wide"><img src="../../assets/adt-wall.svg" alt="Client, operations and hidden representation."><figcaption>The client can be written before the representation is chosen.</figcaption></figure>
+  <h2>Kinds of operation</h2>
+  <table class="pair"><thead><tr><th scope="col">Kind</th><th scope="col">Does</th><th scope="col">Stack example</th></tr></thead><tbody>
+<tr><td>Creator (constructor)</td><td>Makes a new object</td><td><code>new ArrayStack()</code></td></tr>
+<tr><td>Producer</td><td>Makes a new value from an old one</td><td><code>copy()</code>; for strings, <code>concat</code></td></tr>
+<tr><td>Mutator</td><td>Changes the object</td><td><code>push</code>, <code>pop</code></td></tr>
+<tr><td>Observer (accessor)</td><td>Reports without changing</td><td><code>top</code>, <code>isEmpty</code></td></tr></tbody></table>
+  <p>This grouping follows the <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/12-abstract-data-types/">MIT 6.005 reading on ADTs</a>.</p>
+  <h2>Specifying an ADT</h2>
+  <p><strong>1. Pre- and post-conditions (model-based).</strong> Model the stack as a sequence s.</p>
+  <table class="pair"><thead><tr><th scope="col">Operation</th><th scope="col">Requires</th><th scope="col">Ensures</th></tr></thead><tbody>
+<tr><td>push(x)</td><td>nothing</td><td>s = old s followed by x</td></tr>
+<tr><td>pop()</td><td>s not empty</td><td>removes and returns the last item</td></tr>
+<tr><td>top()</td><td>s not empty</td><td>returns the last item, s unchanged</td></tr>
+<tr><td>isEmpty()</td><td>nothing</td><td>true if s has no items</td></tr></tbody></table>
+  <p><strong>2. Algebraic axioms.</strong> Relate the operations to each other:</p>
+  <pre>isEmpty(new)        = true
+isEmpty(push(s, x)) = false
+top(push(s, x))     = x
+pop(push(s, x))     = s        (here pop gives the remaining stack)</pre>
+  <h2>In Java</h2>
+  <p>The interface is the ADT; the class is one implementation.</p>
+  <pre>interface Stack {                      // the ADT: what, not how
+    void push(int x);
+    int pop();
+    int top();
+    boolean isEmpty();
+}
+
+class ArrayStack implements Stack {    // one implementation
+    private int[] a = new int[2];      // concrete state: a, n
+    private int n = 0;
+    // Invariant: 0 &lt;= n &lt;= a.length
+    // Abstraction function: the stack &lt;a[0], ..., a[n-1]&gt;, top at the right
+
+    public void push(int x) {
+        if (n == a.length) a = java.util.Arrays.copyOf(a, 2 * n);
+        a[n++] = x;
+    }
+    public int pop() {
+        if (isEmpty()) throw new IllegalStateException("stack is empty");
+        return a[--n];
+    }
+    public int top() {
+        if (isEmpty()) throw new IllegalStateException("stack is empty");
+        return a[n - 1];
+    }
+    public boolean isEmpty() { return n == 0; }
+}
+
+public class StackDemo {
+    public static void main(String[] args) {
+        Stack s = new ArrayStack();    // client sees only the ADT
+        s.push(10); s.push(20); s.push(30);
+        System.out.println(s.pop() + " " + s.top() + " " + s.isEmpty());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">30 20 false</pre>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="The representation is hidden."><legend>1. An ADT is defined by its values and its:</legend>
+<label><input type="radio" name="q1" value="a"> operations</label>
+<label><input type="radio" name="q1" value="b"> pointers</label>
+<label><input type="radio" name="q1" value="c"> arrays</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="It reports without changing."><legend>2. The method isEmpty() is an:</legend>
+<label><input type="radio" name="q2" value="a"> mutator</label>
+<label><input type="radio" name="q2" value="b"> observer</label>
+<label><input type="radio" name="q2" value="c"> creator</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="The last item pushed is on top."><legend>3. By the axioms, top(push(s, x)) equals:</legend>
+<label><input type="radio" name="q3" value="a"> s</label>
+<label><input type="radio" name="q3" value="b"> new</label>
+<label><input type="radio" name="q3" value="c"> x</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(i)</strong> · 1 mark · What is an Abstract Data Type (ADT)?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A type defined by its <strong>set of values and the operations on them</strong>, with the representation and implementation hidden. Example: Stack with push, pop, top, isEmpty.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B3</strong> · 5 marks · Explain the concept of information hiding in the context of ADTs, and discuss its importance in software engineering.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Information hiding</strong> means a module shows only its interface and keeps its design decisions secret. In an ADT, clients see the operations and their specification; the <em>representation</em> (fields, arrays, pointers) and algorithms are hidden, usually with <code>private</code>.</p><figure class="diagram wide"><img src="../../assets/adt-wall.svg" alt="Client calls operations; the representation is behind a wall."></figure><p>Example: a client calls <code>s.push(10)</code>. Whether the stack uses an array or a linked list is hidden.</p><p><strong>Importance:</strong></p><ul><li><strong>Change safely:</strong> the array inside a stack can become a linked list without touching client code.</li><li><strong>Protects correctness:</strong> outsiders cannot put the data into an invalid state.</li><li><strong>Easier to understand:</strong> a client learns a few operations, not the internals.</li><li><strong>Parallel work and reuse:</strong> teams agree on the interface and work separately.</li><li><strong>Easier testing:</strong> each ADT is tested alone, against its specification.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B6</strong> · 5 marks · Explain the concept of data abstraction and its relationship with ADTs. Provide examples to illustrate the benefits of data abstraction in software design.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data abstraction</strong> means describing data by what can be done with it, not by how it is stored. An <strong>ADT</strong> is data abstraction made precise: a named set of values, operations and their specification. A class with private fields and public methods is the usual way to implement one.</p><table class="pair"><thead><tr><th scope="col">ADT</th><th scope="col">Client sees</th><th scope="col">Hidden choice</th></tr></thead><tbody>
+<tr><td>Stack</td><td>push, pop, top</td><td>Array or linked list</td></tr>
+<tr><td>Bank account</td><td>deposit, withdraw, balance</td><td>Paise in a long, or a database row</td></tr>
+<tr><td>Map</td><td>put, get</td><td>Hash table or tree</td></tr></tbody></table><p><strong>Benefits, by example:</strong></p><ul><li><strong>Replaceable:</strong> change the Map from a tree to a hash table for speed; clients are unchanged.</li><li><strong>Safe:</strong> an account’s balance changes only through <code>withdraw()</code>, which refuses an overdraft.</li><li><strong>Simple:</strong> client code reads in terms of the problem.</li><li><strong>Reusable:</strong> the same Stack serves an undo list and an expression evaluator.</li></ul>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/12-abstract-data-types/">MIT 6.005, Reading 12: Abstract Data Types</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write the specification of a Queue in both styles and send it for checking.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

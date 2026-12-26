@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21 · Levels of testing and integration strategies</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 21</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0020-verification-validation-and-testing-process.html">Previous: Lesson 20: Verification, validation and the testing process</a>
+      <a rel="next" href="0022-black-box-testing.html">Next: Lesson 22: Black-box testing</a>
+    </div>
+    <ol start="18">
+      <li><a href="0018-programming-styles-standards-and-reuse.html"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</a></li>
+      <li><a href="0019-system-documentation.html"><span class="lesson-number">Lesson 19</span> System documentation</a></li>
+      <li><a href="0020-verification-validation-and-testing-process.html"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</span></li>
+      <li><a href="0022-black-box-testing.html"><span class="lesson-number">Lesson 22</span> Black-box testing</a></li>
+      <li><a href="0023-white-box-and-basis-path-testing.html"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</a></li>
+      <li><a href="0024-reliability-metrics-monitoring-control.html"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 21 / 17 minutes</p>
+    <h1>Levels of testing and integration strategies</h1>
+    <p>Place every kind of testing at its level, and compare the four integration strategies.</p>
+  </header>
+  <h2>Levels</h2>
+  <table class="pair"><thead><tr><th scope="col">Level</th><th scope="col">Tests</th><th scope="col">Based on</th><th scope="col">By</th></tr></thead><tbody>
+<tr><td>Unit</td><td>One module alone, with stubs and drivers</td><td>Module design</td><td>Developer</td></tr>
+<tr><td>Integration</td><td>Interfaces between modules</td><td>Architecture design</td><td>Developers or testers</td></tr>
+<tr><td>System</td><td>The whole system: functional and performance</td><td>SRS</td><td>Test team</td></tr>
+<tr><td>Acceptance</td><td>Whether the customer accepts it</td><td>User needs</td><td>Customer</td></tr></tbody></table>
+  <p><strong>Driver:</strong> a dummy caller that passes test data to the module. <strong>Stub:</strong> a dummy for a module that is called but not ready.</p>
+  <h2>Integration testing</h2>
+  <figure class="diagram wide"><img src="../../assets/integration-hierarchy.svg" alt="Module hierarchy M1 to M7 with top-down and bottom-up directions."></figure>
+  <table class="pair"><thead><tr><th scope="col">Strategy</th><th scope="col">Method</th><th scope="col">Needs</th><th scope="col">For and against</th></tr></thead><tbody>
+<tr><td>Big bang</td><td>Join all modules at once</td><td>Neither</td><td>Quick for tiny systems; errors very hard to locate</td></tr>
+<tr><td>Top-down</td><td>Start at M1, add lower modules one by one, depth-first or breadth-first</td><td>Stubs</td><td>Main control tested early; many stubs</td></tr>
+<tr><td>Bottom-up</td><td>Start at M5, M6, M7 and move up in clusters</td><td>Drivers</td><td>Easy test data, parallel work; no working skeleton until late</td></tr>
+<tr><td>Sandwich (mixed)</td><td>Top-down above, bottom-up below, meeting in the middle</td><td>Both</td><td>Practical for large systems; more complex to plan</td></tr></tbody></table>
+  <h2>System and acceptance testing</h2>
+  <p><strong>Performance tests:</strong> stress (beyond limits), volume (large data), configuration, compatibility, security, recovery, usability, documentation. <strong>User tests:</strong> alpha (developer’s site), beta (users’ sites), then a final release-candidate check. <strong>Installation testing</strong> checks set-up in the target environment. <strong>Regression testing</strong> repeats old tests after any change, at every level.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Upper callers are missing, so drivers call the module."><legend>1. Bottom-up integration needs:</legend>
+<label><input type="radio" name="q1" value="a"> stubs</label>
+<label><input type="radio" name="q1" value="b"> drivers</label>
+<label><input type="radio" name="q1" value="c"> neither</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Alpha is at the developer’s site."><legend>2. Testing at the user’s own site is:</legend>
+<label><input type="radio" name="q2" value="a"> alpha</label>
+<label><input type="radio" name="q2" value="b"> unit</label>
+<label><input type="radio" name="q2" value="c"> beta</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="It checks for unintended effects."><legend>3. Re-running old tests after a change is:</legend>
+<label><input type="radio" name="q3" value="a"> regression testing</label>
+<label><input type="radio" name="q3" value="b"> stress testing</label>
+<label><input type="radio" name="q3" value="c"> installation testing</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C10</strong> · 15 marks · What is regression testing? What is alpha testing? What is beta testing?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Regression testing</strong> is the selective re-testing of a system after a change, to verify that the change has not caused unintended effects and that the system still meets its requirements (after IEEE).</p><ul><li><strong>When:</strong> after a bug fix, a new feature or a change of environment. It is not a separate level: it applies at unit, integration and system level.</li><li><strong>How:</strong> retest all; or select the tests that touch the changed parts; or run the highest-priority tests first. It is usually automated.</li><li><strong>Example:</strong> after changing the discount rule, rerun the billing, tax and report tests as well as the discount tests.</li></ul><p><strong>Alpha testing</strong> is done at the developer’s site by a small group of users or internal testers, in a controlled environment, with developers watching and recording errors.</p><p><strong>Beta testing</strong> is done at the users’ own sites by a larger group of real users, without the developer present. Users report the problems, which are fixed before the general release.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Alpha testing</th><th scope="col">Beta testing</th></tr></thead><tbody>
+<tr><td>Place</td><td>Developer’s site</td><td>User’s site</td></tr>
+<tr><td>Testers</td><td>Selected users or internal staff</td><td>A larger number of real users</td></tr>
+<tr><td>Environment</td><td>Controlled</td><td>Real, uncontrolled</td></tr>
+<tr><td>Developer present</td><td>Yes</td><td>No</td></tr>
+<tr><td>Technique</td><td>Black box, some white box</td><td>Black box</td></tr>
+<tr><td>Order</td><td>Before beta</td><td>After alpha, before release</td></tr>
+<tr><td>Errors</td><td>Fixed at once</td><td>Collected and fixed in a later build</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xi)</strong> · 1 mark · Gamma testing is also known as ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Release-candidate (final, pre-release) testing</strong>: a last check after beta testing, just before release, with no new features added. This term is not standardized across textbooks, so confirm the expected wording with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(iii)</strong> · 1 mark · Alpha and Beta testing are forms of: (a) acceptance testing (b) system testing (c) integration testing (d) unit testing.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Acceptance testing.</strong> Some textbooks list both under system testing; among these options, acceptance is the usual answer because users do the testing.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B6</strong> · 5 marks · Write a short note on Installation Testing.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Installation testing</strong> checks that the software installs, runs and uninstalls correctly in the user’s environment. SWEBOK describes it as system testing carried out in the operational environment, after system and acceptance testing.</p><p><strong>What is checked:</strong></p><ul><li>Hardware and software requirements: OS version, disk space, memory, permissions.</li><li>Fresh installation, custom installation and upgrade from an older version, with user data kept.</li><li>All files, registry or configuration entries, shortcuts and database connections are created.</li><li>Interrupted installation (power or network failure) rolls back cleanly.</li><li>Uninstallation removes everything it should.</li><li>The installed program starts, and a few key functions work.</li></ul><p><strong>Example:</strong> installing a billing package on Windows with low disk space should give a clear message, not a half-finished installation.</p><p><strong>Importance:</strong> it is the user’s first contact with the product; a perfect program that will not install is useless.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a>, Software Testing §2: levels and objectives of testing.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>For the M1–M7 hierarchy, list the stubs needed at the first top-down step.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

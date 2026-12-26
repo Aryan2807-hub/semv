@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 · Context diagram and DFD basics</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 2 · Lesson 10</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="next" href="0011-dfd-worked-problems.html">Next: Lesson 11: DFD worked problems</a>
+    </div>
+    <ol start="10">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 10</span> Context diagram and DFD basics</span></li>
+      <li><a href="0011-dfd-worked-problems.html"><span class="lesson-number">Lesson 11</span> DFD worked problems</a></li>
+      <li><a href="0012-data-dictionary.html"><span class="lesson-number">Lesson 12</span> Data dictionary</a></li>
+      <li><a href="0013-decision-tree-table-structured-english.html"><span class="lesson-number">Lesson 13</span> Decision tree, decision table and structured English</a></li>
+      <li><a href="0014-partitioning-top-down-bottom-up-structure-chart.html"><span class="lesson-number">Lesson 14</span> Partitioning, top-down and bottom-up design, structure charts</a></li>
+      <li><a href="0015-coupling-and-cohesion.html"><span class="lesson-number">Lesson 15</span> Coupling and cohesion</a></li>
+      <li><a href="0016-function-vs-object-oriented.html"><span class="lesson-number">Lesson 16</span> Functional versus object-oriented approach</a></li>
+      <li><a href="0017-closed-book-check.html"><span class="lesson-number">Lesson 17</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 2 / Lesson 10 / 15 minutes</p>
+    <h1>Context diagram and DFD basics</h1>
+    <p>Learn five symbols and six rules, then tell logical from physical DFDs.</p>
+  </header>
+  <h2>Symbols</h2>
+  <figure class="diagram wide"><img src="../../assets/dfd-symbols.svg" alt="DFD symbols: external entity rectangle, process circle, data store parallel lines, data flow arrow, output."></figure>
+  <table class="pair"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Naming rule</th></tr></thead><tbody>
+<tr><td>Circle (bubble)</td><td>Process: transforms data</td><td>Verb phrase, numbered: 1 Validate order</td></tr>
+<tr><td>Rectangle</td><td>External entity: source or sink outside the system</td><td>Noun: Customer</td></tr>
+<tr><td>Parallel lines (or open box)</td><td>Data store: file or table</td><td>Noun: Orders</td></tr>
+<tr><td>Arrow</td><td>Data flow</td><td>Noun: order details</td></tr>
+<tr><td>Output symbol</td><td>Printed or displayed output</td><td>Noun: bill</td></tr></tbody></table>
+  <h2>Levels</h2>
+  <ul><li><strong>Level 0 = context diagram:</strong> the whole system as one bubble with its external entities. No data stores.</li><li><strong>Level 1:</strong> that bubble split into its main processes (about 3 to 7), with data stores.</li><li><strong>Level 2:</strong> any Level 1 bubble split further: 1 becomes 1.1, 1.2, …</li></ul>
+  <p><strong>Balancing:</strong> the flows into and out of a bubble must match the flows into and out of its lower-level diagram.</p>
+  <h2>Rules that lose marks when broken</h2>
+  <ol><li>Every process has at least one input and one output.</li><li>Data never moves directly between two stores, two entities, or an entity and a store: a process must be between them.</li><li>Label every flow with a noun and every process with a verb.</li><li>Show data, not control: no decisions, loops or “if”.</li><li>Number the bubbles.</li><li>Keep levels balanced.</li></ol>
+  <p>Two bubbles joined directly by an arrow are <strong>synchronous</strong>. With a store between them they are <strong>asynchronous</strong>.</p>
+  <h2>Logical and physical</h2>
+  <figure class="diagram wide"><img src="../../assets/dfd-logical-physical.svg" alt="Logical and physical DFD of a shop sale."><figcaption>Same sale twice. The physical one names the scanner, program and file.</figcaption></figure>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Stores first appear at Level 1."><legend>1. The context diagram never contains a:</legend>
+<label><input type="radio" name="q1" value="a"> data store</label>
+<label><input type="radio" name="q1" value="b"> data flow</label>
+<label><input type="radio" name="q1" value="c"> system bubble</label>
+<label><input type="radio" name="q1" value="d"> external entity</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="A process must move the data."><legend>2. Which connection is illegal in a DFD?</legend>
+<label><input type="radio" name="q2" value="a"> entity to process</label>
+<label><input type="radio" name="q2" value="b"> process to store</label>
+<label><input type="radio" name="q2" value="c"> store to store</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Parent and child diagrams must agree."><legend>3. Matching flows across levels is called:</legend>
+<label><input type="radio" name="q3" value="a"> coupling</label>
+<label><input type="radio" name="q3" value="b"> balancing</label>
+<label><input type="radio" name="q3" value="c"> partitioning</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(a)</strong> · 4 marks · What do you mean by physical and logical DFD? What are the advantages of the physical DFD over the logical DFD?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>logical DFD</strong> shows the business activities and the data they need, without saying how they are carried out. A <strong>physical DFD</strong> shows how the system is implemented: programs, people, devices and actual files.</p><p><strong>Advantages of the physical DFD:</strong></p><ul><li>Shows which processes are manual and which are automated.</li><li>Describes processes in more detail.</li><li>Shows the order in which processes must be done.</li><li>Identifies temporary data stores and actual file or document names.</li><li>Adds controls, such as validation and access checks, so programmers can build from it.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(b)</strong> · 5 marks · Differentiate between physical and logical DFD with suitable diagrams as examples.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/dfd-logical-physical.svg" alt="Same shop sale drawn as a logical DFD and as a physical DFD."></figure><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Logical DFD</th><th scope="col">Physical DFD</th></tr></thead><tbody>
+<tr><td>Shows</td><td>What the system does</td><td>How it is implemented</td></tr>
+<tr><td>Processes</td><td>Business activities (Compute bill)</td><td>Programs, people, devices (POS program)</td></tr>
+<tr><td>Data stores</td><td>Collections of data (Item prices)</td><td>Actual files or databases (items.db)</td></tr>
+<tr><td>Technology</td><td>Independent</td><td>Dependent: hardware, software, files, staff</td></tr>
+<tr><td>Audience</td><td>Users and analysts</td><td>Designers and developers</td></tr>
+<tr><td>Used</td><td>Analysis: current and required logic</td><td>Design: how the new system will work</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(i)</strong> · 1 mark · Level 0 DFD is also called ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>context diagram</strong> (fundamental system model).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xi)</strong> · 1 mark · In a DFD, if two bubbles are directly connected by a data flow arrow, then they are ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Synchronous</strong>: they work at the same speed, because the second bubble can start only when the first supplies data. If a data store lies between them they are asynchronous.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(a)</strong> · 4 marks · What is a Data Flow Diagram? Why is it required?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>Data Flow Diagram (DFD)</strong> is a graphical model that shows how data enters a system, is transformed by processes, is stored, and leaves it. It shows data movement, not control flow, timing or loops.</p><p><strong>Why it is required:</strong></p><ul><li>Simple symbols let users and analysts discuss the system.</li><li>It fixes the system boundary and external entities (context level).</li><li>It handles complexity by levels, adding detail gradually.</li><li>It exposes missing or needless flows and processes.</li><li>It is the starting point for the data dictionary and the structure chart.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(b)</strong> · 3 marks · Briefly explain the symbols used for constructing DFDs.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/dfd-symbols.svg" alt="DFD symbols: external entity rectangle, process circle, data store parallel lines, data flow arrow, output."></figure><table class="pair"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Naming rule</th></tr></thead><tbody>
+<tr><td>Circle (bubble)</td><td>Process: transforms data</td><td>Verb phrase, numbered: 1 Validate order</td></tr>
+<tr><td>Rectangle</td><td>External entity: source or sink outside the system</td><td>Noun: Customer</td></tr>
+<tr><td>Parallel lines (or open box)</td><td>Data store: file or table</td><td>Noun: Orders</td></tr>
+<tr><td>Arrow</td><td>Data flow</td><td>Noun: order details</td></tr>
+<tr><td>Output symbol</td><td>Printed or displayed output</td><td>Noun: bill</td></tr></tbody></table>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), chapter on function-oriented design; R. S. Pressman, <cite>Software Engineering: A Practitioner’s Approach</cite> (syllabus text 1), requirements modelling.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Draw a context diagram for a college library and send it for checking.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

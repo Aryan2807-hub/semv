@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 270" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Module hierarchy for integration testing</title><desc id="d">M1 calls M2, M3 and M4; M2 calls M5 and M6; M4 calls M7. Top-down starts from M1 with stubs, bottom-up from M5, M6, M7 with drivers.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="620" height="270" fill="#fdfafa"/>
+<rect x="279.0" y="21.0" width="62" height="38" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="310.0" y="44.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">M1</text>
+<rect x="139.0" y="106.0" width="62" height="38" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="170.0" y="129.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">M2</text>
+<rect x="279.0" y="106.0" width="62" height="38" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="310.0" y="129.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">M3</text>
+<rect x="419.0" y="106.0" width="62" height="38" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="450.0" y="129.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">M4</text>
+<rect x="79.0" y="196.0" width="62" height="38" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="110.0" y="219.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">M5</text>
+<rect x="199.0" y="196.0" width="62" height="38" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="230.0" y="219.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">M6</text>
+<rect x="419.0" y="196.0" width="62" height="38" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="450.0" y="219.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">M7</text>
+<path d="M279.0,58.8 Q240.0,82.5 201.0,106.2" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M310.0,59.0 Q310.0,82.5 310.0,106.0" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M341.0,58.8 Q380.0,82.5 419.0,106.2" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M157.3,144.0 Q140.0,170.0 122.7,196.0" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M182.7,144.0 Q200.0,170.0 217.3,196.0" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M450.0,144.0 Q450.0,170.0 450.0,196.0" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M35.0,40.0 L35.0,225.0" fill="none" stroke="#8c2340" stroke-width="2" marker-end="url(#ac)"/>
+<text x="35.0" y="24.6" font-size="13" text-anchor="middle" fill="#8c2340" font-weight="700">top-down</text>
+<text x="48.0" y="84.2" font-size="12" text-anchor="start" fill="#272638">stubs</text>
+<path d="M575.0,225.0 L575.0,40.0" fill="none" stroke="#8c2340" stroke-width="2" marker-end="url(#ac)"/>
+<text x="570.0" y="252.6" font-size="13" text-anchor="middle" fill="#8c2340" font-weight="700">bottom-up</text>
+<text x="562.0" y="184.2" font-size="12" text-anchor="end" fill="#272638">drivers</text>
+</svg>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34 · Class diagram</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 5 · Lesson 34</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0033-use-case-diagram.html">Previous: Lesson 33: Use-case diagram</a>
+      <a rel="next" href="0035-interaction-diagrams.html">Next: Lesson 35: Interaction diagrams: sequence and collaboration</a>
+    </div>
+    <ol start="32">
+      <li><a href="0032-why-modelling-and-uml-overview.html"><span class="lesson-number">Lesson 32</span> Why modelling, static and dynamic models, UML</a></li>
+      <li><a href="0033-use-case-diagram.html"><span class="lesson-number">Lesson 33</span> Use-case diagram</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 34</span> Class diagram</span></li>
+      <li><a href="0035-interaction-diagrams.html"><span class="lesson-number">Lesson 35</span> Interaction diagrams: sequence and collaboration</a></li>
+      <li><a href="0036-state-chart-and-activity-diagrams.html"><span class="lesson-number">Lesson 36</span> State chart and activity diagrams</a></li>
+      <li><a href="0037-implementation-diagrams.html"><span class="lesson-number">Lesson 37</span> Implementation diagrams: component and deployment</a></li>
+      <li><a href="0038-closed-book-check.html"><span class="lesson-number">Lesson 38</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 5 / Lesson 34 / 17 minutes</p>
+    <h1>Class diagram</h1>
+    <p>Read and draw classes, visibility, multiplicity and all six relationships.</p>
+  </header>
+  <figure class="diagram wide"><img src="../../assets/uml-class-library.svg" alt="Library class diagram with inheritance, association, multiplicity and composition."><figcaption>Member is abstract (italic name). Each Loan belongs to one Member and one BookCopy.</figcaption></figure>
+  <h2>The class box</h2>
+  <p>Three compartments: <strong>name, attributes, operations</strong>. Visibility: <code>+</code> public, <code>−</code> private, <code>#</code> protected, <code>~</code> package. Format: <code>− name : String</code>. Abstract classes have italic names. An <strong>interface</strong> is marked «interface» or drawn as a small circle.</p>
+  <h2>Relationships</h2>
+  <table class="pair"><thead><tr><th scope="col">Relationship</th><th scope="col">Notation</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Association</td><td>Solid line</td><td>Objects are linked</td><td>Member – Loan</td></tr>
+<tr><td>Aggregation (weak)</td><td>Hollow diamond</td><td>Whole–part, part survives</td><td>Department – Teacher</td></tr>
+<tr><td>Composition (strong)</td><td>Filled diamond</td><td>Whole–part, part dies with whole</td><td>Order – OrderLine</td></tr>
+<tr><td>Generalization</td><td>Solid line, hollow triangle</td><td>“Is a”: inheritance</td><td>Student → Member</td></tr>
+<tr><td>Realization</td><td>Dashed line, hollow triangle</td><td>Class implements an interface</td><td>ArrayList → List</td></tr>
+<tr><td>Dependency</td><td>Dashed line, open arrow</td><td>Uses temporarily</td><td>Report → Printer</td></tr></tbody></table>
+  <h2>Multiplicity</h2>
+  <p><code>1</code> exactly one · <code>0..1</code> optional · <code>0..*</code> or <code>*</code> many · <code>1..*</code> at least one · <code>2..5</code> a range. Read it at the far end: one Member has <em>0..*</em> Loans.</p>
+  <h2>Finding classes in a problem</h2>
+  <p>Underline the nouns: they become classes or attributes. The verbs become operations or associations. Drop nouns outside the system and those that are only values.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Strong ownership; part dies with the whole."><legend>1. A filled diamond stands for:</legend>
+<label><input type="radio" name="q1" value="a"> composition</label>
+<label><input type="radio" name="q1" value="b"> aggregation</label>
+<label><input type="radio" name="q1" value="c"> realization</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Visible to subclasses too."><legend>2. The symbol # before an attribute means:</legend>
+<label><input type="radio" name="q2" value="a"> private</label>
+<label><input type="radio" name="q2" value="b"> protected</label>
+<label><input type="radio" name="q2" value="c"> public</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="A Student is a Member."><legend>3. Student to Member is an example of:</legend>
+<label><input type="radio" name="q3" value="a"> association</label>
+<label><input type="radio" name="q3" value="b"> dependency</label>
+<label><input type="radio" name="q3" value="c"> generalization</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vii)</strong> · 1 mark · “A structural relationship that specifies that objects of one thing are connected to objects of another.” (a) association (b) aggregation (c) realization (d) generalization.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Association.</strong> The tick on (d) in the scan is a previous owner’s and is wrong: generalization is an “is-a” relationship between classes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(viii)</strong> · 1 mark · What is the notation for an abstract class in a UML class diagram?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The class name is written in <strong><em>italics</em></strong>, or marked with <code>{abstract}</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ix)</strong> · 1 mark · What is a collection of operations that specify a service of a class or component? (a) use case (b) actor (c) interface (d) relationship.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) Interface.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iv)</strong> · 1 mark · Class, interface, feature, constraint etc. are the parts of which UML diagram?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>class diagram</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(b)</strong> · 6 marks · Briefly explain weak aggregation and strong aggregation in class diagrams.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Both are whole–part (“has-a”) associations. They differ in ownership and lifetime.</p><figure class="diagram wide"><img src="../../assets/uml-aggregation.svg" alt="Hollow diamond for weak aggregation, filled diamond for composition."></figure><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Weak (shared) aggregation</th><th scope="col">Strong aggregation (composition)</th></tr></thead><tbody>
+<tr><td>Symbol</td><td>Hollow diamond at the whole</td><td>Filled diamond at the whole</td></tr>
+<tr><td>Ownership</td><td>Part may be shared by several wholes</td><td>Part belongs to one whole at a time</td></tr>
+<tr><td>Lifetime</td><td>Part survives without the whole</td><td>Part is destroyed with the whole</td></tr>
+<tr><td>Example</td><td>Department and Teacher; Team and Player</td><td>Order and OrderLine; House and Room</td></tr>
+<tr><td>In code</td><td>Part passed in from outside</td><td>Part created inside the whole</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(c)</strong> · 4 marks · What is binary and n-ary association in a class diagram?</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/uml-associations.svg" alt="Binary association between Student and Course; ternary association through a diamond."></figure><p>A <strong>binary association</strong> links two classes and is drawn as a line between them: Student enrols in Course. If both ends are the same class it is <em>reflexive</em>: Employee manages Employee.</p><p>An <strong>n-ary association</strong> links three or more classes at once and is drawn as a diamond joined to each class. Example (ternary): a Teacher teaches a Subject to a Section. One link names one object of each class, which three separate binary links could not record.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), class diagrams. Standard: <a href="https://www.omg.org/spec/UML/2.5.1/About-UML">OMG UML</a>, structured classifiers.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Draw the class diagram of a bank with Account, SavingsAccount and Customer.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

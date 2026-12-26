@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>27 · Project scheduling: WBS, Gantt chart and PERT</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 4 · Lesson 27</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0026-project-management-and-planning.html">Previous: Lesson 26: Project management, the 4 P’s and the project plan</a>
+      <a rel="next" href="0028-staffing-and-team-structures.html">Next: Lesson 28: Staffing and team structures</a>
+    </div>
+    <ol start="26">
+      <li><a href="0026-project-management-and-planning.html"><span class="lesson-number">Lesson 26</span> Project management, the 4 P’s and the project plan</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 27</span> Project scheduling: WBS, Gantt chart and PERT</span></li>
+      <li><a href="0028-staffing-and-team-structures.html"><span class="lesson-number">Lesson 28</span> Staffing and team structures</a></li>
+      <li><a href="0029-software-configuration-management.html"><span class="lesson-number">Lesson 29</span> Software configuration management</a></li>
+      <li><a href="0030-quality-assurance-cmmi-and-monitoring.html"><span class="lesson-number">Lesson 30</span> Quality assurance, CMMI and project monitoring</a></li>
+      <li><a href="0031-closed-book-check.html"><span class="lesson-number">Lesson 31</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 4 / Lesson 27 / 20 minutes</p>
+    <h1>Project scheduling: WBS, Gantt chart and PERT</h1>
+    <p>Solve the eight-task PERT question and draw its Gantt chart.</p>
+  </header>
+  <h2>Steps in scheduling</h2>
+  <ol><li>Break the work into tasks: the <strong>work breakdown structure (WBS)</strong>, a tree from project to phases to tasks.</li><li>Find the dependencies.</li><li>Estimate each task.</li><li>Draw the activity network and find the critical path.</li><li>Assign people and dates; draw the Gantt chart.</li><li>Mark milestones, such as “SRS approved”.</li></ol>
+  <h2>PERT formulas</h2>
+  <p class="mnemonic">t<sub>e</sub> = (O + 4M + P) / 6 · σ² = ((P − O) / 6)²</p>
+  <p>The <strong>critical path</strong> is the longest path. Its tasks have zero slack, and its length is the project duration. Add variances <em>only along the critical path</em> (<a href="https://people.brunel.ac.uk/~mastjjb/jeb/or/netpert.html">Brunel OR-Notes</a>).</p>
+  <p>To find the chance of finishing by a date D: Z = (D − T<sub>e</sub>)/σ, then use the normal table.</p>
+  <h2>Worked example: the 2023–24 question</h2>
+  <table class="trace"><thead><tr><th scope="col">Task</th><th scope="col">O</th><th scope="col">M</th><th scope="col">P</th><th scope="col">t<sub>e</sub></th><th scope="col">σ²</th></tr></thead><tbody>
+<tr><td>A</td><td>1</td><td>1</td><td>7</td><td>2</td><td>1</td></tr>
+<tr><td>B</td><td>1</td><td>4</td><td>7</td><td>4</td><td>1</td></tr>
+<tr><td>C</td><td>2</td><td>2</td><td>8</td><td>3</td><td>1</td></tr>
+<tr><td>D</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>E</td><td>2</td><td>5</td><td>14</td><td>6</td><td>4</td></tr>
+<tr><td>F</td><td>2</td><td>5</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><td>G</td><td>3</td><td>6</td><td>15</td><td>7</td><td>4</td></tr>
+<tr><td>H</td><td>1</td><td>2</td><td>3</td><td>2</td><td>1/9 ≈ 0.11</td></tr></tbody></table>
+  <figure class="diagram wide"><img src="../../assets/pert-network-se.svg" alt="PERT network with critical path B, E, G, H."><figcaption>Critical path B–E–G–H = 19 days, variance 9.11, σ ≈ 3.02.</figcaption></figure>
+  <h2>The same project as a Gantt chart</h2>
+  <figure class="diagram wide"><img src="../../assets/gantt-se.svg" alt="Gantt chart with critical tasks dark."><figcaption>A, C, D and F can slip a little; dark bars cannot.</figcaption></figure>
+  <p><strong>Extra (original):</strong> chance of finishing in 22 days: Z = (22 − 19)/3.02 ≈ 0.99, so about 84%.</p>
+  <p>CPM and PERT are treated in more depth in <a href="../../../industrial%20management/lessons/unit2/0010-pert-time-estimates-probability.html">Industrial Management Unit 2</a>.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="(2 + 20 + 14) / 6 = 6."><legend>1. With O = 2, M = 5, P = 14, the expected time is:</legend>
+<label><input type="radio" name="q1" value="a"> five</label>
+<label><input type="radio" name="q1" value="b"> six</label>
+<label><input type="radio" name="q1" value="c"> seven</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Only the critical path fixes the duration."><legend>2. Project variance adds the variances of:</legend>
+<label><input type="radio" name="q2" value="a"> critical tasks</label>
+<label><input type="radio" name="q2" value="b"> all tasks</label>
+<label><input type="radio" name="q2" value="c"> slack tasks</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="The network shows those."><legend>3. A basic Gantt chart does not clearly show:</legend>
+<label><input type="radio" name="q3" value="a"> durations</label>
+<label><input type="radio" name="q3" value="b"> dates</label>
+<label><input type="radio" name="q3" value="c"> dependencies</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(x)</strong> · 1 mark · All critical path activities have a slack time of: (a) 0 (b) 1 (c) 2 (d) none of the above.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) 0.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ii)</strong> · 1 mark · PERT stands for ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Programme (Program) Evaluation and Review Technique.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(a)</strong> · 5 marks · What is PERT and Gantt chart?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>PERT</strong> (Programme Evaluation and Review Technique) plans a project as a network of activities whose times are uncertain. Each activity has three estimates: optimistic (O), most likely (M) and pessimistic (P). Expected time t<sub>e</sub> = (O + 4M + P)/6 and variance σ² = ((P − O)/6)². It shows dependencies, the critical path, and the probability of finishing by a date.</p><p>A <strong>Gantt chart</strong> is a bar chart. Tasks are listed down the side, time runs along the top, and each bar shows a task’s start, duration and end. It is easy to read and good for tracking progress and resources.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">PERT</th><th scope="col">Gantt chart</th></tr></thead><tbody>
+<tr><td>Form</td><td>Network</td><td>Bars on a time scale</td></tr>
+<tr><td>Dependencies</td><td>Shown clearly</td><td>Not clear in a basic chart</td></tr>
+<tr><td>Critical path</td><td>Found directly</td><td>Not shown directly</td></tr>
+<tr><td>Best for</td><td>Planning, uncertain times</td><td>Tracking, communicating</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(b)</strong> · 10 marks · Tasks (predecessors; O, M, P days): A (–; 1, 1, 7), B (–; 1, 4, 7), C (–; 2, 2, 8), D (A; 1, 1, 1), E (B; 2, 5, 14), F (C; 2, 5, 8), G (D, E; 3, 6, 15), H (F, G; 1, 2, 3). Draw the activity diagram, identify the critical path, and calculate the expected project completion and variation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Step 1.</strong> t<sub>e</sub> = (O + 4M + P)/6, σ² = ((P − O)/6)².</p><table class="trace"><thead><tr><th scope="col">Task</th><th scope="col">O</th><th scope="col">M</th><th scope="col">P</th><th scope="col">t<sub>e</sub></th><th scope="col">σ²</th></tr></thead><tbody>
+<tr><td>A</td><td>1</td><td>1</td><td>7</td><td>2</td><td>1</td></tr>
+<tr><td>B</td><td>1</td><td>4</td><td>7</td><td>4</td><td>1</td></tr>
+<tr><td>C</td><td>2</td><td>2</td><td>8</td><td>3</td><td>1</td></tr>
+<tr><td>D</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>E</td><td>2</td><td>5</td><td>14</td><td>6</td><td>4</td></tr>
+<tr><td>F</td><td>2</td><td>5</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><td>G</td><td>3</td><td>6</td><td>15</td><td>7</td><td>4</td></tr>
+<tr><td>H</td><td>1</td><td>2</td><td>3</td><td>2</td><td>1/9 ≈ 0.11</td></tr></tbody></table><p><strong>Step 2. Activity diagram</strong></p><figure class="diagram wide"><img src="../../assets/pert-network-se.svg" alt="Activity-on-arrow network with critical path 1-3-5-6-7."></figure><p><strong>Step 3. Critical path.</strong> Forward pass gives ES and EF; backward pass gives LS and LF; slack = LS − ES.</p><table class="trace"><thead><tr><th scope="col">Task</th><th scope="col">ES</th><th scope="col">EF</th><th scope="col">LS</th><th scope="col">LF</th><th scope="col">Slack</th></tr></thead><tbody>
+<tr><td>A</td><td>0</td><td>2</td><td>7</td><td>9</td><td>7</td></tr>
+<tr><td>B</td><td>0</td><td>4</td><td>0</td><td>4</td><td><strong>0</strong></td></tr>
+<tr><td>C</td><td>0</td><td>3</td><td>9</td><td>12</td><td>9</td></tr>
+<tr><td>D</td><td>2</td><td>3</td><td>9</td><td>10</td><td>7</td></tr>
+<tr><td>E</td><td>4</td><td>10</td><td>4</td><td>10</td><td><strong>0</strong></td></tr>
+<tr><td>F</td><td>3</td><td>8</td><td>12</td><td>17</td><td>9</td></tr>
+<tr><td>G</td><td>10</td><td>17</td><td>10</td><td>17</td><td><strong>0</strong></td></tr>
+<tr><td>H</td><td>17</td><td>19</td><td>17</td><td>19</td><td><strong>0</strong></td></tr></tbody></table><p>Path check: A–D–G–H = 12; <strong>B–E–G–H = 4 + 6 + 7 + 2 = 19</strong>; C–F–H = 10. The critical path is <strong>B–E–G–H</strong>.</p><p><strong>Step 4.</strong> Expected completion = <strong>19 days</strong>. Project variance = 1 + 4 + 4 + 1/9 = <strong>9.11</strong>; standard deviation = √9.11 ≈ <strong>3.02 days</strong>.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://people.brunel.ac.uk/~mastjjb/jeb/or/netpert.html">J. E. Beasley, OR-Notes: network analysis</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Redo the whole question tomorrow in 18 minutes and send your network.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

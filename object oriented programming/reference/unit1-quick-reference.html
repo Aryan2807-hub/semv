@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 1 quick reference · Object Oriented Programming</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Object Oriented Programming navigation">
+    <a href="../../index.html#object-oriented-programming">All Object Oriented Programming units</a>
+    <a href="past-papers.html#unit1">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (PCC-CS503)</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 1 / Quick reference</p>
+    <h1>Unit 1: Abstract data types</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="1">
+    <li><a href="../lessons/unit1/0001-abstract-data-types-and-specification.html">Lesson 01 · Abstract data types and their specification</a></li>
+    <li><a href="../lessons/unit1/0002-concrete-state-invariant-abstraction-function.html">Lesson 02 · Concrete state, invariant and abstraction function</a></li>
+    <li><a href="../lessons/unit1/0003-the-text-example.html">Lesson 03 · Implementing operations: the Text example</a></li>
+    <li><a href="../lessons/unit1/0004-complexity-and-optimization-of-adts.html">Lesson 04 · Complexity and optimization of ADT operations</a></li>
+    <li><a href="../lessons/unit1/0005-closed-book-check.html">Lesson 05 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>Only the 2024–25 paper asks this unit directly: ADT, information hiding, data abstraction, the Text example, abstraction function, and a 15-mark complexity question.</p>
+
+  <h2>Core ideas</h2>
+  <table class="pair"><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>ADT</td><td>Values + operations, representation hidden</td></tr>
+<tr><td>Concrete state space</td><td>All possible field values</td></tr>
+<tr><td>Concrete invariant</td><td>True for every valid state, before and after each public operation</td></tr>
+<tr><td>Abstraction function</td><td>Valid concrete state → abstract value; many to one, partial</td></tr>
+<tr><td>Information hiding</td><td>Show the interface, hide design decisions</td></tr></tbody></table>
+  <figure class="diagram wide"><img src="../assets/commuting-diagram.svg" alt="Commuting diagram."></figure>
+  <h2>Stack axioms</h2>
+  <pre>isEmpty(new) = true      isEmpty(push(s,x)) = false
+top(push(s,x)) = x       pop(push(s,x)) = s</pre>
+  <h2>Text (gap buffer)</h2>
+  <figure class="diagram wide"><img src="../assets/gap-buffer.svg" alt="Gap buffer."></figure>
+  <h2>Complexity</h2>
+  <table class="pair"><thead><tr><th scope="col">Operation</th><th scope="col">Array stack</th><th scope="col">Linked stack</th><th scope="col">Gap-buffer Text (length n)</th></tr></thead><tbody>
+<tr><td>Add</td><td>push: O(1) amortized, O(n) when it grows</td><td>push: O(1)</td><td>insert at the gap O(1) amortized; elsewhere O(distance moved), worst O(n)</td></tr>
+<tr><td>Remove</td><td>pop: O(1)</td><td>pop: O(1)</td><td>delete at the gap O(1); elsewhere worst O(n)</td></tr>
+<tr><td>Read</td><td>top: O(1)</td><td>top: O(1)</td><td>charAt: O(1)</td></tr>
+<tr><td>Whole value</td><td>print: O(n)</td><td>print: O(n)</td><td>toString: O(n)</td></tr>
+<tr><td>Space</td><td>O(n), up to half the array unused</td><td>O(n) plus one pointer per item</td><td>O(n) plus the gap</td></tr></tbody></table>
+  <footer><p>Questions marked with an exam cycle come from the four PCC-CS503 papers on the <a href="past-papers.html#unit1">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

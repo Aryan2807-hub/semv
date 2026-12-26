@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past papers · Software Engineering</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Software Engineering navigation">
+    <a href="../../index.html#software-engineering">All Software Engineering units</a>
+    <a href="unit1-quick-reference.html">Unit 1 quick reference</a>
+    <a href="unit2-quick-reference.html">Unit 2 quick reference</a>
+    <a href="unit3-quick-reference.html">Unit 3 quick reference</a>
+    <a href="unit4-quick-reference.html">Unit 4 quick reference</a>
+    <a href="unit5-quick-reference.html">Unit 5 quick reference</a>
+    <a href="#papers">Scans</a>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Past papers / four end-semester cycles</p>
+    <h1>Past MAKAUT questions by unit</h1>
+    <p>Every question from the 2022–23 to 2025–26 end-semester papers, sorted into syllabus units (110 entries; long questions are split where their parts belong to different topics). Some wording is shortened; open the scan for the exact text. <strong>Every entry has a practice model answer in a dropdown.</strong></p>
+  </header>
+  <h2 id="papers">The scans</h2>
+  <p>All four: 3 hours, 70 marks. <strong>Group A</strong> answer 10 of 12 × 1 mark · <strong>Group B</strong> 3 of 5 × 5 marks · <strong>Group C</strong> 3 of 5 × 15 marks.</p>
+  <ul>
+    <li><a href="../research/question-papers/btech-esc-5-sem-software-engineering-esc501-2023.pdf">2022–23 (PDF)</a></li>
+    <li><a href="../research/question-papers/btech-cse-5-sem-software-engineering-esc501-2024.pdf">2023–24 (PDF)</a></li>
+    <li><a href="../research/question-papers/btech-cse-5-sem-software-engineering-esc501-2025.pdf">2024–25 (PDF)</a></li>
+    <li><a href="../research/question-papers/btech-cs-esc-5-sem-software-engineering-esc501-2026.pdf">2025–26 (PDF)</a></li>
+  </ul>
+  <p>Source: <a href="https://www.makaut.com/btech-cse-question-papers.html">MAKAUT.com question-paper archive</a>; each header was checked against the ESC501 code and session. Handwritten ticks on the 2022–23 and 2025–26 scans are a previous owner’s, not an answer key: on A1(vii) of 2022–23 the tick is wrong.</p>
+  <h2>What gets asked, by unit</h2>
+  <table class="pair"><caption>Entries per unit across the four papers</caption><thead><tr><th scope="col">Unit</th><th scope="col">Group A entries</th><th scope="col">Group B entries</th><th scope="col">Group C entries</th><th scope="col">Cycles seen</th></tr></thead><tbody>
+<tr><td><a href="#unit1">1 System analysis, life-cycle models and estimation</a></td><td>11</td><td>5</td><td>13</td><td>4/4</td></tr>
+<tr><td><a href="#unit2">2 System design</a></td><td>6</td><td>6</td><td>12</td><td>4/4</td></tr>
+<tr><td><a href="#unit3">3 Coding, documentation and testing</a></td><td>12</td><td>6</td><td>6</td><td>4/4</td></tr>
+<tr><td><a href="#unit4">4 Software project management</a></td><td>11</td><td>1</td><td>6</td><td>4/4</td></tr>
+<tr><td><a href="#unit5">5 Modelling and UML</a></td><td>8</td><td>2</td><td>5</td><td>4/4</td></tr></tbody></table>
+
+  <h2 id="unit1">Unit 1 · System analysis, life-cycle models and estimation</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C11 (part 1)</strong> · part of 15 marks · “Software doesn’t wear out”: justify. <a href="../lessons/unit1/0001-systems-and-software-engineering.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Hardware fails more often late in life because parts physically degrade through dust, heat, vibration and age: the end of its <em>bathtub curve</em>. Software is logical, not physical. Nothing in a program degrades with use, so once a fault is corrected it stays corrected, and ideally the failure rate falls and stays flat. In practice each change can introduce new faults, so the curve spikes after every change and its level slowly rises. So software <strong>does not wear out, but it does deteriorate</strong> through change.</p><figure class="diagram wide"><img src="../assets/failure-curves.svg" alt="Bathtub curve of hardware beside the spiky failure curve of software."></figure>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11 (part 2)</strong> · part of 15 marks · Write the IEEE definition of software engineering. <a href="../lessons/unit1/0001-systems-and-software-engineering.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>IEEE: software engineering is “the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software; that is, the application of engineering to software.”</p><p>Key words to underline: <em>systematic, disciplined, quantifiable</em>, and that it covers development, operation <em>and</em> maintenance.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11 (part 3)</strong> · part of 15 marks · Mention the characteristics of software, contrasting it with the characteristics of hardware. <a href="../lessons/unit1/0001-systems-and-software-engineering.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Software</th><th scope="col">Hardware</th></tr></thead><tbody>
+<tr><td>Nature</td><td>Logical, intangible</td><td>Physical, tangible</td></tr>
+<tr><td>Production</td><td>Developed (engineered) once; copying is almost free</td><td>Manufactured; each unit costs material and labour</td></tr>
+<tr><td>Where cost lies</td><td>Design and development, then maintenance</td><td>Design plus manufacturing</td></tr>
+<tr><td>Ageing</td><td>Does not wear out; deteriorates through changes</td><td>Wears out</td></tr>
+<tr><td>Repair</td><td>No spare parts: correct the design or code</td><td>Replace the failed part with a spare</td></tr>
+<tr><td>Construction</td><td>Often custom built, though reuse is growing</td><td>Mostly assembled from standard parts</td></tr>
+<tr><td>Change</td><td>Easy to alter, so changes are frequent</td><td>Hard to alter once made</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(a)</strong> · part of 15 marks · Explain the software life-cycle model that incorporates the risk factor. <a href="../lessons/unit1/0004-spiral-model-and-comparison.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>spiral model</strong> (Boehm) is the life-cycle model that handles risk explicitly. Development is a spiral of loops; each loop is one phase, and the number of loops is not fixed.</p><figure class="diagram wide"><img src="../assets/spiral-model.svg" alt="Spiral across four quadrants: objectives, risk resolution, development, review and planning."></figure><ol><li><strong>Determine objectives,</strong> alternatives and constraints for this phase.</li><li><strong>Identify and resolve risks:</strong> evaluate alternatives, list the risks, and reduce them, for example by building a prototype or simulation.</li><li><strong>Develop and verify</strong> the next-level product.</li><li><strong>Review with the customer and plan</strong> the next loop.</li></ol><p>The radius shows the cost so far; the angle shows progress in the current phase. It is called a <strong>meta-model</strong> because a loop can use waterfall, prototyping or another model inside it.</p><p><strong>Advantages:</strong> early risk reduction, suits large and complex projects, accepts changing requirements, customer review in every loop. <strong>Disadvantages:</strong> costly, needs risk-assessment expertise, complex to manage, unsuitable for small or low-risk projects.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(a)</strong> · part of 15 marks · How is function point analysis methodology applied in estimating software size? Explain. Why is FPA better than LOC? <a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Fix the boundary</strong> of the application.</li><li><strong>Count the five function types:</strong> external inputs, outputs, inquiries, internal logical files, external interface files.</li><li><strong>Rate each</strong> low, average or high and multiply by its weight.</li><li><strong>Add</strong> to get the unadjusted function points (UFP).</li><li><strong>Rate the 14 general system characteristics</strong> (such as data communications, performance, reusability) from 0 to 5; the sum is ΣF<sub>i</sub>.</li><li><strong>VAF = 0.65 + 0.01 × ΣF<sub>i</sub></strong>, which lies between 0.65 and 1.35.</li><li><strong>FP = UFP × VAF.</strong></li></ol><table class="trace"><caption>Function-point weights</caption><thead><tr><th scope="col">Function type</th><th scope="col">Low</th><th scope="col">Average</th><th scope="col">High</th></tr></thead><tbody>
+<tr><td>External input (EI)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>External output (EO)</td><td>4</td><td>5</td><td>7</td></tr>
+<tr><td>External inquiry (EQ)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>Internal logical file (ILF)</td><td>7</td><td>10</td><td>15</td></tr>
+<tr><td>External interface file (EIF)</td><td>5</td><td>7</td><td>10</td></tr></tbody></table><p><strong>Why FPA is better than LOC:</strong></p><ul><li>It can be computed early, from the specification; LOC is known only after coding.</li><li>It does not depend on the programming language or on coding style.</li><li>It measures what the user gets, so users can understand it.</li><li>LOC penalizes compact, well-designed code and ignores effort on design, testing and documents.</li></ul><p>Limits of FPA: rating complexity is partly subjective, and it needs a trained counter.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(b)</strong> · part of 15 marks · An application has 10 low external inputs, 12 high external outputs, 20 low internal logical files, 15 high external interface files, 12 average external inquiries and a value adjustment factor of 1.10. Find the unadjusted and adjusted function point counts. <a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="trace"><thead><tr><th scope="col">Function</th><th scope="col">Count</th><th scope="col">Weight</th><th scope="col">Product</th></tr></thead><tbody>
+<tr><td>EI, low</td><td>10</td><td>3</td><td>30</td></tr>
+<tr><td>EO, high</td><td>12</td><td>7</td><td>84</td></tr>
+<tr><td>ILF, low</td><td>20</td><td>7</td><td>140</td></tr>
+<tr><td>EIF, high</td><td>15</td><td>10</td><td>150</td></tr>
+<tr><td>EQ, average</td><td>12</td><td>4</td><td>48</td></tr>
+<tr><td><strong>UFP</strong></td><td></td><td></td><td><strong>452</strong></td></tr></tbody></table><p>Adjusted FP = UFP × VAF = 452 × 1.10 = <strong>497.2</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(c)</strong> · part of 15 marks · Compute the function point value for a project with: inputs 30, outputs 62, user inquiries 24, files 8, external interfaces 2. Assume all complexity adjustment values are average. <a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="trace"><thead><tr><th scope="col">Function</th><th scope="col">Count</th><th scope="col">Average weight</th><th scope="col">Product</th></tr></thead><tbody>
+<tr><td>Inputs</td><td>30</td><td>4</td><td>120</td></tr>
+<tr><td>Outputs</td><td>62</td><td>5</td><td>310</td></tr>
+<tr><td>Inquiries</td><td>24</td><td>4</td><td>96</td></tr>
+<tr><td>Files</td><td>8</td><td>10</td><td>80</td></tr>
+<tr><td>External interfaces</td><td>2</td><td>7</td><td>14</td></tr>
+<tr><td><strong>UFP</strong></td><td></td><td></td><td><strong>620</strong></td></tr></tbody></table><p>Average adjustment value = 3 for each of the 14 factors, so ΣF<sub>i</sub> = 14 × 3 = 42.</p><p>VAF = 0.65 + 0.01 × 42 = 1.07. FP = 620 × 1.07 = <strong>663.4</strong>.</p><p>State the assumption: the function counts are also taken at average weight.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vi)</strong> · 1 mark · The planning task is estimation of the resources required to accomplish the software development effort. True or false? <a href="../lessons/unit1/0008-cocomo-delphi-and-rayleigh.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> Resource estimation (people, reusable components, tools) is a project-planning task.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B2</strong> · 5 marks · Write a short note on the Rayleigh curve. <a href="../lessons/unit1/0008-cocomo-delphi-and-rayleigh.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Rayleigh curve</strong> describes how staffing should vary over a project. Norden observed it in R&amp;D projects and Putnam applied it to software.</p><figure class="diagram wide"><img src="../assets/rayleigh-curve.svg" alt="Staffing rises to a peak near delivery time and then tails off."></figure><p>E(t) = (K / t<sub>d</sub>²) · t · e<sup>−t² / 2t<sub>d</sub>²</sup></p><ul><li>E(t): effort (staff) at time t; K: total effort, the area under the curve; t<sub>d</sub>: time of peak staffing, taken as about the delivery time.</li><li>Few people are needed at the start, for planning and specification; staffing peaks around coding and testing; it then falls during maintenance.</li><li>Lesson: a constant team size wastes people early and late and starves the middle. Putnam’s model also shows that compressing the schedule raises effort very sharply.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B3</strong> · 5 marks · Discuss the basic COCOMO model for software cost estimation. <a href="../lessons/unit1/0008-cocomo-delphi-and-rayleigh.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>COCOMO (Boehm, 1981) estimates effort and time from program size. <strong>Basic COCOMO</strong> uses size alone.</p><table class="trace"><caption>E = a(KLOC)<sup>b</sup> person-months · T = c(E)<sup>d</sup> months</caption><thead><tr><th scope="col">Mode</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th></tr></thead><tbody>
+<tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+<tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+<tr><td>Embedded</td><td>3.6</td><td>1.2</td><td>2.5</td><td>0.32</td></tr></tbody></table><ul><li><strong>Organic:</strong> small, experienced team, familiar application (payroll).</li><li><strong>Semi-detached:</strong> mixed experience, medium size (compiler, DBMS).</li><li><strong>Embedded:</strong> tight hardware or operating constraints (flight control).</li></ul><p>Average staff = E / T. <strong>Example (original):</strong> organic, 32 KLOC: E = 2.4 × 32<sup>1.05</sup> ≈ 91 PM; T = 2.5 × 91<sup>0.38</sup> ≈ 13.9 months; staff ≈ 6 to 7.</p><p>Limitation: it ignores cost drivers such as reliability, team skill and tools, which intermediate COCOMO adds.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iv)</strong> · 1 mark · Which SDLC model has the provision of risk management? <a href="../lessons/unit1/0004-spiral-model-and-comparison.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>spiral model</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ix)</strong> · 1 mark · What type of feasibility study is required for the user-friendliness of a system? <a href="../lessons/unit1/0006-feasibility-and-cost-benefit.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Operational (behavioural) feasibility</strong>: whether users will accept the system and can use it easily.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B2</strong> · 5 marks · What is a feasibility study? Briefly explain the different types of feasibility study. <a href="../lessons/unit1/0006-feasibility-and-cost-benefit.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>feasibility study</strong> is a short, early study that decides whether a proposed system is worth developing, by checking whether it can be built, used and paid for. Its output is a feasibility report with a go / no-go recommendation.</p><ol><li><strong>Technical:</strong> are the hardware, software and skills available to build it?</li><li><strong>Economic:</strong> do the benefits exceed the costs? Uses cost–benefit analysis.</li><li><strong>Operational (behavioural):</strong> will users accept it, and does it fit the way the organization works?</li><li><strong>Schedule:</strong> can it be ready by the required date?</li><li><strong>Legal:</strong> does it obey laws, licences, contracts and data-protection rules?</li></ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vii)</strong> · 1 mark · Which pair of functions are known as data functions in Function Point Analysis? <a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Internal Logical Files (ILF) and External Interface Files (EIF).</strong> The other three (EI, EO, EQ) are transactional functions.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B5</strong> · 5 marks · What is function point? Explain ILF and EIF in brief. <a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>function point</strong> is a unit of software size that measures the functions delivered to the user, not the lines of code. Five function types (EI, EO, EQ, ILF, EIF) are counted, weighted by complexity and added to give the unadjusted count (UFP), then FP = UFP × VAF.</p><ul><li><strong>Internal Logical File (ILF):</strong> a user-recognizable group of logically related data <em>maintained inside</em> the application being measured. Example: the Employee file of a payroll system. Weights 7 / 10 / 15.</li><li><strong>External Interface File (EIF):</strong> a user-recognizable group of logically related data that the application only <em>references</em>; it is maintained by another application. Example: a tax-rate file owned by the finance system. Weights 5 / 7 / 10.</li></ul><p>Difference: who maintains the data. An EIF of one application must be an ILF of another.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B2</strong> · 5 marks · Discuss the advantages of the prototyping model over the waterfall model. <a href="../lessons/unit1/0003-prototyping-incremental-evolutionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Unclear requirements:</strong> the user sees a working model and clarifies needs; waterfall needs complete requirements at the start.</li><li><strong>Early feedback:</strong> misunderstandings appear before the real build; in waterfall the customer sees software only near the end.</li><li><strong>Fewer late changes:</strong> requirements are refined in the prototype loop, so rework after design and coding falls.</li><li><strong>Lower technical risk:</strong> a doubtful algorithm, interface or response time can be tried first.</li><li><strong>Better user interface and acceptance:</strong> users are involved throughout and are trained early.</li></ol><p>Cost: building the prototype takes extra effort, and it is wasteful when requirements are already clear.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(v)</strong> · 1 mark · The most important feature of the spiral model is: (a) requirement analysis (b) risk management (c) quality management (d) configuration management. <a href="../lessons/unit1/0004-spiral-model-and-comparison.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) Risk management.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C8</strong> · 15 marks · What is agility in the context of software engineering? What is an agile process? List the “Manifesto for Agile Software Development”. <a href="../lessons/unit1/0005-agile-development.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Agility</strong> is the ability of a team to respond quickly and effectively to change: in requirements, technology or the team itself. It encourages close communication within the team and with the customer, frequent delivery of working software, and planning in small steps.</p><p><strong>Agile process:</strong> an iterative, incremental process that delivers software in short time-boxed iterations (often one to four weeks). It assumes that it is hard to predict which requirements will change, that design and construction are interleaved, and that analysis, design and testing are not fully predictable. So each iteration plans a little, builds a working increment, gets customer feedback and adapts.</p><ul><li>Small, self-organizing teams with the customer closely involved</li><li>Requirements kept as a prioritized list (user stories, product backlog)</li><li>Continuous testing and integration; light documentation</li><li>Examples: Extreme Programming (XP), Scrum, Crystal, Feature-Driven Development</li></ul><p><strong>Scrum in brief:</strong> the product owner orders the product backlog; the team picks items for a sprint; it meets daily; at the end it holds a sprint review and a retrospective.</p><p><strong>The Manifesto (2001)</strong> values:</p><ol><li><strong>Individuals and interactions</strong> over processes and tools</li><li><strong>Working software</strong> over comprehensive documentation</li><li><strong>Customer collaboration</strong> over contract negotiation</li><li><strong>Responding to change</strong> over following a plan</li></ol><p>The items on the right still have value; those on the left are valued more.</p><p><strong>Principles behind it (write six or so):</strong> satisfy the customer by early and continuous delivery; welcome changing requirements even late; deliver working software frequently; business people and developers work together daily; build projects around motivated individuals; prefer face-to-face conversation; working software is the main measure of progress; keep a sustainable pace; attend to technical excellence and simplicity; let teams self-organize; reflect and adjust regularly.</p><p><strong>Limits:</strong> weaker fit for very large, distributed or safety-critical projects that need heavy documentation, and it depends on an available customer.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(x)</strong> · 1 mark · In function point analysis, the number of adjustment factors used to refine the unadjusted function point is: (a) 12 (b) 10 (c) 20 (d) 14. <a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(d) 14</strong> general system characteristics, each rated 0 to 5.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vi)</strong> · 1 mark · It is often difficult to estimate size at an early stage in a project when only a specification is available. True or false? <a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> The number of lines depends on design and coding decisions not yet made.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(a)</strong> · 5 marks · Briefly discuss the V-model of software development with a suitable diagram. <a href="../lessons/unit1/0002-sdlc-waterfall-and-v-model.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The V-model (verification and validation model) extends the waterfall model by pairing each development phase with a test level.</p><figure class="diagram wide"><img src="../assets/v-model.svg" alt="V-model: requirements to module design down the left, coding at the bottom, unit to acceptance testing up the right."></figure><ul><li><strong>Left arm (verification):</strong> requirements analysis, system design, architecture design, module design. Each output is reviewed, and the test plan for the opposite level is written then.</li><li><strong>Bottom:</strong> coding.</li><li><strong>Right arm (validation):</strong> unit testing checks module design; integration testing checks architecture design; system testing checks system design; acceptance testing checks the user’s requirements.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(b)</strong> · 4 marks · Compare the V-model with the waterfall model. <a href="../lessons/unit1/0002-sdlc-waterfall-and-v-model.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Waterfall model</th><th scope="col">V-model</th></tr></thead><tbody>
+<tr><td>Shape</td><td>Linear, downward steps</td><td>V: development down, testing up</td></tr>
+<tr><td>Testing</td><td>Planned and done after coding</td><td>Planned in parallel with each development phase</td></tr>
+<tr><td>Link to test levels</td><td>Not explicit</td><td>Each phase maps to one test level</td></tr>
+<tr><td>Defect detection</td><td>Late</td><td>Earlier, through early test planning</td></tr>
+<tr><td>Focus</td><td>Phase completion and documents</td><td>Verification and validation</td></tr>
+<tr><td>Cost and effort</td><td>Lower at first; fixes cost more</td><td>More early effort; fixes cost less</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(c)</strong> · 6 marks · Briefly explain the advantages and disadvantages of the V-model. <a href="../lessons/unit1/0002-sdlc-waterfall-and-v-model.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Advantages:</strong></p><ul><li>Simple, disciplined and easy to manage: each phase has clear deliverables.</li><li>Testing is planned early, alongside each development phase, so test plans are ready before coding.</li><li>Defects in requirements and design are found early, when they are cheap to fix.</li><li>Every development phase has a matching test level, so coverage is traceable.</li><li>Works well for small or medium projects with clear, stable requirements and for safety-critical work.</li></ul><p><strong>Disadvantages:</strong></p><ul><li>Rigid: a late requirement change forces updates to both the development and the test documents.</li><li>No working software until late in the cycle, so users see the product late.</li><li>No explicit risk analysis.</li><li>No iteration or overlap between phases, so it suits long or uncertain projects poorly.</li><li>Heavy documentation and early test-planning effort.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(v)</strong> · 1 mark · Which SDLC model results in successive versions of the system? <a href="../lessons/unit1/0003-prototyping-incremental-evolutionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>evolutionary model</strong>, also called the successive-versions or incremental approach: a core version is delivered first and each later version adds functions.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(x)</strong> · 1 mark · If the code for the prototype model is used in the actual project, it is called ___. <a href="../lessons/unit1/0003-prototyping-incremental-evolutionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>evolutionary prototype</strong> (it evolves into the final system, unlike a throwaway prototype).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(a)</strong> · 6 marks · Define prototype. What are the different types of prototype? <a href="../lessons/unit1/0003-prototyping-incremental-evolutionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>prototype</strong> is an early working model of the software with limited function, reliability or performance, built quickly to clarify requirements or test a technical idea.</p><ol><li><strong>Throwaway (rapid) prototype:</strong> built quickly, used to learn the requirements, then discarded. The real system is built afresh. Example: clickable screens of a booking form.</li><li><strong>Evolutionary prototype:</strong> built with production quality and improved step by step until it becomes the final system.</li><li><strong>Incremental prototype:</strong> the product is split into parts; each part is prototyped separately and the parts are then merged.</li><li><strong>Extreme prototype</strong> (web applications): static pages first, then pages with simulated services, then the real services.</li></ol><p>By depth, a prototype can also be <strong>horizontal</strong> (many functions shown at the interface level) or <strong>vertical</strong> (one function built in full depth).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(b)</strong> · 9 marks · Briefly explain the prototyping model of software development. <a href="../lessons/unit1/0003-prototyping-incremental-evolutionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>In the prototyping model, a working prototype is built and refined with the customer <em>before</em> the actual software is developed.</p><figure class="diagram wide"><img src="../assets/prototyping-model.svg" alt="Prototype loop followed by design, implementation, test and maintenance."></figure><ol><li><strong>Requirements gathering:</strong> collect the requirements known so far.</li><li><strong>Quick design:</strong> design only what the user will see, such as inputs and outputs.</li><li><strong>Build the prototype</strong> using shortcuts such as dummy functions or table look-ups.</li><li><strong>Customer evaluation:</strong> the user tries it and comments.</li><li><strong>Refine</strong> the requirements and repeat until the customer accepts.</li><li><strong>Develop the product:</strong> design, implement, test and maintain in waterfall style. The accepted prototype serves as a live specification.</li></ol><p><strong>Use when</strong> requirements are unclear, the user interface matters, or a technical issue is unresolved.</p><p><strong>Advantages:</strong> clearer requirements, early feedback, fewer late changes, higher user satisfaction. <strong>Disadvantages:</strong> extra cost, the customer may demand the rough prototype as the product, poor design shortcuts may survive, and iteration can be hard to stop.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iii)</strong> · 1 mark · COCOMO stands for ___. <a href="../lessons/unit1/0008-cocomo-delphi-and-rayleigh.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>COnstructive COst MOdel</strong> (Barry Boehm, 1981).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(viii)</strong> · 1 mark · The Delphi cost estimation technique is an example of a ___ model. <a href="../lessons/unit1/0008-cocomo-delphi-and-rayleigh.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>empirical (expert-judgement)</strong> estimation model: several experts estimate anonymously over rounds, and a coordinator circulates the summary until they converge.</p>
+    </details>
+  </div>
+  <h2 id="unit2">Unit 2 · System design</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(b)</strong> · part of 15 marks · Draw the context-level DFD and Level 1 DFD for a store selling paints and hardware: companies supply items; new suppliers register; customers order by phone or in person and are told if items are not available; new customers’ details are stored; regular customers get discounts; daily transactions are kept; suppliers send schemes, and if a scheme is attractive the store places an order; past schemes and item details (code, quantity) are kept. <a href="../lessons/unit2/0011-dfd-worked-problems.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Context diagram (Level 0)</strong></p><figure class="diagram wide"><img src="../assets/dfd-store-context.svg" alt="Context diagram: Customer and Supplier company around the Store Management System."></figure><p><strong>Level 1 DFD</strong></p><figure class="diagram wide"><img src="../assets/dfd-store-level1.svg" alt="Level 1 DFD with five processes and five data stores."></figure><p><strong>Assumptions:</strong> delivery of items updates the Items store when a purchase order is fulfilled; the discount is applied inside process 2 using the customer’s record. The context diagram’s “items” flow is part of that delivery and is not expanded here.</p><p><strong>Balance check:</strong> customer details, order, bill and not-available notice, supplier details, scheme and purchase order appear at both levels.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(v)</strong> · 1 mark · To achieve good design, modules should have: (a) low coupling, low cohesion (b) low coupling, high cohesion (c) high coupling, low cohesion (d) high coupling, high cohesion. <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) Low coupling, high cohesion.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(a)</strong> · part of 15 marks · Define coupling and cohesion. What are the different types of coupling possible between modules of a software system? <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling</strong> is the degree of interdependence between modules. <strong>Cohesion</strong> is the degree to which the elements inside one module belong together.</p><table class="pair"><thead><tr><th scope="col">Type (best to worst)</th><th scope="col">Modules are linked by</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>1 Data</td><td>Elementary data items passed as parameters</td><td><code>area(length, width)</code></td></tr>
+<tr><td>2 Stamp</td><td>A whole record passed when only part is needed</td><td>Passing the Employee record to print a name</td></tr>
+<tr><td>3 Control</td><td>A flag that directs the other module’s logic</td><td><code>report(type = 2)</code></td></tr>
+<tr><td>4 External*</td><td>Externally imposed format, device or protocol</td><td>Two modules tied to one file format</td></tr>
+<tr><td>5 Common</td><td>Shared global data</td><td>Both update global <code>total</code></td></tr>
+<tr><td>6 Content</td><td>One changes or jumps into another’s code or data</td><td>Branching into another module</td></tr></tbody></table><p>*External coupling is in Pressman’s list; Mall’s list has five types (data, stamp, control, common, content).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(b)</strong> · part of 15 marks · Discuss why “low coupling and high cohesion” are features of good design. <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Easy to understand:</strong> a module with one clear task can be read alone.</li><li><strong>Easy to change:</strong> with few links, a change in one module seldom affects others (no ripple effect).</li><li><strong>Fewer errors spread:</strong> a fault stays inside its module.</li><li><strong>Easy to test:</strong> modules can be tested separately with few stubs and drivers.</li><li><strong>Reusable:</strong> an independent, single-purpose module can be used elsewhere.</li><li><strong>Parallel work:</strong> different people can develop modules at the same time.</li></ol><p>A module with high cohesion and low coupling is <strong>functionally independent</strong>. Example: <code>computeTax(income)</code> does one job and needs only one value, so it can be tested, changed or reused alone.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(a)</strong> · 4 marks · What do you mean by physical and logical DFD? What are the advantages of the physical DFD over the logical DFD? <a href="../lessons/unit2/0010-context-diagram-and-dfd-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>logical DFD</strong> shows the business activities and the data they need, without saying how they are carried out. A <strong>physical DFD</strong> shows how the system is implemented: programs, people, devices and actual files.</p><p><strong>Advantages of the physical DFD:</strong></p><ul><li>Shows which processes are manual and which are automated.</li><li>Describes processes in more detail.</li><li>Shows the order in which processes must be done.</li><li>Identifies temporary data stores and actual file or document names.</li><li>Adds controls, such as validation and access checks, so programmers can build from it.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(b)</strong> · 5 marks · Differentiate between physical and logical DFD with suitable diagrams as examples. <a href="../lessons/unit2/0010-context-diagram-and-dfd-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/dfd-logical-physical.svg" alt="Same shop sale drawn as a logical DFD and as a physical DFD."></figure><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Logical DFD</th><th scope="col">Physical DFD</th></tr></thead><tbody>
+<tr><td>Shows</td><td>What the system does</td><td>How it is implemented</td></tr>
+<tr><td>Processes</td><td>Business activities (Compute bill)</td><td>Programs, people, devices (POS program)</td></tr>
+<tr><td>Data stores</td><td>Collections of data (Item prices)</td><td>Actual files or databases (items.db)</td></tr>
+<tr><td>Technology</td><td>Independent</td><td>Dependent: hardware, software, files, staff</td></tr>
+<tr><td>Audience</td><td>Users and analysts</td><td>Designers and developers</td></tr>
+<tr><td>Used</td><td>Analysis: current and required logic</td><td>Design: how the new system will work</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B3</strong> · 5 marks · What is a data dictionary? Why is it used? Give an example. <a href="../lessons/unit2/0012-data-dictionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>data dictionary</strong> is an organized list of all data items in a system’s DFDs, with the meaning, composition, type and range of each flow and store. It is data about data (metadata).</p><p><strong>Used because it:</strong> gives one standard name and meaning to every item; removes ambiguity and duplicates; helps in designing files, databases and input checks; shows the effect of changing an item.</p><p><strong>Example:</strong></p><pre>order       = customer-id + order-date + {item-code + quantity}
+payment     = [cash | card | UPI]
+phone       = 10{digit}10
+digit       = [0|1|2|3|4|5|6|7|8|9]</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(c)</strong> · 6 marks · Create the data dictionary for the given DFD (User → Get Input 0.1 → Validate Input 0.2 → Generate ID 0.3 → USER store; Search and Display takes an ID and returns user data). <a href="../lessons/unit2/0012-data-dictionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/dfd-user-registration.svg" alt="The paper's DFD: user registration and search."></figure><pre>user-input   = email + name + phone
+valid-input  = valid-email + name + phone      *output of 0.2*
+email        = 1{character}n + "@" + domain
+domain       = 1{character}n + "." + 2{letter}n
+name         = first-name + (middle-name) + last-name
+phone        = 10{digit}10
+ID           = 1{digit}n                        *unique, from 0.3*
+USER         = {ID + email + name + phone}      *data store*
+user-data    = email + name + phone             *output of search*
+first-name, middle-name, last-name = 1{letter}n
+letter       = [A..Z | a..z]
+digit        = [0..9]
+character    = [letter | digit | . | _ | -]</pre><p>Two bubbles are both numbered 0.3 in the paper; Search and Display should be 0.4. Lengths such as 10 digits are assumptions, so state them.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(v)</strong> · 1 mark · What is a decision table? <a href="../lessons/unit2/0013-decision-tree-table-structured-english.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A table that lists all combinations of conditions and the action to take for each, one combination (rule) per column.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(b)</strong> · 3 marks · What do you mean by structure chart? <a href="../lessons/unit2/0014-partitioning-top-down-bottom-up-structure-chart.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>structure chart</strong> shows the software architecture of a system: its modules, which module calls which, and the data and control passed between them. It is produced from the DFD during structured design. It does not show the order of calls or the internal logic of a module.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(c)</strong> · 8 marks · Draw the structure chart for the given DFD of the bonus generation system. <a href="../lessons/unit2/0014-partitioning-top-down-bottom-up-structure-chart.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/dfd-bonus.svg" alt="The paper's DFD of the bonus generation system."></figure><p><strong>Method (transform analysis):</strong> the afferent (input) part is Get and Validate emp_no; the central transform is Find employee and Compute bonus; the efferent (output) part is Update employee record. Put a main module on top and one module for each part below it.</p><figure class="diagram wide"><img src="../assets/structure-chart-bonus.svg" alt="Main module calling Get valid emp_no, Find employee, Compute bonus and Update employee record."></figure><p>An invalid emp_no sets the <em>valid?</em> flag to false, and Get valid emp_no reports the error.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(x)</strong> · 1 mark · What type of coupling is it if two modules share some global data items? <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Common coupling.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B6</strong> · 5 marks · What is coupling and cohesion? Briefly explain the different types of cohesion. <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling</strong> is the degree of interdependence between modules. <strong>Cohesion</strong> is the degree to which the elements inside one module belong together.</p><table class="pair"><thead><tr><th scope="col">Type (worst to best)</th><th scope="col">Elements are together because</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>1 Coincidental</td><td>No reason</td><td>Misc utilities</td></tr>
+<tr><td>2 Logical</td><td>Similar kind of work, chosen by a flag</td><td>All input routines</td></tr>
+<tr><td>3 Temporal</td><td>Done at the same time</td><td>Initialization at start-up</td></tr>
+<tr><td>4 Procedural</td><td>Steps of one procedure, in order</td><td>Check a card, then open a gate</td></tr>
+<tr><td>5 Communicational</td><td>Work on the same data</td><td>Update and print the same record</td></tr>
+<tr><td>6 Sequential</td><td>Output of one is input to the next</td><td>Read, then sort, then display</td></tr>
+<tr><td>7 Functional</td><td>All needed for one single task</td><td>Compute square root</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(a)</strong> · 4 marks · What problems are likely to arise if two modules have high coupling and low cohesion? <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>Ripple effect:</strong> changing one module forces changes in the other.</li><li><strong>Hard to understand:</strong> neither module can be read without the other, and each does several unrelated things.</li><li><strong>Hard to test and debug:</strong> they cannot be tested alone, and a fault in one shows up in the other.</li><li><strong>Poor reuse:</strong> taking one module means taking both.</li><li><strong>Slow development:</strong> two people cannot work on them independently, so maintenance cost rises.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B5</strong> · 5 marks · What is a data dictionary? What is the significance of its use in software design? <a href="../lessons/unit2/0012-data-dictionary.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>data dictionary</strong> is a central list of all data items used in the system’s DFDs, defining the purpose and composition of each.</p><p><strong>Significance in design:</strong></p><ol><li><strong>Standard terms:</strong> all developers use the same name for the same data.</li><li><strong>Design of data structures and databases:</strong> composite items show records; primitive items show fields and types.</li><li><strong>Consistency checks:</strong> every flow and store in the DFD must have an entry, so gaps show up.</li><li><strong>Impact analysis:</strong> it shows which processes use an item, so the effect of a change can be traced.</li><li><strong>Module interfaces and validation:</strong> parameters and ranges come straight from the entries.</li></ol><p>Example: <code>valid-phone = 10{digit}10</code> gives the field length and the validation rule.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B4</strong> · 5 marks · Write a short note on: Structured chart. <a href="../lessons/unit2/0014-partitioning-top-down-bottom-up-structure-chart.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>structure chart</strong> represents the modules of a system as a hierarchy, with calls and the data passed between them.</p><table class="pair"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Rectangle</td><td>Module</td></tr>
+<tr><td>Arrow or line between modules</td><td>The upper module calls the lower one</td></tr>
+<tr><td>Small arrow with empty circle</td><td>Data couple: data passed</td></tr>
+<tr><td>Small arrow with filled circle</td><td>Control flag passed</td></tr>
+<tr><td>Rectangle with double side lines</td><td>Library module</td></tr>
+<tr><td>Diamond at the caller</td><td>Selection: only one of the modules is called</td></tr>
+<tr><td>Curved arrow round the lines</td><td>Repetition: modules called in a loop</td></tr></tbody></table><p><strong>Derived from a DFD</strong> by transform analysis (input, process and output branches) or transaction analysis (one input chooses one of several paths).</p><p><strong>Flow chart vs structure chart:</strong> a flow chart shows steps in sequence but not modules or their data; a structure chart shows modules and data exchange but not sequence.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B6</strong> · 5 marks · Discuss why “low coupling and high cohesion” are features of good design. <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling</strong> is the degree of interdependence between modules. <strong>Cohesion</strong> is the degree to which the elements inside one module belong together.</p><ol><li><strong>Easy to understand:</strong> a module with one clear task can be read alone.</li><li><strong>Easy to change:</strong> with few links, a change in one module seldom affects others (no ripple effect).</li><li><strong>Fewer errors spread:</strong> a fault stays inside its module.</li><li><strong>Easy to test:</strong> modules can be tested separately with few stubs and drivers.</li><li><strong>Reusable:</strong> an independent, single-purpose module can be used elsewhere.</li><li><strong>Parallel work:</strong> different people can develop modules at the same time.</li></ol><p>A module with high cohesion and low coupling is <strong>functionally independent</strong>. Example: <code>computeTax(income)</code> does one job and needs only one value, so it can be tested, changed or reused alone.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(i)</strong> · 1 mark · Level 0 DFD is also called ___. <a href="../lessons/unit2/0010-context-diagram-and-dfd-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>context diagram</strong> (fundamental system model).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xi)</strong> · 1 mark · In a DFD, if two bubbles are directly connected by a data flow arrow, then they are ___. <a href="../lessons/unit2/0010-context-diagram-and-dfd-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Synchronous</strong>: they work at the same speed, because the second bubble can start only when the first supplies data. If a data store lies between them they are asynchronous.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(a)</strong> · 4 marks · What is a Data Flow Diagram? Why is it required? <a href="../lessons/unit2/0010-context-diagram-and-dfd-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>Data Flow Diagram (DFD)</strong> is a graphical model that shows how data enters a system, is transformed by processes, is stored, and leaves it. It shows data movement, not control flow, timing or loops.</p><p><strong>Why it is required:</strong></p><ul><li>Simple symbols let users and analysts discuss the system.</li><li>It fixes the system boundary and external entities (context level).</li><li>It handles complexity by levels, adding detail gradually.</li><li>It exposes missing or needless flows and processes.</li><li>It is the starting point for the data dictionary and the structure chart.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(b)</strong> · 3 marks · Briefly explain the symbols used for constructing DFDs. <a href="../lessons/unit2/0010-context-diagram-and-dfd-basics.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/dfd-symbols.svg" alt="DFD symbols: external entity rectangle, process circle, data store parallel lines, data flow arrow, output."></figure><table class="pair"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">Naming rule</th></tr></thead><tbody>
+<tr><td>Circle (bubble)</td><td>Process: transforms data</td><td>Verb phrase, numbered: 1 Validate order</td></tr>
+<tr><td>Rectangle</td><td>External entity: source or sink outside the system</td><td>Noun: Customer</td></tr>
+<tr><td>Parallel lines (or open box)</td><td>Data store: file or table</td><td>Noun: Orders</td></tr>
+<tr><td>Arrow</td><td>Data flow</td><td>Noun: order details</td></tr>
+<tr><td>Output symbol</td><td>Printed or displayed output</td><td>Noun: bill</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(c)</strong> · 8 marks · Create a Level 1 DFD for an online job portal: jobseekers create a profile (name, email, qualification, dob, gender, resume, photo); the system validates the data and generates a unique ID; jobseekers search jobs by title, profile, company, package; the admin adds jobs; applications are stored with jobseeker ID, job ID and date; jobseekers view the selection list. <a href="../lessons/unit2/0011-dfd-worked-problems.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/dfd-job-portal.svg" alt="Level 1 DFD of the job portal with six processes and four data stores."></figure><ul><li><strong>External entities:</strong> Jobseeker, System admin.</li><li><strong>Processes:</strong> validate profile, generate ID, search job, apply for job, add job, manage selection list.</li><li><strong>Stores:</strong> Jobseekers, Jobs, Applications, Selection list.</li></ul><p><strong>Assumption:</strong> the admin supplies the selected applicants, because the problem does not say who prepares the selection list.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vi)</strong> · 1 mark · ___ between two modules is a measure of the degree of interaction. <a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B4</strong> · 5 marks · Differentiate between object-oriented and function-oriented design approaches. <a href="../lessons/unit2/0016-function-vs-object-oriented.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Function-oriented design</th><th scope="col">Object-oriented design</th></tr></thead><tbody>
+<tr><td>Basic unit</td><td>Function (does an activity)</td><td>Object / class (models an entity)</td></tr>
+<tr><td>Approach</td><td>Top-down decomposition</td><td>Mainly bottom-up, from objects</td></tr>
+<tr><td>Data</td><td>Centralized, shared by functions</td><td>Distributed, hidden inside objects</td></tr>
+<tr><td>Access to data</td><td>Functions read shared data directly</td><td>Only through methods or messages</td></tr>
+<tr><td>Tools</td><td>DFD, data dictionary, structure chart</td><td>UML class, sequence, use-case diagrams</td></tr>
+<tr><td>Reuse</td><td>Low: function libraries</td><td>High: inheritance, polymorphism</td></tr>
+<tr><td>Change</td><td>A data change affects many functions</td><td>Change is confined to a class</td></tr>
+<tr><td>Suits</td><td>Computation-heavy, small systems</td><td>Large, evolving, interactive systems</td></tr>
+<tr><td>Example</td><td><code>issue_book()</code>, <code>return_book()</code> on shared files</td><td><code>Book</code> and <code>Member</code> objects with their own methods</td></tr></tbody></table>
+    </details>
+  </div>
+  <h2 id="unit3">Unit 3 · Coding, documentation and testing</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B5</strong> · 5 marks · Write a short note on re-engineering legacy systems. <a href="../lessons/unit3/0018-programming-styles-standards-and-reuse.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>legacy system</strong> is an old system that is still important to the business but is hard to maintain: old language, poor structure, missing documents, staff who have left. <strong>Re-engineering</strong> examines and rebuilds it in a better form, keeping its functions but improving its quality.</p><p class="mnemonic">Legacy system → reverse engineering → restructuring → forward engineering → new system</p><ol><li><strong>Inventory analysis:</strong> choose which systems are worth it.</li><li><strong>Document restructuring:</strong> recreate the needed documents.</li><li><strong>Reverse engineering:</strong> recover the design and specification from the code.</li><li><strong>Code restructuring:</strong> remove GOTOs, dead and duplicate code.</li><li><strong>Data restructuring:</strong> clean and redesign files or databases.</li><li><strong>Forward engineering:</strong> rebuild using modern design, language and platform.</li></ol><p><strong>Advantages:</strong> lower cost and risk than a new development, and business rules are preserved. <strong>Limits:</strong> costly when the code is very poor, and there is a limit to how far the old design can be improved.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iv)</strong> · 1 mark · Which are verification and validation activities? (a) technical reviews, quality and configuration audits (b) algorithm analysis, development testing, usability testing (c) qualification testing, acceptance testing, installation testing (d) all of the above. <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(d) All of the above.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C10</strong> · 15 marks · What is regression testing? What is alpha testing? What is beta testing? <a href="../lessons/unit3/0021-levels-of-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Regression testing</strong> is the selective re-testing of a system after a change, to verify that the change has not caused unintended effects and that the system still meets its requirements (after IEEE).</p><ul><li><strong>When:</strong> after a bug fix, a new feature or a change of environment. It is not a separate level: it applies at unit, integration and system level.</li><li><strong>How:</strong> retest all; or select the tests that touch the changed parts; or run the highest-priority tests first. It is usually automated.</li><li><strong>Example:</strong> after changing the discount rule, rerun the billing, tax and report tests as well as the discount tests.</li></ul><p><strong>Alpha testing</strong> is done at the developer’s site by a small group of users or internal testers, in a controlled environment, with developers watching and recording errors.</p><p><strong>Beta testing</strong> is done at the users’ own sites by a larger group of real users, without the developer present. Users report the problems, which are fixed before the general release.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Alpha testing</th><th scope="col">Beta testing</th></tr></thead><tbody>
+<tr><td>Place</td><td>Developer’s site</td><td>User’s site</td></tr>
+<tr><td>Testers</td><td>Selected users or internal staff</td><td>A larger number of real users</td></tr>
+<tr><td>Environment</td><td>Controlled</td><td>Real, uncontrolled</td></tr>
+<tr><td>Developer present</td><td>Yes</td><td>No</td></tr>
+<tr><td>Technique</td><td>Black box, some white box</td><td>Black box</td></tr>
+<tr><td>Order</td><td>Before beta</td><td>After alpha, before release</td></tr>
+<tr><td>Errors</td><td>Fixed at once</td><td>Collected and fixed in a later build</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B6</strong> · 5 marks · Write a short note on white box testing. <a href="../lessons/unit3/0023-white-box-and-basis-path-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>White-box (structural, glass-box) testing</strong> designs test cases from the internal logic of the code. It is mainly used at unit level by developers.</p><p><strong>Coverage methods:</strong></p><ol><li><strong>Statement coverage:</strong> every statement runs at least once.</li><li><strong>Branch (decision) coverage:</strong> every decision is made both true and false. Stronger than statement coverage.</li><li><strong>Condition coverage:</strong> every simple condition in a compound condition takes both values.</li><li><strong>Path coverage:</strong> every linearly independent path runs; their number is the cyclomatic complexity V(G) = E − N + 2.</li><li><strong>Loop and data-flow testing:</strong> loops run 0, 1, 2, n times; every definition of a variable reaches its uses.</li></ol><p><strong>Advantages:</strong> finds hidden logic errors and dead code. <strong>Disadvantages:</strong> needs programming skill, takes time, and cannot find missing functions.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(a)</strong> · 7 marks · Briefly explain the different coding standards and guidelines. <a href="../lessons/unit3/0018-programming-styles-standards-and-reuse.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coding standards</strong> are rules every programmer in the organization must follow. <strong>Guidelines</strong> are advice that leaves the details to the programmer.</p><p><strong>Typical standards</strong></p><ol><li><strong>Limited use of globals:</strong> state which data may be global.</li><li><strong>Module header:</strong> name, author, date, purpose, functions with parameters, globals used, change history.</li><li><strong>Naming conventions:</strong> for example <code>MAX_SIZE</code> for constants, <code>totalMarks</code> for variables, <code>Student</code> for classes.</li><li><strong>Error handling:</strong> functions report errors in one uniform way, such as returning 0 for success and 1 for failure.</li><li><strong>Layout:</strong> fixed indentation, one statement per line, braces in a fixed style.</li></ol><p><strong>Typical guidelines</strong></p><ol><li>Do not write clever code that is hard to understand.</li><li>Avoid obscure side effects, such as changing a global inside a function without saying so.</li><li>Do not use one variable for several purposes.</li><li>Comment well: say why, not only what.</li><li>Keep functions short, doing one thing.</li><li>Avoid GOTO.</li></ol><p><strong>Benefits:</strong> uniform look, easier understanding, maintenance and reuse, and fewer errors.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B4</strong> · 5 marks · What do you mean by System Documentation? Classify the different types of System Documentation. <a href="../lessons/unit3/0019-system-documentation.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>System documentation</strong> is the set of written records that describe a system’s requirements, design, code, testing and use, so that others can understand, operate and maintain it.</p><table class="pair"><thead><tr><th scope="col">Class</th><th scope="col">Types</th><th scope="col">For</th></tr></thead><tbody>
+<tr><td><strong>Internal</strong> (inside the code)</td><td>Module headers, comments, meaningful names, indentation, enumerated types and constants</td><td>Programmers</td></tr>
+<tr><td><strong>External: system / technical</strong></td><td>SRS, design document, source listing, test plan and report, maintenance guide</td><td>Developers, testers, maintainers</td></tr>
+<tr><td><strong>External: user</strong></td><td>User manual, installation guide, tutorial, on-line help</td><td>End users</td></tr>
+<tr><td><strong>External: operations</strong></td><td>Operator’s manual, backup and recovery steps</td><td>System operators</td></tr>
+<tr><td><strong>Process / management</strong></td><td>Project plan, schedules, standards, progress reports</td><td>Managers</td></tr></tbody></table><p>Good documents are complete, consistent, up to date and easy to follow.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(b)</strong> · 8 marks · With a suitable block diagram, briefly explain the overall testing process or testing activities. <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Testing</strong> runs a program with chosen inputs and compares the results with the expected ones, to find errors.</p><figure class="diagram wide"><img src="../assets/testing-process.svg" alt="Testing process from test-case design to comparison, with a debugging loop."></figure><ol><li><strong>Test planning:</strong> decide scope, methods, people, schedule and stopping criteria.</li><li><strong>Design test cases:</strong> each is a triplet [I, S, O]: input, state of the system, expected output. Use black-box and white-box methods.</li><li><strong>Prepare test data</strong> and the environment, including stubs and drivers.</li><li><strong>Run</strong> the program with the test data and record the results.</li><li><strong>Compare</strong> with the expected results. A mismatch is a failure and is reported.</li><li><strong>Debug:</strong> locate and correct the error, then run regression tests.</li><li><strong>Report and stop</strong> when the criteria are met, such as coverage reached and failure rate low enough.</li></ol><p>The process is applied at each level: unit → integration → system → acceptance.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xi)</strong> · 1 mark · Gamma testing is also known as ___. <a href="../lessons/unit3/0021-levels-of-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Release-candidate (final, pre-release) testing</strong>: a last check after beta testing, just before release, with no new features added. This term is not standardized across textbooks, so confirm the expected wording with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(i)</strong> · 1 mark · Boundary Value Analysis is a technique of ___ testing strategy. <a href="../lessons/unit3/0022-black-box-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Black-box</strong> (functional) testing.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vi)</strong> · 1 mark · CFG stands for ___. <a href="../lessons/unit3/0023-white-box-and-basis-path-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Control Flow Graph</strong> (in software testing).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B3</strong> · 5 marks · Write a short note on: Verification and Validation. <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Verification</strong> checks that the output of a phase conforms to that of the previous phase: “Are we building the product <em>right</em>?” <strong>Validation</strong> checks that the finished software meets the customer’s needs: “Are we building the <em>right</em> product?”</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Verification</th><th scope="col">Validation</th></tr></thead><tbody>
+<tr><td>Checks</td><td>Conformance to specification</td><td>Fitness for the user’s need</td></tr>
+<tr><td>When</td><td>During every phase</td><td>Mainly at the end, on working software</td></tr>
+<tr><td>How</td><td>Reviews, inspections, walkthroughs, static analysis</td><td>Testing: system, acceptance</td></tr>
+<tr><td>Runs the code?</td><td>Usually not (static)</td><td>Yes (dynamic)</td></tr>
+<tr><td>Aim</td><td>Phase containment of errors</td><td>Error-free final product</td></tr></tbody></table><p>Example: checking the design against the SRS is verification; a librarian trying the finished system is validation.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ii)</strong> · 1 mark · Each time a defect gets detected and fixed, the reliability of a software product: (a) decreases (b) increases (c) remains constant (d) cannot say anything. <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Expected answer: <strong>(b) increases</strong>, assuming a perfect fix. In practice a bad fix can introduce new faults and lower reliability, which is why some textbooks choose (d).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(viii)</strong> · 1 mark · Program testing is to affirm software quality with methods that can be economically (and effectively) applied. True or false? <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> Exhaustive testing is impossible, so economical and effective methods are used.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xi)</strong> · 1 mark · ___ is a quality control function that has one primary goal: to find errors. (a) Software testing (b) Verification (c) Validation (d) None of these. <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Software testing.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xii)</strong> · 1 mark · A software testing strategy should be: (a) flexible (b) rigid (c) vivid (d) none of the above. <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Flexible</strong>: flexible enough to allow a customized approach. (Pressman adds that it must also be rigid enough to allow planning and tracking.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C7</strong> · 15 marks · What is the difference between integration testing and system testing? What is functional testing? How does a test case help in testing? Is it recommended to have the developer involved in testing? What is the difference between a bug and an error? <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(1) Integration and system testing</strong></p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Integration testing</th><th scope="col">System testing</th></tr></thead><tbody>
+<tr><td>Tests</td><td>Interfaces between modules</td><td>The complete system</td></tr>
+<tr><td>Checked against</td><td>Design document</td><td>SRS</td></tr>
+<tr><td>Technique</td><td>Grey or white box, and black box</td><td>Black box</td></tr>
+<tr><td>Done by</td><td>Developers or testers</td><td>Independent test team</td></tr>
+<tr><td>Needs</td><td>Stubs and drivers</td><td>Real or realistic environment</td></tr>
+<tr><td>Covers</td><td>Data passing, call errors</td><td>Functions plus performance, security, stress, recovery</td></tr>
+<tr><td>Order</td><td>After unit testing</td><td>After integration testing</td></tr></tbody></table><p><strong>(2) Functional testing</strong> checks what the software does against its requirements without looking at the code. It is black-box testing: give inputs, observe outputs. Methods include equivalence partitioning, boundary value analysis and decision tables. Example: log in with a valid and an invalid password.</p><p><strong>(3) How a test case helps.</strong> A test case states the input, the starting conditions, the steps and the expected output. It makes testing systematic and repeatable, gives a clear pass or fail, shows which requirements are covered, supports regression testing, and helps to locate the fault.</p><p><strong>(4) Developer involvement.</strong> Yes, but not alone. Developers should do unit testing and help with integration testing, because they know the code. System testing should be done by an independent team, because developers tend to repeat their own assumptions and to test that the code works rather than try to break it.</p><p><strong>(5) Bug and error.</strong> An <strong>error</strong> (mistake) is a human action that gives a wrong result. It puts a <strong>bug</strong> (fault, defect) in the code. When the faulty code runs it may cause a <strong>failure</strong>, a wrong result seen by the user. Example: the programmer misunderstands the pass mark (error), writes <code>marks &gt; 40</code> instead of <code>&gt;= 40</code> (bug), and a student with 40 is failed (failure).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(iii)</strong> · 1 mark · Alpha and Beta testing are forms of: (a) acceptance testing (b) system testing (c) integration testing (d) unit testing. <a href="../lessons/unit3/0021-levels-of-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Acceptance testing.</strong> Some textbooks list both under system testing; among these options, acceptance is the usual answer because users do the testing.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9</strong> · 15 marks · Pseudocode “Simple Subtraction”: input (x, y); output (y); if x &gt; y then x − y = z else y − x = z; endif; output (z). Perform basis path testing and generate test cases. Explain black-box and white-box testing. <a href="../lessons/unit3/0023-white-box-and-basis-path-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Read “x − y = z” as z = x − y.</p><p><strong>Step 1: control flow graph</strong></p><figure class="diagram wide"><img src="../assets/cfg-subtraction.svg" alt="Flow graph with five nodes and one decision."></figure><p><strong>Step 2: cyclomatic complexity.</strong> E = 5, N = 5: V(G) = E − N + 2 = 5 − 5 + 2 = <strong>2</strong>. Check: decision nodes + 1 = 1 + 1 = 2; bounded regions + 1 = 2.</p><p><strong>Step 3: independent paths</strong></p><ul><li>Path 1: 1 → 2 → 3 → 5 (x &gt; y)</li><li>Path 2: 1 → 2 → 4 → 5 (x ≤ y)</li></ul><p><strong>Step 4: test cases</strong></p><table class="trace"><thead><tr><th scope="col">Test</th><th scope="col">x</th><th scope="col">y</th><th scope="col">Path</th><th scope="col">Expected output</th></tr></thead><tbody>
+<tr><td>T1</td><td>10</td><td>4</td><td>1–2–3–5</td><td>y = 4, z = 6</td></tr>
+<tr><td>T2</td><td>3</td><td>8</td><td>1–2–4–5</td><td>y = 8, z = 5</td></tr>
+<tr><td>T3 (boundary, extra)</td><td>5</td><td>5</td><td>1–2–4–5</td><td>y = 5, z = 0</td></tr></tbody></table><p><strong>Black-box testing</strong> tests the program from its specification without seeing the code. For this program: x &gt; y, x &lt; y, x = y, and non-numeric input. <strong>White-box testing</strong> uses the code: the two paths above.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Black-box testing</th><th scope="col">White-box testing</th></tr></thead><tbody>
+<tr><td>Also called</td><td>Functional, behavioural</td><td>Structural, glass-box, clear-box</td></tr>
+<tr><td>Based on</td><td>Requirements (SRS)</td><td>Code structure</td></tr>
+<tr><td>Code knowledge</td><td>Not needed</td><td>Needed</td></tr>
+<tr><td>Done by</td><td>Testers, users</td><td>Developers</td></tr>
+<tr><td>Methods</td><td>Equivalence classes, boundary values, decision table, cause–effect graph</td><td>Statement, branch, condition, path coverage; loop and data-flow testing</td></tr>
+<tr><td>Finds</td><td>Missing or wrong functions, interface errors</td><td>Logic errors, untested paths, dead code</td></tr>
+<tr><td>Level</td><td>Mostly system and acceptance</td><td>Mostly unit</td></tr>
+<tr><td>Misses</td><td>Unexecuted code paths</td><td>Missing functions</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C10</strong> · 15 marks · For the function <code>bin_search(int num)</code>: min = 0, max = 100; while (min != max) { if (arr[(min+max)/2] &gt; num) max = (min+max)/2; else if (arr[(min+max)/2] &lt; num) min = (min+max)/2; else return (min+max)/2; } return −1. (i) Draw the control flow graph. (ii) Define cyclomatic complexity. (iii) Determine it, showing the steps. <a href="../lessons/unit3/0023-white-box-and-basis-path-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The scan prints the second condition without “&lt; num”; it is restored here because the final else needs it.</p><p><strong>(i) Control flow graph</strong> (mid = (min+max)/2)</p><figure class="diagram wide"><img src="../assets/cfg-binary-search.svg" alt="Flow graph with nine nodes, eleven edges and three decisions."></figure><p><strong>(ii) Cyclomatic complexity</strong> (McCabe) is a measure of the logical complexity of a program: the number of linearly independent paths through its control flow graph. It gives an upper bound on the number of tests needed for branch coverage and the number of basis paths to test.</p><p><strong>(iii) Computation</strong></p><ul><li><strong>Edges (11):</strong> 1–2, 2–3, 2–8, 3–4, 3–5, 4–2, 5–6, 5–7, 6–2, 7–9, 8–9. <strong>Nodes: 9.</strong></li><li><strong>Method 1:</strong> V(G) = E − N + 2 = 11 − 9 + 2 = <strong>4</strong>.</li><li><strong>Method 2:</strong> decision nodes are 2, 3 and 5, so V(G) = 3 + 1 = <strong>4</strong>.</li><li><strong>Method 3:</strong> bounded regions = 3, so V(G) = 3 + 1 = <strong>4</strong>.</li></ul><p><strong>Independent paths:</strong> 1–2–8–9; 1–2–3–5–7–9; 1–2–3–4–2–8–9; 1–2–3–5–6–2–8–9.</p><p><strong>Remark:</strong> the code has a bug. When max = min + 1 and arr[min] &lt; num, mid equals min, so <code>min = mid</code> changes nothing and the loop never ends. The usual fix is <code>min = mid + 1</code>. So the last path cannot be completed by a real input. The first path cannot be run either, because min = 0 and max = 100 always enter the loop. They still count as basis paths of the graph.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vii)</strong> · 1 mark · What is a minimal test suite? <a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A carefully designed set of test cases in which <strong>each test case helps detect a different error</strong>; no test case is redundant.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B6</strong> · 5 marks · Write a short note on Installation Testing. <a href="../lessons/unit3/0021-levels-of-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Installation testing</strong> checks that the software installs, runs and uninstalls correctly in the user’s environment. SWEBOK describes it as system testing carried out in the operational environment, after system and acceptance testing.</p><p><strong>What is checked:</strong></p><ul><li>Hardware and software requirements: OS version, disk space, memory, permissions.</li><li>Fresh installation, custom installation and upgrade from an older version, with user data kept.</li><li>All files, registry or configuration entries, shortcuts and database connections are created.</li><li>Interrupted installation (power or network failure) rolls back cleanly.</li><li>Uninstallation removes everything it should.</li><li>The installed program starts, and a few key functions work.</li></ul><p><strong>Example:</strong> installing a billing package on Windows with low disk space should give a clear message, not a half-finished installation.</p><p><strong>Importance:</strong> it is the user’s first contact with the product; a perfect program that will not install is useless.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ii)</strong> · 1 mark · Functional testing or behavioural testing is also known as ___. <a href="../lessons/unit3/0022-black-box-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Black-box testing.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B3</strong> · 5 marks · What is Equivalence Class Partitioning? Design the equivalence class test cases for a program that reads two integer pairs (m1, c1) and (m2, c2) defining two lines y = mx + c, and displays their point of intersection. <a href="../lessons/unit3/0022-black-box-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Equivalence class partitioning</strong> is a black-box method. It divides the input domain into classes so that the program behaves the same way for every value in a class. Testing one value from each class is then enough. Classes are both valid and invalid.</p><p><strong>Valid classes and test cases</strong></p><table class="pair"><thead><tr><th scope="col">Class</th><th scope="col">Condition</th><th scope="col">Test (m1, c1), (m2, c2)</th><th scope="col">Expected</th></tr></thead><tbody>
+<tr><td>Parallel lines</td><td>m1 = m2, c1 ≠ c2</td><td>(2, 2), (2, 5)</td><td>No intersection</td></tr>
+<tr><td>Coincident lines</td><td>m1 = m2, c1 = c2</td><td>(5, 5), (5, 5)</td><td>Infinitely many points</td></tr>
+<tr><td>Intersecting lines</td><td>m1 ≠ m2</td><td>(1, 0), (2, −3)</td><td>(3, 3)</td></tr></tbody></table><p>Check: x = (c2 − c1)/(m1 − m2) = (−3 − 0)/(1 − 2) = 3, y = 3.</p><p><strong>Invalid class:</strong> non-integer input such as (a, 2), (3, 4): expect an error message.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xii)</strong> · 1 mark · V(G) = E − N + 2 is a formula to calculate ___. <a href="../lessons/unit3/0023-white-box-and-basis-path-testing.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Cyclomatic complexity</strong> (McCabe), where E = edges and N = nodes of the control flow graph.</p>
+    </details>
+  </div>
+  <h2 id="unit4">Unit 4 · Software project management</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B4</strong> · 5 marks · Write a short note on: Software project plan. <a href="../lessons/unit4/0026-project-management-and-planning.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>software project plan</strong> (Software Project Management Plan, SPMP) is the document prepared by the project manager, after the feasibility study and before development, that states what will be done, by whom, when and at what cost. It guides and controls the project.</p><p><strong>Contents:</strong></p><ol><li><strong>Introduction:</strong> objectives, major functions, performance needs, constraints</li><li><strong>Estimates:</strong> size, effort, cost, duration, and the method used</li><li><strong>Schedule:</strong> work breakdown structure, network, Gantt or PERT chart</li><li><strong>Resources:</strong> people, hardware, software, special tools</li><li><strong>Staff organization:</strong> team structure, reporting</li><li><strong>Risk management plan:</strong> identification, analysis, reduction</li><li><strong>Tracking and control plan:</strong> reviews, metrics, reports</li><li><strong>Other plans:</strong> quality assurance, configuration management, validation, delivery, maintenance</li></ol><p>Planning is repeated as the project proceeds (<em>sliding window planning</em>), because early estimates are uncertain.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(x)</strong> · 1 mark · All critical path activities have a slack time of: (a) 0 (b) 1 (c) 2 (d) none of the above. <a href="../lessons/unit4/0027-scheduling-wbs-gantt-pert.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) 0.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(viii)</strong> · 1 mark · A typical configuration management operational scenario involves a ___ who is in charge of a software group: (a) project manager (b) system engineer (c) system administrator (d) all. <a href="../lessons/unit4/0029-software-configuration-management.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Project manager.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xi)</strong> · 1 mark · The SCM repository is the set of ___: (a) project database (b) mechanisms and data structures (c) a tracking and control (d) none. <a href="../lessons/unit4/0029-software-configuration-management.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) Mechanisms and data structures</strong> that let a team manage change effectively.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xii)</strong> · 1 mark · Software configuration management is a set of ___ activities: (a) change management (b) process (c) tracking and control (d) none. <a href="../lessons/unit4/0029-software-configuration-management.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) Tracking and control</strong>, following Pressman’s wording: activities that begin when the project begins and end only when the software is retired.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(i)</strong> · 1 mark · The CMMI was developed to combine multiple ___ into one framework: (a) meta model (b) business maturity models (c) bootstrap (d) all. <a href="../lessons/unit4/0030-quality-assurance-cmmi-and-monitoring.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) Business maturity models.</strong> CMMI = Capability Maturity Model Integration.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(ii)</strong> · 1 mark · What is the use of CMMI? (a) decreases risks in software (b) encouraging a productive culture (c) streamlines process improvement (d) all of the above. <a href="../lessons/unit4/0030-quality-assurance-cmmi-and-monitoring.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(d) All of the above.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(ix)</strong> · 1 mark · CASE tool is: (a) Computer Aided Software Engineering (b) Component Aided … (c) Constructive Aided … (d) Computer Analysis …. <a href="../lessons/unit4/0030-quality-assurance-cmmi-and-monitoring.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Computer Aided Software Engineering.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ii)</strong> · 1 mark · PERT stands for ___. <a href="../lessons/unit4/0027-scheduling-wbs-gantt-pert.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Programme (Program) Evaluation and Review Technique.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(a)</strong> · 5 marks · What is PERT and Gantt chart? <a href="../lessons/unit4/0027-scheduling-wbs-gantt-pert.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>PERT</strong> (Programme Evaluation and Review Technique) plans a project as a network of activities whose times are uncertain. Each activity has three estimates: optimistic (O), most likely (M) and pessimistic (P). Expected time t<sub>e</sub> = (O + 4M + P)/6 and variance σ² = ((P − O)/6)². It shows dependencies, the critical path, and the probability of finishing by a date.</p><p>A <strong>Gantt chart</strong> is a bar chart. Tasks are listed down the side, time runs along the top, and each bar shows a task’s start, duration and end. It is easy to read and good for tracking progress and resources.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">PERT</th><th scope="col">Gantt chart</th></tr></thead><tbody>
+<tr><td>Form</td><td>Network</td><td>Bars on a time scale</td></tr>
+<tr><td>Dependencies</td><td>Shown clearly</td><td>Not clear in a basic chart</td></tr>
+<tr><td>Critical path</td><td>Found directly</td><td>Not shown directly</td></tr>
+<tr><td>Best for</td><td>Planning, uncertain times</td><td>Tracking, communicating</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(b)</strong> · 10 marks · Tasks (predecessors; O, M, P days): A (–; 1, 1, 7), B (–; 1, 4, 7), C (–; 2, 2, 8), D (A; 1, 1, 1), E (B; 2, 5, 14), F (C; 2, 5, 8), G (D, E; 3, 6, 15), H (F, G; 1, 2, 3). Draw the activity diagram, identify the critical path, and calculate the expected project completion and variation. <a href="../lessons/unit4/0027-scheduling-wbs-gantt-pert.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Step 1.</strong> t<sub>e</sub> = (O + 4M + P)/6, σ² = ((P − O)/6)².</p><table class="trace"><thead><tr><th scope="col">Task</th><th scope="col">O</th><th scope="col">M</th><th scope="col">P</th><th scope="col">t<sub>e</sub></th><th scope="col">σ²</th></tr></thead><tbody>
+<tr><td>A</td><td>1</td><td>1</td><td>7</td><td>2</td><td>1</td></tr>
+<tr><td>B</td><td>1</td><td>4</td><td>7</td><td>4</td><td>1</td></tr>
+<tr><td>C</td><td>2</td><td>2</td><td>8</td><td>3</td><td>1</td></tr>
+<tr><td>D</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>E</td><td>2</td><td>5</td><td>14</td><td>6</td><td>4</td></tr>
+<tr><td>F</td><td>2</td><td>5</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><td>G</td><td>3</td><td>6</td><td>15</td><td>7</td><td>4</td></tr>
+<tr><td>H</td><td>1</td><td>2</td><td>3</td><td>2</td><td>1/9 ≈ 0.11</td></tr></tbody></table><p><strong>Step 2. Activity diagram</strong></p><figure class="diagram wide"><img src="../assets/pert-network-se.svg" alt="Activity-on-arrow network with critical path 1-3-5-6-7."></figure><p><strong>Step 3. Critical path.</strong> Forward pass gives ES and EF; backward pass gives LS and LF; slack = LS − ES.</p><table class="trace"><thead><tr><th scope="col">Task</th><th scope="col">ES</th><th scope="col">EF</th><th scope="col">LS</th><th scope="col">LF</th><th scope="col">Slack</th></tr></thead><tbody>
+<tr><td>A</td><td>0</td><td>2</td><td>7</td><td>9</td><td>7</td></tr>
+<tr><td>B</td><td>0</td><td>4</td><td>0</td><td>4</td><td><strong>0</strong></td></tr>
+<tr><td>C</td><td>0</td><td>3</td><td>9</td><td>12</td><td>9</td></tr>
+<tr><td>D</td><td>2</td><td>3</td><td>9</td><td>10</td><td>7</td></tr>
+<tr><td>E</td><td>4</td><td>10</td><td>4</td><td>10</td><td><strong>0</strong></td></tr>
+<tr><td>F</td><td>3</td><td>8</td><td>12</td><td>17</td><td>9</td></tr>
+<tr><td>G</td><td>10</td><td>17</td><td>10</td><td>17</td><td><strong>0</strong></td></tr>
+<tr><td>H</td><td>17</td><td>19</td><td>17</td><td>19</td><td><strong>0</strong></td></tr></tbody></table><p>Path check: A–D–G–H = 12; <strong>B–E–G–H = 4 + 6 + 7 + 2 = 19</strong>; C–F–H = 10. The critical path is <strong>B–E–G–H</strong>.</p><p><strong>Step 4.</strong> Expected completion = <strong>19 days</strong>. Project variance = 1 + 4 + 4 + 1/9 = <strong>9.11</strong>; standard deviation = √9.11 ≈ <strong>3.02 days</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xii)</strong> · 1 mark · The ___ team structure, as the name implies, does not enforce any formal team hierarchy. <a href="../lessons/unit4/0028-staffing-and-team-structures.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Democratic</strong> team structure.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C11</strong> · 15 marks · Which factors decide the success of a project? What are the characteristics that make software projects different from other projects? Mention the characteristics of software projects. <a href="../lessons/unit4/0026-project-management-and-planning.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(1) Success.</strong> A project succeeds when it delivers the agreed <strong>scope</strong>, on <strong>time</strong>, within <strong>budget</strong>, at the required <strong>quality</strong>, and the user accepts it. Factors that decide this:</p><ul><li>Clear, stable and agreed requirements</li><li>User involvement and top-management support</li><li>Realistic estimates and schedule</li><li>A skilled, motivated team and a capable project manager</li><li>Good communication</li><li>Risk management, change control and regular monitoring</li></ul><p><strong>(2) What makes software projects different</strong> (after Brooks)</p><table class="pair"><thead><tr><th scope="col">Characteristic</th><th scope="col">Software project</th><th scope="col">Other project, e.g. a bridge</th></tr></thead><tbody>
+<tr><td>Invisibility</td><td>Progress cannot be seen</td><td>Progress is visible</td></tr>
+<tr><td>Complexity</td><td>More complexity per rupee spent</td><td>Less, and more regular</td></tr>
+<tr><td>Conformity</td><td>Must fit human rules and other systems</td><td>Obeys consistent physical laws</td></tr>
+<tr><td>Flexibility</td><td>Easy to change, so changes keep coming</td><td>Hard to change, so changes are few</td></tr></tbody></table><p><strong>(3) General characteristics of software projects</strong></p><ul><li>Unique, non-routine work with a definite objective</li><li>Definite start and end; limited budget and people</li><li>Work done in phases by people of several skills</li><li>Intellectual work: cost is mostly people, not material</li><li>Uncertain estimates, changing technology and changing requirements, so higher risk</li><li>Output is intangible, and continues into maintenance</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vii)</strong> · 1 mark · A software configuration item is all or part of ___: (a) a work product (b) a process (c) a tracking and control (d) all. <a href="../lessons/unit4/0029-software-configuration-management.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) A work product</strong>, such as a document, a test suite or a program component.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(iv)</strong> · 1 mark · How many CMMI maturity levels are defined in a process meta-model? (a) one (b) three (c) five (d) seven. <a href="../lessons/unit4/0030-quality-assurance-cmmi-and-monitoring.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) Five:</strong> Initial, Managed, Defined, Quantitatively Managed, Optimizing. (The current CMMI also describes a level 0, Incomplete.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(a)</strong> · 6 marks · What are the functions of Software Project Management? <a href="../lessons/unit4/0026-project-management-and-planning.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Software project management</strong> applies knowledge, tools and techniques to deliver software on time, within budget and to the required quality. Its functions:</p><ol><li><strong>Planning:</strong> define scope; estimate size, effort, cost and time; schedule the work; prepare the project plan.</li><li><strong>Organizing:</strong> set the team structure, roles and resources.</li><li><strong>Staffing:</strong> select, train and assign people.</li><li><strong>Directing (leading):</strong> guide, motivate, communicate and resolve conflicts.</li><li><strong>Monitoring and controlling:</strong> compare progress with the plan and correct deviations.</li><li><strong>Risk management:</strong> identify, assess and reduce risks.</li><li><strong>Quality and configuration management:</strong> assure quality and control changes.</li></ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(c)</strong> · 4 marks · Briefly discuss the 4 P’s of Software Project Management. <a href="../lessons/unit4/0026-project-management-and-planning.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>People:</strong> the most important element: managers, developers, customers, end users. They must be selected, organized and motivated.</li><li><strong>Product:</strong> the software to be built. Its objectives and scope must be fixed before planning.</li><li><strong>Process:</strong> the framework of activities, meaning the life-cycle model and tasks, by which it is built.</li><li><strong>Project:</strong> all the planned and controlled work that turns these into a delivered product.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(b)</strong> · 5 marks · What is Software Configuration Management? <a href="../lessons/unit4/0029-software-configuration-management.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Software Configuration Management (SCM)</strong> is the discipline of identifying, organizing and controlling changes to all the work products of a project (code, documents, data) throughout its life cycle.</p><p><strong>Need:</strong> several people change the same items, several versions exist, and uncontrolled change causes lost updates and inconsistency.</p><p><strong>Activities:</strong></p><ol><li><strong>Identification:</strong> name the configuration items (SCIs) and set baselines.</li><li><strong>Version control:</strong> store and combine versions in a repository.</li><li><strong>Change control:</strong> request, evaluate, approve through the Change Control Board (CCB), implement.</li><li><strong>Status accounting:</strong> record what changed, who, when and why.</li><li><strong>Configuration audit:</strong> check that approved changes were made correctly.</li><li><strong>Release management:</strong> build and deliver the right versions.</li></ol><p>A <strong>baseline</strong> is a reviewed and approved version that can be changed only through formal change control. Tools: Git, Subversion.</p>
+    </details>
+  </div>
+  <h2 id="unit5">Unit 5 · Modelling and UML</h2>
+  <p>Try each question first, then open its dropdown.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iii)</strong> · 1 mark · Which of the following is a building block of UML? (a) things (b) relationships (c) diagrams (d) all of the mentioned. <a href="../lessons/unit5/0032-why-modelling-and-uml-overview.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(d) All of the mentioned.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vii)</strong> · 1 mark · “A structural relationship that specifies that objects of one thing are connected to objects of another.” (a) association (b) aggregation (c) realization (d) generalization. <a href="../lessons/unit5/0034-class-diagram.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Association.</strong> The tick on (d) in the scan is a previous owner’s and is wrong: generalization is an “is-a” relationship between classes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iii)</strong> · 1 mark · Who are known as the inventors of UML? <a href="../lessons/unit5/0032-why-modelling-and-uml-overview.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Grady Booch, James Rumbaugh and Ivar Jacobson</strong> (the “three amigos”).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(a)</strong> · 7 marks · Draw a use-case diagram for a mobile service system: it provides phone calls and internet; a customer logs in and must register at the first login; a logged-in customer pays monthly by credit card or net banking; the customer may optionally print the receipt; money is paid through an external banking system. <a href="../lessons/unit5/0033-use-case-diagram.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/usecase-mobile.svg" alt="Use-case diagram with Customer and Banking System actors."></figure><ul><li><strong>Actors:</strong> Customer (primary), Banking System (external, secondary).</li><li><strong>«extend»:</strong> Register extends Login (only the first time); Print receipt extends Pay monthly bill (optional).</li><li><strong>«include»:</strong> Pay monthly bill includes Login, because login is always needed.</li><li><strong>Generalization:</strong> credit card and net banking are kinds of Pay monthly bill.</li></ul><p>State your reading: some teachers accept Login as a precondition instead of «include».</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(viii)</strong> · 1 mark · What is the notation for an abstract class in a UML class diagram? <a href="../lessons/unit5/0034-class-diagram.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The class name is written in <strong><em>italics</em></strong>, or marked with <code>{abstract}</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(b)</strong> · 8 marks · Briefly discuss the different types of messages in a UML Sequence Diagram with proper examples. <a href="../lessons/unit5/0035-interaction-diagrams.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>message</strong> is a communication between two lifelines, drawn as a horizontal arrow. Time runs downward.</p><figure class="diagram wide"><img src="../assets/uml-sequence.svg" alt="ATM withdrawal showing synchronous, self, reply, asynchronous, create and destroy messages."></figure><table class="pair"><thead><tr><th scope="col">Message</th><th scope="col">Notation</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td><strong>Synchronous</strong></td><td>Solid line, filled arrowhead; sender waits for the reply</td><td>ATM → BankServer: verify(pin, 500)</td></tr>
+<tr><td><strong>Asynchronous</strong></td><td>Solid line, open arrowhead; sender does not wait</td><td>ATM → BankServer: writeLog()</td></tr>
+<tr><td><strong>Reply (return)</strong></td><td>Dashed line, open arrowhead</td><td>BankServer → ATM: approved</td></tr>
+<tr><td><strong>Self</strong></td><td>Arrow back to the same lifeline</td><td>BankServer: checkBalance()</td></tr>
+<tr><td><strong>Create</strong></td><td>Dashed arrow to the head of a new object, «create»</td><td>ATM creates Receipt</td></tr>
+<tr><td><strong>Destroy</strong></td><td>Arrow ending at a cross (X) on the lifeline, «destroy»</td><td>ATM destroys Receipt</td></tr>
+<tr><td><strong>Found</strong></td><td>Starts from a filled circle; sender unknown</td><td>Alarm signal arrives</td></tr>
+<tr><td><strong>Lost</strong></td><td>Ends at a filled circle; receiver unknown</td><td>Message lost on the network</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ix)</strong> · 1 mark · What is a collection of operations that specify a service of a class or component? (a) use case (b) actor (c) interface (d) relationship. <a href="../lessons/unit5/0034-class-diagram.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) Interface.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(i)</strong> · 1 mark · What is a physical element that exists at runtime in UML? (a) a node (b) an interface (c) an activity (d) none of the mentioned. <a href="../lessons/unit5/0037-implementation-diagrams.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) A node</strong>: a computational resource, such as a server, shown as a cube.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ix)</strong> · 1 mark · UML structure diagrams show the ___ structure of the system. <a href="../lessons/unit5/0032-why-modelling-and-uml-overview.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Static</strong> structure.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(a)</strong> · 5 marks · Write a short note on UML. <a href="../lessons/unit5/0032-why-modelling-and-uml-overview.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>UML (Unified Modeling Language)</strong> is a standard graphical language for specifying, visualizing, constructing and documenting software systems. It was created by Booch, Rumbaugh and Jacobson by merging their methods, and has been standardized by the Object Management Group (OMG) since 1997. It is a notation, not a method or a programming language.</p><p><strong>Building blocks:</strong></p><ul><li><strong>Things:</strong> structural (class, interface, use case, node), behavioural (interaction, state machine), grouping (package), annotational (note).</li><li><strong>Relationships:</strong> dependency, association, generalization, realization.</li><li><strong>Diagrams:</strong> structure and behaviour diagrams.</li></ul><table class="pair"><thead><tr><th scope="col">Group</th><th scope="col">Diagrams</th><th scope="col">Shows</th></tr></thead><tbody>
+<tr><td>Structure (static)</td><td>Class, object, component, deployment, package</td><td>What the system is made of; no time</td></tr>
+<tr><td>Behaviour (dynamic)</td><td>Use case, activity, state chart, and interaction diagrams: sequence, collaboration (communication)</td><td>What happens over time</td></tr></tbody></table><p><strong>Advantages:</strong> common vocabulary, several views of one system, independent of language and process, tool support.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iv)</strong> · 1 mark · Class, interface, feature, constraint etc. are the parts of which UML diagram? <a href="../lessons/unit5/0034-class-diagram.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>class diagram</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(b)</strong> · 6 marks · Briefly explain weak aggregation and strong aggregation in class diagrams. <a href="../lessons/unit5/0034-class-diagram.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Both are whole–part (“has-a”) associations. They differ in ownership and lifetime.</p><figure class="diagram wide"><img src="../assets/uml-aggregation.svg" alt="Hollow diamond for weak aggregation, filled diamond for composition."></figure><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Weak (shared) aggregation</th><th scope="col">Strong aggregation (composition)</th></tr></thead><tbody>
+<tr><td>Symbol</td><td>Hollow diamond at the whole</td><td>Filled diamond at the whole</td></tr>
+<tr><td>Ownership</td><td>Part may be shared by several wholes</td><td>Part belongs to one whole at a time</td></tr>
+<tr><td>Lifetime</td><td>Part survives without the whole</td><td>Part is destroyed with the whole</td></tr>
+<tr><td>Example</td><td>Department and Teacher; Team and Player</td><td>Order and OrderLine; House and Room</td></tr>
+<tr><td>In code</td><td>Part passed in from outside</td><td>Part created inside the whole</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(c)</strong> · 4 marks · What is binary and n-ary association in a class diagram? <a href="../lessons/unit5/0034-class-diagram.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../assets/uml-associations.svg" alt="Binary association between Student and Course; ternary association through a diamond."></figure><p>A <strong>binary association</strong> links two classes and is drawn as a line between them: Student enrols in Course. If both ends are the same class it is <em>reflexive</em>: Employee manages Employee.</p><p>An <strong>n-ary association</strong> links three or more classes at once and is drawn as a diamond joined to each class. Example (ternary): a Teacher teaches a Subject to a Section. One link names one object of each class, which three separate binary links could not record.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B5</strong> · 5 marks · What is a UML Activity Diagram? How is the activity partition shown in the Activity Diagram? <a href="../lessons/unit5/0036-state-chart-and-activity-diagrams.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>UML activity diagram</strong> models the flow of work from one activity to the next, including decisions and parallel paths. It is a dynamic model, similar to a flow chart but able to show concurrency.</p><p><strong>Symbols:</strong> filled circle (start), rounded box (action), arrow (flow), diamond (decision or merge, with [guards]), thick bar (fork or join), circled dot (end).</p><p><strong>Activity partitions</strong> are shown as <strong>swimlanes</strong>: the diagram is divided by parallel vertical (or horizontal) lines into lanes. Each lane is headed by the person, department or system responsible, and every action is placed in the lane of whoever performs it. Flows may cross lanes.</p><figure class="diagram wide"><img src="../assets/uml-activity.svg" alt="Order handling with Customer, Sales and Warehouse swimlanes."></figure>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B2</strong> · 5 marks · Briefly explain the UML Implementation Diagram with a suitable example. <a href="../lessons/unit5/0037-implementation-diagrams.html">Lesson</a></p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Implementation diagrams</strong> show how the system is built and installed. There are two:</p><p><strong>(1) Component diagram:</strong> shows software components, the interfaces they provide (ball) and require (socket), and their dependencies.</p><figure class="diagram wide"><img src="../assets/uml-component.svg" alt="Components of an online shop with ball-and-socket interfaces."></figure><p><strong>(2) Deployment diagram:</strong> shows the run-time hardware: nodes (cubes), the artifacts placed on them, and the communication paths between them.</p><figure class="diagram wide"><img src="../assets/uml-deployment.svg" alt="Client PC, application server and database server nodes."></figure><p>Together they say which software piece exists and on which machine it runs. They help in configuration, installation and performance planning.</p>
+    </details>
+  </div>
+  <footer><p>Model answers are practice answers written for this course, not official MAKAUT marking schemes.</p></footer>
+</main>
+</body>
+</html>

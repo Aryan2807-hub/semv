@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19 · System documentation</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 19</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0018-programming-styles-standards-and-reuse.html">Previous: Lesson 18: Structured and OO programming, information hiding, reuse, standards</a>
+      <a rel="next" href="0020-verification-validation-and-testing-process.html">Next: Lesson 20: Verification, validation and the testing process</a>
+    </div>
+    <ol start="18">
+      <li><a href="0018-programming-styles-standards-and-reuse.html"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 19</span> System documentation</span></li>
+      <li><a href="0020-verification-validation-and-testing-process.html"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</a></li>
+      <li><a href="0021-levels-of-testing.html"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</a></li>
+      <li><a href="0022-black-box-testing.html"><span class="lesson-number">Lesson 22</span> Black-box testing</a></li>
+      <li><a href="0023-white-box-and-basis-path-testing.html"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</a></li>
+      <li><a href="0024-reliability-metrics-monitoring-control.html"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 19 / 9 minutes</p>
+    <h1>System documentation</h1>
+    <p>Classify documents correctly in one table.</p>
+  </header>
+  <p>Code tells a maintainer what the program does now. Documents tell them what it was meant to do and why.</p>
+  <table class="pair"><thead><tr><th scope="col">Type</th><th scope="col">Examples</th></tr></thead><tbody>
+<tr><td>Internal (in the code)</td><td>Headers, comments, meaningful names, layout</td></tr>
+<tr><td>External: technical</td><td>SRS, design document, test report</td></tr>
+<tr><td>External: user</td><td>User manual, installation guide, on-line help</td></tr>
+<tr><td>External: operations</td><td>Operator’s manual, backup steps</td></tr>
+<tr><td>Process</td><td>Project plan, schedule, standards</td></tr></tbody></table>
+  <p>Good naming often helps more than comments: <code>monthlyInterest</code> needs no explanation, while <code>mi /* monthly interest */</code> does.</p>
+  <h2>Why it matters</h2>
+  <ul><li>Reduces dependence on the original authors and the effect of staff turnover.</li><li>Speeds up maintenance and training.</li><li>Lets a manager judge progress: a phase is complete when its document is reviewed.</li></ul>
+  <p>Outdated documents can be worse than none, so change them together with the code.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="They live inside the source code."><legend>1. Module headers belong to:</legend>
+<label><input type="radio" name="q1" value="a"> internal documentation</label>
+<label><input type="radio" name="q1" value="b"> user documentation</label>
+<label><input type="radio" name="q1" value="c"> process documentation</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="It is a technical document outside the code."><legend>2. The SRS is a kind of:</legend>
+<label><input type="radio" name="q2" value="a"> internal documentation</label>
+<label><input type="radio" name="q2" value="b"> external documentation</label>
+<label><input type="radio" name="q2" value="c"> operations documentation</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · B4</strong> · 5 marks · What do you mean by System Documentation? Classify the different types of System Documentation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>System documentation</strong> is the set of written records that describe a system’s requirements, design, code, testing and use, so that others can understand, operate and maintain it.</p><table class="pair"><thead><tr><th scope="col">Class</th><th scope="col">Types</th><th scope="col">For</th></tr></thead><tbody>
+<tr><td><strong>Internal</strong> (inside the code)</td><td>Module headers, comments, meaningful names, indentation, enumerated types and constants</td><td>Programmers</td></tr>
+<tr><td><strong>External: system / technical</strong></td><td>SRS, design document, source listing, test plan and report, maintenance guide</td><td>Developers, testers, maintainers</td></tr>
+<tr><td><strong>External: user</strong></td><td>User manual, installation guide, tutorial, on-line help</td><td>End users</td></tr>
+<tr><td><strong>External: operations</strong></td><td>Operator’s manual, backup and recovery steps</td><td>System operators</td></tr>
+<tr><td><strong>Process / management</strong></td><td>Project plan, schedules, standards, progress reports</td><td>Managers</td></tr></tbody></table><p>Good documents are complete, consistent, up to date and easy to follow.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), software documentation.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>List every document your last lab project should have had.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

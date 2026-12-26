@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · Size estimation: LOC and function points</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 07</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0006-feasibility-and-cost-benefit.html">Previous: Lesson 06: Feasibility and cost–benefit analysis</a>
+      <a rel="next" href="0008-cocomo-delphi-and-rayleigh.html">Next: Lesson 08: COCOMO, Delphi and the Rayleigh curve</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</span></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 07 / 16 minutes</p>
+    <h1>Size estimation: LOC and function points</h1>
+    <p>Count function points quickly and accurately. This numerical was asked twice in one paper.</p>
+  </header>
+  <h2>Two size measures</h2>
+  <p><strong>LOC</strong> counts source lines (KLOC = thousands). It is simple, but depends on language and style and is known only after coding. <strong>Function points</strong> (Albrecht, IBM, 1979) count what the user gets, so they can be estimated from the specification.</p>
+  <h2>Five function types</h2>
+  <table class="trace"><caption>Function-point weights</caption><thead><tr><th scope="col">Function type</th><th scope="col">Low</th><th scope="col">Average</th><th scope="col">High</th></tr></thead><tbody>
+<tr><td>External input (EI)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>External output (EO)</td><td>4</td><td>5</td><td>7</td></tr>
+<tr><td>External inquiry (EQ)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>Internal logical file (ILF)</td><td>7</td><td>10</td><td>15</td></tr>
+<tr><td>External interface file (EIF)</td><td>5</td><td>7</td><td>10</td></tr></tbody></table>
+  <p>EI, EO and EQ are <strong>transactional</strong> functions. ILF and EIF are <strong>data</strong> functions: the application maintains an ILF itself, but only reads an EIF.</p>
+  <h2>Formula</h2>
+  <p class="mnemonic">FP = UFP × (0.65 + 0.01 × ΣF<sub>i</sub>)</p>
+  <p>The 14 general system characteristics are each rated 0 (no influence) to 5 (strong). So ΣF<sub>i</sub> runs from 0 to 70 and the adjustment factor from 0.65 to 1.35.</p>
+  <h2>Worked example (original)</h2>
+  <p>5 average inputs, 4 average outputs, 2 average ILFs, ΣF<sub>i</sub> = 35. UFP = 5×4 + 4×5 + 2×10 = 60. VAF = 0.65 + 0.35 = 1.00. FP = <strong>60</strong>.</p>
+  <p>Then try the two past-paper numericals below on paper.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="ILF weights are 7, 10 and 15."><legend>1. The weight of an average ILF is:</legend>
+<label><input type="radio" name="q1" value="a"> 7</label>
+<label><input type="radio" name="q1" value="b"> 10</label>
+<label><input type="radio" name="q1" value="c"> 15</label>
+<label><input type="radio" name="q1" value="d"> 5</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="0.65 + 0.01 x 42 = 1.07."><legend>2. If all 14 factors are average, the VAF is:</legend>
+<label><input type="radio" name="q2" value="a"> 1.00</label>
+<label><input type="radio" name="q2" value="b"> 0.65</label>
+<label><input type="radio" name="q2" value="c"> 1.07</label>
+<label><input type="radio" name="q2" value="d"> 1.35</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="The counted application only references it."><legend>3. A file maintained by another application is an:</legend>
+<label><input type="radio" name="q3" value="a"> EIF</label>
+<label><input type="radio" name="q3" value="b"> ILF</label>
+<label><input type="radio" name="q3" value="c"> EQ</label>
+<label><input type="radio" name="q3" value="d"> EO</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(a)</strong> · part of 15 marks · How is function point analysis methodology applied in estimating software size? Explain. Why is FPA better than LOC?</p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Fix the boundary</strong> of the application.</li><li><strong>Count the five function types:</strong> external inputs, outputs, inquiries, internal logical files, external interface files.</li><li><strong>Rate each</strong> low, average or high and multiply by its weight.</li><li><strong>Add</strong> to get the unadjusted function points (UFP).</li><li><strong>Rate the 14 general system characteristics</strong> (such as data communications, performance, reusability) from 0 to 5; the sum is ΣF<sub>i</sub>.</li><li><strong>VAF = 0.65 + 0.01 × ΣF<sub>i</sub></strong>, which lies between 0.65 and 1.35.</li><li><strong>FP = UFP × VAF.</strong></li></ol><table class="trace"><caption>Function-point weights</caption><thead><tr><th scope="col">Function type</th><th scope="col">Low</th><th scope="col">Average</th><th scope="col">High</th></tr></thead><tbody>
+<tr><td>External input (EI)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>External output (EO)</td><td>4</td><td>5</td><td>7</td></tr>
+<tr><td>External inquiry (EQ)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>Internal logical file (ILF)</td><td>7</td><td>10</td><td>15</td></tr>
+<tr><td>External interface file (EIF)</td><td>5</td><td>7</td><td>10</td></tr></tbody></table><p><strong>Why FPA is better than LOC:</strong></p><ul><li>It can be computed early, from the specification; LOC is known only after coding.</li><li>It does not depend on the programming language or on coding style.</li><li>It measures what the user gets, so users can understand it.</li><li>LOC penalizes compact, well-designed code and ignores effort on design, testing and documents.</li></ul><p>Limits of FPA: rating complexity is partly subjective, and it needs a trained counter.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(b)</strong> · part of 15 marks · An application has 10 low external inputs, 12 high external outputs, 20 low internal logical files, 15 high external interface files, 12 average external inquiries and a value adjustment factor of 1.10. Find the unadjusted and adjusted function point counts.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="trace"><thead><tr><th scope="col">Function</th><th scope="col">Count</th><th scope="col">Weight</th><th scope="col">Product</th></tr></thead><tbody>
+<tr><td>EI, low</td><td>10</td><td>3</td><td>30</td></tr>
+<tr><td>EO, high</td><td>12</td><td>7</td><td>84</td></tr>
+<tr><td>ILF, low</td><td>20</td><td>7</td><td>140</td></tr>
+<tr><td>EIF, high</td><td>15</td><td>10</td><td>150</td></tr>
+<tr><td>EQ, average</td><td>12</td><td>4</td><td>48</td></tr>
+<tr><td><strong>UFP</strong></td><td></td><td></td><td><strong>452</strong></td></tr></tbody></table><p>Adjusted FP = UFP × VAF = 452 × 1.10 = <strong>497.2</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(c)</strong> · part of 15 marks · Compute the function point value for a project with: inputs 30, outputs 62, user inquiries 24, files 8, external interfaces 2. Assume all complexity adjustment values are average.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="trace"><thead><tr><th scope="col">Function</th><th scope="col">Count</th><th scope="col">Average weight</th><th scope="col">Product</th></tr></thead><tbody>
+<tr><td>Inputs</td><td>30</td><td>4</td><td>120</td></tr>
+<tr><td>Outputs</td><td>62</td><td>5</td><td>310</td></tr>
+<tr><td>Inquiries</td><td>24</td><td>4</td><td>96</td></tr>
+<tr><td>Files</td><td>8</td><td>10</td><td>80</td></tr>
+<tr><td>External interfaces</td><td>2</td><td>7</td><td>14</td></tr>
+<tr><td><strong>UFP</strong></td><td></td><td></td><td><strong>620</strong></td></tr></tbody></table><p>Average adjustment value = 3 for each of the 14 factors, so ΣF<sub>i</sub> = 14 × 3 = 42.</p><p>VAF = 0.65 + 0.01 × 42 = 1.07. FP = 620 × 1.07 = <strong>663.4</strong>.</p><p>State the assumption: the function counts are also taken at average weight.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vii)</strong> · 1 mark · Which pair of functions are known as data functions in Function Point Analysis?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Internal Logical Files (ILF) and External Interface Files (EIF).</strong> The other three (EI, EO, EQ) are transactional functions.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B5</strong> · 5 marks · What is function point? Explain ILF and EIF in brief.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>function point</strong> is a unit of software size that measures the functions delivered to the user, not the lines of code. Five function types (EI, EO, EQ, ILF, EIF) are counted, weighted by complexity and added to give the unadjusted count (UFP), then FP = UFP × VAF.</p><ul><li><strong>Internal Logical File (ILF):</strong> a user-recognizable group of logically related data <em>maintained inside</em> the application being measured. Example: the Employee file of a payroll system. Weights 7 / 10 / 15.</li><li><strong>External Interface File (EIF):</strong> a user-recognizable group of logically related data that the application only <em>references</em>; it is maintained by another application. Example: a tax-rate file owned by the finance system. Weights 5 / 7 / 10.</li></ul><p>Difference: who maintains the data. An EIF of one application must be an ILF of another.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(x)</strong> · 1 mark · In function point analysis, the number of adjustment factors used to refine the unadjusted function point is: (a) 12 (b) 10 (c) 20 (d) 14.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(d) 14</strong> general system characteristics, each rated 0 to 5.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vi)</strong> · 1 mark · It is often difficult to estimate size at an early stage in a project when only a specification is available. True or false?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> The number of lines depends on design and coding decisions not yet made.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.se.rit.edu/~swen-256/slides/SWEN256-10-FunctionPointEstimationandCOCOMO.pdf">RIT SWEN-256 slides: Function Point Estimation and COCOMO</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Memorize the weight table by writing it three times today and once tomorrow.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

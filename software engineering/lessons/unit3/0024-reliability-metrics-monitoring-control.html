@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 · Reliability, metrics, monitoring and control</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 24</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0023-white-box-and-basis-path-testing.html">Previous: Lesson 23: White-box testing and cyclomatic complexity</a>
+      <a rel="next" href="0025-closed-book-check.html">Next: Lesson 25: Closed-book check</a>
+    </div>
+    <ol start="18">
+      <li><a href="0018-programming-styles-standards-and-reuse.html"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</a></li>
+      <li><a href="0019-system-documentation.html"><span class="lesson-number">Lesson 19</span> System documentation</a></li>
+      <li><a href="0020-verification-validation-and-testing-process.html"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</a></li>
+      <li><a href="0021-levels-of-testing.html"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</a></li>
+      <li><a href="0022-black-box-testing.html"><span class="lesson-number">Lesson 22</span> Black-box testing</a></li>
+      <li><a href="0023-white-box-and-basis-path-testing.html"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</span></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 24 / 15 minutes</p>
+    <h1>Reliability, metrics, monitoring and control</h1>
+    <p>Calculate MTBF, availability and a size metric. Not asked in these four papers, but in the syllabus.</p>
+  </header>
+  <h2>Reliability</h2>
+  <p><strong>Software reliability</strong> is the probability of failure-free operation for a given time in a given environment.</p>
+  <table class="pair"><thead><tr><th scope="col">Metric</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>MTTF</td><td>Mean time to failure: average running time before a failure</td></tr>
+<tr><td>MTTR</td><td>Mean time to repair</td></tr>
+<tr><td>MTBF</td><td>MTTF + MTTR</td></tr>
+<tr><td>Availability</td><td>MTTF / (MTTF + MTTR)</td></tr>
+<tr><td>ROCOF</td><td>Rate of occurrence of failures per unit time</td></tr>
+<tr><td>POFOD</td><td>Probability of failure on demand</td></tr></tbody></table>
+  <p><strong>Example (original):</strong> MTTF 480 h, MTTR 20 h. MTBF = 500 h. Availability = 480 / 500 = <strong>96%</strong>.</p>
+  <h2>Assessing reliability</h2>
+  <ul><li><strong>Reliability growth models</strong> predict how the failure rate falls as faults are fixed. <strong>Jelinski–Moranda:</strong> every fix lowers the rate by the same step. <strong>Littlewood–Verrall:</strong> steps vary, and a fix may even make things worse.</li><li><strong>Statistical testing:</strong> test with inputs chosen by how users really use the system (the operational profile).</li><li><strong>Error seeding:</strong> put S known faults in; testing finds s of them and n real ones. Estimated real faults N = S × n / s. Example: S = 100, s = 50, n = 40 gives N = 80, so about 40 remain.</li></ul>
+  <h2>Metrics</h2>
+  <table class="pair"><thead><tr><th scope="col">Group</th><th scope="col">Examples</th></tr></thead><tbody>
+<tr><td>Product</td><td>LOC, function points, cyclomatic complexity, defects per KLOC</td></tr>
+<tr><td>Process</td><td>Defect removal efficiency = E / (E + D), where E = errors found before delivery and D = defects found after</td></tr>
+<tr><td>Project</td><td>Effort, schedule variance, productivity</td></tr></tbody></table>
+  <p><strong>Halstead’s measures:</strong> η<sub>1</sub>, η<sub>2</sub> = distinct operators and operands; N<sub>1</sub>, N<sub>2</sub> = totals. Length N = N<sub>1</sub> + N<sub>2</sub>; volume V = N log<sub>2</sub>(η<sub>1</sub> + η<sub>2</sub>). For <code>z = x + y;</code> the operators are =, +, ; and the operands are z, x, y. So N = 6, vocabulary 6, V = 6 × log<sub>2</sub>6 ≈ <strong>15.5</strong>.</p>
+  <h2>Monitoring and control</h2>
+  <p class="mnemonic">Set target → measure → compare → find cause → correct → measure again</p>
+  <p>Collect metrics at fixed intervals, compare them with the plan or a control limit, and act on the exceptions. Example: if one module has 12 defects per KLOC against a norm of 4, inspect or redesign it before adding features.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="90 / 100."><legend>1. MTTF 90 h and MTTR 10 h give availability of:</legend>
+<label><input type="radio" name="q1" value="a"> 80%</label>
+<label><input type="radio" name="q1" value="b"> 90%</label>
+<label><input type="radio" name="q1" value="c"> 99%</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="It describes the product itself."><legend>2. Defects per KLOC is a:</legend>
+<label><input type="radio" name="q2" value="a"> product metric</label>
+<label><input type="radio" name="q2" value="b"> process metric</label>
+<label><input type="radio" name="q2" value="c"> project metric</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Equal steps in failure rate."><legend>3. Jelinski and Moranda assume each fix improves reliability:</legend>
+<label><input type="radio" name="q3" value="a"> randomly</label>
+<label><input type="radio" name="q3" value="b"> never</label>
+<label><input type="radio" name="q3" value="c"> equally</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), software reliability; <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a>, §4 Test-related measures.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Work out the Halstead volume of a two-line program and send it for checking.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

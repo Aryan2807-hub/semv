@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 5 quick reference · Software Engineering</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Software Engineering navigation">
+    <a href="../../index.html#software-engineering">All Software Engineering units</a>
+    <a href="past-papers.html#unit5">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (ESC501)</a>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 5 / Quick reference</p>
+    <h1>Unit 5: Modelling and UML</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="32">
+    <li><a href="../lessons/unit5/0032-why-modelling-and-uml-overview.html">Lesson 32 · Why modelling, static and dynamic models, UML</a></li>
+    <li><a href="../lessons/unit5/0033-use-case-diagram.html">Lesson 33 · Use-case diagram</a></li>
+    <li><a href="../lessons/unit5/0034-class-diagram.html">Lesson 34 · Class diagram</a></li>
+    <li><a href="../lessons/unit5/0035-interaction-diagrams.html">Lesson 35 · Interaction diagrams: sequence and collaboration</a></li>
+    <li><a href="../lessons/unit5/0036-state-chart-and-activity-diagrams.html">Lesson 36 · State chart and activity diagrams</a></li>
+    <li><a href="../lessons/unit5/0037-implementation-diagrams.html">Lesson 37 · Implementation diagrams: component and deployment</a></li>
+    <li><a href="../lessons/unit5/0038-closed-book-check.html">Lesson 38 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>UML short note, aggregation and association (15 marks in 2025–26), use-case diagram (7), sequence-diagram messages (8), implementation diagram (5), activity diagram with partitions (5); 1-mark questions on building blocks, inventors, abstract class, interface, node. State chart and collaboration: not asked yet.</p>
+
+  <h2>UML</h2>
+  <p>Booch, Rumbaugh, Jacobson; OMG standard. Building blocks: things, relationships, diagrams.</p>
+  <table class="pair"><thead><tr><th scope="col">Group</th><th scope="col">Diagrams</th><th scope="col">Shows</th></tr></thead><tbody>
+<tr><td>Structure (static)</td><td>Class, object, component, deployment, package</td><td>What the system is made of; no time</td></tr>
+<tr><td>Behaviour (dynamic)</td><td>Use case, activity, state chart, and interaction diagrams: sequence, collaboration (communication)</td><td>What happens over time</td></tr></tbody></table>
+  <h2>Class relationships</h2>
+  <table class="pair"><thead><tr><th scope="col">Relationship</th><th scope="col">Line</th><th scope="col">End</th></tr></thead><tbody>
+<tr><td>Association</td><td>Solid</td><td>Plain</td></tr>
+<tr><td>Aggregation (weak)</td><td>Solid</td><td>Hollow diamond at whole</td></tr>
+<tr><td>Composition (strong)</td><td>Solid</td><td>Filled diamond at whole</td></tr>
+<tr><td>Generalization</td><td>Solid</td><td>Hollow triangle at parent</td></tr>
+<tr><td>Realization</td><td>Dashed</td><td>Hollow triangle at interface</td></tr>
+<tr><td>Dependency</td><td>Dashed</td><td>Open arrow</td></tr></tbody></table>
+  <p>Visibility: + public, − private, # protected, ~ package. Abstract = italic name.</p>
+  <h2>Use case</h2>
+  <p class="mnemonic">«include»: always, base → included · «extend»: sometimes, extension → base</p>
+  <h2>Messages</h2>
+  <p>Synchronous: solid line, filled head. Asynchronous: solid line, open head. Reply: dashed. Create: dashed to the object head. Destroy: ends at X.</p>
+  <h2>State and activity</h2>
+  <p>State chart: one object; label = event [guard] / action. Activity: workflow; fork and join bars; decision diamonds; swimlanes show who.</p>
+  <h2>Implementation</h2>
+  <p>Component: software parts, ball = provided, socket = required. Deployment: nodes (cubes), artifacts, communication paths.</p>
+  <footer><p>Questions marked with an exam cycle come from the four ESC501 papers on the <a href="past-papers.html#unit5">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

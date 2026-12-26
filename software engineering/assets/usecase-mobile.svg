@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Use-case diagram of the mobile service system</title><desc id="d">Customer logs in, registers, uses phone and internet services and pays the bill; payment is specialized into credit card and net banking; print receipt extends pay bill; the banking system is an external actor.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="780" height="480" fill="#fdfafa"/>
+<rect x="130.0" y="10.0" width="530" height="460" rx="0" fill="#fdfafa" stroke="#272638" stroke-width="1.5"/>
+<text x="395.0" y="30.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Mobile Service Providing System</text>
+<g fill="none" stroke="#272638" stroke-width="1.6"><circle cx="55" cy="206" r="8"/><path d="M55,214 V238 M40,224 H70 M55,238 L43,258 M55,238 L67,258"/></g>
+<text x="55.0" y="278.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Customer</text>
+<g fill="none" stroke="#272638" stroke-width="1.6"><circle cx="725" cy="226" r="8"/><path d="M725,234 V258 M710,244 H740 M725,258 L713,278 M725,258 L737,278"/></g>
+<text x="725.0" y="290.8" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Banking</text><text x="725.0" y="306.4" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">System</text>
+<ellipse cx="520" cy="70" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="520.0" y="74.2" font-size="12" text-anchor="middle" fill="#272638">Register</text>
+<ellipse cx="270" cy="90" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="270.0" y="94.2" font-size="12" text-anchor="middle" fill="#272638">Login</text>
+<ellipse cx="270" cy="165" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="270.0" y="169.2" font-size="12" text-anchor="middle" fill="#272638">Use phone call service</text>
+<ellipse cx="270" cy="235" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="270.0" y="239.2" font-size="12" text-anchor="middle" fill="#272638">Use internet service</text>
+<ellipse cx="290" cy="320" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="290.0" y="324.2" font-size="12" text-anchor="middle" fill="#272638">Pay monthly bill</text>
+<ellipse cx="520" cy="250" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="520.0" y="254.2" font-size="12" text-anchor="middle" fill="#272638">Print receipt</text>
+<ellipse cx="250" cy="430" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="250.0" y="434.2" font-size="12" text-anchor="middle" fill="#272638">Pay by credit card</text>
+<ellipse cx="480" cy="430" rx="80.0" ry="23.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="480.0" y="434.2" font-size="12" text-anchor="middle" fill="#272638">Pay by net banking</text>
+<path d="M75.0,217.0 Q156.3,164.0 237.7,111.0" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M75.0,224.0 Q144.9,202.8 214.9,181.7" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M75.0,230.5 Q132.6,231.8 190.3,233.1" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M75.0,237.7 Q158.5,269.6 242.0,301.6" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M442.9,76.2 Q395.0,80.0 347.1,83.8" fill="none" stroke="#272638" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<path d="M465.1,266.7 Q405.0,285.0 344.9,303.3" fill="none" stroke="#272638" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<path d="M258.3,407.1 Q270.0,375.0 281.7,342.9" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M444.4,409.4 Q385.0,375.0 325.6,340.6" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M705.0,253.2 Q532.4,281.0 359.8,308.8" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M325.9,299.5 Q529.1,183.3 319.9,108.0" fill="none" stroke="#272638" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<rect x="357.2" y="66.2" width="75.5" height="28.4" fill="#fdfafa"/><text x="395.0" y="77.2" font-size="11" text-anchor="middle" fill="#554e63">«extend»</text><text x="395.0" y="90.5" font-size="11" text-anchor="middle" fill="#554e63">(first login)</text>
+<rect x="381.0" y="277.9" width="48.0" height="15.2" fill="#fdfafa"/><text x="405.0" y="288.9" font-size="11" text-anchor="middle" fill="#554e63">«extend»</text>
+<rect x="399.2" y="186.4" width="53.5" height="15.2" fill="#fdfafa"/><text x="426.0" y="197.4" font-size="11" text-anchor="middle" fill="#554e63">«include»</text>
+</svg>

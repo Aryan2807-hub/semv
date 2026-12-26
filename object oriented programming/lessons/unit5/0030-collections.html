@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 · The collections framework</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 30</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0029-generic-types.html">Previous: Lesson 29: Generic types</a>
+      <a rel="next" href="0031-awt-and-swing.html">Next: Lesson 31: AWT and Swing</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 30</span> The collections framework</span></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 30 / 13 minutes</p>
+    <h1>The collections framework</h1>
+    <p>Pick the right collection for a task.</p>
+  </header>
+  <figure class="diagram wide"><img src="../../assets/collections-hierarchy.svg" alt="Collection and Map with their classes."><figcaption>Solid triangle arrows: interface extends interface. Dashed: class implements interface.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Interface</th><th scope="col">Order</th><th scope="col">Duplicates</th><th scope="col">Use for</th></tr></thead><tbody>
+<tr><td>List</td><td>By position</td><td>Yes</td><td>Marks in roll order</td></tr>
+<tr><td>Set</td><td>None (TreeSet: sorted)</td><td>No</td><td>Distinct words</td></tr>
+<tr><td>Queue</td><td>Usually first in, first out</td><td>Yes</td><td>Print jobs</td></tr>
+<tr><td>Map</td><td>By key</td><td>Keys no, values yes</td><td>Roll number to name</td></tr></tbody></table>
+  <pre>import java.util.*;
+
+public class CollectionsDemo {
+    public static void main(String[] args) {
+        String[] words = {"to", "be", "or", "not", "to", "be"};
+        // order, duplicates
+        List&lt;String&gt; list = new ArrayList&lt;&gt;(Arrays.asList(words));
+        // sorted, no duplicates
+        Set&lt;String&gt; set = new TreeSet&lt;&gt;(list);
+        // key to value
+        Map&lt;String, Integer&gt; count = new LinkedHashMap&lt;&gt;();
+        for (String w : list) count.put(w, count.getOrDefault(w, 0) + 1);
+        // first in, first out
+        Queue&lt;String&gt; queue = new ArrayDeque&lt;&gt;(set);
+        System.out.println(list);
+        System.out.println(set);
+        System.out.println(count);
+        System.out.println(queue.remove());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">[to, be, or, not, to, be]
+[be, not, or, to]
+{to=2, be=2, or=1, not=1}
+be</pre>
+  <h2>Pairs examiners compare</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">ArrayList</th><th scope="col">LinkedList</th></tr></thead><tbody>
+<tr><td>Storage</td><td>Growing array</td><td>Doubly linked nodes</td></tr>
+<tr><td>get(i)</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Insert at the front</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Memory</td><td>Less</td><td>More, for links</td></tr></tbody></table>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">HashMap</th><th scope="col">TreeMap</th></tr></thead><tbody>
+<tr><td>Order</td><td>None promised</td><td>Sorted by key</td></tr>
+<tr><td>get / put</td><td>O(1) on average</td><td>O(log n)</td></tr>
+<tr><td>Keys need</td><td>equals and hashCode</td><td>Comparable or a Comparator</td></tr></tbody></table>
+  <p><code>Collection</code> is an interface; <code>Collections</code> is a class of helpers such as <code>Collections.sort(list)</code>.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="It stores pairs, not single elements."><legend>1. Which one does not extend Collection?</legend>
+<label><input type="radio" name="q1" value="a"> List</label>
+<label><input type="radio" name="q1" value="b"> Set</label>
+<label><input type="radio" name="q1" value="c"> Map</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="HashSet promises no order."><legend>2. To store distinct words in sorted order use:</legend>
+<label><input type="radio" name="q2" value="a"> TreeSet</label>
+<label><input type="radio" name="q2" value="b"> HashSet</label>
+<label><input type="radio" name="q2" value="c"> ArrayList</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Asked in 2025–26."><legend>3. Collection classes are found in the package:</legend>
+<label><input type="radio" name="q3" value="a"> java.io</label>
+<label><input type="radio" name="q3" value="b"> java.util</label>
+<label><input type="radio" name="q3" value="c"> java.lang</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vii)</strong> · 1 mark · All collection classes are available in ___ package.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>java.util</code>.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/collections/index.html">Oracle Java Tutorials: Collections</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Which collection would you use for a phone book, a to-do list and an undo history?</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

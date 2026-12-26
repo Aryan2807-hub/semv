@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23 · The Model-View-Controller pattern</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 4 · Lesson 23</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="next" href="0024-commands-as-methods-and-objects.html">Next: Lesson 24: Commands as methods and as objects</a>
+    </div>
+    <ol start="23">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 23</span> The Model-View-Controller pattern</span></li>
+      <li><a href="0024-commands-as-methods-and-objects.html"><span class="lesson-number">Lesson 24</span> Commands as methods and as objects</a></li>
+      <li><a href="0025-drawing-application-with-undo.html"><span class="lesson-number">Lesson 25</span> A drawing application with undo and redo</a></li>
+      <li><a href="0026-implementing-object-oriented-features.html"><span class="lesson-number">Lesson 26</span> Implementing object-oriented language features</a></li>
+      <li><a href="0027-memory-management.html"><span class="lesson-number">Lesson 27</span> Memory management and garbage collection</a></li>
+      <li><a href="0028-closed-book-check.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 4 / Lesson 23 / 14 minutes</p>
+    <h1>The Model-View-Controller pattern</h1>
+    <p>Separate data, display and input, and draw the flow between them.</p>
+  </header>
+  <figure class="diagram wide"><img src="../../assets/mvc.svg" alt="MVC flow in five steps."><figcaption>The model never calls a named view. It only notifies whoever is listening.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Responsibility</th><th scope="col">In a marks-entry screen</th></tr></thead><tbody>
+<tr><td><strong>Model</strong></td><td>Data and business rules; tells listeners when it changes. Knows nothing about the screen</td><td>Student marks, rule 0–100, average</td></tr>
+<tr><td><strong>View</strong></td><td>Shows the model to the user</td><td>Table and bar chart</td></tr>
+<tr><td><strong>Controller</strong></td><td>Turns user input into calls on the model</td><td>Handles the Save button</td></tr></tbody></table>
+  <h2>Program</h2>
+  <p>A counter in Swing. Running it opens a window with a number and an “Add one” button.</p>
+  <pre>import java.awt.FlowLayout;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.*;
+
+// MODEL: data and rules, no GUI
+class CounterModel {
+    private int value = 0;
+    private final List&lt;Runnable&gt; listeners = new ArrayList&lt;&gt;();
+    int getValue() { return value; }
+    void addListener(Runnable r) { listeners.add(r); }
+    void increment() { value++; for (Runnable r : listeners) r.run(); }
+}
+
+// VIEW: shows the model
+class CounterView extends JPanel {
+    final JButton button = new JButton("Add one");
+    private final JLabel label = new JLabel("0");
+    CounterView(CounterModel m) {
+        setLayout(new FlowLayout());
+        add(label);
+        add(button);
+        m.addListener(() -&gt; label.setText("" + m.getValue()));
+    }
+    String shown() { return label.getText(); }
+}
+
+// CONTROLLER: input to model calls
+class CounterController {
+    CounterController(CounterModel m, CounterView v) {
+        v.button.addActionListener(e -&gt; m.increment());
+    }
+}
+
+public class MvcDemo {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; {
+            CounterModel model = new CounterModel();
+            CounterView view = new CounterView(model);
+            new CounterController(model, view);
+            JFrame f = new JFrame("Counter");
+            f.add(view);
+            f.pack();
+            f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            f.setVisible(true);
+        });
+    }
+}</pre>
+  <p>Notice what the model does <em>not</em> contain: no JLabel, no JButton. It could be used unchanged in a web page. The model–view link is the <strong>Observer</strong> pattern again.</p>
+  <h2>Advantages and costs</h2>
+  <ul><li><strong>Separation of concerns:</strong> each part is simpler to write and test.</li><li><strong>Many views, one model:</strong> a table and a chart stay in step.</li><li><strong>Parallel development:</strong> designers and programmers work separately.</li><li><strong>Easy change:</strong> a new screen leaves the business rules alone.</li><li><strong>Reuse</strong> of the model in a web or mobile version.</li></ul>
+  <p><strong>Costs:</strong> more classes, and a small program becomes longer. In Swing, view and controller often merge into one component; the <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/24-graphical-user-interfaces/">MIT reading on GUIs</a> discusses this.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Data and rules together."><legend>1. Business rules belong in the:</legend>
+<label><input type="radio" name="q1" value="a"> view</label>
+<label><input type="radio" name="q1" value="b"> model</label>
+<label><input type="radio" name="q1" value="c"> controller</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="It turns input into model calls."><legend>2. A mouse click is first handled by the:</legend>
+<label><input type="radio" name="q2" value="a"> controller</label>
+<label><input type="radio" name="q2" value="b"> model</label>
+<label><input type="radio" name="q2" value="c"> database</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Views register as listeners."><legend>3. The model informs views using the pattern:</legend>
+<label><input type="radio" name="q3" value="a"> Singleton</label>
+<label><input type="radio" name="q3" value="b"> Decorator</label>
+<label><input type="radio" name="q3" value="c"> Observer</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vi)</strong> · 1 mark · In the model-view-controller (MVC) architecture, the model defines the ___ layer.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Data</strong> layer (the data and business logic).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(c)</strong> · 6 marks · Explain the concept of the model view controller pattern. What are the advantages of using it?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>MVC</strong> divides an interactive application into three parts so that data, display and input handling can change separately.</p><figure class="diagram wide"><img src="../../assets/mvc.svg" alt="Controller updates model, model notifies view."></figure><table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Responsibility</th><th scope="col">In a marks-entry screen</th></tr></thead><tbody>
+<tr><td><strong>Model</strong></td><td>Data and business rules; tells listeners when it changes. Knows nothing about the screen</td><td>Student marks, rule 0–100, average</td></tr>
+<tr><td><strong>View</strong></td><td>Shows the model to the user</td><td>Table and bar chart</td></tr>
+<tr><td><strong>Controller</strong></td><td>Turns user input into calls on the model</td><td>Handles the Save button</td></tr></tbody></table><p><strong>Flow:</strong> the user acts → the controller interprets the action → the model changes → the model notifies its views → the views read the new data and redraw.</p><p><strong>Advantages:</strong></p><ul><li><strong>Separation of concerns:</strong> each part is simpler to write and test.</li><li><strong>Many views, one model:</strong> a table and a chart stay in step.</li><li><strong>Parallel development:</strong> designers and programmers work separately.</li><li><strong>Easy change:</strong> a new screen leaves the business rules alone.</li><li><strong>Reuse</strong> of the model in a web or mobile version.</li></ul>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/24-graphical-user-interfaces/">MIT 6.005, Reading 24: Graphical User Interfaces</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Add a second view to MvcDemo that shows the value doubled. How many lines of the model change?</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

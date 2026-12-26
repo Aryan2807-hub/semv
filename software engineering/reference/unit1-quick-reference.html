@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 1 quick reference · Software Engineering</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Software Engineering navigation">
+    <a href="../../index.html#software-engineering">All Software Engineering units</a>
+    <a href="past-papers.html#unit1">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (ESC501)</a>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Quick reference</p>
+    <h1>Unit 1: System analysis, life-cycle models and estimation</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="1">
+    <li><a href="../lessons/unit1/0001-systems-and-software-engineering.html">Lesson 01 · Systems, software and software engineering</a></li>
+    <li><a href="../lessons/unit1/0002-sdlc-waterfall-and-v-model.html">Lesson 02 · SDLC, waterfall and V-model</a></li>
+    <li><a href="../lessons/unit1/0003-prototyping-incremental-evolutionary.html">Lesson 03 · Prototyping, incremental and evolutionary models</a></li>
+    <li><a href="../lessons/unit1/0004-spiral-model-and-comparison.html">Lesson 04 · Spiral model and choosing a model</a></li>
+    <li><a href="../lessons/unit1/0005-agile-development.html">Lesson 05 · Agile development</a></li>
+    <li><a href="../lessons/unit1/0006-feasibility-and-cost-benefit.html">Lesson 06 · Feasibility and cost–benefit analysis</a></li>
+    <li><a href="../lessons/unit1/0007-size-estimation-loc-and-function-points.html">Lesson 07 · Size estimation: LOC and function points</a></li>
+    <li><a href="../lessons/unit1/0008-cocomo-delphi-and-rayleigh.html">Lesson 08 · COCOMO, Delphi and the Rayleigh curve</a></li>
+    <li><a href="../lessons/unit1/0009-closed-book-check.html">Lesson 09 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>Spiral model (three times), V-model (15 marks), prototyping (5 and 15 marks), function points (two numericals in 2022–23), agile (15 marks), basic COCOMO, Rayleigh curve, feasibility types, software vs hardware. Cost–benefit analysis: not asked yet.</p>
+
+  <h2>Definitions</h2>
+  <p><strong>Software engineering (IEEE):</strong> systematic, disciplined, quantifiable approach to development, operation and maintenance of software. Software does not wear out; it deteriorates through change.</p>
+  <h2>Life-cycle models</h2>
+  <table class="pair"><thead><tr><th scope="col">Model</th><th scope="col">Remember</th><th scope="col">Use when</th></tr></thead><tbody>
+<tr><td>Waterfall</td><td>Sequential phases; iterative version adds feedback</td><td>Stable requirements</td></tr>
+<tr><td>V-model</td><td>Requirements–acceptance, system–system, architecture–integration, module–unit</td><td>Stable, testing matters</td></tr>
+<tr><td>Prototyping</td><td>Build, evaluate, refine, then develop; throwaway or evolutionary</td><td>Unclear requirements</td></tr>
+<tr><td>Incremental / evolutionary</td><td>Successive versions</td><td>Early core needed</td></tr>
+<tr><td>Spiral</td><td>Objectives → risks → develop → plan; radius = cost</td><td>Large, risky</td></tr>
+<tr><td>Agile</td><td>Individuals, working software, collaboration, change</td><td>Changing needs</td></tr></tbody></table>
+  <h2>Feasibility</h2>
+  <p class="mnemonic">Technical · Economic · Operational · Schedule · Legal</p>
+  <p>Payback = investment / annual benefit. NPV = Σ benefit/(1+r)<sup>t</sup> − investment; accept if positive.</p>
+  <h2>Function points</h2>
+  <table class="trace"><caption>Function-point weights</caption><thead><tr><th scope="col">Function type</th><th scope="col">Low</th><th scope="col">Average</th><th scope="col">High</th></tr></thead><tbody>
+<tr><td>External input (EI)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>External output (EO)</td><td>4</td><td>5</td><td>7</td></tr>
+<tr><td>External inquiry (EQ)</td><td>3</td><td>4</td><td>6</td></tr>
+<tr><td>Internal logical file (ILF)</td><td>7</td><td>10</td><td>15</td></tr>
+<tr><td>External interface file (EIF)</td><td>5</td><td>7</td><td>10</td></tr></tbody></table>
+  <p class="mnemonic">FP = UFP × (0.65 + 0.01 ΣF<sub>i</sub>), 14 factors rated 0–5; all average → 1.07</p>
+  <h2>COCOMO and staffing</h2>
+  <table class="trace"><caption>E = a(KLOC)<sup>b</sup> person-months · T = c(E)<sup>d</sup> months</caption><thead><tr><th scope="col">Mode</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th></tr></thead><tbody>
+<tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+<tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+<tr><td>Embedded</td><td>3.6</td><td>1.2</td><td>2.5</td><td>0.32</td></tr></tbody></table>
+  <p>Staff = E / T. Intermediate: multiply by EAF (15 cost drivers). Rayleigh: staffing rises, peaks near t<sub>d</sub>, falls; area = K. Delphi: anonymous expert rounds.</p>
+  <footer><p>Questions marked with an exam cycle come from the four ESC501 papers on the <a href="past-papers.html#unit1">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

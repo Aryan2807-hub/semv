@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21 · Observer and Decorator in one system</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 3 · Lesson 21</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0020-iterator-pattern.html">Previous: Lesson 20: The Iterator pattern</a>
+      <a rel="next" href="0022-closed-book-check.html">Next: Lesson 22: Closed-book check</a>
+    </div>
+    <ol start="15">
+      <li><a href="0015-inheritance-super-and-final.html"><span class="lesson-number">Lesson 15</span> Inheritance, super and final</a></li>
+      <li><a href="0016-overriding-and-dynamic-dispatch.html"><span class="lesson-number">Lesson 16</span> Overriding and dynamic method dispatch</a></li>
+      <li><a href="0017-abstract-classes-and-interfaces.html"><span class="lesson-number">Lesson 17</span> Abstract classes and interfaces</a></li>
+      <li><a href="0018-links-and-associations.html"><span class="lesson-number">Lesson 18</span> Links, associations and qualified association</a></li>
+      <li><a href="0019-design-patterns-and-classification.html"><span class="lesson-number">Lesson 19</span> Design patterns and their classification</a></li>
+      <li><a href="0020-iterator-pattern.html"><span class="lesson-number">Lesson 20</span> The Iterator pattern</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 21</span> Observer and Decorator in one system</span></li>
+      <li><a href="0022-closed-book-check.html"><span class="lesson-number">Lesson 22</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Lesson 21 / 16 minutes</p>
+    <h1>Observer and Decorator in one system</h1>
+    <p>Prepare the 15-mark design question with one program that uses three patterns.</p>
+  </header>
+  <table class="pair"><thead><tr><th scope="col">Pattern</th><th scope="col">Problem</th><th scope="col">Solution</th></tr></thead><tbody>
+<tr><td>Observer</td><td>Many objects must react when one changes</td><td>Subject keeps a list of listeners and calls each one</td></tr>
+<tr><td>Decorator</td><td>Add features to single objects in any combination</td><td>Wrap the object in another of the same type that adds to it</td></tr></tbody></table>
+  <figure class="diagram wide"><img src="../../assets/observer-decorator.svg" alt="Class diagram of a café order system."><figcaption>AddOn both is an Item and has an Item. That is the mark of a Decorator.</figcaption></figure>
+  <h2>Program (original example)</h2>
+  <pre>import java.util.*;
+
+// ---- Inheritance
+abstract class Item {
+    abstract String name();
+    abstract double price();
+}
+class Coffee extends Item {
+    String name() { return "Coffee"; }
+    double price() { return 50; }
+}
+class Tea extends Item {
+    String name() { return "Tea"; }
+    double price() { return 20; }
+}
+
+// ---- Decorator: wraps an Item and is itself an Item
+abstract class AddOn extends Item {
+    protected final Item inner;
+    AddOn(Item inner) { this.inner = inner; }
+}
+class Milk extends AddOn {
+    Milk(Item i) { super(i); }
+    String name() { return inner.name() + "+Milk"; }
+    double price() { return inner.price() + 10; }
+}
+class Sugar extends AddOn {
+    Sugar(Item i) { super(i); }
+    String name() { return inner.name() + "+Sugar"; }
+    double price() { return inner.price() + 5; }
+}
+
+// ---- Observer: told whenever an item is added
+interface OrderListener { void itemAdded(Item item); }
+class Kitchen implements OrderListener {
+    public void itemAdded(Item i) { System.out.println("Kitchen: make " + i.name()); }
+}
+class Billing implements OrderListener {
+    private double total;
+    public void itemAdded(Item i) {
+        total += i.price();
+        System.out.println("Billing: total " + total);
+    }
+}
+
+// ---- Subject and Iterator (aggregate)
+class Order implements Iterable&lt;Item&gt; {
+    private final List&lt;Item&gt; items = new ArrayList&lt;&gt;();
+    private final List&lt;OrderListener&gt; listeners = new ArrayList&lt;&gt;();
+    void addListener(OrderListener l) { listeners.add(l); }
+    void add(Item i) {
+        items.add(i);
+        for (OrderListener l : listeners) l.itemAdded(i);
+    }
+    public Iterator&lt;Item&gt; iterator() { return items.iterator(); }
+}
+
+public class PatternsDemo {
+    public static void main(String[] args) {
+        Order order = new Order();
+        order.addListener(new Kitchen());
+        order.addListener(new Billing());
+        order.add(new Sugar(new Milk(new Coffee())));
+        order.add(new Tea());
+        for (Item i : order) System.out.println(i.name() + " " + i.price());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Kitchen: make Coffee+Milk+Sugar
+Billing: total 65.0
+Kitchen: make Tea
+Billing: total 85.0
+Coffee+Milk+Sugar 65.0
+Tea 20.0</pre>
+  <p>Read <code>new Sugar(new Milk(new Coffee()))</code> from the inside: 50, then + 10, then + 5 = 65. Java’s own I/O classes work this way: <code>new BufferedReader(new FileReader(f))</code>.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="So it can be used in its place."><legend>1. A decorator has the same type as the object it:</legend>
+<label><input type="radio" name="q1" value="a"> wraps</label>
+<label><input type="radio" name="q1" value="b"> creates</label>
+<label><input type="radio" name="q1" value="c"> deletes</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="This keeps them loosely coupled."><legend>2. In Observer, the subject knows its listeners only by:</legend>
+<label><input type="radio" name="q2" value="a"> class name</label>
+<label><input type="radio" name="q2" value="b"> variable name</label>
+<label><input type="radio" name="q2" value="c"> common interface</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="The listener is told when the button is clicked."><legend>3. Swing’s addActionListener is an example of:</legend>
+<label><input type="radio" name="q3" value="a"> Decorator</label>
+<label><input type="radio" name="q3" value="b"> Observer</label>
+<label><input type="radio" name="q3" value="c"> Iterator</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · C7(a)</strong> · 8 marks · Design and implement a software system that demonstrates the use of inheritance and several design patterns, such as the Iterator, Observer and Decorator patterns.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>System: café order.</strong> A customer orders drinks with add-ons; the kitchen and the billing desk are informed at once; the order can be listed.</p><pre>import java.util.*;
+
+// ---- Inheritance
+abstract class Item {
+    abstract String name();
+    abstract double price();
+}
+class Coffee extends Item {
+    String name() { return "Coffee"; }
+    double price() { return 50; }
+}
+class Tea extends Item {
+    String name() { return "Tea"; }
+    double price() { return 20; }
+}
+
+// ---- Decorator: wraps an Item and is itself an Item
+abstract class AddOn extends Item {
+    protected final Item inner;
+    AddOn(Item inner) { this.inner = inner; }
+}
+class Milk extends AddOn {
+    Milk(Item i) { super(i); }
+    String name() { return inner.name() + "+Milk"; }
+    double price() { return inner.price() + 10; }
+}
+class Sugar extends AddOn {
+    Sugar(Item i) { super(i); }
+    String name() { return inner.name() + "+Sugar"; }
+    double price() { return inner.price() + 5; }
+}
+
+// ---- Observer: told whenever an item is added
+interface OrderListener { void itemAdded(Item item); }
+class Kitchen implements OrderListener {
+    public void itemAdded(Item i) { System.out.println("Kitchen: make " + i.name()); }
+}
+class Billing implements OrderListener {
+    private double total;
+    public void itemAdded(Item i) {
+        total += i.price();
+        System.out.println("Billing: total " + total);
+    }
+}
+
+// ---- Subject and Iterator (aggregate)
+class Order implements Iterable&lt;Item&gt; {
+    private final List&lt;Item&gt; items = new ArrayList&lt;&gt;();
+    private final List&lt;OrderListener&gt; listeners = new ArrayList&lt;&gt;();
+    void addListener(OrderListener l) { listeners.add(l); }
+    void add(Item i) {
+        items.add(i);
+        for (OrderListener l : listeners) l.itemAdded(i);
+    }
+    public Iterator&lt;Item&gt; iterator() { return items.iterator(); }
+}
+
+public class PatternsDemo {
+    public static void main(String[] args) {
+        Order order = new Order();
+        order.addListener(new Kitchen());
+        order.addListener(new Billing());
+        order.add(new Sugar(new Milk(new Coffee())));
+        order.add(new Tea());
+        for (Item i : order) System.out.println(i.name() + " " + i.price());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Kitchen: make Coffee+Milk+Sugar
+Billing: total 65.0
+Kitchen: make Tea
+Billing: total 85.0
+Coffee+Milk+Sugar 65.0
+Tea 20.0</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C7(b)</strong> · 7 marks · Provide a detailed explanation of your design choices, class diagrams, and the rationale behind your implementation decisions.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/observer-decorator.svg" alt="Class diagram of the café order system."></figure><table class="pair"><thead><tr><th scope="col">Need</th><th scope="col">Choice</th><th scope="col">Rationale</th></tr></thead><tbody>
+<tr><td>Drinks share name and price</td><td><strong>Inheritance:</strong> abstract Item</td><td>Common type; polymorphic price()</td></tr>
+<tr><td>Any mix of add-ons</td><td><strong>Decorator:</strong> AddOn wraps an Item</td><td>With 2 drinks and 5 add-ons, subclassing every combination would need 2 × 2⁵ = 64 classes; wrapping needs 2 + 5 plus one base</td></tr>
+<tr><td>Kitchen and billing react</td><td><strong>Observer:</strong> OrderListener</td><td>Order does not know who listens; an SMS service can be added later</td></tr>
+<tr><td>List items safely</td><td><strong>Iterator:</strong> Iterable&lt;Item&gt;</td><td>The internal list stays private; for-each works</td></tr></tbody></table><p><strong>Principles:</strong> program to an interface; favour composition over inheritance; open for extension, closed for modification; one responsibility per class. <strong>Cost:</strong> more small classes, and the order of notification should not be relied on.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Gamma, Helm, Johnson and Vlissides, <cite>Design Patterns</cite> (the “Gang of Four” book), Observer and Decorator.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Design the same three patterns into a pizza or courier system, so your exam answer is your own.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

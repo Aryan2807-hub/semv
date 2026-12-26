@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>33 · Applets</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 33</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0032-event-handling.html">Previous: Lesson 32: Event handling</a>
+      <a rel="next" href="0034-scala-and-swing.html">Next: Lesson 34: Graphical programming with Scala and Swing</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 33</span> Applets</span></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 33 / 11 minutes</p>
+    <h1>Applets</h1>
+    <p>Answer the applet questions, and know that applets are history.</p>
+  </header>
+  <p class="note"><strong>Out of date, but still asked.</strong> Browsers dropped applets years ago, and the Applet API was <a href="https://openjdk.org/jeps/504">removed in JDK 26</a>. Learn it for the exam only. This page’s code was compiled on Java 25.</p>
+  <p>An <strong>applet</strong> is a small Java program embedded in a web page and run by the browser. It has no <code>main()</code>; it extends <code>Applet</code> (or JApplet).</p>
+  <h2>Life cycle</h2>
+  <figure class="diagram wide"><img src="../../assets/applet-life-cycle.svg" alt="Applet states and methods."></figure><table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Called</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td>init()</td><td>Once, when the applet is loaded</td><td>Initialize variables, add components</td></tr>
+<tr><td>start()</td><td>After init() and each time the page is shown again</td><td>Start or resume work, threads</td></tr>
+<tr><td>paint(Graphics g)</td><td>Whenever the applet must be drawn</td><td>Drawing, e.g. <code>g.drawString()</code></td></tr>
+<tr><td>stop()</td><td>When the user leaves the page</td><td>Pause work</td></tr>
+<tr><td>destroy()</td><td>Once, before the applet is removed</td><td>Release resources</td></tr></tbody></table><p>The first call order is init → start → paint; at the end stop → destroy. All except <code>paint()</code> come from <code>java.applet.Applet</code>; <code>paint()</code> comes from the AWT.</p><pre>import java.applet.Applet;
+import java.awt.Color;
+import java.awt.Graphics;
+
+/* &lt;applet code="LifeApplet" width="300" height="100"&gt;&lt;/applet&gt; */
+public class LifeApplet extends Applet {
+    private String log = "";
+    // once, when loaded
+    public void init()    { log += "init "; }
+    // each time the page is shown
+    public void start()   { log += "start "; }
+    // whenever it must be drawn
+    public void paint(Graphics g) {
+        g.setColor(Color.BLUE);
+        g.drawString(log, 20, 40);
+    }
+    // when the page is left
+    public void stop()    { log += "stop "; }
+    // once, before unloading
+    public void destroy() { }
+}</pre>
+  <h2>Applet and application</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Applet</th><th scope="col">Application</th></tr></thead><tbody>
+<tr><td>Starts at</td><td>init()</td><td>main()</td></tr>
+<tr><td>Runs in</td><td>Browser or applet viewer</td><td>JVM directly</td></tr>
+<tr><td>File and network access</td><td>Restricted (sandbox)</td><td>Allowed</td></tr>
+<tr><td>Needs HTML</td><td>Yes</td><td>No</td></tr></tbody></table>
+  <h2>Graphics methods</h2>
+  <p><code>drawString(text, x, y)</code>, <code>drawLine</code>, <code>drawRect</code>, <code>fillRect</code>, <code>drawOval</code>, <code>setColor(Color.RED)</code>, <code>setFont</code>.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="start() may be called many times."><legend>1. Called only once at loading:</legend>
+<label><input type="radio" name="q1" value="a"> start()</label>
+<label><input type="radio" name="q1" value="b"> init()</label>
+<label><input type="radio" name="q1" value="c"> paint()</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="It receives a Graphics object."><legend>2. Drawing code belongs in:</legend>
+<label><input type="radio" name="q2" value="a"> stop()</label>
+<label><input type="radio" name="q2" value="b"> destroy()</label>
+<label><input type="radio" name="q2" value="c"> paint()</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="That is why it has no title bar."><legend>3. The class Applet directly extends:</legend>
+<label><input type="radio" name="q3" value="a"> Panel</label>
+<label><input type="radio" name="q3" value="b"> Frame</label>
+<label><input type="radio" name="q3" value="c"> Window</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(ix)</strong> · 1 mark · Which method is used to set the graphics current color to the specified color in the Graphics class?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>setColor(Color c)</code></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xii)</strong> · 1 mark · What is the length of the application box made by a program that draws “A Simple Applet” with drawString at 20, 20? Options: 20, 50, 100, system dependent.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>System dependent</strong> is the technically sound choice. The numbers 20, 20 are only the position of the text; the applet’s size comes from the <code>width</code> and <code>height</code> given in the HTML tag or by the viewer. Some keys may give 20, so confirm with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iii)</strong> · 1 mark · Is an applet used to create a static or a dynamic web page?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Dynamic</strong> (interactive) web pages.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B6</strong> · 5 marks · Discuss the applet life cycle indicating the functions.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/applet-life-cycle.svg" alt="Applet states and methods."></figure><table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Called</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td>init()</td><td>Once, when the applet is loaded</td><td>Initialize variables, add components</td></tr>
+<tr><td>start()</td><td>After init() and each time the page is shown again</td><td>Start or resume work, threads</td></tr>
+<tr><td>paint(Graphics g)</td><td>Whenever the applet must be drawn</td><td>Drawing, e.g. <code>g.drawString()</code></td></tr>
+<tr><td>stop()</td><td>When the user leaves the page</td><td>Pause work</td></tr>
+<tr><td>destroy()</td><td>Once, before the applet is removed</td><td>Release resources</td></tr></tbody></table><p>The first call order is init → start → paint; at the end stop → destroy. All except <code>paint()</code> come from <code>java.applet.Applet</code>; <code>paint()</code> comes from the AWT.</p><pre>import java.applet.Applet;
+import java.awt.Color;
+import java.awt.Graphics;
+
+/* &lt;applet code="LifeApplet" width="300" height="100"&gt;&lt;/applet&gt; */
+public class LifeApplet extends Applet {
+    private String log = "";
+    // once, when loaded
+    public void init()    { log += "init "; }
+    // each time the page is shown
+    public void start()   { log += "start "; }
+    // whenever it must be drawn
+    public void paint(Graphics g) {
+        g.setColor(Color.BLUE);
+        g.drawString(log, 20, 40);
+    }
+    // when the page is left
+    public void stop()    { log += "stop "; }
+    // once, before unloading
+    public void destroy() { }
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(a)</strong> · part of 15 marks · How is an applet different from a frame and a panel? Explain.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Applet</th><th scope="col">Frame</th><th scope="col">Panel</th></tr></thead><tbody>
+<tr><td>What it is</td><td>Small program run inside a web page</td><td>Top-level window</td><td>Simple container</td></tr>
+<tr><td>Superclass</td><td>Panel</td><td>Window</td><td>Container</td></tr>
+<tr><td>Title bar, border, menu</td><td>No</td><td>Yes</td><td>No</td></tr>
+<tr><td>Stands alone</td><td>No: needs a browser or viewer</td><td>Yes</td><td>No: placed inside another container</td></tr>
+<tr><td>Starts from</td><td>init(), start()</td><td>main()</td><td>Added with add()</td></tr>
+<tr><td>Life cycle methods</td><td>init, start, stop, destroy</td><td>None</td><td>None</td></tr>
+<tr><td>Default layout</td><td>FlowLayout</td><td>BorderLayout</td><td>FlowLayout</td></tr>
+<tr><td>Security</td><td>Sandbox restrictions</td><td>Normal application</td><td>Same as its container</td></tr></tbody></table><figure class="diagram wide"><img src="../../assets/gui-hierarchy.svg" alt="AWT and Swing hierarchy."></figure>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(b)</strong> · part of 15 marks · Discuss the applet life cycle indicating the functions.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/applet-life-cycle.svg" alt="Applet states and methods."></figure><table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Called</th><th scope="col">Use</th></tr></thead><tbody>
+<tr><td>init()</td><td>Once, when the applet is loaded</td><td>Initialize variables, add components</td></tr>
+<tr><td>start()</td><td>After init() and each time the page is shown again</td><td>Start or resume work, threads</td></tr>
+<tr><td>paint(Graphics g)</td><td>Whenever the applet must be drawn</td><td>Drawing, e.g. <code>g.drawString()</code></td></tr>
+<tr><td>stop()</td><td>When the user leaves the page</td><td>Pause work</td></tr>
+<tr><td>destroy()</td><td>Once, before the applet is removed</td><td>Release resources</td></tr></tbody></table><p>The first call order is init → start → paint; at the end stop → destroy. All except <code>paint()</code> come from <code>java.applet.Applet</code>; <code>paint()</code> comes from the AWT.</p><pre>import java.applet.Applet;
+import java.awt.Color;
+import java.awt.Graphics;
+
+/* &lt;applet code="LifeApplet" width="300" height="100"&gt;&lt;/applet&gt; */
+public class LifeApplet extends Applet {
+    private String log = "";
+    // once, when loaded
+    public void init()    { log += "init "; }
+    // each time the page is shown
+    public void start()   { log += "start "; }
+    // whenever it must be drawn
+    public void paint(Graphics g) {
+        g.setColor(Color.BLUE);
+        g.drawString(log, 20, 40);
+    }
+    // when the page is left
+    public void stop()    { log += "stop "; }
+    // once, before unloading
+    public void destroy() { }
+}</pre>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> P. Naughton and H. Schildt, <cite>The Complete Reference: Java 2</cite> (syllabus text 3), chapter on the Applet class. Current status: <a href="https://openjdk.org/jeps/504">JEP 504</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Recite the five methods in calling order, then check.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

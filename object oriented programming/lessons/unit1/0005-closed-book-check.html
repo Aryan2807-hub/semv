@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 1 · Lesson 05</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0004-complexity-and-optimization-of-adts.html">Previous: Lesson 04: Complexity and optimization of ADT operations</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-abstract-data-types-and-specification.html"><span class="lesson-number">Lesson 01</span> Abstract data types and their specification</a></li>
+      <li><a href="0002-concrete-state-invariant-abstraction-function.html"><span class="lesson-number">Lesson 02</span> Concrete state, invariant and abstraction function</a></li>
+      <li><a href="0003-the-text-example.html"><span class="lesson-number">Lesson 03</span> Implementing operations: the Text example</a></li>
+      <li><a href="0004-complexity-and-optimization-of-adts.html"><span class="lesson-number">Lesson 04</span> Complexity and optimization of ADT operations</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 05</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 1 / Lesson 05 / 45 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Explain information hiding and prove one operation correct from memory.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (5 marks · 8 minutes) — past paper</h2>
+  <p>Explain information hiding in the context of ADTs and its importance in software engineering. 2024–25, B3.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Definition</li><li>ADT example with hidden representation</li><li>At least four benefits</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Information hiding</strong> means a module shows only its interface and keeps its design decisions secret. In an ADT, clients see the operations and their specification; the <em>representation</em> (fields, arrays, pointers) and algorithms are hidden, usually with <code>private</code>.</p><figure class="diagram wide"><img src="../../assets/adt-wall.svg" alt="Client calls operations; the representation is behind a wall."></figure><p>Example: a client calls <code>s.push(10)</code>. Whether the stack uses an array or a linked list is hidden.</p><p><strong>Importance:</strong></p><ul><li><strong>Change safely:</strong> the array inside a stack can become a linked list without touching client code.</li><li><strong>Protects correctness:</strong> outsiders cannot put the data into an invalid state.</li><li><strong>Easier to understand:</strong> a client learns a few operations, not the internals.</li><li><strong>Parallel work and reuse:</strong> teams agree on the interface and work separately.</li><li><strong>Easier testing:</strong> each ADT is tested alone, against its specification.</li></ul>
+  </details><h2>Question B (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Analyze the time and space complexity of the operations in your ADTs. (b) Identify areas for optimization. 2024–25, C10.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>ADTs named first</li><li>Amortized argument for doubling</li><li>At least four improvements with effects</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>State the ADTs you use. Here: a stack (array and linked versions) and the Text type with a gap buffer.</p><table class="pair"><thead><tr><th scope="col">Operation</th><th scope="col">Array stack</th><th scope="col">Linked stack</th><th scope="col">Gap-buffer Text (length n)</th></tr></thead><tbody>
+<tr><td>Add</td><td>push: O(1) amortized, O(n) when it grows</td><td>push: O(1)</td><td>insert at the gap O(1) amortized; elsewhere O(distance moved), worst O(n)</td></tr>
+<tr><td>Remove</td><td>pop: O(1)</td><td>pop: O(1)</td><td>delete at the gap O(1); elsewhere worst O(n)</td></tr>
+<tr><td>Read</td><td>top: O(1)</td><td>top: O(1)</td><td>charAt: O(1)</td></tr>
+<tr><td>Whole value</td><td>print: O(n)</td><td>print: O(n)</td><td>toString: O(n)</td></tr>
+<tr><td>Space</td><td>O(n), up to half the array unused</td><td>O(n) plus one pointer per item</td><td>O(n) plus the gap</td></tr></tbody></table><p><strong>Why push is O(1) amortized.</strong> The array doubles when full. For n pushes the copying costs 1 + 2 + 4 + … &lt; 2n steps in total, so the average per push is constant, although one single push may cost O(n).</p><p><strong>Why Text insertion depends on position.</strong> The gap must move to the insertion point, copying one character per step. Typing at one place costs O(1) per character, because the gap is already there.</p><table class="pair"><thead><tr><th scope="col">Weak point</th><th scope="col">Improvement</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td>Growing the array by a fixed amount: n pushes cost O(n²)</td><td>Double the capacity</td><td>O(1) amortized push</td></tr>
+<tr><td>Array never shrinks</td><td>Halve it when only a quarter is used</td><td>Space stays O(n) without repeated resizing</td></tr>
+<tr><td>pop leaves an old reference in an object stack</td><td>Set the slot to null</td><td>Lets the garbage collector free it</td></tr>
+<tr><td>Moving the gap one character at a time</td><td>Use <code>System.arraycopy</code> for the block</td><td>Same order, much faster in practice</td></tr>
+<tr><td>Very long text with edits far apart</td><td>Use a list of lines, a rope or a piece table</td><td>Edits near O(log n) or per line</td></tr>
+<tr><td>Linear search in a list</td><td>Keep it sorted, or use a hash table</td><td>O(log n) or O(1) average</td></tr></tbody></table><p>Because the representation is hidden, all these changes leave client code untouched. Measure first (profile), then improve the operation used most.</p>
+  </details><h2>Question C (5 marks · 9 minutes) — original practice</h2>
+  <p>For an array stack, state the concrete state, invariant and abstraction function, and show that pop is correct.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Three definitions</li><li>Precondition used</li><li>Invariant re-established</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>Concrete state (a, n). Invariant 0 ≤ n ≤ a.length. abs(a, n) = ⟨a[0], …, a[n−1]⟩.</p><p><code>pop</code> requires a non-empty stack, so n ≥ 1. The code reduces n by 1 and returns a[n]. Now 0 ≤ n &lt; a.length, so the invariant holds. abs becomes ⟨a[0], …, a[n−1]⟩ with the old last item removed, and that item is returned, as specified.</p>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Lesson 02."><legend>1. Two different arrays can represent the same stack because abs is:</legend>
+<label><input type="radio" name="q1" value="a"> many to one</label>
+<label><input type="radio" name="q1" value="b"> one to many</label>
+<label><input type="radio" name="q1" value="c"> zero to one</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 01."><legend>2. top(s) requires that the stack is:</legend>
+<label><input type="radio" name="q2" value="a"> full</label>
+<label><input type="radio" name="q2" value="b"> empty</label>
+<label><input type="radio" name="q2" value="c"> nonempty</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, PCC-CS503 Unit 1.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>37 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 37</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0036-software-documentation.html">Previous: Lesson 36: Software documentation</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 37</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 37 / 60 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Write a GUI program and two theory answers from memory.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Write a Swing program to add two numbers and display the result. (b) Explain the event delegation model. (c) Differences between Swing and AWT. 2025–26, C10.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Imports, frame, components, listener</li><li>Text parsed to numbers</li><li>Source, event object, listener and registration</li><li>At least three differences</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<pre>import java.awt.GridLayout;
+import javax.swing.*;
+
+public class AddSwing extends JFrame {
+    private final JTextField a = new JTextField(), b = new JTextField();
+    private final JLabel result = new JLabel("-");
+
+    AddSwing() {
+        super("Add two numbers");
+        setLayout(new GridLayout(4, 2, 5, 5));
+        JButton add = new JButton("Add");
+        add(new JLabel("First number"));   add(a);
+        add(new JLabel("Second number"));  add(b);
+        add(new JLabel("Result"));         add(result);
+        add(add);
+        // runs when the button is clicked
+        add.addActionListener(e -&gt; {
+            try {
+                double sum = Double.parseDouble(a.getText()) + Double.parseDouble(b.getText());
+                result.setText("" + sum);
+            } catch (NumberFormatException ex) {
+                result.setText("Enter numbers only");
+            }
+        });
+        pack();
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new AddSwing().setVisible(true));
+    }
+}</pre><p>Entering 2.5 and 4 and clicking <em>Add</em> shows 6.5. Letters show “Enter numbers only”.</p><figure class="diagram wide"><img src="../../assets/event-delegation.svg" alt="Source, event object and listener."></figure><p>In the <strong>event delegation model</strong> a component does not handle its own events. It <em>delegates</em> them to separate listener objects.</p><table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Role</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Event source</td><td>Generates the event</td><td>JButton</td></tr>
+<tr><td>Event object</td><td>Describes what happened</td><td>ActionEvent</td></tr>
+<tr><td>Event listener</td><td>Receives and handles it</td><td>Object implementing ActionListener</td></tr></tbody></table><p><strong>Working:</strong></p><ol><li>The listener class implements the listener interface.</li><li>It is registered with the source: <code>button.addActionListener(listener)</code>.</li><li>The user acts; the source creates an event object.</li><li>The source calls the listener’s method, passing the event: <code>actionPerformed(e)</code>.</li><li>The listener uses the event (<code>e.getSource()</code>) and responds.</li></ol><p><strong>Advantage:</strong> interface code and handling code are separate, and only registered listeners are called.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">AWT</th><th scope="col">Swing</th></tr></thead><tbody>
+<tr><td>Package</td><td><code>java.awt</code></td><td><code>javax.swing</code></td></tr>
+<tr><td>Components</td><td>Heavyweight: drawn by the operating system</td><td>Lightweight: drawn in Java (except top-level windows)</td></tr>
+<tr><td>Look</td><td>Follows the platform</td><td>Same everywhere; pluggable look and feel</td></tr>
+<tr><td>Range</td><td>Basic: Button, Label</td><td>Rich: JTable, JTree, JTabbedPane</td></tr>
+<tr><td>MVC</td><td>Not used</td><td>Component models follow it</td></tr>
+<tr><td>Names</td><td>Button</td><td>JButton</td></tr></tbody></table>
+  </details><h2>Question B (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Explain the Unified Process. (b) Its phases, disciplines and best practices. (c) Examples of applying it. 2024–25, C9.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Three characteristics</li><li>Four phases with goals</li><li>Six best practices</li><li>One project taken through all phases</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Unified Process</strong> is an <strong>iterative and incremental</strong> process framework for object-oriented software, developed by Jacobson, Booch and Rumbaugh. It uses UML for its models. The Rational Unified Process (RUP) is its best-known version.</p><p><strong>Main characteristics:</strong></p><ul><li><strong>Use-case driven:</strong> use cases guide requirements, design and testing.</li><li><strong>Architecture-centric:</strong> a stable architecture is built early.</li><li><strong>Iterative and incremental:</strong> work proceeds in short iterations, each giving a tested increment.</li><li><strong>Risk-focused:</strong> the greatest risks are attacked first.</li></ul><p>It is organized in two dimensions: <strong>phases</strong> over time, and <strong>disciplines</strong> by kind of work.</p><figure class="diagram wide"><img src="../../assets/unified-process.svg" alt="Phases across, disciplines down."></figure><table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">Goal</th><th scope="col">Ends with</th></tr></thead><tbody>
+<tr><td>Inception</td><td>Scope, vision, business case, main risks</td><td>Lifecycle objectives milestone</td></tr>
+<tr><td>Elaboration</td><td>Most requirements, stable architecture, major risks removed</td><td>Lifecycle architecture milestone</td></tr>
+<tr><td>Construction</td><td>Build the system in iterations</td><td>Initial operational capability</td></tr>
+<tr><td>Transition</td><td>Deploy to users, train, correct</td><td>Product release</td></tr></tbody></table><p><strong>Disciplines (RUP):</strong> six engineering: business modelling, requirements, analysis and design, implementation, test, deployment; three supporting: configuration and change management, project management, environment.</p><p><strong>Six best practices:</strong> develop iteratively · manage requirements · use component-based architecture · model visually (UML) · verify quality continuously · control changes.</p><p><strong>Example: online library system</strong> (iteration counts are illustrative).</p><table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">What the team does</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Inception (1 iteration)</td><td>Vision; list use cases: search, issue, return, pay fine; note the risk of linking to the old database</td><td>Go-ahead decision</td></tr>
+<tr><td>Elaboration (2)</td><td>Write the main use cases in detail; draw class and sequence diagrams; build a working skeleton that issues one book through the old database</td><td>Tested architecture, biggest risk removed</td></tr>
+<tr><td>Construction (4)</td><td>Add return, fines, reservation and reports, testing each iteration</td><td>Beta version</td></tr>
+<tr><td>Transition (2)</td><td>Pilot in one department, train librarians, move data, fix defects</td><td>Release 1.0</td></tr></tbody></table><p><strong>A second example:</strong> for a mobile banking app, security and payment-gateway integration are the high risks, so they are built and tested in elaboration, before screens such as the branch locator.</p>
+  </details><h2>Question C (5 marks · 8 minutes) — original practice</h2>
+  <p>What are generics? Explain with an example, and give two limits.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Type as a parameter</li><li>Generic class or method</li><li>Primitives and erasure</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Generics</strong> let classes and methods take types as parameters, so that the compiler checks type use and no casts are needed.</p><pre>// generic class
+class Pair&lt;A, B&gt; {
+    private final A first; private final B second;
+    Pair(A first, B second) { this.first = first; this.second = second; }
+    A getFirst() { return first; }
+    B getSecond() { return second; }
+}
+
+public class GenericsDemo {
+    // bounded generic method
+    static &lt;T extends Comparable&lt;T&gt;&gt; T max(T a, T b) {
+        return a.compareTo(b) &gt;= 0 ? a : b;
+    }
+    // wildcard
+    static double sum(java.util.List&lt;? extends Number&gt; list) {
+        double s = 0;
+        for (Number n : list) s += n.doubleValue();
+        return s;
+    }
+    public static void main(String[] args) {
+        Pair&lt;String, Integer&gt; p = new Pair&lt;&gt;("Asha", 91);
+        // no cast needed
+        int marks = p.getSecond();
+        System.out.println(p.getFirst() + " " + marks);
+        System.out.println(max(3, 7) + " " + max("pen", "ink"));
+        System.out.println(sum(java.util.List.of(1, 2.5, 3)));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha 91
+7 pen
+6.5</pre><p><strong>Limits:</strong> primitives cannot be type arguments (use Integer, not int); because of type erasure, <code>new T()</code> is not allowed.</p>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Lesson 33."><legend>1. A Panel has a title bar:</legend>
+<label><input type="radio" name="q1" value="a"> always</label>
+<label><input type="radio" name="q1" value="b"> never</label>
+<label><input type="radio" name="q1" value="c"> sometimes</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Lessons 10 and 30."><legend>2. HashMap keys need equals and:</legend>
+<label><input type="radio" name="q2" value="a"> hashCode</label>
+<label><input type="radio" name="q2" value="b"> toString</label>
+<label><input type="radio" name="q2" value="c"> compareTo</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 35."><legend>3. The last UP phase is:</legend>
+<label><input type="radio" name="q3" value="a"> inception</label>
+<label><input type="radio" name="q3" value="b"> construction</label>
+<label><input type="radio" name="q3" value="c"> transition</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, PCC-CS503 Unit 5.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

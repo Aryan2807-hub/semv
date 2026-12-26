@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 3 · Lesson 22</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0021-observer-and-decorator.html">Previous: Lesson 21: Observer and Decorator in one system</a>
+    </div>
+    <ol start="15">
+      <li><a href="0015-inheritance-super-and-final.html"><span class="lesson-number">Lesson 15</span> Inheritance, super and final</a></li>
+      <li><a href="0016-overriding-and-dynamic-dispatch.html"><span class="lesson-number">Lesson 16</span> Overriding and dynamic method dispatch</a></li>
+      <li><a href="0017-abstract-classes-and-interfaces.html"><span class="lesson-number">Lesson 17</span> Abstract classes and interfaces</a></li>
+      <li><a href="0018-links-and-associations.html"><span class="lesson-number">Lesson 18</span> Links, associations and qualified association</a></li>
+      <li><a href="0019-design-patterns-and-classification.html"><span class="lesson-number">Lesson 19</span> Design patterns and their classification</a></li>
+      <li><a href="0020-iterator-pattern.html"><span class="lesson-number">Lesson 20</span> The Iterator pattern</a></li>
+      <li><a href="0021-observer-and-decorator.html"><span class="lesson-number">Lesson 21</span> Observer and Decorator in one system</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 22</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Lesson 22 / 60 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Write three real long answers.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Shape with circle and triangle children. (b) How run-time polymorphism is achieved in it. (c) The super keyword. 2025–26, C9.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Class declared abstract</li><li>Both areas correct</li><li>Three conditions of run-time polymorphism</li><li>Three uses of super</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>A class with an abstract method must itself be declared <code>abstract</code>.</p><pre>abstract class Shape {
+    double dimension1, dimension2, area;
+    Shape(double d1, double d2) { dimension1 = d1; dimension2 = d2; }
+    // no body: children must define it
+    abstract void calculate_area();
+    void show() {
+        System.out.printf("%s area = %.2f%n", getClass().getSimpleName(), area);
+    }
+}
+class Circle extends Shape {
+    Circle(double radius) { super(radius, 0); }
+    @Override void calculate_area() { area = Math.PI * dimension1 * dimension1; }
+}
+class Triangle extends Shape {
+    Triangle(double base, double height) { super(base, height); }
+    @Override void calculate_area() { area = 0.5 * dimension1 * dimension2; }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(7), new Triangle(10, 6) };
+        for (Shape s : shapes) {
+            // run-time polymorphism
+            s.calculate_area();
+            s.show();
+        }
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Circle area = 153.94
+Triangle area = 30.00</pre><p>Circle: π × 7² = 153.94. Triangle: ½ × 10 × 6 = 30.</p><p>Run-time polymorphism needs three things, all present in part (a):</p><ol><li><strong>Inheritance:</strong> Circle and Triangle extend Shape.</li><li><strong>Overriding:</strong> each defines its own <code>calculate_area()</code>.</li><li><strong>A superclass reference to a subclass object:</strong> <code>Shape s = new Circle(7);</code></li></ol><p>In the loop, the same statement <code>s.calculate_area();</code> executes twice. The compiler only checks that Shape has such a method. At run time the JVM looks at the object:</p><table class="pair"><thead><tr><th scope="col">Pass</th><th scope="col">Object in s</th><th scope="col">Method that runs</th><th scope="col">Area</th></tr></thead><tbody>
+<tr><td>1</td><td>Circle</td><td>Circle.calculate_area()</td><td>153.94</td></tr>
+<tr><td>2</td><td>Triangle</td><td>Triangle.calculate_area()</td><td>30.00</td></tr></tbody></table><p>One call, two behaviours. A Square added later would work in the same loop with no change to it.</p><p><code>super</code> refers to the immediate superclass part of the current object. Its three uses are numbered in the program.</p><pre>class Person {
+    String title = "Person";
+    Person(String name) { System.out.println("Person constructor: " + name); }
+    void work() { System.out.println("Person works"); }
+}
+class Teacher extends Person {
+    String title = "Teacher";
+    Teacher(String name) {
+        // 1. parent constructor, first statement
+        super(name);
+        System.out.println("Teacher constructor");
+    }
+    @Override void work() {
+        // 2. parent version of the method
+        super.work();
+        System.out.println("Teacher teaches");
+    }
+    // 3. parent field
+    void titles() { System.out.println(super.title + " / " + this.title); }
+}
+
+public class SuperDemo {
+    public static void main(String[] args) {
+        Teacher t = new Teacher("Mitra");
+        t.work();
+        t.titles();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Person constructor: Mitra
+Teacher constructor
+Person works
+Teacher teaches
+Person / Teacher</pre><p><code>super(…)</code> must be the first statement of the constructor. If you leave it out, the compiler inserts <code>super()</code>.</p>
+  </details><h2>Question B (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Iterator pattern. (b) Its working with a program. (c) Final method. 2025–26, C11.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Intent sentence</li><li>Four participants</li><li>hasNext and next written correctly</li><li>Final method inherited but not overridden</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Iterator</strong> pattern (behavioural) gives a way to access the elements of a collection <strong>one after another without exposing its internal representation</strong>.</p><figure class="diagram wide"><img src="../../assets/iterator-pattern.svg" alt="Iterator pattern class diagram."></figure><table class="pair"><thead><tr><th scope="col">Participant</th><th scope="col">Role</th><th scope="col">In the example</th></tr></thead><tbody>
+<tr><td>Iterator</td><td>Interface: hasNext(), next()</td><td><code>java.util.Iterator</code></td></tr>
+<tr><td>Concrete iterator</td><td>Keeps the current position</td><td>NameIterator</td></tr>
+<tr><td>Aggregate</td><td>Interface that creates an iterator</td><td><code>java.lang.Iterable</code></td></tr>
+<tr><td>Concrete aggregate</td><td>The collection</td><td>NameList</td></tr></tbody></table><p><strong>Benefits:</strong> the collection stays encapsulated, several traversals can run at once, and all collections are used in the same way.</p><p><strong>Working:</strong></p><ol><li>The client asks the collection for an iterator: <code>list.iterator()</code>.</li><li>The iterator starts before the first element, with position 0.</li><li><code>hasNext()</code> says whether an element remains.</li><li><code>next()</code> returns the current element and moves forward.</li><li>The loop stops when <code>hasNext()</code> is false.</li></ol><pre>import java.util.Iterator;
+import java.util.NoSuchElementException;
+
+// concrete aggregate
+class NameList implements Iterable&lt;String&gt; {
+    // representation stays hidden
+    private final String[] names;
+    NameList(String... names) { this.names = names; }
+
+    public Iterator&lt;String&gt; iterator() { return new NameIterator(); }
+
+    // concrete iterator
+    private class NameIterator implements Iterator&lt;String&gt; {
+        // position of this traversal
+        private int next = 0;
+        public boolean hasNext() { return next &lt; names.length; }
+        public String next() {
+            if (!hasNext()) throw new NoSuchElementException();
+            return names[next++];
+        }
+    }
+}
+
+public class IteratorDemo {
+    public static void main(String[] args) {
+        NameList list = new NameList("Asha", "Ravi", "Tina");
+        Iterator&lt;String&gt; it = list.iterator();
+        while (it.hasNext()) System.out.print(it.next() + " ");
+        System.out.println();
+        // for-each uses iterator()
+        for (String s : list) System.out.print(s.length() + " ");
+        System.out.println();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha Ravi Tina 
+4 4 4</pre><p>The client never sees that <code>names</code> is an array. If it became a linked list, the client would not change. The second loop shows that Java’s for-each is this pattern in the language.</p><p>A <strong>final method</strong> is a method declared with <code>final</code>. A subclass <strong>inherits it and can call it but cannot override it</strong>. Use it when the behaviour must stay the same in every subclass, as with an interest rule or a security check.</p><pre>class Bank {
+    final double RATE = 7.5;                        // constant
+    // cannot be overridden
+    final double interest(double principal) {
+        return principal * RATE / 100;
+    }
+}
+class BranchBank extends Bank {
+    // double interest(double p) { return 0; }      // compile-time error if uncommented
+    // but inherited
+    double yearEnd(double principal) { return principal + interest(principal); }
+}
+
+public class FinalDemo {
+    public static void main(String[] args) {
+        System.out.println(new BranchBank().yearEnd(1000));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">1075.0</pre><p>Uncommenting the marked line gives a compile-time error saying that the overridden method is final. A final method can still be overloaded. A <code>final</code> class, such as String, cannot be extended at all.</p>
+  </details><h2>Question C (5 marks · 8 minutes) — past paper</h2>
+  <p>Why can multiple inheritance be implemented by using interfaces but not by classes? 2025–26, B6.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Diamond drawn</li><li>Ambiguity explained</li><li>One body in the implementing class</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>With classes it is not allowed.</strong> If B and C both override <code>show()</code> from A, and D could extend both, a call to <code>d.show()</code> would be ambiguous. This is the <strong>diamond problem</strong>. Java avoids it: <code>class D extends B, C</code> is a compile-time error.</p><figure class="diagram wide"><img src="../../assets/diamond-problem.svg" alt="Ambiguity with classes, none with interfaces."></figure><p><strong>With interfaces it is allowed</strong>, because an abstract interface method has no body. D must supply the one and only body, so there is nothing ambiguous. (If two interfaces give <em>default</em> bodies for the same method, the compiler forces D to override it.) Interfaces also carry no instance fields, so no duplicate state arises.</p><pre>interface I { void show(); }
+interface J { void show(); }
+class D implements I, J {
+    public void show() { System.out.println("D’s own body"); }   // serves both
+}</pre>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Lesson 16."><legend>1. Dynamic dispatch depends on the type of the:</legend>
+<label><input type="radio" name="q1" value="a"> reference</label>
+<label><input type="radio" name="q1" value="b"> object</label>
+<label><input type="radio" name="q1" value="c"> variable</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Lesson 19."><legend>2. Singleton is a pattern that is:</legend>
+<label><input type="radio" name="q2" value="a"> creational</label>
+<label><input type="radio" name="q2" value="b"> structural</label>
+<label><input type="radio" name="q2" value="c"> behavioural</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 17. Subclasses call it with super."><legend>3. An abstract class can have a:</legend>
+<label><input type="radio" name="q3" value="a"> object</label>
+<label><input type="radio" name="q3" value="b"> duplicate</label>
+<label><input type="radio" name="q3" value="c"> constructor</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, PCC-CS503 Unit 3.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

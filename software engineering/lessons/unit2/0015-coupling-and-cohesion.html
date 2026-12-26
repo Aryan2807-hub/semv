@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 · Coupling and cohesion</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 2 · Lesson 15</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0014-partitioning-top-down-bottom-up-structure-chart.html">Previous: Lesson 14: Partitioning, top-down and bottom-up design, structure charts</a>
+      <a rel="next" href="0016-function-vs-object-oriented.html">Next: Lesson 16: Functional versus object-oriented approach</a>
+    </div>
+    <ol start="10">
+      <li><a href="0010-context-diagram-and-dfd-basics.html"><span class="lesson-number">Lesson 10</span> Context diagram and DFD basics</a></li>
+      <li><a href="0011-dfd-worked-problems.html"><span class="lesson-number">Lesson 11</span> DFD worked problems</a></li>
+      <li><a href="0012-data-dictionary.html"><span class="lesson-number">Lesson 12</span> Data dictionary</a></li>
+      <li><a href="0013-decision-tree-table-structured-english.html"><span class="lesson-number">Lesson 13</span> Decision tree, decision table and structured English</a></li>
+      <li><a href="0014-partitioning-top-down-bottom-up-structure-chart.html"><span class="lesson-number">Lesson 14</span> Partitioning, top-down and bottom-up design, structure charts</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 15</span> Coupling and cohesion</span></li>
+      <li><a href="0016-function-vs-object-oriented.html"><span class="lesson-number">Lesson 16</span> Functional versus object-oriented approach</a></li>
+      <li><a href="0017-closed-book-check.html"><span class="lesson-number">Lesson 17</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 2 / Lesson 15 / 14 minutes</p>
+    <h1>Coupling and cohesion</h1>
+    <p>The most repeated topic of this unit: eight entries across all four papers.</p>
+  </header>
+  <p><strong>Coupling</strong> is the degree of interdependence between modules. <strong>Cohesion</strong> is the degree to which the elements inside one module belong together.</p>
+  <p><a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK</a> defines coupling as “a measure of the interdependence among modules in a computer program” and cohesion as “a measure of the strength of association of the elements within a module”.</p>
+  <h2>Types of coupling</h2>
+  <table class="pair"><thead><tr><th scope="col">Type (best to worst)</th><th scope="col">Modules are linked by</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>1 Data</td><td>Elementary data items passed as parameters</td><td><code>area(length, width)</code></td></tr>
+<tr><td>2 Stamp</td><td>A whole record passed when only part is needed</td><td>Passing the Employee record to print a name</td></tr>
+<tr><td>3 Control</td><td>A flag that directs the other module’s logic</td><td><code>report(type = 2)</code></td></tr>
+<tr><td>4 External*</td><td>Externally imposed format, device or protocol</td><td>Two modules tied to one file format</td></tr>
+<tr><td>5 Common</td><td>Shared global data</td><td>Both update global <code>total</code></td></tr>
+<tr><td>6 Content</td><td>One changes or jumps into another’s code or data</td><td>Branching into another module</td></tr></tbody></table>
+  <p class="mnemonic">Data · Stamp · Control · External · Common · Content (best → worst)</p>
+  <h2>Types of cohesion</h2>
+  <table class="pair"><thead><tr><th scope="col">Type (worst to best)</th><th scope="col">Elements are together because</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>1 Coincidental</td><td>No reason</td><td>Misc utilities</td></tr>
+<tr><td>2 Logical</td><td>Similar kind of work, chosen by a flag</td><td>All input routines</td></tr>
+<tr><td>3 Temporal</td><td>Done at the same time</td><td>Initialization at start-up</td></tr>
+<tr><td>4 Procedural</td><td>Steps of one procedure, in order</td><td>Check a card, then open a gate</td></tr>
+<tr><td>5 Communicational</td><td>Work on the same data</td><td>Update and print the same record</td></tr>
+<tr><td>6 Sequential</td><td>Output of one is input to the next</td><td>Read, then sort, then display</td></tr>
+<tr><td>7 Functional</td><td>All needed for one single task</td><td>Compute square root</td></tr></tbody></table>
+  <p class="mnemonic">Coincidental · Logical · Temporal · Procedural · Communicational · Sequential · Functional (worst → best)</p>
+  <h2>Why low coupling and high cohesion</h2>
+  <ol><li><strong>Easy to understand:</strong> a module with one clear task can be read alone.</li><li><strong>Easy to change:</strong> with few links, a change in one module seldom affects others (no ripple effect).</li><li><strong>Fewer errors spread:</strong> a fault stays inside its module.</li><li><strong>Easy to test:</strong> modules can be tested separately with few stubs and drivers.</li><li><strong>Reusable:</strong> an independent, single-purpose module can be used elsewhere.</li><li><strong>Parallel work:</strong> different people can develop modules at the same time.</li></ol><p>A module with high cohesion and low coupling is <strong>functionally independent</strong>. Example: <code>computeTax(income)</code> does one job and needs only one value, so it can be tested, changed or reused alone.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Only needed elementary items are passed."><legend>1. The best type of coupling is:</legend>
+<label><input type="radio" name="q1" value="a"> stamp</label>
+<label><input type="radio" name="q1" value="b"> data</label>
+<label><input type="radio" name="q1" value="c"> common</label>
+<label><input type="radio" name="q1" value="d"> control</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Related only by time."><legend>2. Modules grouped because they run at start-up show:</legend>
+<label><input type="radio" name="q2" value="a"> temporal cohesion</label>
+<label><input type="radio" name="q2" value="b"> functional cohesion</label>
+<label><input type="radio" name="q2" value="c"> sequential cohesion</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="One module reaches inside another."><legend>3. The worst type of coupling is:</legend>
+<label><input type="radio" name="q3" value="a"> control</label>
+<label><input type="radio" name="q3" value="b"> common</label>
+<label><input type="radio" name="q3" value="c"> content</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(v)</strong> · 1 mark · To achieve good design, modules should have: (a) low coupling, low cohesion (b) low coupling, high cohesion (c) high coupling, low cohesion (d) high coupling, high cohesion.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) Low coupling, high cohesion.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(a)</strong> · part of 15 marks · Define coupling and cohesion. What are the different types of coupling possible between modules of a software system?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling</strong> is the degree of interdependence between modules. <strong>Cohesion</strong> is the degree to which the elements inside one module belong together.</p><table class="pair"><thead><tr><th scope="col">Type (best to worst)</th><th scope="col">Modules are linked by</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>1 Data</td><td>Elementary data items passed as parameters</td><td><code>area(length, width)</code></td></tr>
+<tr><td>2 Stamp</td><td>A whole record passed when only part is needed</td><td>Passing the Employee record to print a name</td></tr>
+<tr><td>3 Control</td><td>A flag that directs the other module’s logic</td><td><code>report(type = 2)</code></td></tr>
+<tr><td>4 External*</td><td>Externally imposed format, device or protocol</td><td>Two modules tied to one file format</td></tr>
+<tr><td>5 Common</td><td>Shared global data</td><td>Both update global <code>total</code></td></tr>
+<tr><td>6 Content</td><td>One changes or jumps into another’s code or data</td><td>Branching into another module</td></tr></tbody></table><p>*External coupling is in Pressman’s list; Mall’s list has five types (data, stamp, control, common, content).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(b)</strong> · part of 15 marks · Discuss why “low coupling and high cohesion” are features of good design.</p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Easy to understand:</strong> a module with one clear task can be read alone.</li><li><strong>Easy to change:</strong> with few links, a change in one module seldom affects others (no ripple effect).</li><li><strong>Fewer errors spread:</strong> a fault stays inside its module.</li><li><strong>Easy to test:</strong> modules can be tested separately with few stubs and drivers.</li><li><strong>Reusable:</strong> an independent, single-purpose module can be used elsewhere.</li><li><strong>Parallel work:</strong> different people can develop modules at the same time.</li></ol><p>A module with high cohesion and low coupling is <strong>functionally independent</strong>. Example: <code>computeTax(income)</code> does one job and needs only one value, so it can be tested, changed or reused alone.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(x)</strong> · 1 mark · What type of coupling is it if two modules share some global data items?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Common coupling.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B6</strong> · 5 marks · What is coupling and cohesion? Briefly explain the different types of cohesion.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling</strong> is the degree of interdependence between modules. <strong>Cohesion</strong> is the degree to which the elements inside one module belong together.</p><table class="pair"><thead><tr><th scope="col">Type (worst to best)</th><th scope="col">Elements are together because</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>1 Coincidental</td><td>No reason</td><td>Misc utilities</td></tr>
+<tr><td>2 Logical</td><td>Similar kind of work, chosen by a flag</td><td>All input routines</td></tr>
+<tr><td>3 Temporal</td><td>Done at the same time</td><td>Initialization at start-up</td></tr>
+<tr><td>4 Procedural</td><td>Steps of one procedure, in order</td><td>Check a card, then open a gate</td></tr>
+<tr><td>5 Communicational</td><td>Work on the same data</td><td>Update and print the same record</td></tr>
+<tr><td>6 Sequential</td><td>Output of one is input to the next</td><td>Read, then sort, then display</td></tr>
+<tr><td>7 Functional</td><td>All needed for one single task</td><td>Compute square root</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(a)</strong> · 4 marks · What problems are likely to arise if two modules have high coupling and low cohesion?</p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>Ripple effect:</strong> changing one module forces changes in the other.</li><li><strong>Hard to understand:</strong> neither module can be read without the other, and each does several unrelated things.</li><li><strong>Hard to test and debug:</strong> they cannot be tested alone, and a fault in one shows up in the other.</li><li><strong>Poor reuse:</strong> taking one module means taking both.</li><li><strong>Slow development:</strong> two people cannot work on them independently, so maintenance cost rises.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B6</strong> · 5 marks · Discuss why “low coupling and high cohesion” are features of good design.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling</strong> is the degree of interdependence between modules. <strong>Cohesion</strong> is the degree to which the elements inside one module belong together.</p><ol><li><strong>Easy to understand:</strong> a module with one clear task can be read alone.</li><li><strong>Easy to change:</strong> with few links, a change in one module seldom affects others (no ripple effect).</li><li><strong>Fewer errors spread:</strong> a fault stays inside its module.</li><li><strong>Easy to test:</strong> modules can be tested separately with few stubs and drivers.</li><li><strong>Reusable:</strong> an independent, single-purpose module can be used elsewhere.</li><li><strong>Parallel work:</strong> different people can develop modules at the same time.</li></ol><p>A module with high cohesion and low coupling is <strong>functionally independent</strong>. Example: <code>computeTax(income)</code> does one job and needs only one value, so it can be tested, changed or reused alone.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vi)</strong> · 1 mark · ___ between two modules is a measure of the degree of interaction.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Coupling.</strong></p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a>, Software Design. Textbook: Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), chapter on software design.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write both lists in order from memory; check them tomorrow.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

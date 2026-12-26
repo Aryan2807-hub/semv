@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">State chart of a library book copy</title><desc id="d">States Available, Reserved, Issued and Lost with event, guard and action labels on the transitions.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="780" height="300" fill="#fdfafa"/>
+<ellipse cx="40" cy="80" rx="9.0" ry="9.0" fill="#272638" stroke="#272638" stroke-width="1.5"/>
+<rect x="120.0" y="57.0" width="120" height="46" rx="14" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="180.0" y="84.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Available</text>
+<rect x="460.0" y="57.0" width="120" height="46" rx="14" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="520.0" y="84.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Issued</text>
+<rect x="290.0" y="207.0" width="120" height="46" rx="14" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="350.0" y="234.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Reserved</text>
+<rect x="620.0" y="207.0" width="120" height="46" rx="14" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="680.0" y="234.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Lost</text>
+<ellipse cx="520" cy="230" rx="12.0" ry="12.0" fill="#fdfafa" stroke="#272638" stroke-width="1.5"/>
+<ellipse cx="520" cy="230" rx="6.0" ry="6.0" fill="#272638" stroke="#272638" stroke-width="1.5"/>
+<path d="M49.0,80.0 Q84.5,80.0 120.0,80.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M240.0,70.1 Q350.0,52.0 460.0,70.1" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M460.0,89.9 Q350.0,108.0 240.0,89.9" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M493.9,103.0 Q435.0,155.0 376.1,207.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M323.9,207.0 Q265.0,155.0 206.1,103.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M544.5,103.0 Q600.0,155.0 655.5,207.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M620.0,230.0 Q576.0,230.0 532.0,230.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M407.0,207.0 Q461.5,185.0 507.2,103.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="243.0" y="49.3" width="214.0" height="16.4" fill="#fdfafa"/><text x="350.0" y="61.3" font-size="12" text-anchor="middle" fill="#554e63">issue [member valid] / set due date</text>
+<rect x="279.0" y="97.1" width="142.0" height="16.4" fill="#fdfafa"/><text x="350.0" y="109.1" font-size="12" text-anchor="middle" fill="#554e63">return [no reservation]</text>
+<rect x="382.0" y="147.2" width="106.0" height="16.4" fill="#fdfafa"/><text x="435.0" y="159.2" font-size="12" text-anchor="middle" fill="#554e63">return [reserved]</text>
+<rect x="224.0" y="140.0" width="70.0" height="30.8" fill="#fdfafa"/><text x="259.0" y="152.0" font-size="12" text-anchor="middle" fill="#554e63">reservation</text><text x="259.0" y="166.4" font-size="12" text-anchor="middle" fill="#554e63">expired</text>
+<rect x="559.0" y="147.2" width="82.0" height="16.4" fill="#fdfafa"/><text x="600.0" y="159.2" font-size="12" text-anchor="middle" fill="#554e63">reported lost</text>
+<rect x="547.0" y="210.2" width="58.0" height="16.4" fill="#fdfafa"/><text x="576.0" y="222.2" font-size="12" text-anchor="middle" fill="#554e63">write off</text>
+<rect x="429.0" y="184.4" width="46.0" height="16.4" fill="#fdfafa"/><text x="452.0" y="196.4" font-size="12" text-anchor="middle" fill="#554e63">collect</text>
+</svg>

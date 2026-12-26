@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23 · White-box testing and cyclomatic complexity</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 23</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0022-black-box-testing.html">Previous: Lesson 22: Black-box testing</a>
+      <a rel="next" href="0024-reliability-metrics-monitoring-control.html">Next: Lesson 24: Reliability, metrics, monitoring and control</a>
+    </div>
+    <ol start="18">
+      <li><a href="0018-programming-styles-standards-and-reuse.html"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</a></li>
+      <li><a href="0019-system-documentation.html"><span class="lesson-number">Lesson 19</span> System documentation</a></li>
+      <li><a href="0020-verification-validation-and-testing-process.html"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</a></li>
+      <li><a href="0021-levels-of-testing.html"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</a></li>
+      <li><a href="0022-black-box-testing.html"><span class="lesson-number">Lesson 22</span> Black-box testing</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</span></li>
+      <li><a href="0024-reliability-metrics-monitoring-control.html"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 23 / 20 minutes</p>
+    <h1>White-box testing and cyclomatic complexity</h1>
+    <p>Draw a flow graph, compute V(G) three ways, and list the basis paths.</p>
+  </header>
+  <h2>Coverage criteria</h2>
+  <table class="pair"><thead><tr><th scope="col">Criterion</th><th scope="col">Requires</th><th scope="col">Strength</th></tr></thead><tbody>
+<tr><td>Statement</td><td>Every statement executed</td><td>Weakest</td></tr>
+<tr><td>Branch</td><td>Every decision true and false</td><td>Includes statement coverage</td></tr>
+<tr><td>Condition</td><td>Every simple condition true and false</td><td>Finds errors in compound conditions</td></tr>
+<tr><td>Path (basis)</td><td>Every linearly independent path</td><td>Includes branch coverage</td></tr></tbody></table>
+  <h2>Cyclomatic complexity in five steps</h2>
+  <ol><li>Number the statements; group straight-line statements into one node.</li><li>Draw the <strong>control flow graph</strong>: nodes are statements, edges are transfers of control.</li><li>Compute <strong>V(G)</strong>: E − N + 2, or decisions + 1, or bounded regions + 1.</li><li>List V(G) independent paths; each must add at least one new edge.</li><li>Choose inputs that force each path.</li></ol>
+  <p>NIST’s <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-235.pdf">structured testing report</a> defines v(G) as e − n + 2 and supports a limit of 10 per module, noting that limits up to 15 have also worked.</p>
+  <table class="trace"><thead><tr><th scope="col">V(G)</th><th scope="col">Meaning (common guide)</th></tr></thead><tbody>
+<tr><td>1–10</td><td>Simple, low risk</td></tr>
+<tr><td>11–20</td><td>Moderate</td></tr>
+<tr><td>21–50</td><td>Complex, high risk</td></tr>
+<tr><td>over 50</td><td>Practically untestable</td></tr></tbody></table>
+  <h2>Worked example</h2>
+  <figure class="diagram wide"><img src="../../assets/cfg-subtraction.svg" alt="Flow graph of the subtraction program."><figcaption>The 2024–25 subtraction question. One decision, so V(G) = 2.</figcaption></figure>
+  <h2>Black box and white box compared</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Black-box testing</th><th scope="col">White-box testing</th></tr></thead><tbody>
+<tr><td>Also called</td><td>Functional, behavioural</td><td>Structural, glass-box, clear-box</td></tr>
+<tr><td>Based on</td><td>Requirements (SRS)</td><td>Code structure</td></tr>
+<tr><td>Code knowledge</td><td>Not needed</td><td>Needed</td></tr>
+<tr><td>Done by</td><td>Testers, users</td><td>Developers</td></tr>
+<tr><td>Methods</td><td>Equivalence classes, boundary values, decision table, cause–effect graph</td><td>Statement, branch, condition, path coverage; loop and data-flow testing</td></tr>
+<tr><td>Finds</td><td>Missing or wrong functions, interface errors</td><td>Logic errors, untested paths, dead code</td></tr>
+<tr><td>Level</td><td>Mostly system and acceptance</td><td>Mostly unit</td></tr>
+<tr><td>Misses</td><td>Unexecuted code paths</td><td>Missing functions</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Decisions plus one."><legend>1. A program with four simple decisions has V(G) of:</legend>
+<label><input type="radio" name="q1" value="a"> four</label>
+<label><input type="radio" name="q1" value="b"> five</label>
+<label><input type="radio" name="q1" value="c"> six</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="It can miss an untaken else."><legend>2. Which criterion is the weakest?</legend>
+<label><input type="radio" name="q2" value="a"> statement coverage</label>
+<label><input type="radio" name="q2" value="b"> branch coverage</label>
+<label><input type="radio" name="q2" value="c"> path coverage</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="14 - 11 + 2 = 5."><legend>3. E = 14 and N = 11 give V(G) of:</legend>
+<label><input type="radio" name="q3" value="a"> three</label>
+<label><input type="radio" name="q3" value="b"> four</label>
+<label><input type="radio" name="q3" value="c"> five</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B6</strong> · 5 marks · Write a short note on white box testing.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>White-box (structural, glass-box) testing</strong> designs test cases from the internal logic of the code. It is mainly used at unit level by developers.</p><p><strong>Coverage methods:</strong></p><ol><li><strong>Statement coverage:</strong> every statement runs at least once.</li><li><strong>Branch (decision) coverage:</strong> every decision is made both true and false. Stronger than statement coverage.</li><li><strong>Condition coverage:</strong> every simple condition in a compound condition takes both values.</li><li><strong>Path coverage:</strong> every linearly independent path runs; their number is the cyclomatic complexity V(G) = E − N + 2.</li><li><strong>Loop and data-flow testing:</strong> loops run 0, 1, 2, n times; every definition of a variable reaches its uses.</li></ol><p><strong>Advantages:</strong> finds hidden logic errors and dead code. <strong>Disadvantages:</strong> needs programming skill, takes time, and cannot find missing functions.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vi)</strong> · 1 mark · CFG stands for ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Control Flow Graph</strong> (in software testing).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9</strong> · 15 marks · Pseudocode “Simple Subtraction”: input (x, y); output (y); if x &gt; y then x − y = z else y − x = z; endif; output (z). Perform basis path testing and generate test cases. Explain black-box and white-box testing.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Read “x − y = z” as z = x − y.</p><p><strong>Step 1: control flow graph</strong></p><figure class="diagram wide"><img src="../../assets/cfg-subtraction.svg" alt="Flow graph with five nodes and one decision."></figure><p><strong>Step 2: cyclomatic complexity.</strong> E = 5, N = 5: V(G) = E − N + 2 = 5 − 5 + 2 = <strong>2</strong>. Check: decision nodes + 1 = 1 + 1 = 2; bounded regions + 1 = 2.</p><p><strong>Step 3: independent paths</strong></p><ul><li>Path 1: 1 → 2 → 3 → 5 (x &gt; y)</li><li>Path 2: 1 → 2 → 4 → 5 (x ≤ y)</li></ul><p><strong>Step 4: test cases</strong></p><table class="trace"><thead><tr><th scope="col">Test</th><th scope="col">x</th><th scope="col">y</th><th scope="col">Path</th><th scope="col">Expected output</th></tr></thead><tbody>
+<tr><td>T1</td><td>10</td><td>4</td><td>1–2–3–5</td><td>y = 4, z = 6</td></tr>
+<tr><td>T2</td><td>3</td><td>8</td><td>1–2–4–5</td><td>y = 8, z = 5</td></tr>
+<tr><td>T3 (boundary, extra)</td><td>5</td><td>5</td><td>1–2–4–5</td><td>y = 5, z = 0</td></tr></tbody></table><p><strong>Black-box testing</strong> tests the program from its specification without seeing the code. For this program: x &gt; y, x &lt; y, x = y, and non-numeric input. <strong>White-box testing</strong> uses the code: the two paths above.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Black-box testing</th><th scope="col">White-box testing</th></tr></thead><tbody>
+<tr><td>Also called</td><td>Functional, behavioural</td><td>Structural, glass-box, clear-box</td></tr>
+<tr><td>Based on</td><td>Requirements (SRS)</td><td>Code structure</td></tr>
+<tr><td>Code knowledge</td><td>Not needed</td><td>Needed</td></tr>
+<tr><td>Done by</td><td>Testers, users</td><td>Developers</td></tr>
+<tr><td>Methods</td><td>Equivalence classes, boundary values, decision table, cause–effect graph</td><td>Statement, branch, condition, path coverage; loop and data-flow testing</td></tr>
+<tr><td>Finds</td><td>Missing or wrong functions, interface errors</td><td>Logic errors, untested paths, dead code</td></tr>
+<tr><td>Level</td><td>Mostly system and acceptance</td><td>Mostly unit</td></tr>
+<tr><td>Misses</td><td>Unexecuted code paths</td><td>Missing functions</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C10</strong> · 15 marks · For the function <code>bin_search(int num)</code>: min = 0, max = 100; while (min != max) { if (arr[(min+max)/2] &gt; num) max = (min+max)/2; else if (arr[(min+max)/2] &lt; num) min = (min+max)/2; else return (min+max)/2; } return −1. (i) Draw the control flow graph. (ii) Define cyclomatic complexity. (iii) Determine it, showing the steps.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The scan prints the second condition without “&lt; num”; it is restored here because the final else needs it.</p><p><strong>(i) Control flow graph</strong> (mid = (min+max)/2)</p><figure class="diagram wide"><img src="../../assets/cfg-binary-search.svg" alt="Flow graph with nine nodes, eleven edges and three decisions."></figure><p><strong>(ii) Cyclomatic complexity</strong> (McCabe) is a measure of the logical complexity of a program: the number of linearly independent paths through its control flow graph. It gives an upper bound on the number of tests needed for branch coverage and the number of basis paths to test.</p><p><strong>(iii) Computation</strong></p><ul><li><strong>Edges (11):</strong> 1–2, 2–3, 2–8, 3–4, 3–5, 4–2, 5–6, 5–7, 6–2, 7–9, 8–9. <strong>Nodes: 9.</strong></li><li><strong>Method 1:</strong> V(G) = E − N + 2 = 11 − 9 + 2 = <strong>4</strong>.</li><li><strong>Method 2:</strong> decision nodes are 2, 3 and 5, so V(G) = 3 + 1 = <strong>4</strong>.</li><li><strong>Method 3:</strong> bounded regions = 3, so V(G) = 3 + 1 = <strong>4</strong>.</li></ul><p><strong>Independent paths:</strong> 1–2–8–9; 1–2–3–5–7–9; 1–2–3–4–2–8–9; 1–2–3–5–6–2–8–9.</p><p><strong>Remark:</strong> the code has a bug. When max = min + 1 and arr[min] &lt; num, mid equals min, so <code>min = mid</code> changes nothing and the loop never ends. The usual fix is <code>min = mid + 1</code>. So the last path cannot be completed by a real input. The first path cannot be run either, because min = 0 and max = 100 always enter the loop. They still count as basis paths of the graph.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xii)</strong> · 1 mark · V(G) = E − N + 2 is a formula to calculate ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Cyclomatic complexity</strong> (McCabe), where E = edges and N = nodes of the control flow graph.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-235.pdf">NIST SP 500-235, Structured Testing</a> (Watson and McCabe), sections 2 to 4.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Compute V(G) for a bubble sort and send your graph.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

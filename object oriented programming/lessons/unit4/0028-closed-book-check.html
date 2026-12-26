@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 4 · Lesson 28</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0027-memory-management.html">Previous: Lesson 27: Memory management and garbage collection</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-model-view-controller.html"><span class="lesson-number">Lesson 23</span> The Model-View-Controller pattern</a></li>
+      <li><a href="0024-commands-as-methods-and-objects.html"><span class="lesson-number">Lesson 24</span> Commands as methods and as objects</a></li>
+      <li><a href="0025-drawing-application-with-undo.html"><span class="lesson-number">Lesson 25</span> A drawing application with undo and redo</a></li>
+      <li><a href="0026-implementing-object-oriented-features.html"><span class="lesson-number">Lesson 26</span> Implementing object-oriented language features</a></li>
+      <li><a href="0027-memory-management.html"><span class="lesson-number">Lesson 27</span> Memory management and garbage collection</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 28</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 4 / Lesson 28 / 50 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Write the MVC answer and explain undo without help.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (6 marks · 10 minutes) — past paper</h2>
+  <p>Explain the concept of the model view controller pattern. What are its advantages? 2025–26, C8(c).</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Three parts with duties</li><li>Arrows in the right direction</li><li>Four advantages</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>MVC</strong> divides an interactive application into three parts so that data, display and input handling can change separately.</p><figure class="diagram wide"><img src="../../assets/mvc.svg" alt="Controller updates model, model notifies view."></figure><table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Responsibility</th><th scope="col">In a marks-entry screen</th></tr></thead><tbody>
+<tr><td><strong>Model</strong></td><td>Data and business rules; tells listeners when it changes. Knows nothing about the screen</td><td>Student marks, rule 0–100, average</td></tr>
+<tr><td><strong>View</strong></td><td>Shows the model to the user</td><td>Table and bar chart</td></tr>
+<tr><td><strong>Controller</strong></td><td>Turns user input into calls on the model</td><td>Handles the Save button</td></tr></tbody></table><p><strong>Flow:</strong> the user acts → the controller interprets the action → the model changes → the model notifies its views → the views read the new data and redraw.</p><p><strong>Advantages:</strong></p><ul><li><strong>Separation of concerns:</strong> each part is simpler to write and test.</li><li><strong>Many views, one model:</strong> a table and a chart stay in step.</li><li><strong>Parallel development:</strong> designers and programmers work separately.</li><li><strong>Easy change:</strong> a new screen leaves the business rules alone.</li><li><strong>Reuse</strong> of the model in a web or mobile version.</li></ul>
+  </details><h2>Question B (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Implement a drawing application with shapes, manipulation, undo and redo. (b) Explain the principles and patterns used. 2024–25, C8.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Abstract Shape with three children</li><li>Command with execute and undo</li><li>Two stacks; redo cleared by a new command</li><li>Each principle tied to a line of code</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Design:</strong> Shape hierarchy; each user action is a Command; two stacks give undo and redo; Swing draws the model. Choose a tool, then drag on the canvas. “Move” drags an existing shape.</p><pre>import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import java.util.List;
+import javax.swing.*;
+
+// inheritance + polymorphism
+abstract class Shape {
+    int x, y, w, h;
+    Shape(int x, int y, int w, int h) { this.x = x; this.y = y; this.w = w; this.h = h; }
+    abstract void draw(Graphics g);
+    void move(int dx, int dy) { x += dx; y += dy; }
+    boolean contains(int px, int py) {
+        return px &gt;= Math.min(x, x + w) &amp;&amp; px &lt;= Math.max(x, x + w)
+            &amp;&amp; py &gt;= Math.min(y, y + h) &amp;&amp; py &lt;= Math.max(y, y + h);
+    }
+}
+class RectShape extends Shape {
+    RectShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawRect(Math.min(x, x + w), Math.min(y, y + h), Math.abs(w), Math.abs(h)); }
+}
+class CircleShape extends Shape {
+    CircleShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) {
+        int d = Math.min(Math.abs(w), Math.abs(h));
+        g.drawOval(Math.min(x, x + w), Math.min(y, y + h), d, d);
+    }
+}
+class LineShape extends Shape {
+    LineShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawLine(x, y, x + w, y + h); }
+}
+
+// Command pattern
+interface Command { void execute(); void undo(); }
+
+class Drawing {                                            // model
+    final List&lt;Shape&gt; shapes = new ArrayList&lt;&gt;();
+    private final Deque&lt;Command&gt; undo = new ArrayDeque&lt;&gt;(), redo = new ArrayDeque&lt;&gt;();
+
+    private void run(Command c) { c.execute(); undo.push(c); redo.clear(); }
+    void add(Shape s) {
+        run(new Command() {
+            public void execute() { shapes.add(s); }
+            public void undo() { shapes.remove(s); }
+        });
+    }
+    void move(Shape s, int dx, int dy) {
+        run(new Command() {
+            public void execute() { s.move(dx, dy); }
+            public void undo() { s.move(-dx, -dy); }
+        });
+    }
+    void undo() { if (!undo.isEmpty()) { Command c = undo.pop(); c.undo(); redo.push(c); } }
+    void redo() { if (!redo.isEmpty()) { Command c = redo.pop(); c.execute(); undo.push(c); } }
+    Shape at(int x, int y) {
+        for (int i = shapes.size() - 1; i &gt;= 0; i--)
+            if (shapes.get(i).contains(x, y)) return shapes.get(i);
+        return null;
+    }
+}
+
+// view and controller
+public class DrawApp extends JFrame {
+    private final Drawing d = new Drawing();
+    private final JComboBox&lt;String&gt; tool = new JComboBox&lt;&gt;(new String[] {"Rectangle", "Circle", "Line", "Move"});
+    private int sx, sy;
+
+    DrawApp() {
+        super("Drawing");
+        JPanel canvas = new JPanel() {
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                // dynamic dispatch
+                for (Shape s : d.shapes) s.draw(g);
+            }
+        };
+        canvas.addMouseListener(new MouseAdapter() {
+            public void mousePressed(MouseEvent e) { sx = e.getX(); sy = e.getY(); }
+            public void mouseReleased(MouseEvent e) {
+                int w = e.getX() - sx, h = e.getY() - sy;
+                switch ((String) tool.getSelectedItem()) {
+                    case "Rectangle": d.add(new RectShape(sx, sy, w, h)); break;
+                    case "Circle": d.add(new CircleShape(sx, sy, w, h)); break;
+                    case "Line": d.add(new LineShape(sx, sy, w, h)); break;
+                    default: Shape s = d.at(sx, sy); if (s != null) d.move(s, w, h);
+                }
+                canvas.repaint();
+            }
+        });
+        JButton u = new JButton("Undo"), r = new JButton("Redo");
+        u.addActionListener(e -&gt; { d.undo(); canvas.repaint(); });
+        r.addActionListener(e -&gt; { d.redo(); canvas.repaint(); });
+        JPanel bar = new JPanel();
+        bar.add(tool); bar.add(u); bar.add(r);
+        add(bar, BorderLayout.NORTH);
+        add(canvas, BorderLayout.CENTER);
+        setSize(500, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new DrawApp().setVisible(true));
+    }
+}</pre><p>In a 9-mark answer, write the Shape hierarchy, Command, <code>run/undo/redo</code> and the mouse listener in full; the window set-up can be shortened.</p><table class="pair"><thead><tr><th scope="col">Principle</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td>Abstraction</td><td>Shape declares <code>draw()</code>; Command declares <code>execute()</code> and <code>undo()</code></td></tr>
+<tr><td>Encapsulation</td><td>The two stacks are private to Drawing; only its methods change them</td></tr>
+<tr><td>Inheritance</td><td>RectShape, CircleShape and LineShape reuse position and <code>move()</code></td></tr>
+<tr><td>Polymorphism</td><td><code>s.draw(g)</code> in one loop draws every kind of shape</td></tr>
+<tr><td>Open–closed</td><td>An Ellipse needs one new class and one menu entry</td></tr></tbody></table><table class="pair"><thead><tr><th scope="col">Pattern</th><th scope="col">Where</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>Command</td><td>Anonymous Command objects in <code>add</code> and <code>move</code></td><td>Each action knows how to undo itself</td></tr>
+<tr><td>Observer</td><td>Mouse and action listeners</td><td>Swing calls our code when something happens</td></tr>
+<tr><td>MVC (simplified)</td><td>Drawing is the model; the canvas is the view; listeners control</td><td>The model can be tested without a window</td></tr></tbody></table><figure class="diagram wide"><img src="../../assets/command-stacks.svg" alt="Undo and redo stacks."></figure>
+  </details><h2>Question C (5 marks · 8 minutes) — past paper</h2>
+  <p>Write a short note on the virtual method table. 2023–24, C9(e).</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>One table per class</li><li>Slot replaced on overriding</li><li>Call traced step by step</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>A <strong>virtual method table (vtable)</strong> is a table of method addresses that a compiler or run-time system keeps <strong>for each class</strong>. It is the usual way to implement dynamic method dispatch.</p><figure class="diagram wide"><img src="../../assets/vtable.svg" alt="Two objects, two class tables and the method code."></figure><p><strong>How it works:</strong></p><ol><li>Each overridable method gets a fixed slot number. A subclass uses the same slots as its parent.</li><li>The subclass’s table starts as a copy of the parent’s. An overridden method replaces the address in its slot; new methods are added at the end.</li><li>Each object carries a hidden pointer to its class’s table.</li><li><code>a.sound()</code> means: follow the object to its table, read slot 0, jump to that address.</li></ol><p><strong>Cost:</strong> one table per class, one pointer per object, and one or two extra memory reads per call. Static, private and final methods need no table, because they are bound early. (The Java specification does not demand a vtable, but common JVMs use one.)</p>
+  </details><h2>Question D (5 marks · 8 minutes) — original practice</h2>
+  <p>What is garbage collection? Compare reference counting with mark and sweep.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Reachability</li><li>Cycles</li><li>Roots</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Garbage collection</strong> automatically reclaims heap memory of objects that the program can no longer reach.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Reference counting</th><th scope="col">Mark and sweep</th></tr></thead><tbody>
+<tr><td>Idea</td><td>Free when the count is zero</td><td>Mark from the roots, free the unmarked</td></tr>
+<tr><td>When</td><td>At once</td><td>Periodically</td></tr>
+<tr><td>Cycles</td><td>Not freed</td><td>Freed</td></tr>
+<tr><td>Cost</td><td>On every assignment</td><td>Pause in proportion to the heap</td></tr></tbody></table>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Lesson 23."><legend>1. The view should read its data from the:</legend>
+<label><input type="radio" name="q1" value="a"> controller</label>
+<label><input type="radio" name="q1" value="b"> model</label>
+<label><input type="radio" name="q1" value="c"> user</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Lesson 26."><legend>2. Static methods need the vtable:</legend>
+<label><input type="radio" name="q2" value="a"> never</label>
+<label><input type="radio" name="q2" value="b"> always</label>
+<label><input type="radio" name="q2" value="c"> sometimes</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, PCC-CS503 Unit 4.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 3 quick reference · Software Engineering</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Software Engineering navigation">
+    <a href="../../index.html#software-engineering">All Software Engineering units</a>
+    <a href="past-papers.html#unit3">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (ESC501)</a>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Quick reference</p>
+    <h1>Unit 3: Coding, documentation and testing</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="18">
+    <li><a href="../lessons/unit3/0018-programming-styles-standards-and-reuse.html">Lesson 18 · Structured and OO programming, information hiding, reuse, standards</a></li>
+    <li><a href="../lessons/unit3/0019-system-documentation.html">Lesson 19 · System documentation</a></li>
+    <li><a href="../lessons/unit3/0020-verification-validation-and-testing-process.html">Lesson 20 · Verification, validation and the testing process</a></li>
+    <li><a href="../lessons/unit3/0021-levels-of-testing.html">Lesson 21 · Levels of testing and integration strategies</a></li>
+    <li><a href="../lessons/unit3/0022-black-box-testing.html">Lesson 22 · Black-box testing</a></li>
+    <li><a href="../lessons/unit3/0023-white-box-and-basis-path-testing.html">Lesson 23 · White-box testing and cyclomatic complexity</a></li>
+    <li><a href="../lessons/unit3/0024-reliability-metrics-monitoring-control.html">Lesson 24 · Reliability, metrics, monitoring and control</a></li>
+    <li><a href="../lessons/unit3/0025-closed-book-check.html">Lesson 25 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>Testing dominates: basis path and cyclomatic complexity (two 15-mark questions in 2024–25), testing process, regression / alpha / beta (15 marks), verification and validation, equivalence classes, installation testing, white-box note. Also coding standards, system documentation, re-engineering. Reliability and metrics: only one 1-mark question.</p>
+
+  <h2>Coding</h2>
+  <p>Structured: sequence, selection, iteration; one entry, one exit. Information hiding: show the interface, hide the design decision. Standards = rules; guidelines = advice. Re-engineering = reverse engineering → restructuring → forward engineering.</p>
+  <h2>Terms</h2>
+  <p>Error (person) → fault/bug (code) → failure (run). Test case = [I, S, O]. Verification: product right? Validation: right product?</p>
+  <h2>Levels</h2>
+  <p class="mnemonic">Unit → Integration → System → Acceptance (alpha: developer’s site · beta: user’s site)</p>
+  <p>Top-down uses stubs; bottom-up uses drivers; sandwich uses both; big bang uses neither. Regression applies after any change.</p>
+  <h2>Black box</h2>
+  <p>Range → 1 valid + 2 invalid classes. Boundaries: min − 1, min, min + 1, max − 1, max, max + 1.</p>
+  <h2>White box</h2>
+  <p class="mnemonic">V(G) = E − N + 2 = decisions + 1 = bounded regions + 1</p>
+  <p>Coverage: statement &lt; branch &lt; path. Keep V(G) ≤ 10.</p>
+  <h2>Reliability and metrics</h2>
+  <p>MTBF = MTTF + MTTR. Availability = MTTF / MTBF. Seeding: N = S·n/s. DRE = E/(E + D). Halstead V = N log<sub>2</sub> η.</p>
+  <h2>Black box vs white box</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Black-box testing</th><th scope="col">White-box testing</th></tr></thead><tbody>
+<tr><td>Also called</td><td>Functional, behavioural</td><td>Structural, glass-box, clear-box</td></tr>
+<tr><td>Based on</td><td>Requirements (SRS)</td><td>Code structure</td></tr>
+<tr><td>Code knowledge</td><td>Not needed</td><td>Needed</td></tr>
+<tr><td>Done by</td><td>Testers, users</td><td>Developers</td></tr>
+<tr><td>Methods</td><td>Equivalence classes, boundary values, decision table, cause–effect graph</td><td>Statement, branch, condition, path coverage; loop and data-flow testing</td></tr>
+<tr><td>Finds</td><td>Missing or wrong functions, interface errors</td><td>Logic errors, untested paths, dead code</td></tr>
+<tr><td>Level</td><td>Mostly system and acceptance</td><td>Mostly unit</td></tr>
+<tr><td>Misses</td><td>Unexecuted code paths</td><td>Missing functions</td></tr></tbody></table>
+  <footer><p>Questions marked with an exam cycle come from the four ESC501 papers on the <a href="past-papers.html#unit3">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

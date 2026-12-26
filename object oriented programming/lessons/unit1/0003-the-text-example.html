@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · Implementing operations: the Text example</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 1 · Lesson 03</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0002-concrete-state-invariant-abstraction-function.html">Previous: Lesson 02: Concrete state, invariant and abstraction function</a>
+      <a rel="next" href="0004-complexity-and-optimization-of-adts.html">Next: Lesson 04: Complexity and optimization of ADT operations</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-abstract-data-types-and-specification.html"><span class="lesson-number">Lesson 01</span> Abstract data types and their specification</a></li>
+      <li><a href="0002-concrete-state-invariant-abstraction-function.html"><span class="lesson-number">Lesson 02</span> Concrete state, invariant and abstraction function</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 03</span> Implementing operations: the Text example</span></li>
+      <li><a href="0004-complexity-and-optimization-of-adts.html"><span class="lesson-number">Lesson 04</span> Complexity and optimization of ADT operations</a></li>
+      <li><a href="0005-closed-book-check.html"><span class="lesson-number">Lesson 05</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 1 / Lesson 03 / 17 minutes</p>
+    <h1>Implementing operations: the Text example</h1>
+    <p>Implement an editor’s text type with a gap buffer and check it against its specification.</p>
+  </header>
+  <p>The syllabus says “illustrated by the Text example”: a type holding a sequence of characters, as in a text editor. It does not give the code. This lesson uses a gap buffer, a standard representation for editors.</p>
+  <h2>Specification</h2>
+  <p>Abstract state: a sequence t of characters. <code>insert(pos, c)</code> puts c before position pos (0 ≤ pos ≤ length). <code>delete(pos)</code> removes the character at pos (0 ≤ pos &lt; length). <code>charAt(i)</code> and <code>length()</code> observe.</p>
+  <h2>Why not a plain array?</h2>
+  <p>Inserting at the front would shift every character. Editors insert mostly at the cursor, so keep the free space <em>there</em>.</p>
+  <figure class="diagram wide"><img src="../../assets/gap-buffer.svg" alt="Array with a gap before and after inserting a character."><figcaption>Shaded cells are the gap. Their contents mean nothing.</figcaption></figure>
+  <p><strong>Invariant:</strong> 0 ≤ gapStart ≤ gapEnd ≤ buf.length. <strong>Abstraction function:</strong> the part before the gap followed by the part after it.</p>
+  <h2>Program</h2>
+  <pre>class Text {
+    private char[] buf = new char[8];
+    // the gap is buf[gapStart .. gapEnd-1]
+    private int gapStart = 0, gapEnd = 8;
+    // Invariant: 0 &lt;= gapStart &lt;= gapEnd &lt;= buf.length
+    // Abstraction function: buf[0..gapStart-1] followed by buf[gapEnd..buf.length-1]
+
+    public int length() { return buf.length - (gapEnd - gapStart); }
+
+    public char charAt(int i) {
+        if (i &lt; 0 || i &gt;= length()) throw new IndexOutOfBoundsException();
+        return i &lt; gapStart ? buf[i] : buf[i + (gapEnd - gapStart)];
+    }
+
+    // text unchanged, only the gap moves
+    private void moveGap(int pos) {
+        while (gapStart &gt; pos) buf[--gapEnd] = buf[--gapStart];
+        while (gapStart &lt; pos) buf[gapStart++] = buf[gapEnd++];
+    }
+
+    // pre: 0 &lt;= pos &lt;= length()
+    public void insert(int pos, char c) {
+        if (pos &lt; 0 || pos &gt; length()) throw new IndexOutOfBoundsException();
+        if (gapStart == gapEnd) grow();
+        moveGap(pos);
+        buf[gapStart++] = c;
+    }
+
+    // pre: 0 &lt;= pos &lt; length()
+    public void delete(int pos) {
+        if (pos &lt; 0 || pos &gt;= length()) throw new IndexOutOfBoundsException();
+        moveGap(pos);
+        // the character falls into the gap
+        gapEnd++;
+    }
+
+    private void grow() {
+        char[] b = new char[2 * buf.length];
+        int tail = buf.length - gapEnd;
+        System.arraycopy(buf, 0, b, 0, gapStart);
+        System.arraycopy(buf, gapEnd, b, b.length - tail, tail);
+        gapEnd = b.length - tail;
+        buf = b;
+    }
+
+    // computes the abstraction function
+    @Override public String toString() {
+        return new String(buf, 0, gapStart) + new String(buf, gapEnd, buf.length - gapEnd);
+    }
+}
+
+public class TextDemo {
+    public static void main(String[] args) {
+        Text t = new Text();
+        for (char c : "HELO WORLD".toCharArray()) t.insert(t.length(), c);
+        t.insert(3, 'L');
+        System.out.println(t + " " + t.length());
+        t.delete(5);
+        System.out.println(t + " " + t.charAt(5));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">HELLO WORLD 11
+HELLOWORLD W</pre>
+  <h2>Why it is correct</h2>
+  <ul><li><code>moveGap</code> copies one character across the gap at each step, so abs does not change.</li><li><code>insert</code> then writes c at gapStart: abs gains exactly c at position pos.</li><li><code>delete</code> widens the gap by one: abs loses exactly the character at pos.</li><li><code>toString</code> is the abstraction function written in Java, which makes it ideal for testing.</li></ul>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="The gap is already there (amortized)."><legend>1. In a gap buffer, typing repeatedly at one place costs:</legend>
+<label><input type="radio" name="q1" value="a"> constant time</label>
+<label><input type="radio" name="q1" value="b"> linear time</label>
+<label><input type="radio" name="q1" value="c"> quadratic time</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="The text the client sees is the same."><legend>2. Moving the gap changes the:</legend>
+<label><input type="radio" name="q2" value="a"> abstract state</label>
+<label><input type="radio" name="q2" value="b"> concrete state</label>
+<label><input type="radio" name="q2" value="c"> text length</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="It returns the abstract value."><legend>3. Which method computes the abstraction function?</legend>
+<label><input type="radio" name="q3" value="a"> insert</label>
+<label><input type="radio" name="q3" value="b"> moveGap</label>
+<label><input type="radio" name="q3" value="c"> toString</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vi)</strong> · 1 mark · What is the significance of the Text example in understanding ADTs?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It shows one abstract value, a sequence of characters, implemented by a very different concrete state (an array with a gap), so it makes the <strong>invariant, the abstraction function and the hiding of representation</strong> visible in a practical type used by editors.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/13-abstraction-functions-rep-invariants/">MIT 6.005, Reading 13</a>, for how to document the invariant and abstraction function in code.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Trace delete(0) on the text HELLO by drawing the array before and after.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

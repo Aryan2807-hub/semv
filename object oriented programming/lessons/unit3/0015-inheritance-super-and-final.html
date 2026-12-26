@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 · Inheritance, super and final</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 3 · Lesson 15</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="next" href="0016-overriding-and-dynamic-dispatch.html">Next: Lesson 16: Overriding and dynamic method dispatch</a>
+    </div>
+    <ol start="15">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 15</span> Inheritance, super and final</span></li>
+      <li><a href="0016-overriding-and-dynamic-dispatch.html"><span class="lesson-number">Lesson 16</span> Overriding and dynamic method dispatch</a></li>
+      <li><a href="0017-abstract-classes-and-interfaces.html"><span class="lesson-number">Lesson 17</span> Abstract classes and interfaces</a></li>
+      <li><a href="0018-links-and-associations.html"><span class="lesson-number">Lesson 18</span> Links, associations and qualified association</a></li>
+      <li><a href="0019-design-patterns-and-classification.html"><span class="lesson-number">Lesson 19</span> Design patterns and their classification</a></li>
+      <li><a href="0020-iterator-pattern.html"><span class="lesson-number">Lesson 20</span> The Iterator pattern</a></li>
+      <li><a href="0021-observer-and-decorator.html"><span class="lesson-number">Lesson 21</span> Observer and Decorator in one system</a></li>
+      <li><a href="0022-closed-book-check.html"><span class="lesson-number">Lesson 22</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Lesson 15 / 15 minutes</p>
+    <h1>Inheritance, super and final</h1>
+    <p>Reuse a class properly and explain what a subclass may not change.</p>
+  </header>
+  <p><strong>Inheritance</strong> lets a class (subclass) acquire the fields and methods of another (superclass), using <code>extends</code>. It models an <strong>IS-A</strong> relationship: a Dog is an Animal. The subclass can add members and override methods.</p><pre>class Animal {
+    void eat() { System.out.println("eats"); }
+}
+class Dog extends Animal {              // Dog IS-A Animal
+    void bark() { System.out.println("barks"); }
+}
+Dog d = new Dog();
+d.eat();     // inherited
+d.bark();    // own</pre><figure class="diagram wide"><img src="../../assets/inheritance-types.svg" alt="Five types of inheritance."></figure><p><strong>Advantages:</strong> code reuse, easy extension, run-time polymorphism. <strong>Not inherited:</strong> constructors; private members are not directly accessible. Every class finally inherits from <code>Object</code>.</p>
+  <h2>super</h2>
+  <p><code>super</code> refers to the immediate superclass part of the current object. Its three uses are numbered in the program.</p><pre>class Person {
+    String title = "Person";
+    Person(String name) { System.out.println("Person constructor: " + name); }
+    void work() { System.out.println("Person works"); }
+}
+class Teacher extends Person {
+    String title = "Teacher";
+    Teacher(String name) {
+        // 1. parent constructor, first statement
+        super(name);
+        System.out.println("Teacher constructor");
+    }
+    @Override void work() {
+        // 2. parent version of the method
+        super.work();
+        System.out.println("Teacher teaches");
+    }
+    // 3. parent field
+    void titles() { System.out.println(super.title + " / " + this.title); }
+}
+
+public class SuperDemo {
+    public static void main(String[] args) {
+        Teacher t = new Teacher("Mitra");
+        t.work();
+        t.titles();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Person constructor: Mitra
+Teacher constructor
+Person works
+Teacher teaches
+Person / Teacher</pre><p><code>super(…)</code> must be the first statement of the constructor. If you leave it out, the compiler inserts <code>super()</code>.</p>
+  <p>Constructors run from the top of the hierarchy down: Person before Teacher.</p>
+  <h2>final</h2>
+  <table class="pair"><thead><tr><th scope="col">Applied to</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td>Variable</td><td>Assigned once</td></tr>
+<tr><td>Method</td><td>Cannot be overridden</td></tr>
+<tr><td>Class</td><td>Cannot be extended</td></tr></tbody></table>
+  <h2>Inheritance or composition?</h2>
+  <p>Use inheritance only for a true <strong>IS-A</strong> where the subclass can stand in wherever the superclass is expected. For <strong>HAS-A</strong>, hold a reference: a Car has an Engine.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="It may implement many interfaces."><legend>1. A class can directly extend how many classes?</legend>
+<label><input type="radio" name="q1" value="a"> one</label>
+<label><input type="radio" name="q1" value="b"> two</label>
+<label><input type="radio" name="q1" value="c"> many</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="String is an example."><legend>2. A final class cannot be:</legend>
+<label><input type="radio" name="q2" value="a"> loaded</label>
+<label><input type="radio" name="q2" value="b"> extended</label>
+<label><input type="radio" name="q2" value="c"> instantiated</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="It must come first."><legend>3. The call super(…) runs the constructor of the:</legend>
+<label><input type="radio" name="q3" value="a"> same class</label>
+<label><input type="radio" name="q3" value="b"> child class</label>
+<label><input type="radio" name="q3" value="c"> parent class</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C11(b)</strong> · 4 marks · Write a short note on: this and super keyword.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">this</th><th scope="col">super</th></tr></thead><tbody>
+<tr><td>Refers to</td><td>Current object</td><td>Superclass part of the current object</td></tr>
+<tr><td>Fields</td><td><code>this.x</code>: own field, when a parameter hides it</td><td><code>super.x</code>: parent’s field, when the child hides it</td></tr>
+<tr><td>Methods</td><td><code>this.show()</code></td><td><code>super.show()</code>: parent’s version after overriding</td></tr>
+<tr><td>Constructors</td><td><code>this(…)</code>: another constructor of this class</td><td><code>super(…)</code>: parent’s constructor</td></tr>
+<tr><td>Static methods</td><td>Not allowed</td><td>Not allowed</td></tr></tbody></table><pre>class A { int x = 1; A(int x) { this.x = x; } }
+class B extends A {
+    int x = 2;
+    B() { super(10); }
+    void show() { System.out.println(this.x + " " + super.x); }   // 2 10
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B5</strong> · 5 marks · How is inheritance incorporated in Java? Is it possible in Java to implement multiple inheritance?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Through the keyword <code>extends</code> for classes and <code>implements</code> for interfaces.</p><pre>class Animal { void eat() { System.out.println("eats"); } }
+class Dog extends Animal { void bark() { System.out.println("barks"); } }</pre><p>A Dog object can call both <code>eat()</code> and <code>bark()</code>. Java supports single, multilevel and hierarchical inheritance of classes.</p><p><strong>Multiple inheritance:</strong> not with classes, because of the diamond problem; <strong>yes through interfaces</strong>:</p><pre>interface Printable { void print(); }
+interface Scannable { void scan(); }
+class Copier implements Printable, Scannable {
+    public void print() { System.out.println("printing"); }
+    public void scan()  { System.out.println("scanning"); }
+}</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(c)</strong> · 5 marks · Write a short note on: Inheritance.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Inheritance</strong> lets a class (subclass) acquire the fields and methods of another (superclass), using <code>extends</code>. It models an <strong>IS-A</strong> relationship: a Dog is an Animal. The subclass can add members and override methods.</p><pre>class Animal {
+    void eat() { System.out.println("eats"); }
+}
+class Dog extends Animal {              // Dog IS-A Animal
+    void bark() { System.out.println("barks"); }
+}
+Dog d = new Dog();
+d.eat();     // inherited
+d.bark();    // own</pre><figure class="diagram wide"><img src="../../assets/inheritance-types.svg" alt="Five types of inheritance."></figure><p><strong>Advantages:</strong> code reuse, easy extension, run-time polymorphism. <strong>Not inherited:</strong> constructors; private members are not directly accessible. Every class finally inherits from <code>Object</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(i)</strong> · 1 mark · The inheritance property is used when there is an IS-A relationship between classes: TRUE or FALSE?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>TRUE.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(c)</strong> · 4 marks · What is the super keyword? Explain its use with an example program.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>super</code> refers to the immediate superclass part of the current object. Its three uses are numbered in the program.</p><pre>class Person {
+    String title = "Person";
+    Person(String name) { System.out.println("Person constructor: " + name); }
+    void work() { System.out.println("Person works"); }
+}
+class Teacher extends Person {
+    String title = "Teacher";
+    Teacher(String name) {
+        // 1. parent constructor, first statement
+        super(name);
+        System.out.println("Teacher constructor");
+    }
+    @Override void work() {
+        // 2. parent version of the method
+        super.work();
+        System.out.println("Teacher teaches");
+    }
+    // 3. parent field
+    void titles() { System.out.println(super.title + " / " + this.title); }
+}
+
+public class SuperDemo {
+    public static void main(String[] args) {
+        Teacher t = new Teacher("Mitra");
+        t.work();
+        t.titles();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Person constructor: Mitra
+Teacher constructor
+Person works
+Teacher teaches
+Person / Teacher</pre><p><code>super(…)</code> must be the first statement of the constructor. If you leave it out, the compiler inserts <code>super()</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(c)</strong> · 4 marks · What is a final method? Explain with an example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>final method</strong> is a method declared with <code>final</code>. A subclass <strong>inherits it and can call it but cannot override it</strong>. Use it when the behaviour must stay the same in every subclass, as with an interest rule or a security check.</p><pre>class Bank {
+    final double RATE = 7.5;                        // constant
+    // cannot be overridden
+    final double interest(double principal) {
+        return principal * RATE / 100;
+    }
+}
+class BranchBank extends Bank {
+    // double interest(double p) { return 0; }      // compile-time error if uncommented
+    // but inherited
+    double yearEnd(double principal) { return principal + interest(principal); }
+}
+
+public class FinalDemo {
+    public static void main(String[] args) {
+        System.out.println(new BranchBank().yearEnd(1000));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">1075.0</pre><p>Uncommenting the marked line gives a compile-time error saying that the overridden method is final. A final method can still be overloaded. A <code>final</code> class, such as String, cannot be extended at all.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html">Oracle Java Tutorials: Inheritance</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Classify five pairs as IS-A or HAS-A and send them.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

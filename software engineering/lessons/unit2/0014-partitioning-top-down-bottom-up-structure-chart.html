@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 · Partitioning, top-down and bottom-up design, structure charts</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 2 · Lesson 14</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0013-decision-tree-table-structured-english.html">Previous: Lesson 13: Decision tree, decision table and structured English</a>
+      <a rel="next" href="0015-coupling-and-cohesion.html">Next: Lesson 15: Coupling and cohesion</a>
+    </div>
+    <ol start="10">
+      <li><a href="0010-context-diagram-and-dfd-basics.html"><span class="lesson-number">Lesson 10</span> Context diagram and DFD basics</a></li>
+      <li><a href="0011-dfd-worked-problems.html"><span class="lesson-number">Lesson 11</span> DFD worked problems</a></li>
+      <li><a href="0012-data-dictionary.html"><span class="lesson-number">Lesson 12</span> Data dictionary</a></li>
+      <li><a href="0013-decision-tree-table-structured-english.html"><span class="lesson-number">Lesson 13</span> Decision tree, decision table and structured English</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 14</span> Partitioning, top-down and bottom-up design, structure charts</span></li>
+      <li><a href="0015-coupling-and-cohesion.html"><span class="lesson-number">Lesson 15</span> Coupling and cohesion</a></li>
+      <li><a href="0016-function-vs-object-oriented.html"><span class="lesson-number">Lesson 16</span> Functional versus object-oriented approach</a></li>
+      <li><a href="0017-closed-book-check.html"><span class="lesson-number">Lesson 17</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 2 / Lesson 14 / 16 minutes</p>
+    <h1>Partitioning, top-down and bottom-up design, structure charts</h1>
+    <p>Break a problem into modules and draw the result as a structure chart.</p>
+  </header>
+  <h2>Problem partitioning</h2>
+  <p>Divide a large problem into smaller parts that can be solved separately, then combine the solutions. If two parts were fully independent, solving them separately would cost less than solving them together. But each split adds <em>interface</em> effort, so stop when the parts are simple enough. <strong>Horizontal</strong> partitioning gives separate branches for input, processing and output; <strong>vertical</strong> partitioning (factoring) puts control in the upper modules and work in the lower ones.</p>
+  <h2>Top-down and bottom-up</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Top-down</th><th scope="col">Bottom-up</th></tr></thead><tbody>
+<tr><td>Starts from</td><td>The whole system</td><td>Basic components</td></tr>
+<tr><td>Method</td><td>Decompose step by step (stepwise refinement)</td><td>Combine into larger units</td></tr>
+<tr><td>Suits</td><td>New systems with clear requirements</td><td>Systems built from existing parts</td></tr>
+<tr><td>Reuse</td><td>Low</td><td>High</td></tr>
+<tr><td>Testing uses</td><td>Stubs</td><td>Drivers</td></tr>
+<tr><td>Risk</td><td>Low-level problems found late</td><td>The whole may not fit the need</td></tr>
+<tr><td>Typical of</td><td>Structured design (C)</td><td>Object-oriented design</td></tr></tbody></table>
+  <p>Real projects mix the two.</p>
+  <h2>Structure chart</h2>
+  <table class="pair"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Rectangle</td><td>Module</td></tr>
+<tr><td>Arrow or line between modules</td><td>The upper module calls the lower one</td></tr>
+<tr><td>Small arrow with empty circle</td><td>Data couple: data passed</td></tr>
+<tr><td>Small arrow with filled circle</td><td>Control flag passed</td></tr>
+<tr><td>Rectangle with double side lines</td><td>Library module</td></tr>
+<tr><td>Diamond at the caller</td><td>Selection: only one of the modules is called</td></tr>
+<tr><td>Curved arrow round the lines</td><td>Repetition: modules called in a loop</td></tr></tbody></table>
+  <figure class="diagram wide"><img src="../../assets/structure-chart-bonus.svg" alt="Structure chart of the bonus generation system."><figcaption>Drawn from the 2023–24 bonus DFD. Try it yourself before opening the answer below.</figcaption></figure>
+  <p><strong>From DFD to chart:</strong> use <em>transform analysis</em> when data flows straight through (input, central transform, output). Use <em>transaction analysis</em> when one input selects one of several paths, such as a menu.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Empty circle is data."><legend>1. A filled circle on a structure-chart arrow means:</legend>
+<label><input type="radio" name="q1" value="a"> data couple</label>
+<label><input type="radio" name="q1" value="b"> control flag</label>
+<label><input type="radio" name="q1" value="c"> library module</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="One input selects one of many paths."><legend>2. A menu-driven DFD calls for:</legend>
+<label><input type="radio" name="q2" value="a"> transform analysis</label>
+<label><input type="radio" name="q2" value="b"> coverage analysis</label>
+<label><input type="radio" name="q2" value="c"> transaction analysis</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Stubs stand in for lower modules."><legend>3. Top-down testing replaces missing modules with:</legend>
+<label><input type="radio" name="q3" value="a"> stubs</label>
+<label><input type="radio" name="q3" value="b"> drivers</label>
+<label><input type="radio" name="q3" value="c"> flags</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(b)</strong> · 3 marks · What do you mean by structure chart?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>structure chart</strong> shows the software architecture of a system: its modules, which module calls which, and the data and control passed between them. It is produced from the DFD during structured design. It does not show the order of calls or the internal logic of a module.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(c)</strong> · 8 marks · Draw the structure chart for the given DFD of the bonus generation system.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/dfd-bonus.svg" alt="The paper's DFD of the bonus generation system."></figure><p><strong>Method (transform analysis):</strong> the afferent (input) part is Get and Validate emp_no; the central transform is Find employee and Compute bonus; the efferent (output) part is Update employee record. Put a main module on top and one module for each part below it.</p><figure class="diagram wide"><img src="../../assets/structure-chart-bonus.svg" alt="Main module calling Get valid emp_no, Find employee, Compute bonus and Update employee record."></figure><p>An invalid emp_no sets the <em>valid?</em> flag to false, and Get valid emp_no reports the error.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B4</strong> · 5 marks · Write a short note on: Structured chart.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>structure chart</strong> represents the modules of a system as a hierarchy, with calls and the data passed between them.</p><table class="pair"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Rectangle</td><td>Module</td></tr>
+<tr><td>Arrow or line between modules</td><td>The upper module calls the lower one</td></tr>
+<tr><td>Small arrow with empty circle</td><td>Data couple: data passed</td></tr>
+<tr><td>Small arrow with filled circle</td><td>Control flag passed</td></tr>
+<tr><td>Rectangle with double side lines</td><td>Library module</td></tr>
+<tr><td>Diamond at the caller</td><td>Selection: only one of the modules is called</td></tr>
+<tr><td>Curved arrow round the lines</td><td>Repetition: modules called in a loop</td></tr></tbody></table><p><strong>Derived from a DFD</strong> by transform analysis (input, process and output branches) or transaction analysis (one input chooses one of several paths).</p><p><strong>Flow chart vs structure chart:</strong> a flow chart shows steps in sequence but not modules or their data; a structure chart shows modules and data exchange but not sequence.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), structured design.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Redraw the bonus structure chart tomorrow without looking.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

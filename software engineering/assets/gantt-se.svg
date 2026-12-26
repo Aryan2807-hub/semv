@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Gantt chart of the same project</title><desc id="d">Bars for tasks A to H on a 19-day scale; critical tasks B, E, G and H are dark.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="740" height="330" fill="#fdfafa"/>
+<path d="M60.0,25.0 L60.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="60.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">0</text>
+<path d="M94.0,25.0 L94.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M128.0,25.0 L128.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="128.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">2</text>
+<path d="M162.0,25.0 L162.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M196.0,25.0 L196.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="196.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">4</text>
+<path d="M230.0,25.0 L230.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M264.0,25.0 L264.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="264.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">6</text>
+<path d="M298.0,25.0 L298.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M332.0,25.0 L332.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="332.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">8</text>
+<path d="M366.0,25.0 L366.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M400.0,25.0 L400.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="400.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">10</text>
+<path d="M434.0,25.0 L434.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M468.0,25.0 L468.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="468.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">12</text>
+<path d="M502.0,25.0 L502.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M536.0,25.0 L536.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="536.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">14</text>
+<path d="M570.0,25.0 L570.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M604.0,25.0 L604.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="604.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">16</text>
+<path d="M638.0,25.0 L638.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<path d="M672.0,25.0 L672.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="672.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">18</text>
+<path d="M706.0,25.0 L706.0,292.0" fill="none" stroke="#dcc3ca" stroke-width="0.8"/>
+<text x="706.0" y="309.9" font-size="11" text-anchor="middle" fill="#272638">19</text>
+<text x="35.0" y="46.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">A</text>
+<rect x="60" y="32" width="68" height="20" fill="#f8ecef" stroke="#8c2340" stroke-width="1.4"/>
+<text x="35.0" y="78.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">B</text>
+<rect x="60" y="64" width="136" height="20" fill="#8c2340" stroke="#8c2340" stroke-width="1.4"/>
+<text x="35.0" y="110.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">C</text>
+<rect x="60" y="96" width="102" height="20" fill="#f8ecef" stroke="#8c2340" stroke-width="1.4"/>
+<text x="35.0" y="142.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">D</text>
+<rect x="128" y="128" width="34" height="20" fill="#f8ecef" stroke="#8c2340" stroke-width="1.4"/>
+<text x="35.0" y="174.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">E</text>
+<rect x="196" y="160" width="204" height="20" fill="#8c2340" stroke="#8c2340" stroke-width="1.4"/>
+<text x="35.0" y="206.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">F</text>
+<rect x="162" y="192" width="170" height="20" fill="#f8ecef" stroke="#8c2340" stroke-width="1.4"/>
+<text x="35.0" y="238.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">G</text>
+<rect x="400" y="224" width="238" height="20" fill="#8c2340" stroke="#8c2340" stroke-width="1.4"/>
+<text x="35.0" y="270.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">H</text>
+<rect x="638" y="256" width="68" height="20" fill="#8c2340" stroke="#8c2340" stroke-width="1.4"/>
+<text x="380.0" y="326.2" font-size="12" text-anchor="middle" fill="#272638">days (dark = critical)</text>
+</svg>

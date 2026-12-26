@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 · Verification, validation and the testing process</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 20</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0019-system-documentation.html">Previous: Lesson 19: System documentation</a>
+      <a rel="next" href="0021-levels-of-testing.html">Next: Lesson 21: Levels of testing and integration strategies</a>
+    </div>
+    <ol start="18">
+      <li><a href="0018-programming-styles-standards-and-reuse.html"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</a></li>
+      <li><a href="0019-system-documentation.html"><span class="lesson-number">Lesson 19</span> System documentation</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</span></li>
+      <li><a href="0021-levels-of-testing.html"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</a></li>
+      <li><a href="0022-black-box-testing.html"><span class="lesson-number">Lesson 22</span> Black-box testing</a></li>
+      <li><a href="0023-white-box-and-basis-path-testing.html"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</a></li>
+      <li><a href="0024-reliability-metrics-monitoring-control.html"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 20 / 16 minutes</p>
+    <h1>Verification, validation and the testing process</h1>
+    <p>Get the vocabulary right: error, bug, failure, test case, V and V.</p>
+  </header>
+  <h2>Error → fault → failure</h2>
+  <table class="pair"><thead><tr><th scope="col">Term</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Error (mistake)</td><td>Human action</td><td>Misreads the pass mark</td></tr>
+<tr><td>Fault (bug, defect)</td><td>Wrong code</td><td><code>marks &gt; 40</code></td></tr>
+<tr><td>Failure</td><td>Wrong behaviour when run</td><td>A student with 40 is failed</td></tr></tbody></table>
+  <h2>Verification and validation</h2>
+  <p>In <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK’s</a> words, verification tries to ensure that “the product is built correctly”, and validation that “the right product is built”.</p>
+  <p class="mnemonic">Verification: building the product right? · Validation: building the right product?</p>
+  <h2>The testing process</h2>
+  <figure class="diagram wide"><img src="../../assets/testing-process.svg" alt="Testing process with debugging loop."><figcaption>Testing finds that something is wrong. Debugging finds where, and fixes it.</figcaption></figure>
+  <h2>Test case specification</h2>
+  <p>A test case is a triplet <strong>[I, S, O]</strong>: input, system state, expected output. A set of them is a <strong>test suite</strong>. In a <strong>minimal</strong> test suite each case detects a different error. A full specification looks like this (original):</p>
+  <table class="pair"><thead><tr><th scope="col">Field</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>ID and objective</td><td>TC-07: reject withdrawal above balance</td></tr>
+<tr><td>Precondition (state)</td><td>Logged in, balance ₹1,000</td></tr>
+<tr><td>Input and steps</td><td>Choose Withdraw, enter 1,500, confirm</td></tr>
+<tr><td>Expected result</td><td>“Insufficient balance”; balance stays ₹1,000</td></tr>
+<tr><td>Actual result, status</td><td>Filled in at execution: pass or fail</td></tr></tbody></table>
+  <p>Exhaustive testing is impossible: two 32-bit integers already give 2<sup>64</sup> input pairs. So test cases must be chosen, not random.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Error is the human action; failure is the visible result."><legend>1. A wrong statement in the code is a:</legend>
+<label><input type="radio" name="q1" value="a"> mistake</label>
+<label><input type="radio" name="q1" value="b"> fault</label>
+<label><input type="radio" name="q1" value="c"> failure</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Phase output is checked against the earlier phase."><legend>2. Inspecting a design against the SRS is:</legend>
+<label><input type="radio" name="q2" value="a"> verification</label>
+<label><input type="radio" name="q2" value="b"> validation</label>
+<label><input type="radio" name="q2" value="c"> debugging</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="The expected output."><legend>3. The O in the triplet [I, S, O] means:</legend>
+<label><input type="radio" name="q3" value="a"> operator</label>
+<label><input type="radio" name="q3" value="b"> objective</label>
+<label><input type="radio" name="q3" value="c"> output</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iv)</strong> · 1 mark · Which are verification and validation activities? (a) technical reviews, quality and configuration audits (b) algorithm analysis, development testing, usability testing (c) qualification testing, acceptance testing, installation testing (d) all of the above.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(d) All of the above.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(b)</strong> · 8 marks · With a suitable block diagram, briefly explain the overall testing process or testing activities.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Testing</strong> runs a program with chosen inputs and compares the results with the expected ones, to find errors.</p><figure class="diagram wide"><img src="../../assets/testing-process.svg" alt="Testing process from test-case design to comparison, with a debugging loop."></figure><ol><li><strong>Test planning:</strong> decide scope, methods, people, schedule and stopping criteria.</li><li><strong>Design test cases:</strong> each is a triplet [I, S, O]: input, state of the system, expected output. Use black-box and white-box methods.</li><li><strong>Prepare test data</strong> and the environment, including stubs and drivers.</li><li><strong>Run</strong> the program with the test data and record the results.</li><li><strong>Compare</strong> with the expected results. A mismatch is a failure and is reported.</li><li><strong>Debug:</strong> locate and correct the error, then run regression tests.</li><li><strong>Report and stop</strong> when the criteria are met, such as coverage reached and failure rate low enough.</li></ol><p>The process is applied at each level: unit → integration → system → acceptance.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B3</strong> · 5 marks · Write a short note on: Verification and Validation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Verification</strong> checks that the output of a phase conforms to that of the previous phase: “Are we building the product <em>right</em>?” <strong>Validation</strong> checks that the finished software meets the customer’s needs: “Are we building the <em>right</em> product?”</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Verification</th><th scope="col">Validation</th></tr></thead><tbody>
+<tr><td>Checks</td><td>Conformance to specification</td><td>Fitness for the user’s need</td></tr>
+<tr><td>When</td><td>During every phase</td><td>Mainly at the end, on working software</td></tr>
+<tr><td>How</td><td>Reviews, inspections, walkthroughs, static analysis</td><td>Testing: system, acceptance</td></tr>
+<tr><td>Runs the code?</td><td>Usually not (static)</td><td>Yes (dynamic)</td></tr>
+<tr><td>Aim</td><td>Phase containment of errors</td><td>Error-free final product</td></tr></tbody></table><p>Example: checking the design against the SRS is verification; a librarian trying the finished system is validation.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ii)</strong> · 1 mark · Each time a defect gets detected and fixed, the reliability of a software product: (a) decreases (b) increases (c) remains constant (d) cannot say anything.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Expected answer: <strong>(b) increases</strong>, assuming a perfect fix. In practice a bad fix can introduce new faults and lower reliability, which is why some textbooks choose (d).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(viii)</strong> · 1 mark · Program testing is to affirm software quality with methods that can be economically (and effectively) applied. True or false?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> Exhaustive testing is impossible, so economical and effective methods are used.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xi)</strong> · 1 mark · ___ is a quality control function that has one primary goal: to find errors. (a) Software testing (b) Verification (c) Validation (d) None of these.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Software testing.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xii)</strong> · 1 mark · A software testing strategy should be: (a) flexible (b) rigid (c) vivid (d) none of the above.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Flexible</strong>: flexible enough to allow a customized approach. (Pressman adds that it must also be rigid enough to allow planning and tracking.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C7</strong> · 15 marks · What is the difference between integration testing and system testing? What is functional testing? How does a test case help in testing? Is it recommended to have the developer involved in testing? What is the difference between a bug and an error?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(1) Integration and system testing</strong></p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Integration testing</th><th scope="col">System testing</th></tr></thead><tbody>
+<tr><td>Tests</td><td>Interfaces between modules</td><td>The complete system</td></tr>
+<tr><td>Checked against</td><td>Design document</td><td>SRS</td></tr>
+<tr><td>Technique</td><td>Grey or white box, and black box</td><td>Black box</td></tr>
+<tr><td>Done by</td><td>Developers or testers</td><td>Independent test team</td></tr>
+<tr><td>Needs</td><td>Stubs and drivers</td><td>Real or realistic environment</td></tr>
+<tr><td>Covers</td><td>Data passing, call errors</td><td>Functions plus performance, security, stress, recovery</td></tr>
+<tr><td>Order</td><td>After unit testing</td><td>After integration testing</td></tr></tbody></table><p><strong>(2) Functional testing</strong> checks what the software does against its requirements without looking at the code. It is black-box testing: give inputs, observe outputs. Methods include equivalence partitioning, boundary value analysis and decision tables. Example: log in with a valid and an invalid password.</p><p><strong>(3) How a test case helps.</strong> A test case states the input, the starting conditions, the steps and the expected output. It makes testing systematic and repeatable, gives a clear pass or fail, shows which requirements are covered, supports regression testing, and helps to locate the fault.</p><p><strong>(4) Developer involvement.</strong> Yes, but not alone. Developers should do unit testing and help with integration testing, because they know the code. System testing should be done by an independent team, because developers tend to repeat their own assumptions and to test that the code works rather than try to break it.</p><p><strong>(5) Bug and error.</strong> An <strong>error</strong> (mistake) is a human action that gives a wrong result. It puts a <strong>bug</strong> (fault, defect) in the code. When the faulty code runs it may cause a <strong>failure</strong>, a wrong result seen by the user. Example: the programmer misunderstands the pass mark (error), writes <code>marks &gt; 40</code> instead of <code>&gt;= 40</code> (bug), and a student with 40 is failed (failure).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(vii)</strong> · 1 mark · What is a minimal test suite?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A carefully designed set of test cases in which <strong>each test case helps detect a different error</strong>; no test case is redundant.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a>, Software Testing and Software Quality.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write three test cases in the table format for a login screen.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

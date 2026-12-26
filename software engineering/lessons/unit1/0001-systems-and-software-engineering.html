@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 · Systems, software and software engineering</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 01</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="next" href="0002-sdlc-waterfall-and-v-model.html">Next: Lesson 02: SDLC, waterfall and V-model</a>
+    </div>
+    <ol start="1">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</span></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 01 / 14 minutes</p>
+    <h1>Systems, software and software engineering</h1>
+    <p>See what a business system is, what the analyst does, and why software behaves differently from hardware.</p>
+  </header>
+  <h2>System analysis and design</h2>
+  <p>A <strong>system</strong> is a set of related parts that work together toward a goal. It has inputs, processing, outputs, feedback, control, a boundary and an environment. A <strong>business system</strong> does this for an organization: a payroll system takes attendance and pay rates, processes them, and produces pay slips and reports.</p>
+  <dl>
+    <dt>System analysis</dt><dd>Study the present system, find its problems and state <em>what</em> the new system must do.</dd>
+    <dt>System design</dt><dd>Decide <em>how</em> the new system will do it: data, processes, screens and reports.</dd>
+    <dt>System analyst</dt><dd>The link between users and developers: investigates, models, proposes and helps to introduce the system.</dd>
+  </dl>
+  <p>Common business systems: <strong>transaction processing</strong> (daily records), <strong>management information</strong> (routine reports), <strong>decision support</strong> (what-if analysis) and <strong>office automation</strong>.</p>
+  <h2>Software engineering</h2>
+  <p>Software is programs plus their data and documents. As projects grew in the 1960s, many ran late, over budget and unreliable: the <strong>software crisis</strong>. The response was an engineering approach. The IEEE definition, quoted in <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK</a>:</p>
+  <p>IEEE: software engineering is “the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software; that is, the application of engineering to software.”</p>
+  <h2>Software does not wear out</h2>
+  <p>Hardware fails more often late in life because parts physically degrade through dust, heat, vibration and age: the end of its <em>bathtub curve</em>. Software is logical, not physical. Nothing in a program degrades with use, so once a fault is corrected it stays corrected, and ideally the failure rate falls and stays flat. In practice each change can introduce new faults, so the curve spikes after every change and its level slowly rises. So software <strong>does not wear out, but it does deteriorate</strong> through change.</p><figure class="diagram wide"><img src="../../assets/failure-curves.svg" alt="Bathtub curve of hardware beside the spiky failure curve of software."></figure>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Analysis is what; design is how."><legend>1. Which activity states what the new system must do?</legend>
+<label><input type="radio" name="q1" value="a"> System design</label>
+<label><input type="radio" name="q1" value="b"> System analysis</label>
+<label><input type="radio" name="q1" value="c"> System testing</label>
+<label><input type="radio" name="q1" value="d"> System coding</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Each change can introduce new faults."><legend>2. The software failure curve spikes because of:</legend>
+<label><input type="radio" name="q2" value="a"> ageing parts</label>
+<label><input type="radio" name="q2" value="b"> user boredom</label>
+<label><input type="radio" name="q2" value="c"> changes made</label>
+<label><input type="radio" name="q2" value="d"> dusty disks</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="They are the words examiners look for."><legend>3. Three key words in the IEEE definition are:</legend>
+<label><input type="radio" name="q3" value="a"> systematic, disciplined, quantifiable</label>
+<label><input type="radio" name="q3" value="b"> simple, cheap, portable</label>
+<label><input type="radio" name="q3" value="c"> secure, scalable, modern</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C11 (part 1)</strong> · part of 15 marks · “Software doesn’t wear out”: justify.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Hardware fails more often late in life because parts physically degrade through dust, heat, vibration and age: the end of its <em>bathtub curve</em>. Software is logical, not physical. Nothing in a program degrades with use, so once a fault is corrected it stays corrected, and ideally the failure rate falls and stays flat. In practice each change can introduce new faults, so the curve spikes after every change and its level slowly rises. So software <strong>does not wear out, but it does deteriorate</strong> through change.</p><figure class="diagram wide"><img src="../../assets/failure-curves.svg" alt="Bathtub curve of hardware beside the spiky failure curve of software."></figure>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11 (part 2)</strong> · part of 15 marks · Write the IEEE definition of software engineering.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>IEEE: software engineering is “the application of a systematic, disciplined, quantifiable approach to the development, operation, and maintenance of software; that is, the application of engineering to software.”</p><p>Key words to underline: <em>systematic, disciplined, quantifiable</em>, and that it covers development, operation <em>and</em> maintenance.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11 (part 3)</strong> · part of 15 marks · Mention the characteristics of software, contrasting it with the characteristics of hardware.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Software</th><th scope="col">Hardware</th></tr></thead><tbody>
+<tr><td>Nature</td><td>Logical, intangible</td><td>Physical, tangible</td></tr>
+<tr><td>Production</td><td>Developed (engineered) once; copying is almost free</td><td>Manufactured; each unit costs material and labour</td></tr>
+<tr><td>Where cost lies</td><td>Design and development, then maintenance</td><td>Design plus manufacturing</td></tr>
+<tr><td>Ageing</td><td>Does not wear out; deteriorates through changes</td><td>Wears out</td></tr>
+<tr><td>Repair</td><td>No spare parts: correct the design or code</td><td>Replace the failed part with a spare</td></tr>
+<tr><td>Construction</td><td>Often custom built, though reuse is growing</td><td>Mostly assembled from standard parts</td></tr>
+<tr><td>Change</td><td>Easy to alter, so changes are frequent</td><td>Hard to alter once made</td></tr></tbody></table>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a>, Introduction. Textbook: R. S. Pressman, <cite>Software Engineering: A Practitioner’s Approach</cite> (syllabus text 1), chapter 1.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Next: how that work is organized into phases.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>32 · Why modelling, static and dynamic models, UML</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 5 · Lesson 32</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="next" href="0033-use-case-diagram.html">Next: Lesson 33: Use-case diagram</a>
+    </div>
+    <ol start="32">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 32</span> Why modelling, static and dynamic models, UML</span></li>
+      <li><a href="0033-use-case-diagram.html"><span class="lesson-number">Lesson 33</span> Use-case diagram</a></li>
+      <li><a href="0034-class-diagram.html"><span class="lesson-number">Lesson 34</span> Class diagram</a></li>
+      <li><a href="0035-interaction-diagrams.html"><span class="lesson-number">Lesson 35</span> Interaction diagrams: sequence and collaboration</a></li>
+      <li><a href="0036-state-chart-and-activity-diagrams.html"><span class="lesson-number">Lesson 36</span> State chart and activity diagrams</a></li>
+      <li><a href="0037-implementation-diagrams.html"><span class="lesson-number">Lesson 37</span> Implementation diagrams: component and deployment</a></li>
+      <li><a href="0038-closed-book-check.html"><span class="lesson-number">Lesson 38</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 5 / Lesson 32 / 13 minutes</p>
+    <h1>Why modelling, static and dynamic models, UML</h1>
+    <p>Explain why we model and place every UML diagram in the right group.</p>
+  </header>
+  <h2>Why model?</h2>
+  <p>A <strong>model</strong> is a simplified picture of a system that keeps what matters and leaves out the rest. We model to <strong>visualize</strong> the system, <strong>specify</strong> its structure and behaviour, <strong>guide construction</strong>, <strong>document</strong> decisions, find errors early, and <strong>communicate</strong> with users and developers. It is cheaper to change a drawing than a program.</p>
+  <h2>Static and dynamic models</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Static model</th><th scope="col">Dynamic model</th></tr></thead><tbody>
+<tr><td>Shows</td><td>Structure: classes, attributes, links</td><td>Behaviour: messages, states, activities</td></tr>
+<tr><td>Time</td><td>Does not appear</td><td>Central</td></tr>
+<tr><td>Diagrams</td><td>Class, object, component, deployment</td><td>Use case, sequence, collaboration, state chart, activity</td></tr>
+<tr><td>Question answered</td><td>What exists?</td><td>What happens, and when?</td></tr>
+<tr><td>Library example</td><td>Member has many Loans</td><td>Issuing a book step by step</td></tr></tbody></table>
+  <h2>UML</h2>
+  <p>UML is a standard notation from Booch, Rumbaugh and Jacobson, maintained by the <a href="https://www.omg.org/spec/UML/2.5.1/About-UML">OMG</a>. UML 2 defines 14 diagram types; your syllabus names these:</p>
+  <table class="pair"><thead><tr><th scope="col">Group</th><th scope="col">Diagrams</th><th scope="col">Shows</th></tr></thead><tbody>
+<tr><td>Structure (static)</td><td>Class, object, component, deployment, package</td><td>What the system is made of; no time</td></tr>
+<tr><td>Behaviour (dynamic)</td><td>Use case, activity, state chart, and interaction diagrams: sequence, collaboration (communication)</td><td>What happens over time</td></tr></tbody></table>
+  <p>UML 2 renamed two of them: <em>collaboration</em> is now <strong>communication</strong> diagram, and <em>state chart</em> is now <strong>state machine</strong> diagram. “Implementation diagram” covers component and deployment diagrams.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="It shows structure, not behaviour over time."><legend>1. Which diagram is static?</legend>
+<label><input type="radio" name="q1" value="a"> sequence</label>
+<label><input type="radio" name="q1" value="b"> deployment</label>
+<label><input type="radio" name="q1" value="c"> activity</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="It does not prescribe a method."><legend>2. UML is best described as a:</legend>
+<label><input type="radio" name="q2" value="a"> notation</label>
+<label><input type="radio" name="q2" value="b"> compiler</label>
+<label><input type="radio" name="q2" value="c"> process</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Renamed in UML 2."><legend>3. The older name of the communication diagram is:</legend>
+<label><input type="radio" name="q3" value="a"> component</label>
+<label><input type="radio" name="q3" value="b"> statechart</label>
+<label><input type="radio" name="q3" value="c"> collaboration</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iii)</strong> · 1 mark · Which of the following is a building block of UML? (a) things (b) relationships (c) diagrams (d) all of the mentioned.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(d) All of the mentioned.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iii)</strong> · 1 mark · Who are known as the inventors of UML?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Grady Booch, James Rumbaugh and Ivar Jacobson</strong> (the “three amigos”).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ix)</strong> · 1 mark · UML structure diagrams show the ___ structure of the system.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Static</strong> structure.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C8(a)</strong> · 5 marks · Write a short note on UML.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>UML (Unified Modeling Language)</strong> is a standard graphical language for specifying, visualizing, constructing and documenting software systems. It was created by Booch, Rumbaugh and Jacobson by merging their methods, and has been standardized by the Object Management Group (OMG) since 1997. It is a notation, not a method or a programming language.</p><p><strong>Building blocks:</strong></p><ul><li><strong>Things:</strong> structural (class, interface, use case, node), behavioural (interaction, state machine), grouping (package), annotational (note).</li><li><strong>Relationships:</strong> dependency, association, generalization, realization.</li><li><strong>Diagrams:</strong> structure and behaviour diagrams.</li></ul><table class="pair"><thead><tr><th scope="col">Group</th><th scope="col">Diagrams</th><th scope="col">Shows</th></tr></thead><tbody>
+<tr><td>Structure (static)</td><td>Class, object, component, deployment, package</td><td>What the system is made of; no time</td></tr>
+<tr><td>Behaviour (dynamic)</td><td>Use case, activity, state chart, and interaction diagrams: sequence, collaboration (communication)</td><td>What happens over time</td></tr></tbody></table><p><strong>Advantages:</strong> common vocabulary, several views of one system, independent of language and process, tool support.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.omg.org/spec/UML/2.5.1/About-UML">OMG UML 2.5.1 specification page</a> for the official standard. Textbook: Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), object modelling using UML.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Sort every diagram named above into static and dynamic from memory.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

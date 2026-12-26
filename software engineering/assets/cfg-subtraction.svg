@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 350" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Control flow graph of simple subtraction</title><desc id="d">Five nodes and five edges with one decision at node 2.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="560" height="350" fill="#fdfafa"/>
+<ellipse cx="150" cy="40" rx="18.0" ry="18.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="150.0" y="44.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">1</text>
+<ellipse cx="150" cy="115" rx="18.0" ry="18.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="150.0" y="119.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">2</text>
+<ellipse cx="75" cy="200" rx="18.0" ry="18.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="75.0" y="204.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">3</text>
+<ellipse cx="225" cy="200" rx="18.0" ry="18.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="225.0" y="204.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">4</text>
+<ellipse cx="150" cy="290" rx="18.0" ry="18.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="150.0" y="294.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">5</text>
+<path d="M150.0,58.0 Q150.0,77.5 150.0,97.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M138.1,128.5 Q112.5,157.5 86.9,186.5" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M161.9,128.5 Q187.5,157.5 213.1,186.5" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M86.5,213.8 Q112.5,245.0 138.5,276.2" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M213.5,213.8 Q187.5,245.0 161.5,276.2" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="300.0" y="49.5" font-size="13" text-anchor="start" fill="#272638">1  input x, y; output y</text>
+<text x="300.0" y="84.5" font-size="13" text-anchor="start" fill="#272638">2  if x &gt; y</text>
+<text x="300.0" y="119.5" font-size="13" text-anchor="start" fill="#272638">3  z = x − y</text>
+<text x="300.0" y="154.6" font-size="13" text-anchor="start" fill="#272638">4  z = y − x</text>
+<text x="300.0" y="189.6" font-size="13" text-anchor="start" fill="#272638">5  endif; output z; end</text>
+<text x="300.0" y="244.6" font-size="13" text-anchor="start" fill="#272638">E = 5, N = 5</text>
+<text x="300.0" y="266.6" font-size="13" text-anchor="start" fill="#272638">V(G) = 5 − 5 + 2 = 2</text>
+<rect x="107.5" y="149.7" width="10.0" height="16.4" fill="#fdfafa"/><text x="112.5" y="161.7" font-size="12" text-anchor="middle" fill="#554e63">T</text>
+<rect x="182.5" y="149.7" width="10.0" height="16.4" fill="#fdfafa"/><text x="187.5" y="161.7" font-size="12" text-anchor="middle" fill="#554e63">F</text>
+</svg>

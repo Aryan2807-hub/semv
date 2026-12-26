@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 · A drawing application with undo and redo</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 4 · Lesson 25</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0024-commands-as-methods-and-objects.html">Previous: Lesson 24: Commands as methods and as objects</a>
+      <a rel="next" href="0026-implementing-object-oriented-features.html">Next: Lesson 26: Implementing object-oriented language features</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-model-view-controller.html"><span class="lesson-number">Lesson 23</span> The Model-View-Controller pattern</a></li>
+      <li><a href="0024-commands-as-methods-and-objects.html"><span class="lesson-number">Lesson 24</span> Commands as methods and as objects</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 25</span> A drawing application with undo and redo</span></li>
+      <li><a href="0026-implementing-object-oriented-features.html"><span class="lesson-number">Lesson 26</span> Implementing object-oriented language features</a></li>
+      <li><a href="0027-memory-management.html"><span class="lesson-number">Lesson 27</span> Memory management and garbage collection</a></li>
+      <li><a href="0028-closed-book-check.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 4 / Lesson 25 / 18 minutes</p>
+    <h1>A drawing application with undo and redo</h1>
+    <p>Combine inheritance, Command and Swing in the 15-mark program of 2024–25.</p>
+  </header>
+  <p>Plan it in four parts, in this order:</p>
+  <ol><li><strong>Shape</strong> hierarchy with <code>draw</code>, <code>move</code>, <code>contains</code>.</li><li><strong>Command</strong> interface with execute and undo.</li><li><strong>Drawing</strong>: the list of shapes and the two stacks.</li><li><strong>Window</strong>: canvas, tool list, Undo and Redo buttons.</li></ol>
+  <pre>import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import java.util.List;
+import javax.swing.*;
+
+// inheritance + polymorphism
+abstract class Shape {
+    int x, y, w, h;
+    Shape(int x, int y, int w, int h) { this.x = x; this.y = y; this.w = w; this.h = h; }
+    abstract void draw(Graphics g);
+    void move(int dx, int dy) { x += dx; y += dy; }
+    boolean contains(int px, int py) {
+        return px &gt;= Math.min(x, x + w) &amp;&amp; px &lt;= Math.max(x, x + w)
+            &amp;&amp; py &gt;= Math.min(y, y + h) &amp;&amp; py &lt;= Math.max(y, y + h);
+    }
+}
+class RectShape extends Shape {
+    RectShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawRect(Math.min(x, x + w), Math.min(y, y + h), Math.abs(w), Math.abs(h)); }
+}
+class CircleShape extends Shape {
+    CircleShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) {
+        int d = Math.min(Math.abs(w), Math.abs(h));
+        g.drawOval(Math.min(x, x + w), Math.min(y, y + h), d, d);
+    }
+}
+class LineShape extends Shape {
+    LineShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawLine(x, y, x + w, y + h); }
+}
+
+// Command pattern
+interface Command { void execute(); void undo(); }
+
+class Drawing {                                            // model
+    final List&lt;Shape&gt; shapes = new ArrayList&lt;&gt;();
+    private final Deque&lt;Command&gt; undo = new ArrayDeque&lt;&gt;(), redo = new ArrayDeque&lt;&gt;();
+
+    private void run(Command c) { c.execute(); undo.push(c); redo.clear(); }
+    void add(Shape s) {
+        run(new Command() {
+            public void execute() { shapes.add(s); }
+            public void undo() { shapes.remove(s); }
+        });
+    }
+    void move(Shape s, int dx, int dy) {
+        run(new Command() {
+            public void execute() { s.move(dx, dy); }
+            public void undo() { s.move(-dx, -dy); }
+        });
+    }
+    void undo() { if (!undo.isEmpty()) { Command c = undo.pop(); c.undo(); redo.push(c); } }
+    void redo() { if (!redo.isEmpty()) { Command c = redo.pop(); c.execute(); undo.push(c); } }
+    Shape at(int x, int y) {
+        for (int i = shapes.size() - 1; i &gt;= 0; i--)
+            if (shapes.get(i).contains(x, y)) return shapes.get(i);
+        return null;
+    }
+}
+
+// view and controller
+public class DrawApp extends JFrame {
+    private final Drawing d = new Drawing();
+    private final JComboBox&lt;String&gt; tool = new JComboBox&lt;&gt;(new String[] {"Rectangle", "Circle", "Line", "Move"});
+    private int sx, sy;
+
+    DrawApp() {
+        super("Drawing");
+        JPanel canvas = new JPanel() {
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                // dynamic dispatch
+                for (Shape s : d.shapes) s.draw(g);
+            }
+        };
+        canvas.addMouseListener(new MouseAdapter() {
+            public void mousePressed(MouseEvent e) { sx = e.getX(); sy = e.getY(); }
+            public void mouseReleased(MouseEvent e) {
+                int w = e.getX() - sx, h = e.getY() - sy;
+                switch ((String) tool.getSelectedItem()) {
+                    case "Rectangle": d.add(new RectShape(sx, sy, w, h)); break;
+                    case "Circle": d.add(new CircleShape(sx, sy, w, h)); break;
+                    case "Line": d.add(new LineShape(sx, sy, w, h)); break;
+                    default: Shape s = d.at(sx, sy); if (s != null) d.move(s, w, h);
+                }
+                canvas.repaint();
+            }
+        });
+        JButton u = new JButton("Undo"), r = new JButton("Redo");
+        u.addActionListener(e -&gt; { d.undo(); canvas.repaint(); });
+        r.addActionListener(e -&gt; { d.redo(); canvas.repaint(); });
+        JPanel bar = new JPanel();
+        bar.add(tool); bar.add(u); bar.add(r);
+        add(bar, BorderLayout.NORTH);
+        add(canvas, BorderLayout.CENTER);
+        setSize(500, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new DrawApp().setVisible(true));
+    }
+}</pre>
+  <p>The program was checked by simulated clicks and drags: draw three shapes, move one, undo twice, redo twice.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="It is the model."><legend>1. Which part should hold the list of shapes?</legend>
+<label><input type="radio" name="q1" value="a"> Drawing</label>
+<label><input type="radio" name="q1" value="b"> JButton</label>
+<label><input type="radio" name="q1" value="c"> MouseEvent</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="The command stores dx and dy."><legend>2. Undoing move(5, 3) means calling:</legend>
+<label><input type="radio" name="q2" value="a"> move(5, 3)</label>
+<label><input type="radio" name="q2" value="b"> move(-5, -3)</label>
+<label><input type="radio" name="q2" value="c"> move(0, 0)</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · C8(a)</strong> · 9 marks · Implement a drawing application using object-oriented principles and design patterns. It should support different shapes (rectangles, circles, lines), allow users to draw and manipulate them, and provide undo and redo.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Design:</strong> Shape hierarchy; each user action is a Command; two stacks give undo and redo; Swing draws the model. Choose a tool, then drag on the canvas. “Move” drags an existing shape.</p><pre>import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import java.util.List;
+import javax.swing.*;
+
+// inheritance + polymorphism
+abstract class Shape {
+    int x, y, w, h;
+    Shape(int x, int y, int w, int h) { this.x = x; this.y = y; this.w = w; this.h = h; }
+    abstract void draw(Graphics g);
+    void move(int dx, int dy) { x += dx; y += dy; }
+    boolean contains(int px, int py) {
+        return px &gt;= Math.min(x, x + w) &amp;&amp; px &lt;= Math.max(x, x + w)
+            &amp;&amp; py &gt;= Math.min(y, y + h) &amp;&amp; py &lt;= Math.max(y, y + h);
+    }
+}
+class RectShape extends Shape {
+    RectShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawRect(Math.min(x, x + w), Math.min(y, y + h), Math.abs(w), Math.abs(h)); }
+}
+class CircleShape extends Shape {
+    CircleShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) {
+        int d = Math.min(Math.abs(w), Math.abs(h));
+        g.drawOval(Math.min(x, x + w), Math.min(y, y + h), d, d);
+    }
+}
+class LineShape extends Shape {
+    LineShape(int x, int y, int w, int h) { super(x, y, w, h); }
+    void draw(Graphics g) { g.drawLine(x, y, x + w, y + h); }
+}
+
+// Command pattern
+interface Command { void execute(); void undo(); }
+
+class Drawing {                                            // model
+    final List&lt;Shape&gt; shapes = new ArrayList&lt;&gt;();
+    private final Deque&lt;Command&gt; undo = new ArrayDeque&lt;&gt;(), redo = new ArrayDeque&lt;&gt;();
+
+    private void run(Command c) { c.execute(); undo.push(c); redo.clear(); }
+    void add(Shape s) {
+        run(new Command() {
+            public void execute() { shapes.add(s); }
+            public void undo() { shapes.remove(s); }
+        });
+    }
+    void move(Shape s, int dx, int dy) {
+        run(new Command() {
+            public void execute() { s.move(dx, dy); }
+            public void undo() { s.move(-dx, -dy); }
+        });
+    }
+    void undo() { if (!undo.isEmpty()) { Command c = undo.pop(); c.undo(); redo.push(c); } }
+    void redo() { if (!redo.isEmpty()) { Command c = redo.pop(); c.execute(); undo.push(c); } }
+    Shape at(int x, int y) {
+        for (int i = shapes.size() - 1; i &gt;= 0; i--)
+            if (shapes.get(i).contains(x, y)) return shapes.get(i);
+        return null;
+    }
+}
+
+// view and controller
+public class DrawApp extends JFrame {
+    private final Drawing d = new Drawing();
+    private final JComboBox&lt;String&gt; tool = new JComboBox&lt;&gt;(new String[] {"Rectangle", "Circle", "Line", "Move"});
+    private int sx, sy;
+
+    DrawApp() {
+        super("Drawing");
+        JPanel canvas = new JPanel() {
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                // dynamic dispatch
+                for (Shape s : d.shapes) s.draw(g);
+            }
+        };
+        canvas.addMouseListener(new MouseAdapter() {
+            public void mousePressed(MouseEvent e) { sx = e.getX(); sy = e.getY(); }
+            public void mouseReleased(MouseEvent e) {
+                int w = e.getX() - sx, h = e.getY() - sy;
+                switch ((String) tool.getSelectedItem()) {
+                    case "Rectangle": d.add(new RectShape(sx, sy, w, h)); break;
+                    case "Circle": d.add(new CircleShape(sx, sy, w, h)); break;
+                    case "Line": d.add(new LineShape(sx, sy, w, h)); break;
+                    default: Shape s = d.at(sx, sy); if (s != null) d.move(s, w, h);
+                }
+                canvas.repaint();
+            }
+        });
+        JButton u = new JButton("Undo"), r = new JButton("Redo");
+        u.addActionListener(e -&gt; { d.undo(); canvas.repaint(); });
+        r.addActionListener(e -&gt; { d.redo(); canvas.repaint(); });
+        JPanel bar = new JPanel();
+        bar.add(tool); bar.add(u); bar.add(r);
+        add(bar, BorderLayout.NORTH);
+        add(canvas, BorderLayout.CENTER);
+        setSize(500, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new DrawApp().setVisible(true));
+    }
+}</pre><p>In a 9-mark answer, write the Shape hierarchy, Command, <code>run/undo/redo</code> and the mouse listener in full; the window set-up can be shortened.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C8(b)</strong> · 6 marks · Explain the object-oriented design principles and patterns used in your implementation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Principle</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td>Abstraction</td><td>Shape declares <code>draw()</code>; Command declares <code>execute()</code> and <code>undo()</code></td></tr>
+<tr><td>Encapsulation</td><td>The two stacks are private to Drawing; only its methods change them</td></tr>
+<tr><td>Inheritance</td><td>RectShape, CircleShape and LineShape reuse position and <code>move()</code></td></tr>
+<tr><td>Polymorphism</td><td><code>s.draw(g)</code> in one loop draws every kind of shape</td></tr>
+<tr><td>Open–closed</td><td>An Ellipse needs one new class and one menu entry</td></tr></tbody></table><table class="pair"><thead><tr><th scope="col">Pattern</th><th scope="col">Where</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>Command</td><td>Anonymous Command objects in <code>add</code> and <code>move</code></td><td>Each action knows how to undo itself</td></tr>
+<tr><td>Observer</td><td>Mouse and action listeners</td><td>Swing calls our code when something happens</td></tr>
+<tr><td>MVC (simplified)</td><td>Drawing is the model; the canvas is the view; listeners control</td><td>The model can be tested without a window</td></tr></tbody></table><figure class="diagram wide"><img src="../../assets/command-stacks.svg" alt="Undo and redo stacks."></figure>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Swing drawing: the primary reading of <a href="../unit5/0031-awt-and-swing.html">Lesson 31</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Add a Delete tool as a new command and send the code.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

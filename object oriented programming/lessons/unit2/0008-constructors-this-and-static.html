@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · Constructors, this and static</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 08</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0007-classes-objects-and-oop-features.html">Previous: Lesson 07: Classes, objects and the features of OOP</a>
+      <a rel="next" href="0009-encapsulation-access-control-and-packages.html">Next: Lesson 09: Encapsulation, access control and packages</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 08</span> Constructors, this and static</span></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 08 / 16 minutes</p>
+    <h1>Constructors, this and static</h1>
+    <p>Write three short programs that together were worth 25 marks in 2025–26.</p>
+  </header>
+  <h2>Constructors</h2>
+  <table class="pair"><thead><tr><th scope="col"></th><th scope="col">Constructor</th><th scope="col">Method</th></tr></thead><tbody>
+<tr><td>Name</td><td>Same as the class</td><td>Any</td></tr>
+<tr><td>Return type</td><td>None, not even void</td><td>Required</td></tr>
+<tr><td>Called</td><td>Automatically by <code>new</code></td><td>Explicitly</td></tr>
+<tr><td>Inherited</td><td>No</td><td>Yes, unless private</td></tr></tbody></table>
+  <pre>class Box {
+    int length, width, height;
+
+    // non-parametric (no-argument) constructor
+    Box() {
+        this(1, 1, 1);                  // calls another constructor
+    }
+    Box(int side) {                     // overloaded: one parameter
+        this(side, side, side);
+    }
+    // parametric constructor
+    Box(int length, int width, int height) {
+        // this.x = field, x = parameter
+        this.length = length;
+        this.width = width;
+        this.height = height;
+    }
+    int volume() { return length * width * height; }
+}
+
+public class ConstructorDemo {
+    public static void main(String[] args) {
+        System.out.println(new Box().volume());
+        System.out.println(new Box(3).volume());
+        System.out.println(new Box(2, 3, 4).volume());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">1
+27
+24</pre>
+  <h2>this</h2>
+  <pre>class Account {
+    private String owner;
+    private double balance;
+
+    // 1. call another constructor
+    Account(String owner) { this(owner, 0); }
+    Account(String owner, double balance) {
+        // 2. field hidden by a parameter
+        this.owner = owner;
+        this.balance = balance;
+    }
+    Account deposit(double amount) {
+        balance += amount;
+        // 3. return the current object
+        return this;
+    }
+    // 4. pass the current object
+    void print() { Printer.show(this); }
+    public String toString() { return owner + ": " + balance; }
+}
+
+class Printer {
+    static void show(Account a) { System.out.println(a); }
+}
+
+public class ThisDemo {
+    public static void main(String[] args) {
+        new Account("Asha").deposit(500).deposit(250).print();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha: 750.0</pre>
+  <p>Without <code>this</code>, <code>balance = balance;</code> would assign the parameter to itself and leave the field unchanged. The 2025–26 output question tests exactly this.</p>
+  <h2>static</h2>
+  <p><code>static</code> makes a member belong to the <strong>class</strong>, not to any object.</p><table class="pair"><thead><tr><th scope="col">Use</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Static variable</td><td>One copy shared by all objects; created when the class is loaded</td></tr>
+<tr><td>Static method</td><td>Called as <code>ClassName.method()</code> without an object; cannot use <code>this</code>, <code>super</code> or instance members directly</td></tr>
+<tr><td>Static block</td><td>Runs once when the class is loaded; initializes static data</td></tr>
+<tr><td>Static nested class</td><td>Nested class that needs no outer object</td></tr></tbody></table><pre>class Student {
+    // one copy, shared by all objects
+    static String college = "MAKAUT";
+    static int count;
+    String name;                        // one copy per object
+
+    // static block: runs once, at class loading
+    static { count = 0; }
+
+    Student(String name) {
+        this.name = name;
+        count++;
+    }
+    // static method: called through the class
+    static void showCount() {
+        System.out.println("Students: " + count);
+        // name cannot be used here: there is no current object
+    }
+    void show() { System.out.println(name + ", " + college); }
+}
+
+public class StaticDemo {
+    public static void main(String[] args) {
+        Student.showCount();
+        Student a = new Student("Asha"), b = new Student("Ravi");
+        a.show();
+        b.show();
+        Student.showCount();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Students: 0
+Asha, MAKAUT
+Ravi, MAKAUT
+Students: 2</pre><p><code>main()</code> is static so that the JVM can call it without creating an object.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="There is no current object."><legend>1. A static method cannot directly use:</legend>
+<label><input type="radio" name="q1" value="a"> static fields</label>
+<label><input type="radio" name="q1" value="b"> local variables</label>
+<label><input type="radio" name="q1" value="c"> instance fields</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="With a return type it becomes an ordinary method."><legend>2. A constructor’s return type is:</legend>
+<label><input type="radio" name="q2" value="a"> void</label>
+<label><input type="radio" name="q2" value="b"> absent</label>
+<label><input type="radio" name="q2" value="c"> int</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="That is the rule in the Java versions your syllabus covers."><legend>3. The call this(…) must be the constructor’s:</legend>
+<label><input type="radio" name="q3" value="a"> first statement</label>
+<label><input type="radio" name="q3" value="b"> last statement</label>
+<label><input type="radio" name="q3" value="c"> only statement</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B4</strong> · 5 marks · Explain the static keyword with suitable Java code.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>static</code> makes a member belong to the <strong>class</strong>, not to any object.</p><table class="pair"><thead><tr><th scope="col">Use</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Static variable</td><td>One copy shared by all objects; created when the class is loaded</td></tr>
+<tr><td>Static method</td><td>Called as <code>ClassName.method()</code> without an object; cannot use <code>this</code>, <code>super</code> or instance members directly</td></tr>
+<tr><td>Static block</td><td>Runs once when the class is loaded; initializes static data</td></tr>
+<tr><td>Static nested class</td><td>Nested class that needs no outer object</td></tr></tbody></table><pre>class Student {
+    // one copy, shared by all objects
+    static String college = "MAKAUT";
+    static int count;
+    String name;                        // one copy per object
+
+    // static block: runs once, at class loading
+    static { count = 0; }
+
+    Student(String name) {
+        this.name = name;
+        count++;
+    }
+    // static method: called through the class
+    static void showCount() {
+        System.out.println("Students: " + count);
+        // name cannot be used here: there is no current object
+    }
+    void show() { System.out.println(name + ", " + college); }
+}
+
+public class StaticDemo {
+    public static void main(String[] args) {
+        Student.showCount();
+        Student a = new Student("Asha"), b = new Student("Ravi");
+        a.show();
+        b.show();
+        Student.showCount();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Students: 0
+Asha, MAKAUT
+Ravi, MAKAUT
+Students: 2</pre><p><code>main()</code> is static so that the JVM can call it without creating an object.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(c)</strong> · part of 15 marks · What is a constructor? What does the finalize() method do?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>constructor</strong> is a special member that initializes a new object. It has the class’s name, has no return type, and is called automatically by <code>new</code>. If you write none, the compiler supplies a default no-argument constructor.</p><table class="pair"><thead><tr><th scope="col"></th><th scope="col">Constructor</th><th scope="col">Method</th></tr></thead><tbody>
+<tr><td>Name</td><td>Same as the class</td><td>Any</td></tr>
+<tr><td>Return type</td><td>None, not even void</td><td>Required</td></tr>
+<tr><td>Called</td><td>Automatically by <code>new</code></td><td>Explicitly</td></tr>
+<tr><td>Inherited</td><td>No</td><td>Yes, unless private</td></tr></tbody></table><p><strong>finalize()</strong> is a method of <code>Object</code> that the garbage collector <em>may</em> call before it reclaims an unreachable object. It was meant for releasing resources such as files.</p><pre>protected void finalize() throws Throwable {
+    System.out.println("cleaning up");
+}</pre><p>There is no guarantee when, or even whether, it runs, so it has been deprecated since Java 9. Use <code>try</code>-with-resources or <code>close()</code> instead.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ii)</strong> · 1 mark · What is the purpose of the ‘this’ keyword in object-oriented programming?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It refers to the <strong>current object</strong>: used to separate fields from parameters of the same name, to call another constructor, and to pass or return the current object.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(viii)</strong> · 1 mark · What happens if a constructor is declared with a return type? (a) compilation error (b) runtime error (c) compiles and runs successfully (d) only String is allowed.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) Compiles and runs successfully.</strong> It is then treated as an ordinary method, not a constructor, so <code>new</code> does not call it.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xii)</strong> · 1 mark · Class Test has fields a = 4, b = 1. In getSum(int a, int b) it runs a = a; b = b; then prints this.a + this.b. What does getSum(3, 5) print?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>5.</strong> <code>a = a</code> assigns the parameter to itself, so the fields stay 4 and 1, and 4 + 1 = 5.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B4</strong> · 5 marks · What is the use of the static keyword in Java? Write a program to explain the use of a static variable and a static method.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>static</code> makes a member belong to the <strong>class</strong>, not to any object.</p><table class="pair"><thead><tr><th scope="col">Use</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>Static variable</td><td>One copy shared by all objects; created when the class is loaded</td></tr>
+<tr><td>Static method</td><td>Called as <code>ClassName.method()</code> without an object; cannot use <code>this</code>, <code>super</code> or instance members directly</td></tr>
+<tr><td>Static block</td><td>Runs once when the class is loaded; initializes static data</td></tr>
+<tr><td>Static nested class</td><td>Nested class that needs no outer object</td></tr></tbody></table><pre>class Student {
+    // one copy, shared by all objects
+    static String college = "MAKAUT";
+    static int count;
+    String name;                        // one copy per object
+
+    // static block: runs once, at class loading
+    static { count = 0; }
+
+    Student(String name) {
+        this.name = name;
+        count++;
+    }
+    // static method: called through the class
+    static void showCount() {
+        System.out.println("Students: " + count);
+        // name cannot be used here: there is no current object
+    }
+    void show() { System.out.println(name + ", " + college); }
+}
+
+public class StaticDemo {
+    public static void main(String[] args) {
+        Student.showCount();
+        Student a = new Student("Asha"), b = new Student("Ravi");
+        a.show();
+        b.show();
+        Student.showCount();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Students: 0
+Asha, MAKAUT
+Ravi, MAKAUT
+Students: 2</pre><p><code>main()</code> is static so that the JVM can call it without creating an object.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(a)</strong> · 5 marks · What is a parametric and a non-parametric constructor? Explain with a suitable example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>non-parametric (no-argument)</strong> constructor takes no arguments and gives every object the same starting values. A <strong>parametric</strong> constructor takes arguments, so each object can start with its own values.</p><pre>class Student {
+    String name; int roll;
+    Student() { name = "Unknown"; roll = 0; }                      // non-parametric
+    Student(String name, int roll) { this.name = name; this.roll = roll; }   // parametric
+}
+Student a = new Student();             // Unknown, 0
+Student b = new Student("Asha", 7);    // Asha, 7</pre><p>If a class has only a parametric constructor, <code>new Student()</code> is a compile-time error, because the compiler no longer supplies the default one.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(b)</strong> · 5 marks · Illustrate the use of the this keyword with a suitable program.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>this</code> refers to the current object. The numbered comments show four uses.</p><pre>class Account {
+    private String owner;
+    private double balance;
+
+    // 1. call another constructor
+    Account(String owner) { this(owner, 0); }
+    Account(String owner, double balance) {
+        // 2. field hidden by a parameter
+        this.owner = owner;
+        this.balance = balance;
+    }
+    Account deposit(double amount) {
+        balance += amount;
+        // 3. return the current object
+        return this;
+    }
+    // 4. pass the current object
+    void print() { Printer.show(this); }
+    public String toString() { return owner + ": " + balance; }
+}
+
+class Printer {
+    static void show(Account a) { System.out.println(a); }
+}
+
+public class ThisDemo {
+    public static void main(String[] args) {
+        new Account("Asha").deposit(500).deposit(250).print();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha: 750.0</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(c)</strong> · 5 marks · What is constructor overloading? Explain it with a suitable example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Constructor overloading</strong> means having several constructors in one class with different parameter lists. The compiler picks one by the number, types and order of the arguments. It lets objects be created in different ways.</p><pre>class Box {
+    int length, width, height;
+
+    // non-parametric (no-argument) constructor
+    Box() {
+        this(1, 1, 1);                  // calls another constructor
+    }
+    Box(int side) {                     // overloaded: one parameter
+        this(side, side, side);
+    }
+    // parametric constructor
+    Box(int length, int width, int height) {
+        // this.x = field, x = parameter
+        this.length = length;
+        this.width = width;
+        this.height = height;
+    }
+    int volume() { return length * width * height; }
+}
+
+public class ConstructorDemo {
+    public static void main(String[] args) {
+        System.out.println(new Box().volume());
+        System.out.println(new Box(3).volume());
+        System.out.println(new Box(2, 3, 4).volume());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">1
+27
+24</pre>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/index.html">Oracle Java Tutorials: Classes and Objects</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write a Book class with three overloaded constructors and send it.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

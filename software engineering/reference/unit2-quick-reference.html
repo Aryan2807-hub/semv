@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 2 quick reference · Software Engineering</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Software Engineering navigation">
+    <a href="../../index.html#software-engineering">All Software Engineering units</a>
+    <a href="past-papers.html#unit2">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (ESC501)</a>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 2 / Quick reference</p>
+    <h1>Unit 2: System design</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="10">
+    <li><a href="../lessons/unit2/0010-context-diagram-and-dfd-basics.html">Lesson 10 · Context diagram and DFD basics</a></li>
+    <li><a href="../lessons/unit2/0011-dfd-worked-problems.html">Lesson 11 · DFD worked problems</a></li>
+    <li><a href="../lessons/unit2/0012-data-dictionary.html">Lesson 12 · Data dictionary</a></li>
+    <li><a href="../lessons/unit2/0013-decision-tree-table-structured-english.html">Lesson 13 · Decision tree, decision table and structured English</a></li>
+    <li><a href="../lessons/unit2/0014-partitioning-top-down-bottom-up-structure-chart.html">Lesson 14 · Partitioning, top-down and bottom-up design, structure charts</a></li>
+    <li><a href="../lessons/unit2/0015-coupling-and-cohesion.html">Lesson 15 · Coupling and cohesion</a></li>
+    <li><a href="../lessons/unit2/0016-function-vs-object-oriented.html">Lesson 16 · Functional versus object-oriented approach</a></li>
+    <li><a href="../lessons/unit2/0017-closed-book-check.html">Lesson 17 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>Coupling and cohesion (every year), DFD drawing (15-mark questions in 2022–23, 2023–24 and 2025–26), data dictionary (three times), structure chart (three entries), logical vs physical DFD, function- vs object-oriented. Decision tree and structured English: not asked beyond a 1-mark decision table.</p>
+
+  <h2>DFD</h2>
+  <figure class="diagram wide"><img src="../assets/dfd-symbols.svg" alt="DFD symbols: external entity rectangle, process circle, data store parallel lines, data flow arrow, output."></figure>
+  <p>Level 0 = context diagram, no stores. Balance the levels. Never entity–store, store–store or entity–entity. Direct arrow = synchronous; store between = asynchronous. Logical = what; physical = how.</p>
+  <h2>Data dictionary</h2>
+  <table class="pair"><thead><tr><th scope="col">Notation</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>=</td><td>is composed of</td><td>bill = item-list + total</td></tr>
+<tr><td>+</td><td>and</td><td>name + phone</td></tr>
+<tr><td>[ a | b ]</td><td>either a or b</td><td>payment = [cash | card]</td></tr>
+<tr><td>( )</td><td>optional</td><td>address = house + street + (landmark)</td></tr>
+<tr><td>{ }</td><td>repeated (iteration)</td><td>item-list = {item}</td></tr>
+<tr><td>1{ }5</td><td>1 to 5 repetitions</td><td>marks = 1{subject-mark}5</td></tr>
+<tr><td>* *</td><td>comment</td><td>*issued by the office*</td></tr></tbody></table>
+  <h2>Decision tools</h2>
+  <p>Table: condition stub, condition entries, action stub, action entries; 2<sup>n</sup> rules. Tree: order matters. Structured English: IF, CASE, WHILE with dictionary names.</p>
+  <h2>Structure chart</h2>
+  <p>Box = module, line = call, ○→ data, ●→ control flag, double-sided box = library. Transform analysis: input, central, output. Transaction analysis: one input picks a path.</p>
+  <h2>Coupling and cohesion</h2>
+  <p class="mnemonic">Coupling, best → worst: Data · Stamp · Control · External · Common · Content</p>
+  <p class="mnemonic">Cohesion, worst → best: Coincidental · Logical · Temporal · Procedural · Communicational · Sequential · Functional</p>
+  <p>Good design: low coupling, high cohesion = functional independence: easier to understand, change, test, reuse.</p>
+  <h2>Approaches</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Function-oriented design</th><th scope="col">Object-oriented design</th></tr></thead><tbody>
+<tr><td>Basic unit</td><td>Function (does an activity)</td><td>Object / class (models an entity)</td></tr>
+<tr><td>Approach</td><td>Top-down decomposition</td><td>Mainly bottom-up, from objects</td></tr>
+<tr><td>Data</td><td>Centralized, shared by functions</td><td>Distributed, hidden inside objects</td></tr>
+<tr><td>Access to data</td><td>Functions read shared data directly</td><td>Only through methods or messages</td></tr>
+<tr><td>Tools</td><td>DFD, data dictionary, structure chart</td><td>UML class, sequence, use-case diagrams</td></tr>
+<tr><td>Reuse</td><td>Low: function libraries</td><td>High: inheritance, polymorphism</td></tr>
+<tr><td>Change</td><td>A data change affects many functions</td><td>Change is confined to a class</td></tr>
+<tr><td>Suits</td><td>Computation-heavy, small systems</td><td>Large, evolving, interactive systems</td></tr>
+<tr><td>Example</td><td><code>issue_book()</code>, <code>return_book()</code> on shared files</td><td><code>Book</code> and <code>Member</code> objects with their own methods</td></tr></tbody></table>
+  <footer><p>Questions marked with an exam cycle come from the four ESC501 papers on the <a href="past-papers.html#unit2">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

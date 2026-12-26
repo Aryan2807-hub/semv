@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 4 quick reference · Object Oriented Programming</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Object Oriented Programming navigation">
+    <a href="../../index.html#object-oriented-programming">All Object Oriented Programming units</a>
+    <a href="past-papers.html#unit4">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (PCC-CS503)</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 4 / Quick reference</p>
+    <h1>Unit 4: MVC, commands and implementation</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="23">
+    <li><a href="../lessons/unit4/0023-model-view-controller.html">Lesson 23 · The Model-View-Controller pattern</a></li>
+    <li><a href="../lessons/unit4/0024-commands-as-methods-and-objects.html">Lesson 24 · Commands as methods and as objects</a></li>
+    <li><a href="../lessons/unit4/0025-drawing-application-with-undo.html">Lesson 25 · A drawing application with undo and redo</a></li>
+    <li><a href="../lessons/unit4/0026-implementing-object-oriented-features.html">Lesson 26 · Implementing object-oriented language features</a></li>
+    <li><a href="../lessons/unit4/0027-memory-management.html">Lesson 27 · Memory management and garbage collection</a></li>
+    <li><a href="../lessons/unit4/0028-closed-book-check.html">Lesson 28 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>MVC (7 marks in 2025–26), the 15-mark drawing application with undo and redo (2024–25), virtual method table note (2023–24), finalize().</p>
+
+  <h2>MVC</h2>
+  <figure class="diagram wide"><img src="../assets/mvc.svg" alt="MVC flow."></figure>
+  <table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">Responsibility</th><th scope="col">In a marks-entry screen</th></tr></thead><tbody>
+<tr><td><strong>Model</strong></td><td>Data and business rules; tells listeners when it changes. Knows nothing about the screen</td><td>Student marks, rule 0–100, average</td></tr>
+<tr><td><strong>View</strong></td><td>Shows the model to the user</td><td>Table and bar chart</td></tr>
+<tr><td><strong>Controller</strong></td><td>Turns user input into calls on the model</td><td>Handles the Save button</td></tr></tbody></table>
+  <h2>Command</h2>
+  <p>Request as an object with <code>execute()</code> and <code>undo()</code>. Undo stack + redo stack; a new command clears redo.</p>
+  <figure class="diagram wide"><img src="../assets/command-stacks.svg" alt="Undo and redo stacks."></figure>
+  <h2>Virtual method table</h2>
+  <figure class="diagram wide"><img src="../assets/vtable.svg" alt="Virtual method tables."></figure>
+  <h2>Memory</h2>
+  <p>Stack: frames and references. Heap: objects. Garbage = unreachable. Reference counting misses cycles; mark and sweep does not. <code>finalize()</code>: no guarantee, deprecated.</p>
+  <footer><p>Questions marked with an exam cycle come from the four PCC-CS503 papers on the <a href="past-papers.html#unit4">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

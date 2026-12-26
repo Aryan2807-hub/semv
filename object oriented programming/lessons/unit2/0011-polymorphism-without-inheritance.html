@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11 · Polymorphism without inheritance, wrapper classes</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 11</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0010-object-identity-and-equality.html">Previous: Lesson 10: Object identity and equality</a>
+      <a rel="next" href="0012-exception-handling.html">Next: Lesson 12: Exception handling</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</span></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 11 / 13 minutes</p>
+    <h1>Polymorphism without inheritance, wrapper classes</h1>
+    <p>See the forms of polymorphism that need no subclassing.</p>
+  </header>
+  <p>The syllabus separates polymorphism from inheritance. Three forms need no parent class:</p>
+  <table class="pair"><thead><tr><th scope="col">Form</th><th scope="col">How</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Overloading (ad hoc)</td><td>Same name, different parameters</td><td><code>println(int)</code>, <code>println(String)</code></td></tr>
+<tr><td>Interface (subtype)</td><td>Unrelated classes implement one interface</td><td>Any <code>Printable</code> can be passed to <code>run(p)</code></td></tr>
+<tr><td>Generics (parametric)</td><td>Type is a parameter</td><td><code>List&lt;String&gt;</code></td></tr></tbody></table>
+  <h2>Overloading</h2>
+  <p><strong>Method overloading</strong> means several methods of one class share a name but have different parameter lists: a different number, types or order of parameters. The compiler picks the version from the arguments, so it is <strong>compile-time (static) polymorphism</strong>. Changing only the return type is not overloading; it is an error.</p><pre>class Calculator {
+    int add(int a, int b) { return a + b; }
+    // number differs
+    int add(int a, int b, int c) { return a + b + c; }
+    // types differ
+    double add(double a, double b) { return a + b; }
+    String add(String a, String b) { return a + b; }
+}
+
+public class OverloadDemo {
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+        System.out.println(c.add(2, 3));
+        System.out.println(c.add(2, 3, 4));
+        System.out.println(c.add(2.5, 3.5));
+        System.out.println(c.add("Ob", "ject"));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">5
+9
+6.0
+Object</pre><p>Advantage: one meaningful name for one idea, as in <code>println()</code>.</p>
+  <h2>Interfaces</h2>
+  <p>Client code written against an interface works for every class that implements it. <code>Stack s = new ArrayStack();</code> in Lesson 01 was already an example. The body is chosen at run time by the object; <a href="../unit3/0016-overriding-and-dynamic-dispatch.html">Lesson 16</a> treats overriding.</p>
+  <h2>Wrapper classes</h2>
+  <p>A <strong>wrapper class</strong> wraps a primitive value in an object. Each primitive has one: byte–Byte, short–Short, int–Integer, long–Long, float–Float, double–Double, char–Character, boolean–Boolean.</p><p><strong>Why needed:</strong></p><ul><li>Collections such as <code>ArrayList</code> store only objects.</li><li>Useful methods: <code>Integer.parseInt("75")</code>, <code>Integer.toBinaryString(5)</code>.</li><li>Constants such as <code>Integer.MAX_VALUE</code>.</li><li>An object can be <code>null</code> to mean “no value”.</li><li>Generics work only with objects: <code>List&lt;Integer&gt;</code>.</li></ul><pre>import java.util.ArrayList;
+
+public class WrapperDemo {
+    public static void main(String[] args) {
+        // autoboxing: int to Integer
+        Integer boxed = 25;
+        // unboxing: Integer to int
+        int plain = boxed;
+        int parsed = Integer.parseInt("75");    // string to int
+        // collections hold objects only
+        ArrayList&lt;Integer&gt; marks = new ArrayList&lt;&gt;();
+        marks.add(plain);
+        marks.add(parsed);
+        System.out.println(marks + " max int = " + Integer.MAX_VALUE);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">[25, 75] max int = 2147483647</pre>
+  <p>Converting automatically from <code>int</code> to <code>Integer</code> is <strong>autoboxing</strong>; the reverse is <strong>unboxing</strong>.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Return type alone is not enough."><legend>1. Overloaded methods must differ in their:</legend>
+<label><input type="radio" name="q1" value="a"> return type</label>
+<label><input type="radio" name="q1" value="b"> parameter list</label>
+<label><input type="radio" name="q1" value="c"> access level</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="The compiler looks at the arguments."><legend>2. Overloading is resolved at:</legend>
+<label><input type="radio" name="q2" value="a"> compile time</label>
+<label><input type="radio" name="q2" value="b"> run time</label>
+<label><input type="radio" name="q2" value="c"> load time</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="And char has Character."><legend>3. The wrapper class of int is:</legend>
+<label><input type="radio" name="q3" value="a"> Int</label>
+<label><input type="radio" name="q3" value="b"> Number</label>
+<label><input type="radio" name="q3" value="c"> Integer</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(a)</strong> · part of 15 marks · Explain method overloading with an example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Method overloading</strong> means several methods of one class share a name but have different parameter lists: a different number, types or order of parameters. The compiler picks the version from the arguments, so it is <strong>compile-time (static) polymorphism</strong>. Changing only the return type is not overloading; it is an error.</p><pre>class Calculator {
+    int add(int a, int b) { return a + b; }
+    // number differs
+    int add(int a, int b, int c) { return a + b + c; }
+    // types differ
+    double add(double a, double b) { return a + b; }
+    String add(String a, String b) { return a + b; }
+}
+
+public class OverloadDemo {
+    public static void main(String[] args) {
+        Calculator c = new Calculator();
+        System.out.println(c.add(2, 3));
+        System.out.println(c.add(2, 3, 4));
+        System.out.println(c.add(2.5, 3.5));
+        System.out.println(c.add("Ob", "ject"));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">5
+9
+6.0
+Object</pre><p>Advantage: one meaningful name for one idea, as in <code>println()</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(c)</strong> · part of 15 marks · What are wrapper classes? Why do we need them? What is byte code?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>wrapper class</strong> wraps a primitive value in an object. Each primitive has one: byte–Byte, short–Short, int–Integer, long–Long, float–Float, double–Double, char–Character, boolean–Boolean.</p><p><strong>Why needed:</strong></p><ul><li>Collections such as <code>ArrayList</code> store only objects.</li><li>Useful methods: <code>Integer.parseInt("75")</code>, <code>Integer.toBinaryString(5)</code>.</li><li>Constants such as <code>Integer.MAX_VALUE</code>.</li><li>An object can be <code>null</code> to mean “no value”.</li><li>Generics work only with objects: <code>List&lt;Integer&gt;</code>.</li></ul><pre>import java.util.ArrayList;
+
+public class WrapperDemo {
+    public static void main(String[] args) {
+        // autoboxing: int to Integer
+        Integer boxed = 25;
+        // unboxing: Integer to int
+        int plain = boxed;
+        int parsed = Integer.parseInt("75");    // string to int
+        // collections hold objects only
+        ArrayList&lt;Integer&gt; marks = new ArrayList&lt;&gt;();
+        marks.add(plain);
+        marks.add(parsed);
+        System.out.println(marks + " max int = " + Integer.MAX_VALUE);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">[25, 75] max int = 2147483647</pre><p><strong>Bytecode</strong> is the platform-independent instruction set that <code>javac</code> writes to a <code>.class</code> file and the JVM executes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B4</strong> · 5 marks · Explain the different types of polymorphism with examples. Discuss the advantages and disadvantages of each type.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Polymorphism</strong>: one interface, many forms.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Compile-time (static)</th><th scope="col">Run-time (dynamic)</th></tr></thead><tbody>
+<tr><td>Achieved by</td><td>Method overloading</td><td>Method overriding with inheritance or interfaces</td></tr>
+<tr><td>Chosen by</td><td>Compiler, from the argument types</td><td>JVM, from the actual object</td></tr>
+<tr><td>Example</td><td><code>add(int,int)</code>, <code>add(double,double)</code></td><td><code>Animal a = new Dog(); a.sound();</code></td></tr>
+<tr><td>Advantages</td><td>Fast; errors found early; readable names</td><td>Flexible: new subclasses work with old code</td></tr>
+<tr><td>Disadvantages</td><td>Not extensible at run time; too many versions confuse</td><td>Slight overhead; harder to trace which body runs</td></tr></tbody></table><p>A third kind, <strong>parametric</strong> polymorphism, is provided by generics: <code>List&lt;T&gt;</code> works for any type T. Advantage: type-safe reuse. Disadvantage: in Java it does not work directly with primitives.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(xi)</strong> · 1 mark · Class Paint has Color(int x), Color(int x, int y) and Color(int x, int y, int z). What type of polymorphism is used?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Compile-time (static) polymorphism</strong>: method overloading.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> E. Balagurusamy, <cite>Programming with Java: A Primer</cite> (syllabus text 7), chapters on classes and wrapper classes.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write an overloaded area() for a square, rectangle and circle.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

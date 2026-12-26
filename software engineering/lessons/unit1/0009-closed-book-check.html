@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 09</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0008-cocomo-delphi-and-rayleigh.html">Previous: Lesson 08: COCOMO, Delphi and the Rayleigh curve</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 09</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 09 / 55 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Answer real past-paper questions for the whole unit from memory.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (15 marks · 25 minutes) — past paper</h2>
+  <p>V-model: discuss with a diagram (5), compare with waterfall (4), advantages and disadvantages (6). 2025–26, C11.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>All four phase–test pairs correct in the diagram</li><li>At least four comparison rows</li><li>Three advantages and three disadvantages</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>The V-model (verification and validation model) extends the waterfall model by pairing each development phase with a test level.</p><figure class="diagram wide"><img src="../../assets/v-model.svg" alt="V-model: requirements to module design down the left, coding at the bottom, unit to acceptance testing up the right."></figure><ul><li><strong>Left arm (verification):</strong> requirements analysis, system design, architecture design, module design. Each output is reviewed, and the test plan for the opposite level is written then.</li><li><strong>Bottom:</strong> coding.</li><li><strong>Right arm (validation):</strong> unit testing checks module design; integration testing checks architecture design; system testing checks system design; acceptance testing checks the user’s requirements.</li></ul><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Waterfall model</th><th scope="col">V-model</th></tr></thead><tbody>
+<tr><td>Shape</td><td>Linear, downward steps</td><td>V: development down, testing up</td></tr>
+<tr><td>Testing</td><td>Planned and done after coding</td><td>Planned in parallel with each development phase</td></tr>
+<tr><td>Link to test levels</td><td>Not explicit</td><td>Each phase maps to one test level</td></tr>
+<tr><td>Defect detection</td><td>Late</td><td>Earlier, through early test planning</td></tr>
+<tr><td>Focus</td><td>Phase completion and documents</td><td>Verification and validation</td></tr>
+<tr><td>Cost and effort</td><td>Lower at first; fixes cost more</td><td>More early effort; fixes cost less</td></tr></tbody></table><p><strong>Advantages:</strong></p><ul><li>Simple, disciplined and easy to manage: each phase has clear deliverables.</li><li>Testing is planned early, alongside each development phase, so test plans are ready before coding.</li><li>Defects in requirements and design are found early, when they are cheap to fix.</li><li>Every development phase has a matching test level, so coverage is traceable.</li><li>Works well for small or medium projects with clear, stable requirements and for safety-critical work.</li></ul><p><strong>Disadvantages:</strong></p><ul><li>Rigid: a late requirement change forces updates to both the development and the test documents.</li><li>No working software until late in the cycle, so users see the product late.</li><li>No explicit risk analysis.</li><li>No iteration or overlap between phases, so it suits long or uncertain projects poorly.</li><li>Heavy documentation and early test-planning effort.</li></ul>
+  </details><h2>Question B (8 minutes) — past paper</h2>
+  <p>10 low EI, 12 high EO, 20 low ILF, 15 high EIF, 12 average EQ, VAF 1.10. Find UFP and FP. 2022–23, C8(b).</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Weights 3, 7, 7, 10, 4</li><li>UFP 452</li><li>FP 497.2</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<table class="trace"><thead><tr><th scope="col">Function</th><th scope="col">Count</th><th scope="col">Weight</th><th scope="col">Product</th></tr></thead><tbody>
+<tr><td>EI, low</td><td>10</td><td>3</td><td>30</td></tr>
+<tr><td>EO, high</td><td>12</td><td>7</td><td>84</td></tr>
+<tr><td>ILF, low</td><td>20</td><td>7</td><td>140</td></tr>
+<tr><td>EIF, high</td><td>15</td><td>10</td><td>150</td></tr>
+<tr><td>EQ, average</td><td>12</td><td>4</td><td>48</td></tr>
+<tr><td><strong>UFP</strong></td><td></td><td></td><td><strong>452</strong></td></tr></tbody></table><p>Adjusted FP = UFP × VAF = 452 × 1.10 = <strong>497.2</strong>.</p>
+  </details><h2>Question C (5 marks · 8 minutes) — past paper</h2>
+  <p>Discuss the basic COCOMO model. 2022–23, B3.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Both formulas</li><li>Three modes with coefficients</li><li>An example or a limitation</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>COCOMO (Boehm, 1981) estimates effort and time from program size. <strong>Basic COCOMO</strong> uses size alone.</p><table class="trace"><caption>E = a(KLOC)<sup>b</sup> person-months · T = c(E)<sup>d</sup> months</caption><thead><tr><th scope="col">Mode</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th></tr></thead><tbody>
+<tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+<tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+<tr><td>Embedded</td><td>3.6</td><td>1.2</td><td>2.5</td><td>0.32</td></tr></tbody></table><ul><li><strong>Organic:</strong> small, experienced team, familiar application (payroll).</li><li><strong>Semi-detached:</strong> mixed experience, medium size (compiler, DBMS).</li><li><strong>Embedded:</strong> tight hardware or operating constraints (flight control).</li></ul><p>Average staff = E / T. <strong>Example (original):</strong> organic, 32 KLOC: E = 2.4 × 32<sup>1.05</sup> ≈ 91 PM; T = 2.5 × 91<sup>0.38</sup> ≈ 13.9 months; staff ≈ 6 to 7.</p><p>Limitation: it ignores cost drivers such as reliability, team skill and tools, which intermediate COCOMO adds.</p>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="Lesson 04."><legend>1. The model with explicit risk analysis is:</legend>
+<label><input type="radio" name="q1" value="a"> waterfall</label>
+<label><input type="radio" name="q1" value="b"> V-model</label>
+<label><input type="radio" name="q1" value="c"> spiral</label>
+<label><input type="radio" name="q1" value="d"> RAD</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Lesson 07. COCOMO intermediate uses 15."><legend>2. Function point analysis uses how many adjustment factors?</legend>
+<label><input type="radio" name="q2" value="a"> 14</label>
+<label><input type="radio" name="q2" value="b"> 12</label>
+<label><input type="radio" name="q2" value="c"> 15</label>
+<label><input type="radio" name="q2" value="d"> 17</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 06. NPV is the one that discounts."><legend>3. Payback period ignores the:</legend>
+<label><input type="radio" name="q3" value="a"> initial investment</label>
+<label><input type="radio" name="q3" value="b"> yearly benefits</label>
+<label><input type="radio" name="q3" value="c"> discounting effect</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Lesson 03."><legend>4. Prototype code kept in the product is:</legend>
+<label><input type="radio" name="q4" value="a"> throwaway</label>
+<label><input type="radio" name="q4" value="b"> evolutionary</label>
+<label><input type="radio" name="q4" value="c"> horizontal</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, ESC501 Unit 1.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

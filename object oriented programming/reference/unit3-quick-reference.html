@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 3 quick reference · Object Oriented Programming</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Object Oriented Programming navigation">
+    <a href="../../index.html#object-oriented-programming">All Object Oriented Programming units</a>
+    <a href="past-papers.html#unit3">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (PCC-CS503)</a>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Quick reference</p>
+    <h1>Unit 3: Inheritance and design patterns</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="15">
+    <li><a href="../lessons/unit3/0015-inheritance-super-and-final.html">Lesson 15 · Inheritance, super and final</a></li>
+    <li><a href="../lessons/unit3/0016-overriding-and-dynamic-dispatch.html">Lesson 16 · Overriding and dynamic method dispatch</a></li>
+    <li><a href="../lessons/unit3/0017-abstract-classes-and-interfaces.html">Lesson 17 · Abstract classes and interfaces</a></li>
+    <li><a href="../lessons/unit3/0018-links-and-associations.html">Lesson 18 · Links, associations and qualified association</a></li>
+    <li><a href="../lessons/unit3/0019-design-patterns-and-classification.html">Lesson 19 · Design patterns and their classification</a></li>
+    <li><a href="../lessons/unit3/0020-iterator-pattern.html">Lesson 20 · The Iterator pattern</a></li>
+    <li><a href="../lessons/unit3/0021-observer-and-decorator.html">Lesson 21 · Observer and Decorator in one system</a></li>
+    <li><a href="../lessons/unit3/0022-closed-book-check.html">Lesson 22 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>Dynamic dispatch and overriding (all of 2022–23, 2024–25 and 2025–26), abstract class vs interface, multiple inheritance, super and final, Iterator pattern (11 marks), pattern types (9 marks), a 15-mark design with three patterns, link and association.</p>
+
+  <h2>Inheritance</h2>
+  <figure class="diagram wide"><img src="../assets/inheritance-types.svg" alt="Types of inheritance."></figure>
+  <h2>Dynamic dispatch</h2>
+  <p>Superclass reference + overridden method + subclass object → body chosen at run time by the object. Not for static, private, final methods or fields.</p>
+  <h2>Abstract class vs interface</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Abstract class</th><th scope="col">Interface</th></tr></thead><tbody>
+<tr><td>Keyword</td><td><code>abstract class</code>, <code>extends</code></td><td><code>interface</code>, <code>implements</code></td></tr>
+<tr><td>Methods</td><td>Abstract and ordinary</td><td>Abstract, default, static (private since Java 9)</td></tr>
+<tr><td>Fields</td><td>Any kind</td><td>Only <code>public static final</code> constants</td></tr>
+<tr><td>Constructor</td><td>Yes</td><td>No</td></tr>
+<tr><td>How many</td><td>A class extends one</td><td>A class implements many</td></tr>
+<tr><td>Access of methods</td><td>Any</td><td>public by default</td></tr>
+<tr><td>Use when</td><td>Closely related classes share state or code</td><td>Unrelated classes share an ability</td></tr>
+<tr><td>Example</td><td>Shape with area field</td><td>Printable, Comparable</td></tr></tbody></table>
+  <h2>Patterns</h2>
+  <table class="pair"><thead><tr><th scope="col">Category</th><th scope="col">Number</th><th scope="col">Remember</th></tr></thead><tbody>
+<tr><td>Creational</td><td>5</td><td>Singleton, Factory Method</td></tr>
+<tr><td>Structural</td><td>7</td><td>Adapter, Decorator, Composite</td></tr>
+<tr><td>Behavioural</td><td>11</td><td>Iterator, Observer, Command, Strategy</td></tr></tbody></table>
+  <figure class="diagram wide"><img src="../assets/iterator-pattern.svg" alt="Iterator pattern."></figure>
+  <h2>Link and association</h2>
+  <figure class="diagram wide"><img src="../assets/link-association.svg" alt="Link, association, qualified association."></figure>
+  <footer><p>Questions marked with an exam cycle come from the four PCC-CS503 papers on the <a href="past-papers.html#unit3">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

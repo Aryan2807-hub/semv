@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29 · Software configuration management</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 4 · Lesson 29</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0028-staffing-and-team-structures.html">Previous: Lesson 28: Staffing and team structures</a>
+      <a rel="next" href="0030-quality-assurance-cmmi-and-monitoring.html">Next: Lesson 30: Quality assurance, CMMI and project monitoring</a>
+    </div>
+    <ol start="26">
+      <li><a href="0026-project-management-and-planning.html"><span class="lesson-number">Lesson 26</span> Project management, the 4 P’s and the project plan</a></li>
+      <li><a href="0027-scheduling-wbs-gantt-pert.html"><span class="lesson-number">Lesson 27</span> Project scheduling: WBS, Gantt chart and PERT</a></li>
+      <li><a href="0028-staffing-and-team-structures.html"><span class="lesson-number">Lesson 28</span> Staffing and team structures</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 29</span> Software configuration management</span></li>
+      <li><a href="0030-quality-assurance-cmmi-and-monitoring.html"><span class="lesson-number">Lesson 30</span> Quality assurance, CMMI and project monitoring</a></li>
+      <li><a href="0031-closed-book-check.html"><span class="lesson-number">Lesson 31</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 4 / Lesson 29 / 13 minutes</p>
+    <h1>Software configuration management</h1>
+    <p>Explain baselines and draw the change-control process.</p>
+  </header>
+  <p><strong>SCM</strong> controls change in everything a project produces. It starts when the project starts and ends when the software is retired.</p>
+  <dl>
+    <dt>Configuration item (SCI)</dt><dd>Any work product under control: SRS, design, source file, test suite, manual.</dd>
+    <dt>Baseline</dt><dd>A reviewed and approved SCI or set of SCIs, changed only through formal control.</dd>
+    <dt>Version / revision / variant</dt><dd>An instance of an item / a newer version replacing the old / versions existing side by side, such as for Windows and Linux.</dd>
+    <dt>Repository</dt><dd>The mechanisms and data structures that store items and manage their change.</dd>
+  </dl>
+  <h2>Activities</h2>
+  <p>As listed in <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK</a>: identification, control, status accounting, auditing, and release management and delivery.</p>
+  <h2>Change control</h2>
+  <figure class="diagram wide"><img src="../../assets/change-control.svg" alt="Change request, evaluation, CCB decision, check-out, change, test, check-in, new baseline."><figcaption>CCB = Change Control Board. ECO = engineering change order.</figcaption></figure>
+  <p><strong>Check-out and check-in</strong> stop two people from overwriting each other’s work. <strong>Audit</strong> asks: was the approved change made, reviewed, recorded, and are related items updated?</p>
+  <p><strong>SCM is not maintenance:</strong> maintenance changes the software after delivery; SCM controls every change from the start.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="That is what makes it a baseline."><legend>1. A baseline can be changed only through:</legend>
+<label><input type="radio" name="q1" value="a"> formal control</label>
+<label><input type="radio" name="q1" value="b"> daily meetings</label>
+<label><input type="radio" name="q1" value="c"> user requests</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Change Control Board."><legend>2. Change requests are approved by the:</legend>
+<label><input type="radio" name="q2" value="a"> test team</label>
+<label><input type="radio" name="q2" value="b"> end user</label>
+<label><input type="radio" name="q2" value="c"> CCB members</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="It is the reporting activity."><legend>3. Recording who changed what and when is:</legend>
+<label><input type="radio" name="q3" value="a"> version control</label>
+<label><input type="radio" name="q3" value="b"> status accounting</label>
+<label><input type="radio" name="q3" value="c"> configuration audit</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(viii)</strong> · 1 mark · A typical configuration management operational scenario involves a ___ who is in charge of a software group: (a) project manager (b) system engineer (c) system administrator (d) all.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Project manager.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xi)</strong> · 1 mark · The SCM repository is the set of ___: (a) project database (b) mechanisms and data structures (c) a tracking and control (d) none.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) Mechanisms and data structures</strong> that let a team manage change effectively.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xii)</strong> · 1 mark · Software configuration management is a set of ___ activities: (a) change management (b) process (c) tracking and control (d) none.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) Tracking and control</strong>, following Pressman’s wording: activities that begin when the project begins and end only when the software is retired.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vii)</strong> · 1 mark · A software configuration item is all or part of ___: (a) a work product (b) a process (c) a tracking and control (d) all.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) A work product</strong>, such as a document, a test suite or a program component.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C7(b)</strong> · 5 marks · What is Software Configuration Management?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Software Configuration Management (SCM)</strong> is the discipline of identifying, organizing and controlling changes to all the work products of a project (code, documents, data) throughout its life cycle.</p><p><strong>Need:</strong> several people change the same items, several versions exist, and uncontrolled change causes lost updates and inconsistency.</p><p><strong>Activities:</strong></p><ol><li><strong>Identification:</strong> name the configuration items (SCIs) and set baselines.</li><li><strong>Version control:</strong> store and combine versions in a repository.</li><li><strong>Change control:</strong> request, evaluate, approve through the Change Control Board (CCB), implement.</li><li><strong>Status accounting:</strong> record what changed, who, when and why.</li><li><strong>Configuration audit:</strong> check that approved changes were made correctly.</li><li><strong>Release management:</strong> build and deliver the right versions.</li></ol><p>A <strong>baseline</strong> is a reviewed and approved version that can be changed only through formal change control. Tools: Git, Subversion.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a>, Software Configuration Management chapter.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Map check-out, check-in and baseline to Git commands and ask the agent to check your mapping.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

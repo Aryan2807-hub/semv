@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35 · The software development process</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 35</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0034-scala-and-swing.html">Previous: Lesson 34: Graphical programming with Scala and Swing</a>
+      <a rel="next" href="0036-software-documentation.html">Next: Lesson 36: Software documentation</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 35</span> The software development process</span></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 35 / 13 minutes</p>
+    <h1>The software development process</h1>
+    <p>Explain the Waterfall model and the Unified Process, worth 16 marks in 2024–25.</p>
+  </header>
+  <h2>Waterfall</h2>
+  <figure class="diagram wide"><img src="../../assets/waterfall-oo.svg" alt="Waterfall phases."></figure>
+  <p>Each phase ends before the next starts. Simple and well documented, but changes are costly and the customer sees the product late.</p>
+  <h2>Unified Process</h2>
+  <p>Iterative and incremental · use-case driven · architecture-centric · risk-focused.</p>
+  <figure class="diagram wide"><img src="../../assets/unified-process.svg" alt="Phases and disciplines of the Unified Process."><figcaption>Humps show roughly when each discipline needs most effort. The shapes are a sketch, not measured data.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">Goal</th><th scope="col">Ends with</th></tr></thead><tbody>
+<tr><td>Inception</td><td>Scope, vision, business case, main risks</td><td>Lifecycle objectives milestone</td></tr>
+<tr><td>Elaboration</td><td>Most requirements, stable architecture, major risks removed</td><td>Lifecycle architecture milestone</td></tr>
+<tr><td>Construction</td><td>Build the system in iterations</td><td>Initial operational capability</td></tr>
+<tr><td>Transition</td><td>Deploy to users, train, correct</td><td>Product release</td></tr></tbody></table>
+  <p class="mnemonic">Phases: Inception → Elaboration → Construction → Transition</p>
+  <h2>Object-oriented development</h2>
+  <p><strong>OOA</strong> finds the classes in the problem, <strong>OOD</strong> adds solution classes, interfaces and patterns, <strong>OOP</strong> writes them in a language. For process models in more depth, see the <a href="../../../software engineering/lessons/unit1/0002-sdlc-waterfall-and-v-model.html">Software Engineering notes</a>.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Major risks are removed there too."><legend>1. The architecture is made stable in:</legend>
+<label><input type="radio" name="q1" value="a"> elaboration</label>
+<label><input type="radio" name="q1" value="b"> inception</label>
+<label><input type="radio" name="q1" value="c"> transition</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="They link all the disciplines."><legend>2. The Unified Process is driven by:</legend>
+<label><input type="radio" name="q2" value="a"> test cases</label>
+<label><input type="radio" name="q2" value="b"> use cases</label>
+<label><input type="radio" name="q2" value="c"> edge cases</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Each gives a tested increment."><legend>3. A phase of UP is divided into:</legend>
+<label><input type="radio" name="q3" value="a"> packages</label>
+<label><input type="radio" name="q3" value="b"> threads</label>
+<label><input type="radio" name="q3" value="c"> iterations</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(x)</strong> · 1 mark · What is the purpose of the Waterfall model in software development?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>To develop software in a fixed sequence of phases, each finished and documented before the next begins; it suits projects with clear, stable requirements.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9(a)</strong> · 5 marks · Explain the Unified Process (UP) in software development.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Unified Process</strong> is an <strong>iterative and incremental</strong> process framework for object-oriented software, developed by Jacobson, Booch and Rumbaugh. It uses UML for its models. The Rational Unified Process (RUP) is its best-known version.</p><p><strong>Main characteristics:</strong></p><ul><li><strong>Use-case driven:</strong> use cases guide requirements, design and testing.</li><li><strong>Architecture-centric:</strong> a stable architecture is built early.</li><li><strong>Iterative and incremental:</strong> work proceeds in short iterations, each giving a tested increment.</li><li><strong>Risk-focused:</strong> the greatest risks are attacked first.</li></ul><p>It is organized in two dimensions: <strong>phases</strong> over time, and <strong>disciplines</strong> by kind of work.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9(b)</strong> · 5 marks · Discuss its phases, disciplines, and best practices.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/unified-process.svg" alt="Phases across, disciplines down."></figure><table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">Goal</th><th scope="col">Ends with</th></tr></thead><tbody>
+<tr><td>Inception</td><td>Scope, vision, business case, main risks</td><td>Lifecycle objectives milestone</td></tr>
+<tr><td>Elaboration</td><td>Most requirements, stable architecture, major risks removed</td><td>Lifecycle architecture milestone</td></tr>
+<tr><td>Construction</td><td>Build the system in iterations</td><td>Initial operational capability</td></tr>
+<tr><td>Transition</td><td>Deploy to users, train, correct</td><td>Product release</td></tr></tbody></table><p><strong>Disciplines (RUP):</strong> six engineering: business modelling, requirements, analysis and design, implementation, test, deployment; three supporting: configuration and change management, project management, environment.</p><p><strong>Six best practices:</strong> develop iteratively · manage requirements · use component-based architecture · model visually (UML) · verify quality continuously · control changes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C9(c)</strong> · 5 marks · Provide examples of how UP can be applied to a software project.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Example: online library system</strong> (iteration counts are illustrative).</p><table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">What the team does</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Inception (1 iteration)</td><td>Vision; list use cases: search, issue, return, pay fine; note the risk of linking to the old database</td><td>Go-ahead decision</td></tr>
+<tr><td>Elaboration (2)</td><td>Write the main use cases in detail; draw class and sequence diagrams; build a working skeleton that issues one book through the old database</td><td>Tested architecture, biggest risk removed</td></tr>
+<tr><td>Construction (4)</td><td>Add return, fines, reservation and reports, testing each iteration</td><td>Beta version</td></tr>
+<tr><td>Transition (2)</td><td>Pilot in one department, train librarians, move data, fix defects</td><td>Release 1.0</td></tr></tbody></table><p><strong>A second example:</strong> for a mobile banking app, security and payment-gateway integration are the high risks, so they are built and tested in elaboration, before screens such as the branch locator.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> G. Booch, J. Rumbaugh and I. Jacobson’s account of the Unified Process, or the process chapter of your Software Engineering textbook.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Apply the four phases to your own mini-project, one line each.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

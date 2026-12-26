@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22 · Black-box testing</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 3 · Lesson 22</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0021-levels-of-testing.html">Previous: Lesson 21: Levels of testing and integration strategies</a>
+      <a rel="next" href="0023-white-box-and-basis-path-testing.html">Next: Lesson 23: White-box testing and cyclomatic complexity</a>
+    </div>
+    <ol start="18">
+      <li><a href="0018-programming-styles-standards-and-reuse.html"><span class="lesson-number">Lesson 18</span> Structured and OO programming, information hiding, reuse, standards</a></li>
+      <li><a href="0019-system-documentation.html"><span class="lesson-number">Lesson 19</span> System documentation</a></li>
+      <li><a href="0020-verification-validation-and-testing-process.html"><span class="lesson-number">Lesson 20</span> Verification, validation and the testing process</a></li>
+      <li><a href="0021-levels-of-testing.html"><span class="lesson-number">Lesson 21</span> Levels of testing and integration strategies</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 22</span> Black-box testing</span></li>
+      <li><a href="0023-white-box-and-basis-path-testing.html"><span class="lesson-number">Lesson 23</span> White-box testing and cyclomatic complexity</a></li>
+      <li><a href="0024-reliability-metrics-monitoring-control.html"><span class="lesson-number">Lesson 24</span> Reliability, metrics, monitoring and control</a></li>
+      <li><a href="0025-closed-book-check.html"><span class="lesson-number">Lesson 25</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 3 / Lesson 22 / 14 minutes</p>
+    <h1>Black-box testing</h1>
+    <p>Design test cases from the specification with equivalence classes and boundary values.</p>
+  </header>
+  <h2>Equivalence class partitioning</h2>
+  <p>Split the inputs into classes that the program should treat alike; test one value from each.</p>
+  <ul><li>Input is a <strong>range</strong>: one valid class and two invalid ones (below, above).</li><li>Input is a <strong>set</strong> of values: one valid class, one invalid.</li><li>Input is <strong>yes/no</strong>: one valid, one invalid.</li></ul>
+  <h2>Boundary value analysis</h2>
+  <p>Many mistakes happen at the edges, such as <code>&lt;</code> instead of <code>&lt;=</code>. So test on and beside each boundary.</p>
+  <h2>Worked example (original): marks from 0 to 100</h2>
+  <table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Test values</th></tr></thead><tbody>
+<tr><td>Equivalence classes</td><td>−5 (invalid), 55 (valid), 120 (invalid)</td></tr>
+<tr><td>Boundary values</td><td>−1, 0, 1, 99, 100, 101</td></tr></tbody></table>
+  <h2>Other black-box methods</h2>
+  <p><strong>Decision-table testing:</strong> one test per rule. <strong>Cause–effect graphing:</strong> turns causes (inputs) and effects (outputs) into a decision table. <strong>State-transition testing:</strong> covers every transition. <strong>Error guessing:</strong> experience, such as empty files or division by zero.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Plus two invalid classes."><legend>1. For a range 1 to 50, valid equivalence classes number:</legend>
+<label><input type="radio" name="q1" value="a"> one</label>
+<label><input type="radio" name="q1" value="b"> two</label>
+<label><input type="radio" name="q1" value="c"> three</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Just outside the upper edge."><legend>2. For a range 1 to 50, a boundary test value is:</legend>
+<label><input type="radio" name="q2" value="a"> 25</label>
+<label><input type="radio" name="q2" value="b"> 51</label>
+<label><input type="radio" name="q2" value="c"> 75</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(i)</strong> · 1 mark · Boundary Value Analysis is a technique of ___ testing strategy.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Black-box</strong> (functional) testing.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ii)</strong> · 1 mark · Functional testing or behavioural testing is also known as ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Black-box testing.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B3</strong> · 5 marks · What is Equivalence Class Partitioning? Design the equivalence class test cases for a program that reads two integer pairs (m1, c1) and (m2, c2) defining two lines y = mx + c, and displays their point of intersection.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Equivalence class partitioning</strong> is a black-box method. It divides the input domain into classes so that the program behaves the same way for every value in a class. Testing one value from each class is then enough. Classes are both valid and invalid.</p><p><strong>Valid classes and test cases</strong></p><table class="pair"><thead><tr><th scope="col">Class</th><th scope="col">Condition</th><th scope="col">Test (m1, c1), (m2, c2)</th><th scope="col">Expected</th></tr></thead><tbody>
+<tr><td>Parallel lines</td><td>m1 = m2, c1 ≠ c2</td><td>(2, 2), (2, 5)</td><td>No intersection</td></tr>
+<tr><td>Coincident lines</td><td>m1 = m2, c1 = c2</td><td>(5, 5), (5, 5)</td><td>Infinitely many points</td></tr>
+<tr><td>Intersecting lines</td><td>m1 ≠ m2</td><td>(1, 0), (2, −3)</td><td>(3, 3)</td></tr></tbody></table><p>Check: x = (c2 − c1)/(m1 − m2) = (−3 − 0)/(1 − 2) = 3, y = 3.</p><p><strong>Invalid class:</strong> non-integer input such as (a, 2), (3, 4): expect an error message.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://cs.fit.edu/~kgallagher/Schtick/Serious/SWEBOKv3.pdf">SWEBOK V3</a>, §3.2 Input domain-based techniques.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Do the straight-lines question below on paper; it is a favourite because the classes are not ranges.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

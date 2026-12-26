@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Structure chart of the bonus generation system</title><desc id="d">Main module calls Get valid emp_no, Find employee, Compute bonus and Update employee record; Get valid emp_no calls Get emp_no and Validate emp_no. Couples show data passed.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="820" height="380" fill="#fdfafa"/>
+<rect x="50.0" y="18.0" width="750" height="44" rx="0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="425.0" y="44.5" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Bonus generation (main)</text>
+<rect x="55.0" y="155.0" width="130" height="50" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="120.0" y="176.8" font-size="13" text-anchor="middle" fill="#272638">Get valid</text><text x="120.0" y="192.3" font-size="13" text-anchor="middle" fill="#272638">emp_no</text>
+<path d="M120.0,62.0 L120.0,155.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="265.0" y="155.0" width="130" height="50" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="330.0" y="176.8" font-size="13" text-anchor="middle" fill="#272638">Find</text><text x="330.0" y="192.3" font-size="13" text-anchor="middle" fill="#272638">employee</text>
+<path d="M330.0,62.0 L330.0,155.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="465.0" y="155.0" width="130" height="50" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="530.0" y="176.8" font-size="13" text-anchor="middle" fill="#272638">Compute</text><text x="530.0" y="192.3" font-size="13" text-anchor="middle" fill="#272638">bonus</text>
+<path d="M530.0,62.0 L530.0,155.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="660.0" y="155.0" width="130" height="50" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="725.0" y="176.8" font-size="13" text-anchor="middle" fill="#272638">Update</text><text x="725.0" y="192.3" font-size="13" text-anchor="middle" fill="#272638">employee record</text>
+<path d="M725.0,62.0 L725.0,155.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="10.0" y="307.0" width="100" height="46" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="60.0" y="326.8" font-size="13" text-anchor="middle" fill="#272638">Get</text><text x="60.0" y="342.4" font-size="13" text-anchor="middle" fill="#272638">emp_no</text>
+<rect x="145.0" y="307.0" width="110" height="46" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="200.0" y="326.8" font-size="13" text-anchor="middle" fill="#272638">Validate</text><text x="200.0" y="342.4" font-size="13" text-anchor="middle" fill="#272638">emp_no</text>
+<path d="M110.0,205.0 Q89.6,256.0 69.2,307.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M133.3,205.0 Q160.5,256.0 187.7,307.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<circle cx="132" cy="128" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M132.0,124.0 L132.0,98.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="141.0" y="116.8" font-size="11" text-anchor="start" fill="#8c2340">valid emp_no</text>
+<circle cx="318" cy="88" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M318.0,92.0 L318.0,118.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="309.0" y="106.8" font-size="11" text-anchor="end" fill="#8c2340">valid emp_no</text>
+<circle cx="342" cy="128" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M342.0,124.0 L342.0,98.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="351.0" y="110.2" font-size="11" text-anchor="start" fill="#8c2340">employee</text><text x="351.0" y="123.5" font-size="11" text-anchor="start" fill="#8c2340">details</text>
+<circle cx="518" cy="88" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M518.0,92.0 L518.0,118.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="509.0" y="100.2" font-size="11" text-anchor="end" fill="#8c2340">employee</text><text x="509.0" y="113.5" font-size="11" text-anchor="end" fill="#8c2340">details</text>
+<circle cx="542" cy="128" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M542.0,124.0 L542.0,98.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="551.0" y="110.2" font-size="11" text-anchor="start" fill="#8c2340">updated</text><text x="551.0" y="123.5" font-size="11" text-anchor="start" fill="#8c2340">details</text>
+<circle cx="713" cy="88" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M713.0,92.0 L713.0,118.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="704.0" y="100.2" font-size="11" text-anchor="end" fill="#8c2340">updated</text><text x="704.0" y="113.5" font-size="11" text-anchor="end" fill="#8c2340">details</text>
+<circle cx="66" cy="278" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M67.8,274.0 L78.0,248.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="63.0" y="266.9" font-size="11" text-anchor="end" fill="#8c2340">emp_no</text>
+<circle cx="186" cy="232" r="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M187.8,236.0 L198.0,262.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="201.0" y="250.8" font-size="11" text-anchor="start" fill="#8c2340">emp_no</text>
+<circle cx="158" cy="288" r="4" fill="#8c2340" stroke="#8c2340" stroke-width="1.5"/>
+<path d="M156.2,284.0 L146.0,258.0" fill="none" stroke="#8c2340" stroke-width="1.5" marker-end="url(#ac)"/>
+<text x="143.0" y="276.9" font-size="11" text-anchor="end" fill="#8c2340">valid?</text>
+<text x="330.0" y="322.2" font-size="12" text-anchor="start" fill="#272638">○→ data couple  ·  ●→ control flag</text>
+<text x="330.0" y="344.2" font-size="12" text-anchor="start" fill="#272638">box = module  ·  long arrow = call</text>
+</svg>

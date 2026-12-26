@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34 · Graphical programming with Scala and Swing</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 34</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0033-applets.html">Previous: Lesson 33: Applets</a>
+      <a rel="next" href="0035-software-development-process.html">Next: Lesson 35: The software development process</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</span></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 34 / 10 minutes</p>
+    <h1>Graphical programming with Scala and Swing</h1>
+    <p>Read a small Scala GUI. The syllabus prints “Scale”; it almost certainly means Scala.</p>
+  </header>
+  <p><strong>Scala</strong> is a language on the JVM that joins object-oriented and functional programming. It can use Java libraries. The <a href="https://github.com/scala/scala-swing">scala-swing</a> library wraps most of Java Swing.</p>
+  <pre>import scala.swing._
+import scala.swing.event.ButtonClicked
+
+object CounterApp extends SimpleSwingApplication {
+  private var n = 0
+  val label = new Label("0")
+  val button = new Button("Add one")
+
+  def top: Frame = new MainFrame {
+    title = "Counter"
+    contents = new FlowPanel(label, button)
+  }
+
+  listenTo(button)                    // register with the source
+  reactions += {                      // handle its events
+    case ButtonClicked(`button`) =&gt;
+      n += 1
+      label.text = n.toString
+  }
+}</pre>
+  <p>This program was compiled with Scala 2.13 and scala-swing 3.0 and tested by simulated clicks.</p>
+  <table class="pair"><thead><tr><th scope="col">Idea</th><th scope="col">Java Swing</th><th scope="col">Scala Swing</th></tr></thead><tbody>
+<tr><td>Window</td><td><code>JFrame</code></td><td><code>MainFrame</code></td></tr>
+<tr><td>Text</td><td><code>label.setText("1")</code></td><td><code>label.text = "1"</code></td></tr>
+<tr><td>Add components</td><td><code>add(button)</code></td><td><code>contents = new FlowPanel(…)</code></td></tr>
+<tr><td>Register</td><td><code>addActionListener</code></td><td><code>listenTo(button)</code></td></tr>
+<tr><td>Handle</td><td><code>actionPerformed(e)</code></td><td><code>reactions += {{ case ButtonClicked(b) =&gt; … }}</code></td></tr></tbody></table>
+  <p>The same delegation idea appears in both: a source publishes, a listener reacts. Scala adds <strong>pattern matching</strong> on the event.</p>
+  <p>Scala words worth knowing: <code>val</code> constant, <code>var</code> variable, <code>object</code> a singleton, <code>trait</code> similar to an interface with code. No past paper from the four has asked Scala.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="def declares a method."><legend>1. In Scala, a value that cannot be reassigned is declared with:</legend>
+<label><input type="radio" name="q1" value="a"> var</label>
+<label><input type="radio" name="q1" value="b"> val</label>
+<label><input type="radio" name="q1" value="c"> def</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Exactly one instance exists."><legend>2. A Scala object declaration creates a:</legend>
+<label><input type="radio" name="q2" value="a"> singleton</label>
+<label><input type="radio" name="q2" value="b"> package</label>
+<label><input type="radio" name="q2" value="c"> interface</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="They compile to bytecode."><legend>3. Scala programs run on the:</legend>
+<label><input type="radio" name="q3" value="a"> browser</label>
+<label><input type="radio" name="q3" value="b"> kernel</label>
+<label><input type="radio" name="q3" value="c"> JVM</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.scala-lang.org/tour/tour-of-scala.html">Tour of Scala</a>; <a href="https://github.com/scala/scala-swing">scala-swing on GitHub</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Ask your teacher whether Scala is examined in your college; the papers suggest not.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

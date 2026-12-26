@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 · Links, associations and qualified association</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 3 · Lesson 18</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0017-abstract-classes-and-interfaces.html">Previous: Lesson 17: Abstract classes and interfaces</a>
+      <a rel="next" href="0019-design-patterns-and-classification.html">Next: Lesson 19: Design patterns and their classification</a>
+    </div>
+    <ol start="15">
+      <li><a href="0015-inheritance-super-and-final.html"><span class="lesson-number">Lesson 15</span> Inheritance, super and final</a></li>
+      <li><a href="0016-overriding-and-dynamic-dispatch.html"><span class="lesson-number">Lesson 16</span> Overriding and dynamic method dispatch</a></li>
+      <li><a href="0017-abstract-classes-and-interfaces.html"><span class="lesson-number">Lesson 17</span> Abstract classes and interfaces</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 18</span> Links, associations and qualified association</span></li>
+      <li><a href="0019-design-patterns-and-classification.html"><span class="lesson-number">Lesson 19</span> Design patterns and their classification</a></li>
+      <li><a href="0020-iterator-pattern.html"><span class="lesson-number">Lesson 20</span> The Iterator pattern</a></li>
+      <li><a href="0021-observer-and-decorator.html"><span class="lesson-number">Lesson 21</span> Observer and Decorator in one system</a></li>
+      <li><a href="0022-closed-book-check.html"><span class="lesson-number">Lesson 22</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Lesson 18 / 11 minutes</p>
+    <h1>Links, associations and qualified association</h1>
+    <p>Read and draw relationships between classes. The syllabus files this under OO design; it was worth 10 marks in 2022–23.</p>
+  </header>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Link</th><th scope="col">Association</th></tr></thead><tbody>
+<tr><td>Between</td><td>Objects</td><td>Classes</td></tr>
+<tr><td>Meaning</td><td>One actual connection</td><td>A description of a group of links with the same structure and meaning</td></tr>
+<tr><td>Relation</td><td>Instance of an association</td><td>Template for links</td></tr>
+<tr><td>Diagram</td><td>Object diagram</td><td>Class diagram</td></tr>
+<tr><td>Example</td><td>Asha works for TCS</td><td>Person works for Company</td></tr></tbody></table>
+  <figure class="diagram wide"><img src="../../assets/link-association.svg" alt="Association, links and a qualified association."><figcaption>Left: classes above, objects below. Right: the qualifier selects one account.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Relationship</th><th scope="col">Meaning</th><th scope="col">Symbol</th><th scope="col">Java</th></tr></thead><tbody>
+<tr><td>Association</td><td>knows, uses</td><td>plain line</td><td>reference field</td></tr>
+<tr><td>Aggregation</td><td>whole–part, part survives</td><td>hollow diamond at the whole</td><td>field, part passed in</td></tr>
+<tr><td>Composition</td><td>whole–part, part dies with it</td><td>filled diamond at the whole</td><td>field, part created inside</td></tr>
+<tr><td>Generalization</td><td>is a</td><td>hollow triangle at the parent</td><td><code>extends</code></td></tr>
+<tr><td>Realization</td><td>fulfils a contract</td><td>dashed line, hollow triangle</td><td><code>implements</code></td></tr>
+<tr><td>Dependency</td><td>uses briefly</td><td>dashed arrow</td><td>parameter or local variable</td></tr></tbody></table>
+  <p><strong>Multiplicity</strong> is written at each end: 1, 0..1, *, 1..*.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="As an object is of a class."><legend>1. A link is an instance of a:</legend>
+<label><input type="radio" name="q1" value="a"> class</label>
+<label><input type="radio" name="q1" value="b"> association</label>
+<label><input type="radio" name="q1" value="c"> package</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="From many to at most one."><legend>2. A qualifier normally reduces the:</legend>
+<label><input type="radio" name="q2" value="a"> multiplicity</label>
+<label><input type="radio" name="q2" value="b"> inheritance</label>
+<label><input type="radio" name="q2" value="c"> visibility</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="The rooms do not outlive the house."><legend>3. A House and its Rooms is best shown as:</legend>
+<label><input type="radio" name="q3" value="a"> dependency</label>
+<label><input type="radio" name="q3" value="b"> generalization</label>
+<label><input type="radio" name="q3" value="c"> composition</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B2</strong> · 5 marks · Explain qualified association with an example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>qualified association</strong> is an association with a <strong>qualifier</strong>: an attribute that selects a particular object from the “many” end. It reduces the effective multiplicity, usually from many to one. It is drawn as a small box attached to the class that does the looking up.</p><figure class="diagram wide"><img src="../../assets/link-association.svg" alt="Association, links and a qualified association."></figure><p><strong>Example:</strong> a Bank has many Accounts. Without a qualifier, Bank to Account is one-to-many. With the qualifier <code>accountNo</code>, a bank and an account number together identify at most one account, 0..1.</p><p><strong>In Java</strong> it becomes a map:</p><pre>class Bank {
+    private Map&lt;Integer, Account&gt; accounts = new HashMap&lt;&gt;();
+    Account find(int accountNo) { return accounts.get(accountNo); }
+}</pre><p>Another example: Directory qualified by file name gives one File.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(i)</strong> · 5 marks · Write a short note on: Link and Association.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>link</strong> is a physical or conceptual connection between objects. An <strong>association</strong> describes a set of links with a common structure and meaning.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Link</th><th scope="col">Association</th></tr></thead><tbody>
+<tr><td>Between</td><td>Objects</td><td>Classes</td></tr>
+<tr><td>Meaning</td><td>One actual connection</td><td>A description of a group of links with the same structure and meaning</td></tr>
+<tr><td>Relation</td><td>Instance of an association</td><td>Template for links</td></tr>
+<tr><td>Diagram</td><td>Object diagram</td><td>Class diagram</td></tr>
+<tr><td>Example</td><td>Asha works for TCS</td><td>Person works for Company</td></tr></tbody></table><figure class="diagram wide"><img src="../../assets/link-association.svg" alt="Class diagram and object diagram."></figure><p><strong>Properties of an association:</strong> name, role names, <strong>multiplicity</strong> (1, 0..1, *), direction. It can be unary, binary or ternary. Special forms: <strong>aggregation</strong> (whole–part, part can live alone) and <strong>composition</strong> (part dies with the whole). In Java an association becomes a reference field: <code>class Person { Company employer; }</code></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(x)</strong> · 1 mark · The relation between classes is represented by what?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>association</strong> (a line between the classes in a class diagram). The corresponding relation between objects is a link.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> J. Rumbaugh, <cite>Object-Oriented Modeling and Design</cite> (syllabus text 1), on links and associations.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Draw Student–Library–Book with multiplicities and one qualifier.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

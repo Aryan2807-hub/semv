@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 310" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Virtual method tables</title><desc id="d">Two Dog objects point to the Dog table; the Dog table points to Dog.sound and Animal.eat; the Animal table points to Animal.sound and Animal.eat.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fafcfc" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fafcfc" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f646c" stroke="#0f646c" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#0f646c" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fafcfc" stroke="#0f646c" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fafcfc" stroke="#0f646c" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#0f646c" stroke="#0f646c" stroke-width="1"/></marker></defs>
+<rect width="780" height="310" fill="#fafcfc"/>
+<text x="85.0" y="22.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Reference</text>
+<text x="260.0" y="22.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Object on heap</text>
+<text x="460.0" y="22.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Method table (one per class)</text>
+<text x="680.0" y="22.6" font-size="13" text-anchor="middle" fill="#272638" font-weight="700">Code</text>
+<rect x="40.0" y="62.0" width="90" height="36" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="85.0" y="84.5" font-size="13" text-anchor="middle" fill="#272638">Animal a</text>
+<rect x="40.0" y="202.0" width="90" height="36" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="85.0" y="224.6" font-size="13" text-anchor="middle" fill="#272638">Animal b</text>
+<rect x="190.0" y="50.0" width="140" height="60" rx="0" fill="#e9f4f4" stroke="#0f646c" stroke-width="1.5"/>
+<text x="260.0" y="76.8" font-size="13" text-anchor="middle" fill="#272638">class → Dog</text><text x="260.0" y="92.3" font-size="13" text-anchor="middle" fill="#272638">name = Tom</text>
+<rect x="190.0" y="190.0" width="140" height="60" rx="0" fill="#e9f4f4" stroke="#0f646c" stroke-width="1.5"/>
+<text x="260.0" y="216.8" font-size="13" text-anchor="middle" fill="#272638">class → Animal</text><text x="260.0" y="232.3" font-size="13" text-anchor="middle" fill="#272638">name = Leo</text>
+<rect x="385.0" y="50.0" width="150" height="60" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="460.0" y="76.8" font-size="13" text-anchor="middle" fill="#272638">Dog</text><text x="460.0" y="92.3" font-size="13" text-anchor="middle" fill="#272638">0: sound   1: eat</text>
+<rect x="385.0" y="190.0" width="150" height="60" rx="0" fill="#fafcfc" stroke="#0f646c" stroke-width="1.5"/>
+<text x="460.0" y="216.8" font-size="13" text-anchor="middle" fill="#272638">Animal</text><text x="460.0" y="232.3" font-size="13" text-anchor="middle" fill="#272638">0: sound   1: eat</text>
+<rect x="625.0" y="33.0" width="130" height="34" rx="0" fill="#e9f4f4" stroke="#0f646c" stroke-width="1.5"/>
+<text x="690.0" y="54.5" font-size="13" text-anchor="middle" fill="#272638">Dog.sound()</text>
+<rect x="625.0" y="133.0" width="130" height="34" rx="0" fill="#e9f4f4" stroke="#0f646c" stroke-width="1.5"/>
+<text x="690.0" y="154.6" font-size="13" text-anchor="middle" fill="#272638">Animal.eat()</text>
+<rect x="625.0" y="233.0" width="130" height="34" rx="0" fill="#e9f4f4" stroke="#0f646c" stroke-width="1.5"/>
+<text x="690.0" y="254.6" font-size="13" text-anchor="middle" fill="#272638">Animal.sound()</text>
+<path d="M130.0,80.0 Q160.0,80.0 190.0,80.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M130.0,220.0 Q160.0,220.0 190.0,220.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M330.0,80.0 Q357.5,80.0 385.0,80.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M330.0,220.0 Q357.5,220.0 385.0,220.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M535.0,70.2 Q580.0,64.3 625.0,58.5" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M535.0,102.8 Q584.6,117.9 634.1,133.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M535.0,197.2 Q584.6,182.1 634.1,167.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M535.0,229.8 Q580.0,235.7 625.0,241.5" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="390.0" y="296.6" font-size="13" text-anchor="middle" fill="#272638" font-style="italic">a.sound(): object → its class’s table → slot 0 → code</text>
+</svg>

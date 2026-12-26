@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13 · Threads: creation, life cycle, communication</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 13</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0012-exception-handling.html">Previous: Lesson 12: Exception handling</a>
+      <a rel="next" href="0014-closed-book-check.html">Next: Lesson 14: Closed-book check</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</span></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 13 / 16 minutes</p>
+    <h1>Threads: creation, life cycle, communication</h1>
+    <p>Draw the life cycle and write a producer–consumer program. Not in the syllabus text, but asked in two papers.</p>
+  </header>
+  <h2>Creating threads</h2>
+  <pre>// way 1: extend Thread
+class Hello extends Thread {
+    public void run() { System.out.println("Hello from a Thread subclass"); }
+}
+// way 2: implement Runnable
+class Task implements Runnable {
+    public void run() { System.out.println("Hello from a Runnable"); }
+}
+
+public class ThreadDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Hello();
+        // start() creates the new thread
+        t1.start();
+        // wait until it finishes
+        t1.join();
+        Thread t2 = new Thread(new Task());
+        t2.start();
+        t2.join();
+        System.out.println("main ends, t2 is " + t2.getState());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Hello from a Thread subclass
+Hello from a Runnable
+main ends, t2 is TERMINATED</pre>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">extends Thread</th><th scope="col">implements Runnable</th></tr></thead><tbody>
+<tr><td>Other superclass</td><td>Not possible</td><td>Possible</td></tr>
+<tr><td>Task and thread</td><td>One object</td><td>Separate objects</td></tr>
+<tr><td>Sharing one task</td><td>Awkward</td><td>Easy: several threads, one Runnable</td></tr></tbody></table>
+  <h2>Life cycle</h2>
+  <figure class="diagram wide"><img src="../../assets/thread-life-cycle.svg" alt="Thread states."><figcaption>A blocked thread goes back to Runnable first, never straight to Running.</figcaption></figure>
+  <h2>Synchronization and communication</h2>
+  <p>If two threads change the same data together, updates can be lost (a <em>race condition</em>). <code>synchronized</code> lets one thread at a time enter code locked on the same object. <code>wait()</code> and <code>notifyAll()</code> let threads take turns; the full program is below.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="run() alone executes in the current thread."><legend>1. The method that creates a new thread is:</legend>
+<label><input type="radio" name="q1" value="a"> run()</label>
+<label><input type="radio" name="q1" value="b"> start()</label>
+<label><input type="radio" name="q1" value="c"> init()</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Otherwise IllegalMonitorStateException."><legend>2. The method wait() must be called inside:</legend>
+<label><input type="radio" name="q2" value="a"> synchronized code</label>
+<label><input type="radio" name="q2" value="b"> main method</label>
+<label><input type="radio" name="q2" value="c"> static block</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="It must wait for the scheduler again."><legend>3. After sleep() ends, a thread becomes:</legend>
+<label><input type="radio" name="q3" value="a"> running</label>
+<label><input type="radio" name="q3" value="b"> terminated</label>
+<label><input type="radio" name="q3" value="c"> runnable</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(ii)</strong> · 5 marks · Write a short note on: Thread life cycle.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/thread-life-cycle.svg" alt="Thread states and transitions."></figure><ol><li><strong>New:</strong> the Thread object exists, <code>start()</code> has not been called.</li><li><strong>Runnable:</strong> after <code>start()</code>, ready and waiting for the CPU.</li><li><strong>Running:</strong> the scheduler has given it the CPU; <code>run()</code> executes. (Java’s own <code>Thread.State</code> counts this as RUNNABLE.)</li><li><strong>Blocked / Waiting / Timed waiting:</strong> paused by <code>sleep()</code>, <code>wait()</code>, <code>join()</code>, I/O or a lock held by another thread. It then returns to Runnable, not directly to Running.</li><li><strong>Terminated (dead):</strong> <code>run()</code> has finished or an uncaught exception ended it. A dead thread cannot be started again.</li></ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B2</strong> · 5 marks · What is a thread? Explain thread creation methods.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>thread</strong> is a lightweight, independent path of execution inside a process. Threads of one process share its memory, so several tasks can progress together.</p><p><strong>Two ways to create one:</strong> (1) extend <code>Thread</code> and override <code>run()</code>; (2) implement <code>Runnable</code> and pass the object to a <code>Thread</code>. In both, call <code>start()</code>, which creates the new thread and makes it call <code>run()</code>. Calling <code>run()</code> directly starts no new thread.</p><pre>// way 1: extend Thread
+class Hello extends Thread {
+    public void run() { System.out.println("Hello from a Thread subclass"); }
+}
+// way 2: implement Runnable
+class Task implements Runnable {
+    public void run() { System.out.println("Hello from a Runnable"); }
+}
+
+public class ThreadDemo {
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Hello();
+        // start() creates the new thread
+        t1.start();
+        // wait until it finishes
+        t1.join();
+        Thread t2 = new Thread(new Task());
+        t2.start();
+        t2.join();
+        System.out.println("main ends, t2 is " + t2.getState());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Hello from a Thread subclass
+Hello from a Runnable
+main ends, t2 is TERMINATED</pre><p>Runnable is usually better: the class can still extend another class, and the task is kept separate from the thread.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C8(b)</strong> · part of 15 marks · How are threads made to communicate with each other? Explain with an example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Threads that share an object cooperate with three methods of <code>Object</code>, called only inside <code>synchronized</code> code:</p><table class="pair"><thead><tr><th scope="col">Method</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><td>wait()</td><td>Releases the lock and waits until notified</td></tr>
+<tr><td>notify()</td><td>Wakes one waiting thread</td></tr>
+<tr><td>notifyAll()</td><td>Wakes all threads waiting on the object</td></tr></tbody></table><p>This avoids <em>polling</em>, where a thread wastes CPU time by checking again and again. Example, producer and consumer with a one-item buffer:</p><pre>class Buffer {
+    private int item;
+    private boolean full = false;
+
+    synchronized void put(int x) throws InterruptedException {
+        while (full) wait();            // release the lock and wait
+        item = x;
+        full = true;
+        System.out.println("Put " + x);
+        notifyAll();                    // wake the consumer
+    }
+    synchronized void get() throws InterruptedException {
+        while (!full) wait();
+        System.out.println("Got " + item);
+        full = false;
+        notifyAll();                    // wake the producer
+    }
+}
+
+public class ProducerConsumer {
+    public static void main(String[] args) {
+        Buffer b = new Buffer();
+        new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 3; i++) b.put(i); } catch (InterruptedException e) { }
+        }).start();
+        new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 3; i++) b.get(); } catch (InterruptedException e) { }
+        }).start();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Put 1
+Got 1
+Put 2
+Got 2
+Put 3
+Got 3</pre><p><code>wait()</code> is inside a <code>while</code>, not an <code>if</code>, so the condition is checked again after waking.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C11(a)</strong> · part of 15 marks · Explain the thread life cycle.</p>
+    <details><summary>Reveal practice model answer</summary>
+<figure class="diagram wide"><img src="../../assets/thread-life-cycle.svg" alt="Thread states and transitions."></figure><ol><li><strong>New:</strong> the Thread object exists, <code>start()</code> has not been called.</li><li><strong>Runnable:</strong> after <code>start()</code>, ready and waiting for the CPU.</li><li><strong>Running:</strong> the scheduler has given it the CPU; <code>run()</code> executes. (Java’s own <code>Thread.State</code> counts this as RUNNABLE.)</li><li><strong>Blocked / Waiting / Timed waiting:</strong> paused by <code>sleep()</code>, <code>wait()</code>, <code>join()</code>, I/O or a lock held by another thread. It then returns to Runnable, not directly to Running.</li><li><strong>Terminated (dead):</strong> <code>run()</code> has finished or an uncaught exception ended it. A dead thread cannot be started again.</li></ol>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/essential/concurrency/index.html">Oracle Java Tutorials: Concurrency</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Redraw the life cycle tomorrow with every method name on its arrow.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

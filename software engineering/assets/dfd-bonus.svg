@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 390" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Bonus generation DFD from the 2023-24 paper, redrawn</title><desc id="d">Get emp no, Validate emp no, Find employee, Compute bonus, Update employee record, around the Employee Record store.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="720" height="390" fill="#fdfafa"/>
+<ellipse cx="150" cy="70" rx="50.0" ry="38.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="150.0" y="58.9" font-size="13" text-anchor="middle" fill="#272638">Get</text><text x="150.0" y="74.5" font-size="13" text-anchor="middle" fill="#272638">emp_no</text><text x="150.0" y="90.1" font-size="13" text-anchor="middle" fill="#272638">0.1</text>
+<ellipse cx="350" cy="70" rx="55.0" ry="40.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="350.0" y="58.9" font-size="13" text-anchor="middle" fill="#272638">Validate</text><text x="350.0" y="74.5" font-size="13" text-anchor="middle" fill="#272638">emp_no</text><text x="350.0" y="90.1" font-size="13" text-anchor="middle" fill="#272638">0.2</text>
+<rect x="530.0" y="145.0" width="140" height="30" fill="#f8ecef"/>
+<line x1="530.0" y1="145.0" x2="670.0" y2="145.0" stroke="#272638" stroke-width="1.8"/>
+<line x1="530.0" y1="175.0" x2="670.0" y2="175.0" stroke="#272638" stroke-width="1.8"/>
+<text x="600.0" y="164.6" font-size="13" text-anchor="middle" fill="#272638">Employee_Record</text>
+<ellipse cx="260" cy="200" rx="52.0" ry="40.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="260.0" y="189.0" font-size="13" text-anchor="middle" fill="#272638">Find</text><text x="260.0" y="204.6" font-size="13" text-anchor="middle" fill="#272638">employee</text><text x="260.0" y="220.2" font-size="13" text-anchor="middle" fill="#272638">0.3</text>
+<ellipse cx="160" cy="330" rx="52.0" ry="40.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="160.0" y="318.9" font-size="13" text-anchor="middle" fill="#272638">Compute</text><text x="160.0" y="334.6" font-size="13" text-anchor="middle" fill="#272638">Bonus</text><text x="160.0" y="350.1" font-size="13" text-anchor="middle" fill="#272638">0.4</text>
+<ellipse cx="430" cy="330" rx="57.0" ry="42.0" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="430.0" y="319.8" font-size="12" text-anchor="middle" fill="#272638">Update</text><text x="430.0" y="334.2" font-size="12" text-anchor="middle" fill="#272638">Employee</text><text x="430.0" y="348.6" font-size="12" text-anchor="middle" fill="#272638">Record 0.5</text>
+<path d="M20.0,70.0 L100.0,70.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="58.0" y="60.2" font-size="12" text-anchor="middle" fill="#272638">emp_no</text>
+<path d="M200.0,70.0 Q247.5,70.0 295.0,70.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M402.0,56.0 L510.0,25.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="570.0" y="26.2" font-size="12" text-anchor="middle" fill="#272638">invalid emp_no</text>
+<path d="M403.6,79.0 Q483.1,92.4 574.1,145.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M530.0,148.2 Q466.9,137.6 393.1,94.9" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M325.3,105.7 Q304.9,135.2 284.4,164.7" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M530.0,160.9 Q427.9,162.1 309.9,188.7" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M311.7,204.1 Q434.0,213.8 553.7,175.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M233.5,234.4 Q210.0,265.0 186.5,295.6" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M212.0,330.0 Q292.5,330.0 373.0,330.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M474.2,303.5 Q536.2,266.2 591.0,175.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="227.5" y="50.2" width="40.0" height="16.4" fill="#fdfafa"/><text x="247.5" y="62.2" font-size="12" text-anchor="middle" fill="#554e63">emp_no</text>
+<rect x="466.0" y="94.4" width="40.0" height="16.4" fill="#fdfafa"/><text x="486.0" y="106.4" font-size="12" text-anchor="middle" fill="#554e63">emp_no</text>
+<rect x="426.2" y="121.8" width="76.0" height="16.4" fill="#fdfafa"/><text x="464.2" y="133.8" font-size="12" text-anchor="middle" fill="#554e63">valid emp_no</text>
+<rect x="240.9" y="127.4" width="76.0" height="16.4" fill="#fdfafa"/><text x="278.9" y="139.4" font-size="12" text-anchor="middle" fill="#554e63">valid emp_no</text>
+<rect x="373.9" y="160.7" width="100.0" height="16.4" fill="#fdfafa"/><text x="423.9" y="172.7" font-size="12" text-anchor="middle" fill="#554e63">employee details</text>
+<rect x="405.3" y="201.9" width="76.0" height="16.4" fill="#fdfafa"/><text x="443.3" y="213.9" font-size="12" text-anchor="middle" fill="#554e63">valid emp_no</text>
+<rect x="136.0" y="257.2" width="100.0" height="16.4" fill="#fdfafa"/><text x="186.0" y="269.2" font-size="12" text-anchor="middle" fill="#554e63">employee details</text>
+<rect x="218.5" y="308.2" width="148.0" height="16.4" fill="#fdfafa"/><text x="292.5" y="320.2" font-size="12" text-anchor="middle" fill="#554e63">updated employee details</text>
+<rect x="470.4" y="250.9" width="148.0" height="16.4" fill="#fdfafa"/><text x="544.4" y="262.9" font-size="12" text-anchor="middle" fill="#554e63">updated employee details</text>
+</svg>

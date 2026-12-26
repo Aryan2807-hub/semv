@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 14</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0013-multithreading.html">Previous: Lesson 13: Threads: creation, life cycle, communication</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 14</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 14 / 60 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Write real answers and programs from this unit’s past papers.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (15 marks · 25 minutes) — past paper</h2>
+  <p>Constructors: (a) parametric and non-parametric, (b) this keyword, (c) constructor overloading, each with a program. 2025–26, C7.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Definitions before code</li><li>Fields separated from parameters with this</li><li>Three constructors with different parameter lists</li><li>Expected output written</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>A <strong>non-parametric (no-argument)</strong> constructor takes no arguments and gives every object the same starting values. A <strong>parametric</strong> constructor takes arguments, so each object can start with its own values.</p><pre>class Student {
+    String name; int roll;
+    Student() { name = "Unknown"; roll = 0; }                      // non-parametric
+    Student(String name, int roll) { this.name = name; this.roll = roll; }   // parametric
+}
+Student a = new Student();             // Unknown, 0
+Student b = new Student("Asha", 7);    // Asha, 7</pre><p>If a class has only a parametric constructor, <code>new Student()</code> is a compile-time error, because the compiler no longer supplies the default one.</p><p><code>this</code> refers to the current object. The numbered comments show four uses.</p><pre>class Account {
+    private String owner;
+    private double balance;
+
+    // 1. call another constructor
+    Account(String owner) { this(owner, 0); }
+    Account(String owner, double balance) {
+        // 2. field hidden by a parameter
+        this.owner = owner;
+        this.balance = balance;
+    }
+    Account deposit(double amount) {
+        balance += amount;
+        // 3. return the current object
+        return this;
+    }
+    // 4. pass the current object
+    void print() { Printer.show(this); }
+    public String toString() { return owner + ": " + balance; }
+}
+
+class Printer {
+    static void show(Account a) { System.out.println(a); }
+}
+
+public class ThisDemo {
+    public static void main(String[] args) {
+        new Account("Asha").deposit(500).deposit(250).print();
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Asha: 750.0</pre><p><strong>Constructor overloading</strong> means having several constructors in one class with different parameter lists. The compiler picks one by the number, types and order of the arguments. It lets objects be created in different ways.</p><pre>class Box {
+    int length, width, height;
+
+    // non-parametric (no-argument) constructor
+    Box() {
+        this(1, 1, 1);                  // calls another constructor
+    }
+    Box(int side) {                     // overloaded: one parameter
+        this(side, side, side);
+    }
+    // parametric constructor
+    Box(int length, int width, int height) {
+        // this.x = field, x = parameter
+        this.length = length;
+        this.width = width;
+        this.height = height;
+    }
+    int volume() { return length * width * height; }
+}
+
+public class ConstructorDemo {
+    public static void main(String[] args) {
+        System.out.println(new Box().volume());
+        System.out.println(new Box(3).volume());
+        System.out.println(new Box(2, 3, 4).volume());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">1
+27
+24</pre>
+  </details><h2>Question B (8 marks · 13 minutes) — past paper</h2>
+  <p>What are exceptions? Explain user-defined and system-defined exceptions with examples. 2022–23, C11(a).</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Definition</li><li>Three built-in exceptions with causes</li><li>Class extending Exception, throw, throws, catch</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p>An <strong>exception</strong> is an abnormal event during execution that breaks the normal flow of a program, such as dividing by zero. Java represents it as an object, which is thrown and can be caught.</p><p><strong>System-defined (built-in)</strong> exceptions are already in the Java library and are usually thrown by the JVM or library:</p><table class="pair"><thead><tr><th scope="col">Exception</th><th scope="col">Cause</th></tr></thead><tbody>
+<tr><td>ArithmeticException</td><td><code>10 / 0</code></td></tr>
+<tr><td>NullPointerException</td><td>Calling a method on <code>null</code></td></tr>
+<tr><td>ArrayIndexOutOfBoundsException</td><td><code>a[5]</code> in an array of 3</td></tr>
+<tr><td>NumberFormatException</td><td><code>Integer.parseInt("abc")</code></td></tr>
+<tr><td>IOException, ClassNotFoundException</td><td>Checked: must be caught or declared</td></tr></tbody></table><p><strong>User-defined</strong> exceptions are classes the programmer writes for the application’s own error conditions, by extending <code>Exception</code> (checked) or <code>RuntimeException</code> (unchecked), and raises with <code>throw</code>.</p><pre>// user-defined, checked
+class LowBalanceException extends Exception {
+    LowBalanceException(String message) { super(message); }
+}
+
+class Bank {
+    private int balance = 1000;
+    // throws: declares
+    void withdraw(int amount) throws LowBalanceException {
+        if (amount &gt; balance)
+            // throw: raises
+            throw new LowBalanceException("Short by " + (amount - balance));
+        balance -= amount;
+    }
+}
+
+public class ExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[3];
+            // system-defined exception
+            System.out.println(10 / a[0]);
+        } catch (ArithmeticException e) {
+            System.out.println("System: " + e.getMessage());
+        } finally {
+            System.out.println("finally always runs");
+        }
+        try {
+            new Bank().withdraw(1500);
+        } catch (LowBalanceException e) {
+            System.out.println("User: " + e.getMessage());
+        }
+        System.out.println("Program continues");
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">System: / by zero
+finally always runs
+User: Short by 500
+Program continues</pre>
+  </details><h2>Question C (5 marks · 8 minutes) — past paper</h2>
+  <p>What are the differences between procedural and object-oriented programming? 2025–26, B3.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>At least six rows</li><li>Example languages</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Lesson 10."><legend>1. Overriding equals without hashCode breaks:</legend>
+<label><input type="radio" name="q1" value="a"> hash collections</label>
+<label><input type="radio" name="q1" value="b"> all arrays</label>
+<label><input type="radio" name="q1" value="c"> for loops</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 12. Except if the JVM itself stops."><legend>2. finally runs:</legend>
+<label><input type="radio" name="q2" value="a"> never</label>
+<label><input type="radio" name="q2" value="b"> sometimes</label>
+<label><input type="radio" name="q2" value="c"> always</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Lesson 06."><legend>3. The JVM is platform:</legend>
+<label><input type="radio" name="q3" value="a"> independent</label>
+<label><input type="radio" name="q3" value="b"> dependent</label>
+<label><input type="radio" name="q3" value="c"> neutral</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, PCC-CS503 Unit 2.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

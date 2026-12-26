@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 · Prototyping, incremental and evolutionary models</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 03</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0002-sdlc-waterfall-and-v-model.html">Previous: Lesson 02: SDLC, waterfall and V-model</a>
+      <a rel="next" href="0004-spiral-model-and-comparison.html">Next: Lesson 04: Spiral model and choosing a model</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</span></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 03 / 13 minutes</p>
+    <h1>Prototyping, incremental and evolutionary models</h1>
+    <p>Handle unclear requirements by showing the user something that works.</p>
+  </header>
+  <h2>Prototyping model</h2>
+  <p>A <strong>prototype</strong> is a quick working model with limited function. Build it, let the customer use it, refine it, and only then develop the product.</p>
+  <figure class="diagram wide"><img src="../../assets/prototyping-model.svg" alt="Prototype loop followed by design, implementation, test and maintenance."></figure>
+  <table class="pair"><thead><tr><th scope="col">Type</th><th scope="col">What happens to the code</th></tr></thead><tbody>
+<tr><td>Throwaway (rapid)</td><td>Discarded once requirements are clear</td></tr>
+<tr><td>Evolutionary</td><td>Improved until it becomes the product</td></tr>
+<tr><td>Incremental</td><td>Separate prototypes of parts, merged at the end</td></tr>
+<tr><td>Extreme</td><td>For web systems: static pages, simulated services, real services</td></tr></tbody></table>
+  <h2>Incremental and evolutionary models</h2>
+  <p>Both deliver the system in versions. In the <strong>incremental</strong> model the requirements are mostly known and are split into increments: core first, then more functions. In the <strong>evolutionary</strong> model (successive versions) the requirements themselves grow from version to version. Customers get useful software early, and the core is tested the most.</p>
+  <h2>RAD</h2>
+  <p><strong>Rapid Application Development</strong> is a fast incremental model: several teams build modules in parallel in short time boxes (often 60 to 90 days) using reusable components and code generators. It needs enough skilled people and a system that splits cleanly into modules.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Its job is learning, not delivery."><legend>1. A prototype thrown away after use is called:</legend>
+<label><input type="radio" name="q1" value="a"> evolutionary</label>
+<label><input type="radio" name="q1" value="b"> throwaway</label>
+<label><input type="radio" name="q1" value="c"> incremental</label>
+<label><input type="radio" name="q1" value="d"> vertical</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="The user clarifies needs by trying it."><legend>2. Prototyping helps most when requirements are:</legend>
+<label><input type="radio" name="q2" value="a"> frozen</label>
+<label><input type="radio" name="q2" value="b"> legal</label>
+<label><input type="radio" name="q2" value="c"> unclear</label>
+<label><input type="radio" name="q2" value="d"> complete</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · B2</strong> · 5 marks · Discuss the advantages of the prototyping model over the waterfall model.</p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Unclear requirements:</strong> the user sees a working model and clarifies needs; waterfall needs complete requirements at the start.</li><li><strong>Early feedback:</strong> misunderstandings appear before the real build; in waterfall the customer sees software only near the end.</li><li><strong>Fewer late changes:</strong> requirements are refined in the prototype loop, so rework after design and coding falls.</li><li><strong>Lower technical risk:</strong> a doubtful algorithm, interface or response time can be tried first.</li><li><strong>Better user interface and acceptance:</strong> users are involved throughout and are trained early.</li></ol><p>Cost: building the prototype takes extra effort, and it is wasteful when requirements are already clear.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(v)</strong> · 1 mark · Which SDLC model results in successive versions of the system?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>evolutionary model</strong>, also called the successive-versions or incremental approach: a core version is delivered first and each later version adds functions.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(x)</strong> · 1 mark · If the code for the prototype model is used in the actual project, it is called ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>evolutionary prototype</strong> (it evolves into the final system, unlike a throwaway prototype).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(a)</strong> · 6 marks · Define prototype. What are the different types of prototype?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>prototype</strong> is an early working model of the software with limited function, reliability or performance, built quickly to clarify requirements or test a technical idea.</p><ol><li><strong>Throwaway (rapid) prototype:</strong> built quickly, used to learn the requirements, then discarded. The real system is built afresh. Example: clickable screens of a booking form.</li><li><strong>Evolutionary prototype:</strong> built with production quality and improved step by step until it becomes the final system.</li><li><strong>Incremental prototype:</strong> the product is split into parts; each part is prototyped separately and the parts are then merged.</li><li><strong>Extreme prototype</strong> (web applications): static pages first, then pages with simulated services, then the real services.</li></ol><p>By depth, a prototype can also be <strong>horizontal</strong> (many functions shown at the interface level) or <strong>vertical</strong> (one function built in full depth).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(b)</strong> · 9 marks · Briefly explain the prototyping model of software development.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>In the prototyping model, a working prototype is built and refined with the customer <em>before</em> the actual software is developed.</p><figure class="diagram wide"><img src="../../assets/prototyping-model.svg" alt="Prototype loop followed by design, implementation, test and maintenance."></figure><ol><li><strong>Requirements gathering:</strong> collect the requirements known so far.</li><li><strong>Quick design:</strong> design only what the user will see, such as inputs and outputs.</li><li><strong>Build the prototype</strong> using shortcuts such as dummy functions or table look-ups.</li><li><strong>Customer evaluation:</strong> the user tries it and comments.</li><li><strong>Refine</strong> the requirements and repeat until the customer accepts.</li><li><strong>Develop the product:</strong> design, implement, test and maintain in waterfall style. The accepted prototype serves as a live specification.</li></ol><p><strong>Use when</strong> requirements are unclear, the user interface matters, or a technical issue is unresolved.</p><p><strong>Advantages:</strong> clearer requirements, early feedback, fewer late changes, higher user satisfaction. <strong>Disadvantages:</strong> extra cost, the customer may demand the rough prototype as the product, poor design shortcuts may survive, and iteration can be hard to stop.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), sections on prototyping and evolutionary models.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Tell the agent about a project where you would choose a throwaway prototype, and why.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

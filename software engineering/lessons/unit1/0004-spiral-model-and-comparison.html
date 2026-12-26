@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 · Spiral model and choosing a model</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 04</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0003-prototyping-incremental-evolutionary.html">Previous: Lesson 03: Prototyping, incremental and evolutionary models</a>
+      <a rel="next" href="0005-agile-development.html">Next: Lesson 05: Agile development</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</span></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 04 / 13 minutes</p>
+    <h1>Spiral model and choosing a model</h1>
+    <p>Draw the four quadrants, explain risk handling, and compare the models in one table.</p>
+  </header>
+  <p>The <strong>spiral model</strong> (Boehm) is the life-cycle model that handles risk explicitly. Development is a spiral of loops; each loop is one phase, and the number of loops is not fixed.</p><figure class="diagram wide"><img src="../../assets/spiral-model.svg" alt="Spiral across four quadrants: objectives, risk resolution, development, review and planning."></figure><ol><li><strong>Determine objectives,</strong> alternatives and constraints for this phase.</li><li><strong>Identify and resolve risks:</strong> evaluate alternatives, list the risks, and reduce them, for example by building a prototype or simulation.</li><li><strong>Develop and verify</strong> the next-level product.</li><li><strong>Review with the customer and plan</strong> the next loop.</li></ol><p>The radius shows the cost so far; the angle shows progress in the current phase. It is called a <strong>meta-model</strong> because a loop can use waterfall, prototyping or another model inside it.</p><p><strong>Advantages:</strong> early risk reduction, suits large and complex projects, accepts changing requirements, customer review in every loop. <strong>Disadvantages:</strong> costly, needs risk-assessment expertise, complex to manage, unsuitable for small or low-risk projects.</p>
+  <h2>Risk in one line</h2>
+  <p>A <strong>risk</strong> is a possible future problem that would harm the project. Exposure = probability × loss. Example (original): a 20% chance of losing ₹5,00,000 has an exposure of ₹1,00,000, so spending ₹20,000 on a prototype to remove it is sensible.</p>
+  <h2>Compare the models</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Waterfall</th><th scope="col">Prototyping</th><th scope="col">Spiral</th><th scope="col">Agile</th></tr></thead><tbody>
+<tr><td>Requirements</td><td>Fixed at start</td><td>Unclear at start</td><td>Evolving</td><td>Changing often</td></tr>
+<tr><td>Risk handling</td><td>None</td><td>Some (technical, UI)</td><td>Explicit, every loop</td><td>Reduced by short iterations</td></tr>
+<tr><td>Customer involvement</td><td>Start and end</td><td>High during prototype</td><td>Every loop</td><td>Continuous</td></tr>
+<tr><td>Working software</td><td>Late</td><td>Prototype early</td><td>After several loops</td><td>Every iteration</td></tr>
+<tr><td>Best for</td><td>Small, well-understood</td><td>UI-heavy, unclear</td><td>Large, high-risk</td><td>Small teams, changing needs</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Objectives, risks, develop, plan."><legend>1. Risks are resolved in which spiral quadrant?</legend>
+<label><input type="radio" name="q1" value="a"> First</label>
+<label><input type="radio" name="q1" value="b"> Second</label>
+<label><input type="radio" name="q1" value="c"> Third</label>
+<label><input type="radio" name="q1" value="d"> Fourth</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="The angle shows progress within the phase."><legend>2. The radius of the spiral represents:</legend>
+<label><input type="radio" name="q2" value="a"> elapsed time</label>
+<label><input type="radio" name="q2" value="b"> team size</label>
+<label><input type="radio" name="q2" value="c"> cumulative cost</label>
+<label><input type="radio" name="q2" value="d"> defect count</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="A loop may use waterfall or prototyping."><legend>3. The spiral model is called a meta-model because it:</legend>
+<label><input type="radio" name="q3" value="a"> can contain other models</label>
+<label><input type="radio" name="q3" value="b"> has no fixed cost</label>
+<label><input type="radio" name="q3" value="c"> never uses any prototypes</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(a)</strong> · part of 15 marks · Explain the software life-cycle model that incorporates the risk factor.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>spiral model</strong> (Boehm) is the life-cycle model that handles risk explicitly. Development is a spiral of loops; each loop is one phase, and the number of loops is not fixed.</p><figure class="diagram wide"><img src="../../assets/spiral-model.svg" alt="Spiral across four quadrants: objectives, risk resolution, development, review and planning."></figure><ol><li><strong>Determine objectives,</strong> alternatives and constraints for this phase.</li><li><strong>Identify and resolve risks:</strong> evaluate alternatives, list the risks, and reduce them, for example by building a prototype or simulation.</li><li><strong>Develop and verify</strong> the next-level product.</li><li><strong>Review with the customer and plan</strong> the next loop.</li></ol><p>The radius shows the cost so far; the angle shows progress in the current phase. It is called a <strong>meta-model</strong> because a loop can use waterfall, prototyping or another model inside it.</p><p><strong>Advantages:</strong> early risk reduction, suits large and complex projects, accepts changing requirements, customer review in every loop. <strong>Disadvantages:</strong> costly, needs risk-assessment expertise, complex to manage, unsuitable for small or low-risk projects.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iv)</strong> · 1 mark · Which SDLC model has the provision of risk management?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>spiral model</strong>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(v)</strong> · 1 mark · The most important feature of the spiral model is: (a) requirement analysis (b) risk management (c) quality management (d) configuration management.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) Risk management.</strong></p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), spiral model; R. S. Pressman, <cite>Software Engineering: A Practitioner’s Approach</cite> (syllabus text 1), evolutionary process models.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send a photo of your spiral diagram for checking.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

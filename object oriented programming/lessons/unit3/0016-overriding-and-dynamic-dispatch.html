@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 · Overriding and dynamic method dispatch</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 3 · Lesson 16</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0015-inheritance-super-and-final.html">Previous: Lesson 15: Inheritance, super and final</a>
+      <a rel="next" href="0017-abstract-classes-and-interfaces.html">Next: Lesson 17: Abstract classes and interfaces</a>
+    </div>
+    <ol start="15">
+      <li><a href="0015-inheritance-super-and-final.html"><span class="lesson-number">Lesson 15</span> Inheritance, super and final</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 16</span> Overriding and dynamic method dispatch</span></li>
+      <li><a href="0017-abstract-classes-and-interfaces.html"><span class="lesson-number">Lesson 17</span> Abstract classes and interfaces</a></li>
+      <li><a href="0018-links-and-associations.html"><span class="lesson-number">Lesson 18</span> Links, associations and qualified association</a></li>
+      <li><a href="0019-design-patterns-and-classification.html"><span class="lesson-number">Lesson 19</span> Design patterns and their classification</a></li>
+      <li><a href="0020-iterator-pattern.html"><span class="lesson-number">Lesson 20</span> The Iterator pattern</a></li>
+      <li><a href="0021-observer-and-decorator.html"><span class="lesson-number">Lesson 21</span> Observer and Decorator in one system</a></li>
+      <li><a href="0022-closed-book-check.html"><span class="lesson-number">Lesson 22</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Lesson 16 / 15 minutes</p>
+    <h1>Overriding and dynamic method dispatch</h1>
+    <p>Explain one mechanism that has been asked in three of the four papers.</p>
+  </header>
+  <p><strong>Dynamic method dispatch</strong> is the mechanism by which a call to an <em>overridden</em> method is resolved at <strong>run time</strong> instead of compile time. A superclass reference can refer to a subclass object (<em>upcasting</em>), and the version that runs depends on the <strong>type of the object</strong>, not of the reference.</p><pre>class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    // overriding: same signature
+    @Override void sound() { System.out.println("Bark"); }
+    // overloading: new parameter list
+    void sound(int times) {
+        for (int i = 0; i &lt; times; i++) sound();
+    }
+}
+class Cat extends Animal {
+    @Override void sound() { System.out.println("Meow"); }
+}
+
+public class OverrideDemo {
+    public static void main(String[] args) {
+        // superclass reference, subclass object
+        Animal a = new Dog();
+        // chosen at run time by the object
+        a.sound();
+        a = new Cat();
+        a.sound();
+        // chosen at compile time by the arguments
+        new Dog().sound(2);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Bark
+Meow
+Bark
+Bark</pre><p><strong>Steps:</strong> the compiler checks that the method exists in the reference type; at run time the JVM looks at the object’s class and calls its version. <strong>Conditions:</strong> inheritance (or an interface), overriding, and a superclass reference. <strong>Not dispatched this way:</strong> fields, static, private and final methods.</p><p><strong>Use:</strong> code written for <code>Animal</code> works with subclasses added later.</p>
+  <h2>Rules for overriding</h2>
+  <ul><li>Same name and parameters; same return type or a subtype.</li><li>Access not more restrictive.</li><li>No new or broader <em>checked</em> exceptions.</li><li>Not for static, final or private methods. Write <code>@Override</code> so the compiler checks you.</li></ul>
+  <h2>Exam program</h2>
+  <p>The 2025–26 paper gave this one, in the names it used:</p>
+  <pre>abstract class Shape {
+    double dimension1, dimension2, area;
+    Shape(double d1, double d2) { dimension1 = d1; dimension2 = d2; }
+    // no body: children must define it
+    abstract void calculate_area();
+    void show() {
+        System.out.printf("%s area = %.2f%n", getClass().getSimpleName(), area);
+    }
+}
+class Circle extends Shape {
+    Circle(double radius) { super(radius, 0); }
+    @Override void calculate_area() { area = Math.PI * dimension1 * dimension1; }
+}
+class Triangle extends Shape {
+    Triangle(double base, double height) { super(base, height); }
+    @Override void calculate_area() { area = 0.5 * dimension1 * dimension2; }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(7), new Triangle(10, 6) };
+        for (Shape s : shapes) {
+            // run-time polymorphism
+            s.calculate_area();
+            s.show();
+        }
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Circle area = 153.94
+Triangle area = 30.00</pre>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="The object decides."><legend>1. Animal a = new Dog(); a.sound() runs the version in:</legend>
+<label><input type="radio" name="q1" value="a"> Animal</label>
+<label><input type="radio" name="q1" value="b"> Object</label>
+<label><input type="radio" name="q1" value="c"> Dog</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Different parameters would be overloading."><legend>2. Overriding methods must have the same:</legend>
+<label><input type="radio" name="q2" value="a"> parameters</label>
+<label><input type="radio" name="q2" value="b"> comments</label>
+<label><input type="radio" name="q2" value="c"> variables</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="They are not overridden, only hidden."><legend>3. Static methods are bound at:</legend>
+<label><input type="radio" name="q3" value="a"> run time</label>
+<label><input type="radio" name="q3" value="b"> compile time</label>
+<label><input type="radio" name="q3" value="c"> load time</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B5</strong> · 5 marks · Explain dynamic method dispatch with a suitable example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Dynamic method dispatch</strong> is the mechanism by which a call to an <em>overridden</em> method is resolved at <strong>run time</strong> instead of compile time. A superclass reference can refer to a subclass object (<em>upcasting</em>), and the version that runs depends on the <strong>type of the object</strong>, not of the reference.</p><pre>class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    // overriding: same signature
+    @Override void sound() { System.out.println("Bark"); }
+    // overloading: new parameter list
+    void sound(int times) {
+        for (int i = 0; i &lt; times; i++) sound();
+    }
+}
+class Cat extends Animal {
+    @Override void sound() { System.out.println("Meow"); }
+}
+
+public class OverrideDemo {
+    public static void main(String[] args) {
+        // superclass reference, subclass object
+        Animal a = new Dog();
+        // chosen at run time by the object
+        a.sound();
+        a = new Cat();
+        a.sound();
+        // chosen at compile time by the arguments
+        new Dog().sound(2);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Bark
+Meow
+Bark
+Bark</pre><p><strong>Steps:</strong> the compiler checks that the method exists in the reference type; at run time the JVM looks at the object’s class and calls its version. <strong>Conditions:</strong> inheritance (or an interface), overriding, and a superclass reference. <strong>Not dispatched this way:</strong> fields, static, private and final methods.</p><p><strong>Use:</strong> code written for <code>Animal</code> works with subclasses added later.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(i)</strong> · 5 marks · Write a short note on: Dynamic method dispatch.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Dynamic method dispatch</strong> is the mechanism by which a call to an <em>overridden</em> method is resolved at <strong>run time</strong> instead of compile time. A superclass reference can refer to a subclass object (<em>upcasting</em>), and the version that runs depends on the <strong>type of the object</strong>, not of the reference.</p><pre>class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    // overriding: same signature
+    @Override void sound() { System.out.println("Bark"); }
+    // overloading: new parameter list
+    void sound(int times) {
+        for (int i = 0; i &lt; times; i++) sound();
+    }
+}
+class Cat extends Animal {
+    @Override void sound() { System.out.println("Meow"); }
+}
+
+public class OverrideDemo {
+    public static void main(String[] args) {
+        // superclass reference, subclass object
+        Animal a = new Dog();
+        // chosen at run time by the object
+        a.sound();
+        a = new Cat();
+        a.sound();
+        // chosen at compile time by the arguments
+        new Dog().sound(2);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Bark
+Meow
+Bark
+Bark</pre><p><strong>Steps:</strong> the compiler checks that the method exists in the reference type; at run time the JVM looks at the object’s class and calls its version. <strong>Conditions:</strong> inheritance (or an interface), overriding, and a superclass reference. <strong>Not dispatched this way:</strong> fields, static, private and final methods.</p><p><strong>Use:</strong> code written for <code>Animal</code> works with subclasses added later.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(ii)</strong> · 5 marks · Write a short note on: Dynamic binding.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Binding</strong> connects a method call to the method body. In <strong>dynamic (late) binding</strong> this happens at <strong>run time</strong>, according to the actual object.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Static (early) binding</th><th scope="col">Dynamic (late) binding</th></tr></thead><tbody>
+<tr><td>When</td><td>Compile time</td><td>Run time</td></tr>
+<tr><td>Based on</td><td>Type of the reference</td><td>Type of the object</td></tr>
+<tr><td>Applies to</td><td>static, private and final methods, overloading, fields</td><td>Overridden instance methods</td></tr>
+<tr><td>Speed</td><td>Slightly faster</td><td>Slightly slower</td></tr>
+<tr><td>Flexibility</td><td>Less</td><td>More</td></tr></tbody></table><pre>class Shape  { void draw() { System.out.println("shape"); } }
+class Circle extends Shape { void draw() { System.out.println("circle"); } }
+Shape s = new Circle();
+s.draw();        // circle: decided at run time</pre><p>Dynamic method dispatch is the mechanism that carries out dynamic binding in Java. Typically it is implemented with a virtual method table.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(xii)</strong> · 1 mark · Explain dynamic method dispatch in the context of polymorphism.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A call to an overridden method through a superclass reference is resolved at <strong>run time by the type of the actual object</strong>; this gives run-time polymorphism.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B5</strong> · 5 marks · Describe method overriding and method overloading. Provide examples to illustrate their differences.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Overloading:</strong> same name, different parameter lists, usually in one class. <strong>Overriding:</strong> a subclass redefines an inherited method with the same signature.</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Overloading</th><th scope="col">Overriding</th></tr></thead><tbody>
+<tr><td>Parameters</td><td>Must differ</td><td>Must be the same</td></tr>
+<tr><td>Classes</td><td>One class (or a subclass adding a version)</td><td>Superclass and subclass</td></tr>
+<tr><td>Return type</td><td>Any</td><td>Same, or a subtype</td></tr>
+<tr><td>Binding</td><td>Compile time</td><td>Run time</td></tr>
+<tr><td>Access</td><td>Any</td><td>Cannot be more restrictive</td></tr>
+<tr><td>static / final methods</td><td>Can be overloaded</td><td>Cannot be overridden</td></tr>
+<tr><td>Purpose</td><td>Convenience, readability</td><td>Specialized behaviour</td></tr></tbody></table><pre>class Animal {
+    void sound() { System.out.println("some sound"); }
+}
+class Dog extends Animal {
+    // overriding: same signature
+    @Override void sound() { System.out.println("Bark"); }
+    // overloading: new parameter list
+    void sound(int times) {
+        for (int i = 0; i &lt; times; i++) sound();
+    }
+}
+class Cat extends Animal {
+    @Override void sound() { System.out.println("Meow"); }
+}
+
+public class OverrideDemo {
+    public static void main(String[] args) {
+        // superclass reference, subclass object
+        Animal a = new Dog();
+        // chosen at run time by the object
+        a.sound();
+        a = new Cat();
+        a.sound();
+        // chosen at compile time by the arguments
+        new Dog().sound(2);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Bark
+Meow
+Bark
+Bark</pre><p><code>sound()</code> in Dog overrides; <code>sound(int)</code> overloads.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(a)</strong> · 6 marks · Create a class shape with data members dimension1, dimension2, area. Write an abstract method calculate_area in it. Create two child classes, circle and triangle, and override calculate_area in them.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A class with an abstract method must itself be declared <code>abstract</code>.</p><pre>abstract class Shape {
+    double dimension1, dimension2, area;
+    Shape(double d1, double d2) { dimension1 = d1; dimension2 = d2; }
+    // no body: children must define it
+    abstract void calculate_area();
+    void show() {
+        System.out.printf("%s area = %.2f%n", getClass().getSimpleName(), area);
+    }
+}
+class Circle extends Shape {
+    Circle(double radius) { super(radius, 0); }
+    @Override void calculate_area() { area = Math.PI * dimension1 * dimension1; }
+}
+class Triangle extends Shape {
+    Triangle(double base, double height) { super(base, height); }
+    @Override void calculate_area() { area = 0.5 * dimension1 * dimension2; }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(7), new Triangle(10, 6) };
+        for (Shape s : shapes) {
+            // run-time polymorphism
+            s.calculate_area();
+            s.show();
+        }
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Circle area = 153.94
+Triangle area = 30.00</pre><p>Circle: π × 7² = 153.94. Triangle: ½ × 10 × 6 = 30.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C9(b)</strong> · 5 marks · How is run-time polymorphism achieved by using method overriding? Explain with respect to the problem in part (a).</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Run-time polymorphism needs three things, all present in part (a):</p><ol><li><strong>Inheritance:</strong> Circle and Triangle extend Shape.</li><li><strong>Overriding:</strong> each defines its own <code>calculate_area()</code>.</li><li><strong>A superclass reference to a subclass object:</strong> <code>Shape s = new Circle(7);</code></li></ol><p>In the loop, the same statement <code>s.calculate_area();</code> executes twice. The compiler only checks that Shape has such a method. At run time the JVM looks at the object:</p><table class="pair"><thead><tr><th scope="col">Pass</th><th scope="col">Object in s</th><th scope="col">Method that runs</th><th scope="col">Area</th></tr></thead><tbody>
+<tr><td>1</td><td>Circle</td><td>Circle.calculate_area()</td><td>153.94</td></tr>
+<tr><td>2</td><td>Triangle</td><td>Triangle.calculate_area()</td><td>30.00</td></tr></tbody></table><p>One call, two behaviours. A Square added later would work in the same loop with no change to it.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/java/IandI/polymorphism.html">Oracle Java Tutorials: Polymorphism</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Add a Rectangle to ShapeDemo. Which existing lines had to change?</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

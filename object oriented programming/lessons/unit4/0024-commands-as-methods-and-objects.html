@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 · Commands as methods and as objects</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 4 · Lesson 24</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0023-model-view-controller.html">Previous: Lesson 23: The Model-View-Controller pattern</a>
+      <a rel="next" href="0025-drawing-application-with-undo.html">Next: Lesson 25: A drawing application with undo and redo</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-model-view-controller.html"><span class="lesson-number">Lesson 23</span> The Model-View-Controller pattern</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 24</span> Commands as methods and as objects</span></li>
+      <li><a href="0025-drawing-application-with-undo.html"><span class="lesson-number">Lesson 25</span> A drawing application with undo and redo</a></li>
+      <li><a href="0026-implementing-object-oriented-features.html"><span class="lesson-number">Lesson 26</span> Implementing object-oriented language features</a></li>
+      <li><a href="0027-memory-management.html"><span class="lesson-number">Lesson 27</span> Memory management and garbage collection</a></li>
+      <li><a href="0028-closed-book-check.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 4 / Lesson 24 / 13 minutes</p>
+    <h1>Commands as methods and as objects</h1>
+    <p>See why turning a request into an object makes undo possible.</p>
+  </header>
+  <p>A user’s command, such as “insert text”, can be written in two ways.</p>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">As a method</th><th scope="col">As an object</th></tr></thead><tbody>
+<tr><td>Form</td><td><code>editor.insert(5, "Hi")</code></td><td><code>new Insert(5, "Hi")</code> with execute()</td></tr>
+<tr><td>Life</td><td>Gone when it returns</td><td>Can be stored and passed around</td></tr>
+<tr><td>Undo</td><td>Hard: nothing remembers what happened</td><td>Easy: the object holds what it needs to reverse itself</td></tr>
+<tr><td>Queue, log, replay, macro</td><td>No</td><td>Yes</td></tr>
+<tr><td>Buttons and menus</td><td>Each calls a method directly</td><td>Several can share one command object</td></tr>
+<tr><td>Cost</td><td>Simple, short</td><td>One more class per command</td></tr></tbody></table>
+  <h2>The Command pattern</h2>
+  <p>Participants: <strong>Command</strong> (interface), <strong>ConcreteCommand</strong> (Insert), <strong>Receiver</strong> (the text being edited), <strong>Invoker</strong> (keeps the stacks and calls execute), <strong>Client</strong> (creates the command).</p>
+  <pre>import java.util.ArrayDeque;
+import java.util.Deque;
+
+interface Command { void execute(); void undo(); }
+
+class Editor {
+    private final StringBuilder text = new StringBuilder();
+    private final Deque&lt;Command&gt; undo = new ArrayDeque&lt;&gt;(), redo = new ArrayDeque&lt;&gt;();
+
+    void run(Command c) { c.execute(); undo.push(c); redo.clear(); }
+    void undo() { if (!undo.isEmpty()) { Command c = undo.pop(); c.undo(); redo.push(c); } }
+    void redo() { if (!redo.isEmpty()) { Command c = redo.pop(); c.execute(); undo.push(c); } }
+
+    // a command as an object
+    class Insert implements Command {
+        private final int pos; private final String s;
+        Insert(int pos, String s) { this.pos = pos; this.s = s; }
+        public void execute() { text.insert(pos, s); }
+        public void undo() { text.delete(pos, pos + s.length()); }
+    }
+    public String toString() { return "[" + text + "]"; }
+}
+
+public class CommandDemo {
+    public static void main(String[] args) {
+        Editor e = new Editor();
+        e.run(e.new Insert(0, "Hello"));
+        e.run(e.new Insert(5, " World"));
+        System.out.println(e);
+        e.undo();
+        System.out.println(e);
+        e.redo();
+        System.out.println(e);
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">[Hello World]
+[Hello]
+[Hello World]</pre>
+  <figure class="diagram wide"><img src="../../assets/command-stacks.svg" alt="Undo and redo stacks."><figcaption>Undo and redo move the same object between two stacks.</figcaption></figure>
+  <p>In Java, a lambda such as <code>() -&gt; model.increment()</code> is a short way to make a command object with one method.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="It remembers how to reverse itself."><legend>1. Undo is easy when a command is an:</legend>
+<label><input type="radio" name="q1" value="a"> object</label>
+<label><input type="radio" name="q1" value="b"> integer</label>
+<label><input type="radio" name="q1" value="c"> array</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Redo moves it back."><legend>2. After undo, the command moves to the:</legend>
+<label><input type="radio" name="q2" value="a"> undo stack</label>
+<label><input type="radio" name="q2" value="b"> event queue</label>
+<label><input type="radio" name="q2" value="c"> redo stack</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="The old future no longer applies."><legend>3. A new command after an undo clears the:</legend>
+<label><input type="radio" name="q3" value="a"> undo stack</label>
+<label><input type="radio" name="q3" value="b"> redo stack</label>
+<label><input type="radio" name="q3" value="c"> text buffer</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(ix)</strong> · 1 mark · Give an example of how commands can be implemented as objects in an object-oriented language.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Define <code>interface Command { void execute(); void undo(); }</code>. A class such as <code>InsertCommand</code> stores the position and text, and its object can be run, stored in a list, and undone later.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit4">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Gamma, Helm, Johnson and Vlissides, <cite>Design Patterns</cite> (the “Gang of Four” book), Command.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write a Delete command. What must it remember so that undo works?</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

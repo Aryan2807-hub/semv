@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 4 quick reference · Software Engineering</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <nav aria-label="Software Engineering navigation">
+    <a href="../../index.html#software-engineering">All Software Engineering units</a>
+    <a href="past-papers.html#unit4">Past papers</a>
+    <a href="../../sem5.pdf">Syllabus (ESC501)</a>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 4 / Quick reference</p>
+    <h1>Unit 4: Software project management</h1>
+  </header>
+  <h2>Study path</h2>
+  <ol start="26">
+    <li><a href="../lessons/unit4/0026-project-management-and-planning.html">Lesson 26 · Project management, the 4 P’s and the project plan</a></li>
+    <li><a href="../lessons/unit4/0027-scheduling-wbs-gantt-pert.html">Lesson 27 · Project scheduling: WBS, Gantt chart and PERT</a></li>
+    <li><a href="../lessons/unit4/0028-staffing-and-team-structures.html">Lesson 28 · Staffing and team structures</a></li>
+    <li><a href="../lessons/unit4/0029-software-configuration-management.html">Lesson 29 · Software configuration management</a></li>
+    <li><a href="../lessons/unit4/0030-quality-assurance-cmmi-and-monitoring.html">Lesson 30 · Quality assurance, CMMI and project monitoring</a></li>
+    <li><a href="../lessons/unit4/0031-closed-book-check.html">Lesson 31 · Closed-book check</a></li>
+  </ol>
+  <h2>Asked in past papers</h2>
+  <p>PERT numerical (10 marks), PERT and Gantt, functions of project management, 4 P’s, SCM, project plan, success factors and characteristics (15 marks); 1-mark questions on CMMI, SCM, CASE, slack and democratic teams. Not asked as long questions: team structures, SQA, earned value.</p>
+
+  <h2>Management</h2>
+  <p class="mnemonic">4 P’s: People · Product · Process · Project</p>
+  <p>Functions: plan, organize, staff, direct, control, plus risk, quality and configuration management. Software is different: invisibility, complexity, conformity, flexibility.</p>
+  <h2>PERT</h2>
+  <p class="mnemonic">t<sub>e</sub> = (O + 4M + P)/6 · σ² = ((P − O)/6)² · Z = (D − T<sub>e</sub>)/σ</p>
+  <p>Critical path = longest path = zero slack. Sum variances along it only.</p>
+  <h2>Teams</h2>
+  <p>Chief programmer: small, urgent. Democratic: research, n(n − 1)/2 paths. Mixed control: large. Brooks: adding people to a late project makes it later.</p>
+  <h2>SCM</h2>
+  <p>Identification · version control · change control (CCB) · status accounting · audit · release. Baseline = approved, changed only by formal control.</p>
+  <figure class="diagram wide"><img src="../assets/change-control.svg" alt="Change control process."></figure>
+  <h2>Quality</h2>
+  <p class="mnemonic">CMMI: Initial · Managed · Defined · Quantitatively managed · Optimizing</p>
+  <p>SQA prevents (process); QC detects (product). CASE = Computer Aided Software Engineering.</p>
+  <h2>Earned value</h2>
+  <p>SV = EV − PV, CV = EV − AC: negative is bad. SPI = EV/PV, CPI = EV/AC: below 1 is bad. Final cost = budget / CPI.</p>
+  <footer><p>Questions marked with an exam cycle come from the four ESC501 papers on the <a href="past-papers.html#unit4">past-papers page</a>; examples marked “original” are written for this course.</p></footer>
+</main>
+</body>
+</html>

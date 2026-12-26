@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31 · Closed-book check</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 4 · Lesson 31</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-quick-reference.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0030-quality-assurance-cmmi-and-monitoring.html">Previous: Lesson 30: Quality assurance, CMMI and project monitoring</a>
+    </div>
+    <ol start="26">
+      <li><a href="0026-project-management-and-planning.html"><span class="lesson-number">Lesson 26</span> Project management, the 4 P’s and the project plan</a></li>
+      <li><a href="0027-scheduling-wbs-gantt-pert.html"><span class="lesson-number">Lesson 27</span> Project scheduling: WBS, Gantt chart and PERT</a></li>
+      <li><a href="0028-staffing-and-team-structures.html"><span class="lesson-number">Lesson 28</span> Staffing and team structures</a></li>
+      <li><a href="0029-software-configuration-management.html"><span class="lesson-number">Lesson 29</span> Software configuration management</a></li>
+      <li><a href="0030-quality-assurance-cmmi-and-monitoring.html"><span class="lesson-number">Lesson 30</span> Quality assurance, CMMI and project monitoring</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 31</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 4 / Lesson 31 / 50 minutes</p>
+    <h1>Closed-book check</h1>
+    <p>Solve the PERT problem and write the project-management answer from memory.</p>
+  </header>
+<p>Close the other lessons. Use a timer and paper. Open the checklist only after writing; open the model answer last. Repeat tomorrow and in three days.</p>
+  <h2>Question A (10 marks · 18 minutes) — past paper</h2>
+  <p>Tasks (predecessors; O, M, P days): A (–; 1, 1, 7), B (–; 1, 4, 7), C (–; 2, 2, 8), D (A; 1, 1, 1), E (B; 2, 5, 14), F (C; 2, 5, 8), G (D, E; 3, 6, 15), H (F, G; 1, 2, 3). Draw the activity diagram, identify the critical path, and calculate the expected project completion and variation. 2023–24, C9(b).</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>All t<sub>e</sub> and σ² correct</li><li>Eight arrows, no dummy needed</li><li>Critical path B–E–G–H by slack, not only by listing paths</li><li>19 days, variance 9.11, σ 3.02</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Step 1.</strong> t<sub>e</sub> = (O + 4M + P)/6, σ² = ((P − O)/6)².</p><table class="trace"><thead><tr><th scope="col">Task</th><th scope="col">O</th><th scope="col">M</th><th scope="col">P</th><th scope="col">t<sub>e</sub></th><th scope="col">σ²</th></tr></thead><tbody>
+<tr><td>A</td><td>1</td><td>1</td><td>7</td><td>2</td><td>1</td></tr>
+<tr><td>B</td><td>1</td><td>4</td><td>7</td><td>4</td><td>1</td></tr>
+<tr><td>C</td><td>2</td><td>2</td><td>8</td><td>3</td><td>1</td></tr>
+<tr><td>D</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>E</td><td>2</td><td>5</td><td>14</td><td>6</td><td>4</td></tr>
+<tr><td>F</td><td>2</td><td>5</td><td>8</td><td>5</td><td>1</td></tr>
+<tr><td>G</td><td>3</td><td>6</td><td>15</td><td>7</td><td>4</td></tr>
+<tr><td>H</td><td>1</td><td>2</td><td>3</td><td>2</td><td>1/9 ≈ 0.11</td></tr></tbody></table><p><strong>Step 2. Activity diagram</strong></p><figure class="diagram wide"><img src="../../assets/pert-network-se.svg" alt="Activity-on-arrow network with critical path 1-3-5-6-7."></figure><p><strong>Step 3. Critical path.</strong> Forward pass gives ES and EF; backward pass gives LS and LF; slack = LS − ES.</p><table class="trace"><thead><tr><th scope="col">Task</th><th scope="col">ES</th><th scope="col">EF</th><th scope="col">LS</th><th scope="col">LF</th><th scope="col">Slack</th></tr></thead><tbody>
+<tr><td>A</td><td>0</td><td>2</td><td>7</td><td>9</td><td>7</td></tr>
+<tr><td>B</td><td>0</td><td>4</td><td>0</td><td>4</td><td><strong>0</strong></td></tr>
+<tr><td>C</td><td>0</td><td>3</td><td>9</td><td>12</td><td>9</td></tr>
+<tr><td>D</td><td>2</td><td>3</td><td>9</td><td>10</td><td>7</td></tr>
+<tr><td>E</td><td>4</td><td>10</td><td>4</td><td>10</td><td><strong>0</strong></td></tr>
+<tr><td>F</td><td>3</td><td>8</td><td>12</td><td>17</td><td>9</td></tr>
+<tr><td>G</td><td>10</td><td>17</td><td>10</td><td>17</td><td><strong>0</strong></td></tr>
+<tr><td>H</td><td>17</td><td>19</td><td>17</td><td>19</td><td><strong>0</strong></td></tr></tbody></table><p>Path check: A–D–G–H = 12; <strong>B–E–G–H = 4 + 6 + 7 + 2 = 19</strong>; C–F–H = 10. The critical path is <strong>B–E–G–H</strong>.</p><p><strong>Step 4.</strong> Expected completion = <strong>19 days</strong>. Project variance = 1 + 4 + 4 + 1/9 = <strong>9.11</strong>; standard deviation = √9.11 ≈ <strong>3.02 days</strong>.</p>
+  </details><h2>Question B (15 marks · 25 minutes) — past paper</h2>
+  <p>(a) Functions of software project management. (6) (b) What is SCM? (5) (c) The 4 P’s. (4) 2025–26, C7.</p>
+  <details><summary>Reveal marking checklist</summary><ul><li>Five to seven functions, each explained</li><li>SCM definition, need, five activities, baseline</li><li>All four P’s with one line each</li></ul></details>
+  <details><summary>Reveal practice model answer</summary>
+<p><strong>Software project management</strong> applies knowledge, tools and techniques to deliver software on time, within budget and to the required quality. Its functions:</p><ol><li><strong>Planning:</strong> define scope; estimate size, effort, cost and time; schedule the work; prepare the project plan.</li><li><strong>Organizing:</strong> set the team structure, roles and resources.</li><li><strong>Staffing:</strong> select, train and assign people.</li><li><strong>Directing (leading):</strong> guide, motivate, communicate and resolve conflicts.</li><li><strong>Monitoring and controlling:</strong> compare progress with the plan and correct deviations.</li><li><strong>Risk management:</strong> identify, assess and reduce risks.</li><li><strong>Quality and configuration management:</strong> assure quality and control changes.</li></ol><p><strong>Software Configuration Management (SCM)</strong> is the discipline of identifying, organizing and controlling changes to all the work products of a project (code, documents, data) throughout its life cycle.</p><p><strong>Need:</strong> several people change the same items, several versions exist, and uncontrolled change causes lost updates and inconsistency.</p><p><strong>Activities:</strong></p><ol><li><strong>Identification:</strong> name the configuration items (SCIs) and set baselines.</li><li><strong>Version control:</strong> store and combine versions in a repository.</li><li><strong>Change control:</strong> request, evaluate, approve through the Change Control Board (CCB), implement.</li><li><strong>Status accounting:</strong> record what changed, who, when and why.</li><li><strong>Configuration audit:</strong> check that approved changes were made correctly.</li><li><strong>Release management:</strong> build and deliver the right versions.</li></ol><p>A <strong>baseline</strong> is a reviewed and approved version that can be changed only through formal change control. Tools: Git, Subversion.</p><ul><li><strong>People:</strong> the most important element: managers, developers, customers, end users. They must be selected, organized and motivated.</li><li><strong>Product:</strong> the software to be built. Its objectives and scope must be fixed before planning.</li><li><strong>Process:</strong> the framework of activities, meaning the life-cycle model and tasks, by which it is built.</li><li><strong>Project:</strong> all the planned and controlled work that turns these into a delivered product.</li></ul>
+  </details><h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Lesson 30."><legend>1. The third CMMI level is:</legend>
+<label><input type="radio" name="q1" value="a"> Managed</label>
+<label><input type="radio" name="q1" value="b"> Defined</label>
+<label><input type="radio" name="q1" value="c"> Optimizing</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Lesson 28."><legend>2. Democratic teams suit work that is:</legend>
+<label><input type="radio" name="q2" value="a"> research oriented</label>
+<label><input type="radio" name="q2" value="b"> very routine</label>
+<label><input type="radio" name="q2" value="c"> extremely urgent</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Lesson 30."><legend>3. EV minus PV gives the:</legend>
+<label><input type="radio" name="q3" value="a"> cost variance</label>
+<label><input type="radio" name="q3" value="b"> total variance</label>
+<label><input type="radio" name="q3" value="c"> schedule variance</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <footer>
+    <p><strong>Primary reading:</strong> Your own written answers. Syllabus scope: <a href="../../../sem5.pdf">sem5.pdf</a>, ESC501 Unit 4.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Send your answers to the teaching agent for marking; learning is recorded only after that review.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 · Exception handling</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 12</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0011-polymorphism-without-inheritance.html">Previous: Lesson 11: Polymorphism without inheritance, wrapper classes</a>
+      <a rel="next" href="0013-multithreading.html">Next: Lesson 13: Threads: creation, life cycle, communication</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 12</span> Exception handling</span></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 12 / 15 minutes</p>
+    <h1>Exception handling</h1>
+    <p>Handle built-in exceptions and write your own.</p>
+  </header>
+  <p>An <strong>exception</strong> is an abnormal event during execution that breaks the normal flow of a program, such as dividing by zero. Java represents it as an object, which is thrown and can be caught.</p>
+  <figure class="diagram wide"><img src="../../assets/exception-hierarchy.svg" alt="Exception class hierarchy."><figcaption>Checked exceptions must be caught or declared. Unchecked ones need not be.</figcaption></figure>
+  <h2>Five keywords</h2>
+  <table class="pair"><thead><tr><th scope="col">Keyword</th><th scope="col">Role</th></tr></thead><tbody>
+<tr><td>try</td><td>Holds code that may fail</td></tr>
+<tr><td>catch</td><td>Handles one kind of exception</td></tr>
+<tr><td>finally</td><td>Always runs; clean-up</td></tr>
+<tr><td>throw</td><td>Raises an exception object</td></tr>
+<tr><td>throws</td><td>Declares exceptions in a method header</td></tr></tbody></table>
+  <h2>Program</h2>
+  <pre>// user-defined, checked
+class LowBalanceException extends Exception {
+    LowBalanceException(String message) { super(message); }
+}
+
+class Bank {
+    private int balance = 1000;
+    // throws: declares
+    void withdraw(int amount) throws LowBalanceException {
+        if (amount &gt; balance)
+            // throw: raises
+            throw new LowBalanceException("Short by " + (amount - balance));
+        balance -= amount;
+    }
+}
+
+public class ExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[3];
+            // system-defined exception
+            System.out.println(10 / a[0]);
+        } catch (ArithmeticException e) {
+            System.out.println("System: " + e.getMessage());
+        } finally {
+            System.out.println("finally always runs");
+        }
+        try {
+            new Bank().withdraw(1500);
+        } catch (LowBalanceException e) {
+            System.out.println("User: " + e.getMessage());
+        }
+        System.out.println("Program continues");
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">System: / by zero
+finally always runs
+User: Short by 500
+Program continues</pre>
+  <p><strong>Order of catch blocks:</strong> specific before general. Putting <code>catch (Exception e)</code> first is a compile-time error, because the later blocks could never run.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Extending RuntimeException makes it unchecked."><legend>1. A user-defined checked exception extends:</legend>
+<label><input type="radio" name="q1" value="a"> Exception</label>
+<label><input type="radio" name="q1" value="b"> Error</label>
+<label><input type="radio" name="q1" value="c"> Object</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="throws declares; throw raises."><legend>2. The keyword in a method header is:</legend>
+<label><input type="radio" name="q2" value="a"> throw</label>
+<label><input type="radio" name="q2" value="b"> throws</label>
+<label><input type="radio" name="q2" value="c"> catch</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="ArithmeticException is a RuntimeException."><legend>3. Division by zero on integers raises an exception that is:</legend>
+<label><input type="radio" name="q3" value="a"> checked</label>
+<label><input type="radio" name="q3" value="b"> declared</label>
+<label><input type="radio" name="q3" value="c"> unchecked</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(i)</strong> · 5 marks · Difference between the ‘throw’ and ‘throws’ clauses.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">throw</th><th scope="col">throws</th></tr></thead><tbody>
+<tr><td>Purpose</td><td>Raises an exception</td><td>Declares that a method may raise one</td></tr>
+<tr><td>Place</td><td>Inside a method body</td><td>In the method header</td></tr>
+<tr><td>Followed by</td><td>An exception object</td><td>Exception class names</td></tr>
+<tr><td>How many</td><td>One at a time</td><td>Several, separated by commas</td></tr>
+<tr><td>After it</td><td>Normal flow stops</td><td>The caller must handle or declare it, if checked</td></tr></tbody></table><pre>void vote(int age) throws InvalidAgeException {        // declares
+    if (age &lt; 18)
+        throw new InvalidAgeException("Under 18");     // raises
+    System.out.println("Vote accepted");
+}</pre><p>(<code>InvalidAgeException</code> is a user-defined class extending <code>Exception</code>.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(ii)</strong> · 5 marks · Difference between final and finally.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">final</th><th scope="col">finally</th></tr></thead><tbody>
+<tr><td>What it is</td><td>A modifier</td><td>A block</td></tr>
+<tr><td>Used with</td><td>Variables, methods, classes</td><td>try–catch</td></tr>
+<tr><td>Meaning</td><td>Constant variable; method cannot be overridden; class cannot be extended</td><td>Code that runs whether or not an exception occurs</td></tr>
+<tr><td>Typical use</td><td><code>final double PI = 3.14159;</code></td><td>Closing files and connections</td></tr>
+<tr><td>When it matters</td><td>Checked at compile time</td><td>Executed at run time</td></tr></tbody></table><pre>final int MAX = 10;           // MAX = 11; would be a compile-time error
+try {
+    System.out.println(MAX / 0);
+} catch (ArithmeticException e) {
+    System.out.println("caught");
+} finally {
+    System.out.println("always runs");
+}</pre><p>Only something like <code>System.exit()</code> or a JVM crash stops <code>finally</code>. A third similar name, <code>finalize()</code>, belongs to garbage collection.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11(a)</strong> · 8 marks · What are exceptions? Explain user-defined and system-defined exceptions with suitable examples.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>exception</strong> is an abnormal event during execution that breaks the normal flow of a program, such as dividing by zero. Java represents it as an object, which is thrown and can be caught.</p><p><strong>System-defined (built-in)</strong> exceptions are already in the Java library and are usually thrown by the JVM or library:</p><table class="pair"><thead><tr><th scope="col">Exception</th><th scope="col">Cause</th></tr></thead><tbody>
+<tr><td>ArithmeticException</td><td><code>10 / 0</code></td></tr>
+<tr><td>NullPointerException</td><td>Calling a method on <code>null</code></td></tr>
+<tr><td>ArrayIndexOutOfBoundsException</td><td><code>a[5]</code> in an array of 3</td></tr>
+<tr><td>NumberFormatException</td><td><code>Integer.parseInt("abc")</code></td></tr>
+<tr><td>IOException, ClassNotFoundException</td><td>Checked: must be caught or declared</td></tr></tbody></table><p><strong>User-defined</strong> exceptions are classes the programmer writes for the application’s own error conditions, by extending <code>Exception</code> (checked) or <code>RuntimeException</code> (unchecked), and raises with <code>throw</code>.</p><pre>// user-defined, checked
+class LowBalanceException extends Exception {
+    LowBalanceException(String message) { super(message); }
+}
+
+class Bank {
+    private int balance = 1000;
+    // throws: declares
+    void withdraw(int amount) throws LowBalanceException {
+        if (amount &gt; balance)
+            // throw: raises
+            throw new LowBalanceException("Short by " + (amount - balance));
+        balance -= amount;
+    }
+}
+
+public class ExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[3];
+            // system-defined exception
+            System.out.println(10 / a[0]);
+        } catch (ArithmeticException e) {
+            System.out.println("System: " + e.getMessage());
+        } finally {
+            System.out.println("finally always runs");
+        }
+        try {
+            new Bank().withdraw(1500);
+        } catch (LowBalanceException e) {
+            System.out.println("User: " + e.getMessage());
+        }
+        System.out.println("Program continues");
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">System: / by zero
+finally always runs
+User: Short by 500
+Program continues</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(xi)</strong> · 1 mark · An exception created by the try block is caught in which block?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>catch</strong> block.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(a)</strong> · part of 15 marks · What are exceptions? Explain user-defined and system-defined exceptions with suitable examples.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>exception</strong> is an abnormal event during execution that breaks the normal flow of a program, such as dividing by zero. Java represents it as an object, which is thrown and can be caught.</p><figure class="diagram wide"><img src="../../assets/exception-hierarchy.svg" alt="Throwable, Error, Exception and RuntimeException."></figure><p><strong>System-defined (built-in)</strong> exceptions are already in the Java library and are usually thrown by the JVM or library:</p><table class="pair"><thead><tr><th scope="col">Exception</th><th scope="col">Cause</th></tr></thead><tbody>
+<tr><td>ArithmeticException</td><td><code>10 / 0</code></td></tr>
+<tr><td>NullPointerException</td><td>Calling a method on <code>null</code></td></tr>
+<tr><td>ArrayIndexOutOfBoundsException</td><td><code>a[5]</code> in an array of 3</td></tr>
+<tr><td>NumberFormatException</td><td><code>Integer.parseInt("abc")</code></td></tr>
+<tr><td>IOException, ClassNotFoundException</td><td>Checked: must be caught or declared</td></tr></tbody></table><p><strong>User-defined</strong> exceptions are classes the programmer writes for the application’s own error conditions, by extending <code>Exception</code> (checked) or <code>RuntimeException</code> (unchecked), and raises with <code>throw</code>.</p><pre>// user-defined, checked
+class LowBalanceException extends Exception {
+    LowBalanceException(String message) { super(message); }
+}
+
+class Bank {
+    private int balance = 1000;
+    // throws: declares
+    void withdraw(int amount) throws LowBalanceException {
+        if (amount &gt; balance)
+            // throw: raises
+            throw new LowBalanceException("Short by " + (amount - balance));
+        balance -= amount;
+    }
+}
+
+public class ExceptionDemo {
+    public static void main(String[] args) {
+        try {
+            int[] a = new int[3];
+            // system-defined exception
+            System.out.println(10 / a[0]);
+        } catch (ArithmeticException e) {
+            System.out.println("System: " + e.getMessage());
+        } finally {
+            System.out.println("finally always runs");
+        }
+        try {
+            new Bank().withdraw(1500);
+        } catch (LowBalanceException e) {
+            System.out.println("User: " + e.getMessage());
+        }
+        System.out.println("Program continues");
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">System: / by zero
+finally always runs
+User: Short by 500
+Program continues</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C7(b)</strong> · part of 15 marks · How do we define try and catch blocks? Is it essential to catch all types of exceptions?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Put the risky statements in <code>try</code>, and follow it with one or more <code>catch</code> blocks, each naming the exception it handles. An optional <code>finally</code> always runs.</p><pre>try {
+    // statements that may fail
+} catch (ArithmeticException e) {      // specific types first
+    // handle it
+} catch (Exception e) {                // general type last
+    // handle the rest
+} finally {
+    // clean up
+}</pre><p>If an exception occurs, the rest of the try block is skipped and the first matching catch runs.</p><p><strong>Is it essential to catch all?</strong> No.</p><ul><li><strong>Checked</strong> exceptions (IOException) must be caught <em>or</em> declared with <code>throws</code>; otherwise the program does not compile.</li><li><strong>Unchecked</strong> exceptions (RuntimeException and its subclasses) need not be caught. Most show programming mistakes, which should be fixed.</li><li><strong>Errors</strong> (OutOfMemoryError) should normally not be caught.</li></ul><p>An exception that nobody catches ends its thread and prints a stack trace.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/index.html">Oracle Java Tutorials: Exceptions</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write an InvalidMarksException for marks outside 0 to 100.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

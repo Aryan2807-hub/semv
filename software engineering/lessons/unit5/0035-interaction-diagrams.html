@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35 · Interaction diagrams: sequence and collaboration</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 5 · Lesson 35</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0034-class-diagram.html">Previous: Lesson 34: Class diagram</a>
+      <a rel="next" href="0036-state-chart-and-activity-diagrams.html">Next: Lesson 36: State chart and activity diagrams</a>
+    </div>
+    <ol start="32">
+      <li><a href="0032-why-modelling-and-uml-overview.html"><span class="lesson-number">Lesson 32</span> Why modelling, static and dynamic models, UML</a></li>
+      <li><a href="0033-use-case-diagram.html"><span class="lesson-number">Lesson 33</span> Use-case diagram</a></li>
+      <li><a href="0034-class-diagram.html"><span class="lesson-number">Lesson 34</span> Class diagram</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 35</span> Interaction diagrams: sequence and collaboration</span></li>
+      <li><a href="0036-state-chart-and-activity-diagrams.html"><span class="lesson-number">Lesson 36</span> State chart and activity diagrams</a></li>
+      <li><a href="0037-implementation-diagrams.html"><span class="lesson-number">Lesson 37</span> Implementation diagrams: component and deployment</a></li>
+      <li><a href="0038-closed-book-check.html"><span class="lesson-number">Lesson 38</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 5 / Lesson 35 / 16 minutes</p>
+    <h1>Interaction diagrams: sequence and collaboration</h1>
+    <p>Show the same scenario by time and by links, using the right arrowheads.</p>
+  </header>
+  <h2>Sequence diagram</h2>
+  <figure class="diagram wide"><img src="../../assets/uml-sequence.svg" alt="Sequence diagram of an ATM withdrawal."><figcaption>Objects across the top, time downwards. Thin bars are activations: the object is busy.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Message</th><th scope="col">Notation</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td><strong>Synchronous</strong></td><td>Solid line, filled arrowhead; sender waits for the reply</td><td>ATM → BankServer: verify(pin, 500)</td></tr>
+<tr><td><strong>Asynchronous</strong></td><td>Solid line, open arrowhead; sender does not wait</td><td>ATM → BankServer: writeLog()</td></tr>
+<tr><td><strong>Reply (return)</strong></td><td>Dashed line, open arrowhead</td><td>BankServer → ATM: approved</td></tr>
+<tr><td><strong>Self</strong></td><td>Arrow back to the same lifeline</td><td>BankServer: checkBalance()</td></tr>
+<tr><td><strong>Create</strong></td><td>Dashed arrow to the head of a new object, «create»</td><td>ATM creates Receipt</td></tr>
+<tr><td><strong>Destroy</strong></td><td>Arrow ending at a cross (X) on the lifeline, «destroy»</td><td>ATM destroys Receipt</td></tr>
+<tr><td><strong>Found</strong></td><td>Starts from a filled circle; sender unknown</td><td>Alarm signal arrives</td></tr>
+<tr><td><strong>Lost</strong></td><td>Ends at a filled circle; receiver unknown</td><td>Message lost on the network</td></tr></tbody></table>
+  <h2>Collaboration (communication) diagram</h2>
+  <figure class="diagram wide"><img src="../../assets/uml-collaboration.svg" alt="Collaboration diagram of part of the ATM withdrawal."><figcaption>The main messages again. Order comes from the numbers, not from position.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Sequence</th><th scope="col">Collaboration</th></tr></thead><tbody>
+<tr><td>Emphasis</td><td>Time order</td><td>Links between objects</td></tr>
+<tr><td>Order shown by</td><td>Vertical position</td><td>Message numbers</td></tr>
+<tr><td>Lifelines, activations</td><td>Yes</td><td>No</td></tr>
+<tr><td>Best for</td><td>Long scenarios, timing</td><td>Seeing who is connected to whom</td></tr></tbody></table>
+  <p>The two are close to interchangeable: one can largely be derived from the other. Draw one diagram per use-case scenario.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Solid with a filled head is synchronous."><legend>1. A dashed line with an open arrowhead is a:</legend>
+<label><input type="radio" name="q1" value="a"> reply message</label>
+<label><input type="radio" name="q1" value="b"> synchronous message</label>
+<label><input type="radio" name="q1" value="c"> found message</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="There is no time axis."><legend>2. In a collaboration diagram, order is shown by:</legend>
+<label><input type="radio" name="q2" value="a"> vertical position</label>
+<label><input type="radio" name="q2" value="b"> message numbers</label>
+<label><input type="radio" name="q2" value="c"> line thickness</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Solid line, open arrowhead."><legend>3. A sender that does not wait sends a message that is:</legend>
+<label><input type="radio" name="q3" value="a"> synchronous</label>
+<label><input type="radio" name="q3" value="b"> recursive</label>
+<label><input type="radio" name="q3" value="c"> asynchronous</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(b)</strong> · 8 marks · Briefly discuss the different types of messages in a UML Sequence Diagram with proper examples.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>message</strong> is a communication between two lifelines, drawn as a horizontal arrow. Time runs downward.</p><figure class="diagram wide"><img src="../../assets/uml-sequence.svg" alt="ATM withdrawal showing synchronous, self, reply, asynchronous, create and destroy messages."></figure><table class="pair"><thead><tr><th scope="col">Message</th><th scope="col">Notation</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td><strong>Synchronous</strong></td><td>Solid line, filled arrowhead; sender waits for the reply</td><td>ATM → BankServer: verify(pin, 500)</td></tr>
+<tr><td><strong>Asynchronous</strong></td><td>Solid line, open arrowhead; sender does not wait</td><td>ATM → BankServer: writeLog()</td></tr>
+<tr><td><strong>Reply (return)</strong></td><td>Dashed line, open arrowhead</td><td>BankServer → ATM: approved</td></tr>
+<tr><td><strong>Self</strong></td><td>Arrow back to the same lifeline</td><td>BankServer: checkBalance()</td></tr>
+<tr><td><strong>Create</strong></td><td>Dashed arrow to the head of a new object, «create»</td><td>ATM creates Receipt</td></tr>
+<tr><td><strong>Destroy</strong></td><td>Arrow ending at a cross (X) on the lifeline, «destroy»</td><td>ATM destroys Receipt</td></tr>
+<tr><td><strong>Found</strong></td><td>Starts from a filled circle; sender unknown</td><td>Alarm signal arrives</td></tr>
+<tr><td><strong>Lost</strong></td><td>Ends at a filled circle; receiver unknown</td><td>Message lost on the network</td></tr></tbody></table>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), interaction diagrams. Standard: <a href="https://www.omg.org/spec/UML/2.5.1/About-UML">OMG UML</a>, interactions.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Draw the sequence diagram for issuing a library book.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

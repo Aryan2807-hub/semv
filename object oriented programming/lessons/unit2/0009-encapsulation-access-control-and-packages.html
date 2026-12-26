@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09 · Encapsulation, access control and packages</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 09</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0008-constructors-this-and-static.html">Previous: Lesson 08: Constructors, this and static</a>
+      <a rel="next" href="0010-object-identity-and-equality.html">Next: Lesson 10: Object identity and equality</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</span></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 09 / 15 minutes</p>
+    <h1>Encapsulation, access control and packages</h1>
+    <p>Hide data properly and write the 15-mark package program.</p>
+  </header>
+  <p><strong>Encapsulation</strong> binds data and the methods that work on it into one unit, the class, and protects the data from direct outside access.</p><p><strong>How in Java:</strong> make fields <code>private</code>; give <code>public</code> methods that check before they change anything.</p><pre>class Account {
+    private double balance;                 // hidden
+    public double getBalance() { return balance; }
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("invalid amount");
+        balance += amount;
+    }
+}</pre><p><code>acc.balance = -500;</code> outside the class is a compile-time error, so the balance can never be set to nonsense.</p><p><strong>Advantages:</strong> data hiding, control and validation, read-only or write-only fields, easier change and testing. A capsule holding medicine is the usual picture.</p>
+  <h2>Access modifiers</h2>
+  <table class="pair"><thead><tr><th scope="col">Modifier</th><th scope="col">Same class</th><th scope="col">Same package</th><th scope="col">Subclass in another package</th><th scope="col">Everywhere</th></tr></thead><tbody>
+<tr><td>private</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+<tr><td>default (no word)</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>protected</td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>public</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table>
+  <h2>Packages</h2>
+  <p>A package is a folder of related classes with its own name space. Built-in: <code>java.lang</code> (imported automatically), <code>java.util</code>, <code>java.io</code>, <code>java.awt</code>, <code>javax.swing</code>. To create one: put <code>package name;</code> first in the file, keep the file in a matching folder, and make what others need <code>public</code>. The full program is the first long question below.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="The strictest level."><legend>1. Members visible only inside their class are:</legend>
+<label><input type="radio" name="q1" value="a"> private</label>
+<label><input type="radio" name="q1" value="b"> protected</label>
+<label><input type="radio" name="q1" value="c"> public</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Package-private access."><legend>2. With no modifier, a member is visible in its:</legend>
+<label><input type="radio" name="q2" value="a"> class only</label>
+<label><input type="radio" name="q2" value="b"> whole project</label>
+<label><input type="radio" name="q2" value="c"> own package</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="It holds String, System, Math and others."><legend>3. The package imported automatically is:</legend>
+<label><input type="radio" name="q3" value="a"> java.util</label>
+<label><input type="radio" name="q3" value="b"> java.lang</label>
+<label><input type="radio" name="q3" value="c"> java.awt</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iii)</strong> · 1 mark · Which keyword is used to control access to a class member? (a) new (b) abstract (c) public (d) interface.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(c) public.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vi)</strong> · 1 mark · “A package is a collection of classes, interfaces and sub-packages.” True or false?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C9(iii)</strong> · 5 marks · Write a short note on: Encapsulation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Encapsulation</strong> binds data and the methods that work on it into one unit, the class, and protects the data from direct outside access.</p><p><strong>How in Java:</strong> make fields <code>private</code>; give <code>public</code> methods that check before they change anything.</p><pre>class Account {
+    private double balance;                 // hidden
+    public double getBalance() { return balance; }
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("invalid amount");
+        balance += amount;
+    }
+}</pre><p><code>acc.balance = -500;</code> outside the class is a compile-time error, so the balance can never be set to nonsense.</p><p><strong>Advantages:</strong> data hiding, control and validation, read-only or write-only fields, easier change and testing. A capsule holding medicine is the usual picture.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C10</strong> · 15 marks · Create a package and write a Java file with four methods for addition, subtraction, multiplication and division. Write one more program that imports the package and uses the four methods.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>package</strong> is a named group of related classes, interfaces and sub-packages. It prevents name clashes, controls access and organizes code. It matches a folder of the same name.</p><p><strong>File 1: <code>arith/Arithmetic.java</code></strong></p><pre>// first statement in the file
+package arith;
+
+// public: visible outside the package
+public class Arithmetic {
+    public double add(double a, double b) { return a + b; }
+    public double subtract(double a, double b) { return a - b; }
+    public double multiply(double a, double b) { return a * b; }
+    public double divide(double a, double b) {
+        if (b == 0) throw new ArithmeticException("division by zero");
+        return a / b;
+    }
+}</pre><p><strong>File 2: <code>PackageDemo.java</code></strong> (in the folder that contains <code>arith</code>)</p><pre>import arith.Arithmetic;
+
+public class PackageDemo {
+    public static void main(String[] args) {
+        Arithmetic m = new Arithmetic();
+        System.out.println("Sum = " + m.add(20, 5));
+        System.out.println("Difference = " + m.subtract(20, 5));
+        System.out.println("Product = " + m.multiply(20, 5));
+        System.out.println("Quotient = " + m.divide(20, 5));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">Sum = 25.0
+Difference = 15.0
+Product = 100.0
+Quotient = 4.0</pre><p><strong>Compile and run</strong></p><pre>javac -d . arith/Arithmetic.java
+javac PackageDemo.java
+java PackageDemo</pre><p><strong>Points that earn marks:</strong> <code>package</code> is the first statement; the class and methods are <code>public</code>; the folder name matches the package; <code>import arith.*;</code> would also work; division by zero is handled.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vii)</strong> · 1 mark · What is a package in Java?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A named group of related classes, interfaces and sub-packages, e.g. <code>java.util</code>, that avoids name clashes and controls access.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(d)</strong> · 5 marks · Write a short note on: Encapsulation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Encapsulation</strong> binds data and the methods that work on it into one unit, the class, and protects the data from direct outside access.</p><p><strong>How in Java:</strong> make fields <code>private</code>; give <code>public</code> methods that check before they change anything.</p><pre>class Account {
+    private double balance;                 // hidden
+    public double getBalance() { return balance; }
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException("invalid amount");
+        balance += amount;
+    }
+}</pre><p><code>acc.balance = -500;</code> outside the class is a compile-time error, so the balance can never be set to nonsense.</p><p><strong>Advantages:</strong> data hiding, control and validation, read-only or write-only fields, easier change and testing. A capsule holding medicine is the usual picture.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(vii)</strong> · 1 mark · How does encapsulation help in achieving data abstraction?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>It hides the fields behind public methods, so users depend only on what the object does and not on how its data is stored.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(viii)</strong> · 1 mark · Explain the concept of encapsulation in object-oriented programming.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Binding data and the methods that use it into one class, and restricting direct access to the data (private fields, public methods).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iii)</strong> · 1 mark · A class member declared protected becomes a member of the subclass of which type?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>In Java it stays <strong>protected</strong> in the subclass, because inheritance does not change a member’s access level. Some multiple-choice banks print “private” for this question; that is not how Java works, so check with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iv)</strong> · 1 mark · Which keyword is used to access the features of a package?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>import</code>.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/java/package/index.html">Oracle Java Tutorials: Packages</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Type and run the arithmetic package yourself; folder mistakes are the usual problem.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

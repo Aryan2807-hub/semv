@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06 · The Java platform: compiler, bytecode, JVM</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 06</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="next" href="0007-classes-objects-and-oop-features.html">Next: Lesson 07: Classes, objects and the features of OOP</a>
+    </div>
+    <ol start="6">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</span></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 06 / 13 minutes</p>
+    <h1>The Java platform: compiler, bytecode, JVM</h1>
+    <p>Clear up which part of Java is platform independent. Fourteen past-paper entries sit here, nearly all 1-mark.</p>
+  </header>
+  <figure class="diagram wide"><img src="../../assets/java-execution.svg" alt="javac compiles once; a JVM on each platform runs the bytecode."><figcaption>Bytecode is platform independent. The JVM is not.</figcaption></figure>
+  <table class="pair"><thead><tr><th scope="col">Part</th><th scope="col">What it is</th></tr></thead><tbody>
+<tr><td>JVM</td><td>Runs bytecode</td></tr>
+<tr><td>JRE</td><td>JVM + standard library: enough to run programs</td></tr>
+<tr><td>JDK</td><td>JRE + tools such as javac: needed to develop</td></tr></tbody></table>
+  <h2>Features of Java</h2>
+  <p>Simple, object-oriented, platform independent, <strong>robust</strong> (strong typing, exception handling, garbage collection, no explicit pointers), secure (bytecode verification), multithreaded, distributed, dynamic.</p>
+  <h2>Identifiers and arrays</h2>
+  <p>An identifier may use letters, digits, <code>_</code> and <code>$</code>, must not start with a digit and must not be a keyword. Legal: <code>_total</code>, <code>marks2</code>. Illegal: <code>2marks</code>, <code>total-marks</code>, <code>class</code>.</p>
+  <pre>int[] marks = new int[3];        // an array is an object: marks.length is 3
+float average[];                 // also a legal declaration
+int[][] grid = {{1, 2}, {3, 4}};</pre>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Each platform needs its own JVM."><legend>1. Which item is platform independent?</legend>
+<label><input type="radio" name="q1" value="a"> the JVM</label>
+<label><input type="radio" name="q1" value="b"> the bytecode</label>
+<label><input type="radio" name="q1" value="c"> the processor</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="No leading digit and no hyphen."><legend>2. The legal identifier is:</legend>
+<label><input type="radio" name="q2" value="a"> 3sum</label>
+<label><input type="radio" name="q2" value="b"> sum-3</label>
+<label><input type="radio" name="q2" value="c"> sum_3</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="java then runs it."><legend>3. The tool that turns source into bytecode is:</legend>
+<label><input type="radio" name="q3" value="a"> javac</label>
+<label><input type="radio" name="q3" value="b"> java</label>
+<label><input type="radio" name="q3" value="c"> javadoc</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(ii)</strong> · 1 mark · ___ is an abstract machine: a specification that provides the runtime environment in which Java bytecode can be executed.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>JVM (Java Virtual Machine).</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vii)</strong> · 1 mark · Which is a valid array declaration? (a) int number() (b) float average[] (c) int marks (d) count int[]</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) float average[]</strong> (written as a statement: <code>float average[];</code>).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(viii)</strong> · 1 mark · The Java virtual machine is ___: (a) platform dependent totally (b) independent (c) depends on machine architecture only (d) depends on OS only.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(a) Platform dependent.</strong> Each combination of OS and processor needs its own JVM; it is the <em>bytecode</em> that is platform independent. The tick on (c) in the scan is a previous owner’s.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(x)</strong> · 1 mark · Java is robust because ___: (a) it is object oriented (b) garbage collection is present (c) inheritance is present (d) exception handling.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Both (b) and (d) contribute to robustness, so the question is ambiguous. <strong>(d) Exception handling</strong> is the safer single choice, since it deals directly with errors at run time. Confirm with your teacher.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(xi)</strong> · 1 mark · S1: C++ uses compiler only. S2: Java uses compiler and interpreter both. True or false?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Both are true.</strong></p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(i)</strong> · 1 mark · Give an example of an illegal identifier.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><code>2marks</code> (starts with a digit). Others: <code>total-marks</code>, <code>class</code>, <code>my name</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ii)</strong> · 1 mark · What is bytecode in the context of Java?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The platform-independent intermediate code that <code>javac</code> produces from source and stores in a <code>.class</code> file; the JVM executes it.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(iv)</strong> · 1 mark · Arrays in Java are objects or classes?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Objects</strong>: they are created on the heap and are instances of <code>Object</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(v)</strong> · 1 mark · The Java compiler is written in which language?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Java</strong> (<code>javac</code> is itself a Java program; the usual JVM is written mostly in C++).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(vi)</strong> · 1 mark · What cannot be used for a variable name in Java?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>Java keyword</strong> (reserved word), such as <code>int</code> or <code>class</code>; nor may a name start with a digit.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(viii)</strong> · 1 mark · Why is Java called a robust programming language?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>Strong type checking, automatic garbage collection, exception handling and no explicit pointers reduce crashes and memory errors.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · A1(ix)</strong> · 1 mark · Is the JVM platform independent or not?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>No.</strong> The JVM is platform dependent; bytecode is platform independent.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B4</strong> · 5 marks · What does the JVM do? Why is Java called a compiler-interpreter language?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Java Virtual Machine</strong> is an abstract machine that runs bytecode. It:</p><ol><li><strong>Loads</strong> the class files (class loader).</li><li><strong>Verifies</strong> the bytecode for safety.</li><li><strong>Executes</strong> it, by interpreting and by just-in-time (JIT) compiling frequently used parts to machine code.</li><li><strong>Manages memory:</strong> heap, stacks and garbage collection.</li><li>Provides the runtime environment: threads, exceptions, access to the OS.</li></ol><figure class="diagram wide"><img src="../../assets/java-execution.svg" alt="Source to bytecode to JVM on each platform."></figure><p><strong>Why compiler-interpreter:</strong> Java uses both. First <code>javac</code> <em>compiles</em> the source into bytecode. Then the JVM <em>interprets</em> that bytecode on the target machine. The result is “write once, run anywhere”.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ix)</strong> · 1 mark · The main() method can be overloaded in Java. True or false?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> The program still starts from the standard <code>main(String[] args)</code>; other versions must be called.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> P. Naughton and H. Schildt, <cite>The Complete Reference: Java 2</cite> (syllabus text 3), chapters 1 to 3.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Explain in two sentences why Java is both compiled and interpreted.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

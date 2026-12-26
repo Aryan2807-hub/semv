@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>07 · Classes, objects and the features of OOP</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 07</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0006-java-platform-and-basics.html">Previous: Lesson 06: The Java platform: compiler, bytecode, JVM</a>
+      <a rel="next" href="0008-constructors-this-and-static.html">Next: Lesson 08: Constructors, this and static</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</span></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><a href="0010-object-identity-and-equality.html"><span class="lesson-number">Lesson 10</span> Object identity and equality</a></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 07 / 13 minutes</p>
+    <h1>Classes, objects and the features of OOP</h1>
+    <p>Write the features answer and the POP–OOP table, asked in three of the four papers.</p>
+  </header>
+  <p>A <strong>class</strong> is a template. An <strong>object</strong> is an instance with <strong>state, behaviour and identity</strong>.</p>
+  <pre>class Student {                       // class
+    String name; int marks;           // state
+    boolean passed() { return marks &gt;= 40; }   // behaviour
+}
+Student s = new Student();            // object; s is a reference to it</pre>
+  <h2>Features</h2>
+  <ol><li><strong>Class and object:</strong> a class is a template; an object is an instance with its own state, behaviour and identity.</li><li><strong>Encapsulation:</strong> data and methods are bound together and the data is protected: <code>private balance</code> with <code>deposit()</code>.</li><li><strong>Abstraction:</strong> only essential features are shown: you call <code>car.start()</code> without knowing the engine.</li><li><strong>Inheritance:</strong> a class acquires the features of another: <code>class Dog extends Animal</code>.</li><li><strong>Polymorphism:</strong> one name, many forms: overloading and overriding.</li><li><strong>Dynamic binding:</strong> the method body is chosen at run time by the object.</li><li><strong>Message passing:</strong> objects work together by calling each other’s methods.</li></ol>
+  <p class="mnemonic">Core four: Abstraction · Encapsulation · Inheritance · Polymorphism</p>
+  <h2>Procedural and object-oriented</h2>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Two equal objects are still two objects."><legend>1. An object has state, behaviour and:</legend>
+<label><input type="radio" name="q1" value="a"> identity</label>
+<label><input type="radio" name="q1" value="b"> inheritance</label>
+<label><input type="radio" name="q1" value="c"> interface</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Encapsulation then protects what is hidden."><legend>2. Showing only essential features is:</legend>
+<label><input type="radio" name="q2" value="a"> inheritance</label>
+<label><input type="radio" name="q2" value="b"> abstraction</label>
+<label><input type="radio" name="q2" value="c"> overloading</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="From the main task to sub-tasks."><legend>3. Procedural design normally proceeds:</legend>
+<label><input type="radio" name="q3" value="a"> bottom up</label>
+<label><input type="radio" name="q3" value="b"> inside out</label>
+<label><input type="radio" name="q3" value="c"> top down</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(v)</strong> · 1 mark · Which one is not correctly matched? (a) Java – object oriented (b) FORTRAN – object oriented (c) C++ – object oriented (d) BASIC – procedural.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>(b) FORTRAN – object oriented.</strong> Classic FORTRAN is procedural.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B3</strong> · 5 marks · What is an object? Why is Java called an object-oriented language? Write the difference between procedural and object-oriented programming.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>object</strong> is a run-time instance of a class. It has <strong>state</strong> (fields), <strong>behaviour</strong> (methods) and <strong>identity</strong>. Example: <code>Student s = new Student();</code></p><p><strong>Java is object-oriented</strong> because all code is written in classes and it supports encapsulation, abstraction, inheritance and polymorphism. (It is not <em>purely</em> so: primitives such as <code>int</code> are not objects.)</p><table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C8(iii)</strong> · 5 marks · Write a short note on: Abstraction.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Abstraction</strong> shows the essential features of something and hides the details of how it works. A driver uses the steering wheel and pedals, not the engine’s internals.</p><p><strong>In Java</strong> it is achieved with:</p><ul><li><strong>Abstract classes:</strong> partial abstraction, since they may contain finished methods too.</li><li><strong>Interfaces:</strong> only the contract (default and static methods apart).</li></ul><pre>abstract class Payment {
+    abstract void pay(double amount);   // what
+}
+class UpiPayment extends Payment {
+    void pay(double amount) { System.out.println("UPI " + amount); }   // how
+}</pre><p><strong>Advantages:</strong> less complexity, freedom to change the implementation, reuse, and security because inner details are not exposed. <strong>Abstraction and encapsulation differ:</strong> abstraction decides <em>what to show</em>; encapsulation is the <em>wrapping and protecting</em> that hides the rest.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · B3</strong> · 5 marks · Write down the differences between procedure-oriented and object-oriented programming.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(b)</strong> · 5 marks · Write a short note on: Abstraction.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Abstraction</strong> shows the essential features of something and hides the details of how it works. A driver uses the steering wheel and pedals, not the engine’s internals.</p><p><strong>In Java</strong> it is achieved with:</p><ul><li><strong>Abstract classes:</strong> partial abstraction, since they may contain finished methods too.</li><li><strong>Interfaces:</strong> only the contract (default and static methods apart).</li></ul><pre>abstract class Payment {
+    abstract void pay(double amount);   // what
+}
+class UpiPayment extends Payment {
+    void pay(double amount) { System.out.println("UPI " + amount); }   // how
+}</pre><p><strong>Advantages:</strong> less complexity, freedom to change the implementation, reuse, and security because inner details are not exposed. <strong>Abstraction and encapsulation differ:</strong> abstraction decides <em>what to show</em>; encapsulation is the <em>wrapping and protecting</em> that hides the rest.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C10(b)</strong> · part of 15 marks · What is a class? How does it accomplish data hiding?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>A <strong>class</strong> is a user-defined type: a template that defines the fields and methods its objects will have. It takes no object memory itself; <code>new</code> creates objects from it.</p><p><strong>Data hiding</strong> is done with access modifiers. Fields declared <code>private</code> can be used only inside the class, and outsiders must go through its public methods.</p><pre>class Student {
+    private int marks;                       // hidden
+    public void setMarks(int m) {            // controlled access
+        if (m &gt;= 0 &amp;&amp; m &lt;= 100) marks = m;
+    }
+    public int getMarks() { return marks; }
+}</pre><p><code>s.marks = 500;</code> gives a compile-time error, and <code>s.setMarks(500)</code> is ignored, so the object always stays valid.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B2</strong> · 5 marks · Explain different features of object oriented programming.</p>
+    <details><summary>Reveal practice model answer</summary>
+<ol><li><strong>Class and object:</strong> a class is a template; an object is an instance with its own state, behaviour and identity.</li><li><strong>Encapsulation:</strong> data and methods are bound together and the data is protected: <code>private balance</code> with <code>deposit()</code>.</li><li><strong>Abstraction:</strong> only essential features are shown: you call <code>car.start()</code> without knowing the engine.</li><li><strong>Inheritance:</strong> a class acquires the features of another: <code>class Dog extends Animal</code>.</li><li><strong>Polymorphism:</strong> one name, many forms: overloading and overriding.</li><li><strong>Dynamic binding:</strong> the method body is chosen at run time by the object.</li><li><strong>Message passing:</strong> objects work together by calling each other’s methods.</li></ol>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B3</strong> · 5 marks · What are the differences between a procedural programming language and an object oriented programming language?</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Procedure-oriented (POP)</th><th scope="col">Object-oriented (OOP)</th></tr></thead><tbody>
+<tr><td>Focus</td><td>Functions and steps</td><td>Data and the objects that own it</td></tr>
+<tr><td>Program is</td><td>A set of functions</td><td>A set of interacting objects</td></tr>
+<tr><td>Approach</td><td>Top-down</td><td>Bottom-up</td></tr>
+<tr><td>Data</td><td>Often global, moves freely</td><td>Hidden inside objects</td></tr>
+<tr><td>Access control</td><td>None built in</td><td>private, protected, public</td></tr>
+<tr><td>Reuse</td><td>Functions only</td><td>Inheritance and composition</td></tr>
+<tr><td>Overloading, overriding</td><td>Not supported in general</td><td>Supported</td></tr>
+<tr><td>Adding new data or features</td><td>Many functions change</td><td>Add or extend a class</td></tr>
+<tr><td>Models the real world</td><td>Poorly</td><td>Well</td></tr>
+<tr><td>Examples</td><td>C, Pascal, FORTRAN</td><td>Java, C++, Python</td></tr></tbody></table>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/java/concepts/index.html">Oracle Java Tutorials: Object-Oriented Programming Concepts</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Give one example of each core feature from a hostel-management system.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

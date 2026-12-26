@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08 · COCOMO, Delphi and the Rayleigh curve</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 08</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0007-size-estimation-loc-and-function-points.html">Previous: Lesson 07: Size estimation: LOC and function points</a>
+      <a rel="next" href="0009-closed-book-check.html">Next: Lesson 09: Closed-book check</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><a href="0002-sdlc-waterfall-and-v-model.html"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</a></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</span></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 08 / 16 minutes</p>
+    <h1>COCOMO, Delphi and the Rayleigh curve</h1>
+    <p>Turn a size estimate into effort, time and staff.</p>
+  </header>
+  <h2>Estimation techniques</h2>
+  <ul><li><strong>Empirical:</strong> expert judgement and <strong>Delphi</strong> (anonymous experts, several rounds).</li><li><strong>Heuristic:</strong> formulas such as <strong>COCOMO</strong>.</li><li><strong>Analytical:</strong> derived from theory, such as Halstead’s software science.</li></ul>
+  <h2>Basic COCOMO</h2>
+  <table class="trace"><caption>E = a(KLOC)<sup>b</sup> person-months · T = c(E)<sup>d</sup> months</caption><thead><tr><th scope="col">Mode</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th></tr></thead><tbody>
+<tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+<tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+<tr><td>Embedded</td><td>3.6</td><td>1.2</td><td>2.5</td><td>0.32</td></tr></tbody></table>
+  <h2>Worked example (original): 32 KLOC, organic</h2>
+  <ol>
+    <li>E = 2.4 × 32<sup>1.05</sup> = 2.4 × 38.05 ≈ <strong>91 person-months</strong></li>
+    <li>T = 2.5 × 91<sup>0.38</sup> ≈ <strong>13.9 months</strong></li>
+    <li>Average staff = 91 / 13.9 ≈ <strong>6.6 people</strong></li>
+    <li>Productivity = 32,000 / 91 ≈ 350 LOC per person-month</li>
+  </ol>
+  <h2>Three levels of COCOMO 81</h2>
+  <table class="pair"><thead><tr><th scope="col">Level</th><th scope="col">Uses</th></tr></thead><tbody>
+<tr><td>Basic</td><td>Size only</td></tr>
+<tr><td>Intermediate</td><td>Size × EAF, the product of 15 cost-driver multipliers (product, computer, personnel, project). Its coefficient a is 3.2, 3.0 and 2.8 for the three modes; b is unchanged</td></tr>
+<tr><td>Detailed (complete)</td><td>Cost drivers applied to each phase and subsystem</td></tr></tbody></table>
+  <p><strong>COCOMO II</strong> updates the model for modern development, with 17 cost drivers and 5 scale drivers in place of the three modes.</p>
+  <h2>Rayleigh curve</h2>
+  <figure class="diagram wide"><img src="../../assets/rayleigh-curve.svg" alt="Staffing rises to a peak near delivery and tails off."><figcaption>Staff a project like this curve, not at a constant level.</figcaption></figure>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Then semi-detached, then embedded."><legend>1. The organic effort coefficients (a, b) are:</legend>
+<label><input type="radio" name="q1" value="a"> 2.4, 1.05</label>
+<label><input type="radio" name="q1" value="b"> 3.0, 1.12</label>
+<label><input type="radio" name="q1" value="c"> 3.6, 1.20</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Tight hardware and operating constraints."><legend>2. Real-time flight control software is normally:</legend>
+<label><input type="radio" name="q2" value="a"> organic</label>
+<label><input type="radio" name="q2" value="b"> semi-detached</label>
+<label><input type="radio" name="q2" value="c"> embedded</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Fifteen multipliers form the EAF."><legend>3. Intermediate COCOMO adds which extra input?</legend>
+<label><input type="radio" name="q3" value="a"> cost drivers</label>
+<label><input type="radio" name="q3" value="b"> team names</label>
+<label><input type="radio" name="q3" value="c"> test cases</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(vi)</strong> · 1 mark · The planning task is estimation of the resources required to accomplish the software development effort. True or false?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> Resource estimation (people, reusable components, tools) is a project-planning task.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B2</strong> · 5 marks · Write a short note on the Rayleigh curve.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The <strong>Rayleigh curve</strong> describes how staffing should vary over a project. Norden observed it in R&amp;D projects and Putnam applied it to software.</p><figure class="diagram wide"><img src="../../assets/rayleigh-curve.svg" alt="Staffing rises to a peak near delivery time and then tails off."></figure><p>E(t) = (K / t<sub>d</sub>²) · t · e<sup>−t² / 2t<sub>d</sub>²</sup></p><ul><li>E(t): effort (staff) at time t; K: total effort, the area under the curve; t<sub>d</sub>: time of peak staffing, taken as about the delivery time.</li><li>Few people are needed at the start, for planning and specification; staffing peaks around coding and testing; it then falls during maintenance.</li><li>Lesson: a constant team size wastes people early and late and starves the middle. Putnam’s model also shows that compressing the schedule raises effort very sharply.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · B3</strong> · 5 marks · Discuss the basic COCOMO model for software cost estimation.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>COCOMO (Boehm, 1981) estimates effort and time from program size. <strong>Basic COCOMO</strong> uses size alone.</p><table class="trace"><caption>E = a(KLOC)<sup>b</sup> person-months · T = c(E)<sup>d</sup> months</caption><thead><tr><th scope="col">Mode</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th></tr></thead><tbody>
+<tr><td>Organic</td><td>2.4</td><td>1.05</td><td>2.5</td><td>0.38</td></tr>
+<tr><td>Semi-detached</td><td>3.0</td><td>1.12</td><td>2.5</td><td>0.35</td></tr>
+<tr><td>Embedded</td><td>3.6</td><td>1.2</td><td>2.5</td><td>0.32</td></tr></tbody></table><ul><li><strong>Organic:</strong> small, experienced team, familiar application (payroll).</li><li><strong>Semi-detached:</strong> mixed experience, medium size (compiler, DBMS).</li><li><strong>Embedded:</strong> tight hardware or operating constraints (flight control).</li></ul><p>Average staff = E / T. <strong>Example (original):</strong> organic, 32 KLOC: E = 2.4 × 32<sup>1.05</sup> ≈ 91 PM; T = 2.5 × 91<sup>0.38</sup> ≈ 13.9 months; staff ≈ 6 to 7.</p><p>Limitation: it ignores cost drivers such as reliability, team skill and tools, which intermediate COCOMO adds.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(iii)</strong> · 1 mark · COCOMO stands for ___.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>COnstructive COst MOdel</strong> (Barry Boehm, 1981).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(viii)</strong> · 1 mark · The Delphi cost estimation technique is an example of a ___ model.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>empirical (expert-judgement)</strong> estimation model: several experts estimate anonymously over rounds, and a coordinator circulates the summary until they converge.</p>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.se.rit.edu/~swen-256/slides/SWEN256-10-FunctionPointEstimationandCOCOMO.pdf">RIT SWEN-256 slides</a> for the coefficient table and more worked examples.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Work out a 50 KLOC embedded project and send your steps.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

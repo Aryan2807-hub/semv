@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17 · Abstract classes and interfaces</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 3 · Lesson 17</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-quick-reference.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0016-overriding-and-dynamic-dispatch.html">Previous: Lesson 16: Overriding and dynamic method dispatch</a>
+      <a rel="next" href="0018-links-and-associations.html">Next: Lesson 18: Links, associations and qualified association</a>
+    </div>
+    <ol start="15">
+      <li><a href="0015-inheritance-super-and-final.html"><span class="lesson-number">Lesson 15</span> Inheritance, super and final</a></li>
+      <li><a href="0016-overriding-and-dynamic-dispatch.html"><span class="lesson-number">Lesson 16</span> Overriding and dynamic method dispatch</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 17</span> Abstract classes and interfaces</span></li>
+      <li><a href="0018-links-and-associations.html"><span class="lesson-number">Lesson 18</span> Links, associations and qualified association</a></li>
+      <li><a href="0019-design-patterns-and-classification.html"><span class="lesson-number">Lesson 19</span> Design patterns and their classification</a></li>
+      <li><a href="0020-iterator-pattern.html"><span class="lesson-number">Lesson 20</span> The Iterator pattern</a></li>
+      <li><a href="0021-observer-and-decorator.html"><span class="lesson-number">Lesson 21</span> Observer and Decorator in one system</a></li>
+      <li><a href="0022-closed-book-check.html"><span class="lesson-number">Lesson 22</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 3 / Lesson 17 / 13 minutes</p>
+    <h1>Abstract classes and interfaces</h1>
+    <p>Choose between the two and explain multiple inheritance. Eight past-paper entries.</p>
+  </header>
+  <p>An <strong>abstract class</strong> may leave some methods without bodies and cannot be instantiated. An <strong>interface</strong> is a contract that any class can sign.</p>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Abstract class</th><th scope="col">Interface</th></tr></thead><tbody>
+<tr><td>Keyword</td><td><code>abstract class</code>, <code>extends</code></td><td><code>interface</code>, <code>implements</code></td></tr>
+<tr><td>Methods</td><td>Abstract and ordinary</td><td>Abstract, default, static (private since Java 9)</td></tr>
+<tr><td>Fields</td><td>Any kind</td><td>Only <code>public static final</code> constants</td></tr>
+<tr><td>Constructor</td><td>Yes</td><td>No</td></tr>
+<tr><td>How many</td><td>A class extends one</td><td>A class implements many</td></tr>
+<tr><td>Access of methods</td><td>Any</td><td>public by default</td></tr>
+<tr><td>Use when</td><td>Closely related classes share state or code</td><td>Unrelated classes share an ability</td></tr>
+<tr><td>Example</td><td>Shape with area field</td><td>Printable, Comparable</td></tr></tbody></table>
+  <pre>interface Printable { void print(); }
+interface Scannable {
+    void scan();
+    default void status() { System.out.println("ready"); }
+}
+
+// multiple inheritance of type
+class Copier implements Printable, Scannable {
+    public void print() { System.out.println("printing"); }
+    public void scan() { System.out.println("scanning"); }
+}
+class Plotter implements Printable {
+    public void print() { System.out.println("plotting"); }
+}
+
+public class InterfaceDemo {
+    // works with any Printable
+    static void run(Printable p) { p.print(); }
+
+    public static void main(String[] args) {
+        Copier c = new Copier();
+        c.scan();
+        c.status();
+        run(c);
+        run(new Plotter());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">scanning
+ready
+printing
+plotting</pre>
+  <h2>Multiple inheritance</h2>
+  <p><strong>With classes it is not allowed.</strong> If B and C both override <code>show()</code> from A, and D could extend both, a call to <code>d.show()</code> would be ambiguous. This is the <strong>diamond problem</strong>. Java avoids it: <code>class D extends B, C</code> is a compile-time error.</p><figure class="diagram wide"><img src="../../assets/diamond-problem.svg" alt="Ambiguity with classes, none with interfaces."></figure><p><strong>With interfaces it is allowed</strong>, because an abstract interface method has no body. D must supply the one and only body, so there is nothing ambiguous. (If two interfaces give <em>default</em> bodies for the same method, the compiler forces D to override it.) Interfaces also carry no instance fields, so no duplicate state arises.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="public static final."><legend>1. Fields of an interface are always:</legend>
+<label><input type="radio" name="q1" value="a"> private variables</label>
+<label><input type="radio" name="q1" value="b"> public constants</label>
+<label><input type="radio" name="q1" value="c"> protected variables</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Otherwise it must be declared abstract."><legend>2. A concrete class that implements an interface must define its:</legend>
+<label><input type="radio" name="q2" value="a"> abstract methods</label>
+<label><input type="radio" name="q2" value="b"> static methods</label>
+<label><input type="radio" name="q2" value="c"> private methods</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Named after the shape of the diagram."><legend>3. The ambiguity of multiple class inheritance is the:</legend>
+<label><input type="radio" name="q3" value="a"> iterator problem</label>
+<label><input type="radio" name="q3" value="b"> deadlock problem</label>
+<label><input type="radio" name="q3" value="c"> diamond problem</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(iv)</strong> · 1 mark · An abstract class, declared with the “abstract” keyword, cannot be instantiated. True or false?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>True.</strong> The “False” underlined in the scan is wrong: <code>new Shape()</code> does not compile when Shape is abstract.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C7(iii)</strong> · 5 marks · Difference between abstract classes and interfaces.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Abstract class</th><th scope="col">Interface</th></tr></thead><tbody>
+<tr><td>Keyword</td><td><code>abstract class</code>, <code>extends</code></td><td><code>interface</code>, <code>implements</code></td></tr>
+<tr><td>Methods</td><td>Abstract and ordinary</td><td>Abstract, default, static (private since Java 9)</td></tr>
+<tr><td>Fields</td><td>Any kind</td><td>Only <code>public static final</code> constants</td></tr>
+<tr><td>Constructor</td><td>Yes</td><td>No</td></tr>
+<tr><td>How many</td><td>A class extends one</td><td>A class implements many</td></tr>
+<tr><td>Access of methods</td><td>Any</td><td>public by default</td></tr>
+<tr><td>Use when</td><td>Closely related classes share state or code</td><td>Unrelated classes share an ability</td></tr>
+<tr><td>Example</td><td>Shape with area field</td><td>Printable, Comparable</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2023–24 · C9(a)</strong> · 5 marks · Write a short note on: Interface.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An <strong>interface</strong> is a reference type that specifies <em>what</em> a class must do, not how. It is a contract.</p><ul><li>Methods are <code>public abstract</code> by default; <code>default</code> and <code>static</code> methods may have bodies since Java 8.</li><li>Fields are <code>public static final</code> constants.</li><li>It has no constructor and cannot be instantiated.</li><li>A class uses <code>implements</code>, and may implement many. An interface <code>extends</code> other interfaces.</li></ul><pre>interface Printable { void print(); }
+interface Scannable {
+    void scan();
+    default void status() { System.out.println("ready"); }
+}
+
+// multiple inheritance of type
+class Copier implements Printable, Scannable {
+    public void print() { System.out.println("printing"); }
+    public void scan() { System.out.println("scanning"); }
+}
+class Plotter implements Printable {
+    public void print() { System.out.println("plotting"); }
+}
+
+public class InterfaceDemo {
+    // works with any Printable
+    static void run(Printable p) { p.print(); }
+
+    public static void main(String[] args) {
+        Copier c = new Copier();
+        c.scan();
+        c.status();
+        run(c);
+        run(new Plotter());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">scanning
+ready
+printing
+plotting</pre><p><strong>Uses:</strong> multiple inheritance of type, loose coupling, and a common ability for unrelated classes.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(iv)</strong> · 1 mark · What is the difference between abstract classes and interfaces?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>An abstract class can hold state, constructors and finished methods, and a class extends only one; an interface is mainly a contract with constants only, and a class can implement many.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(v)</strong> · 1 mark · Which statements are true for interfaces in Java? (i) Objects of an interface cannot be created. (ii) All methods are either abstract or default or static. (iii) It does not contain constructors.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>All three are true</strong>, by Java 8 rules. (Java 9 also allows private methods.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(x)</strong> · 1 mark · A class inheriting an abstract class that does not implement all of its abstract methods is called ___ class.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Abstract</strong> class: it must be declared <code>abstract</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B5</strong> · 5 marks · Explain the benefit of using an interface in Java with the help of an example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>Multiple inheritance of type:</strong> Copier is both Printable and Scannable.</li><li><strong>Loose coupling:</strong> <code>run(Printable p)</code> depends on the contract, not on any class.</li><li><strong>Extensible:</strong> Plotter was added without changing <code>run()</code>.</li><li><strong>Common ability for unrelated classes.</strong></li><li><strong>Total abstraction and easy testing</strong> with a dummy implementation.</li></ul><pre>interface Printable { void print(); }
+interface Scannable {
+    void scan();
+    default void status() { System.out.println("ready"); }
+}
+
+// multiple inheritance of type
+class Copier implements Printable, Scannable {
+    public void print() { System.out.println("printing"); }
+    public void scan() { System.out.println("scanning"); }
+}
+class Plotter implements Printable {
+    public void print() { System.out.println("plotting"); }
+}
+
+public class InterfaceDemo {
+    // works with any Printable
+    static void run(Printable p) { p.print(); }
+
+    public static void main(String[] args) {
+        Copier c = new Copier();
+        c.scan();
+        c.status();
+        run(c);
+        run(new Plotter());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">scanning
+ready
+printing
+plotting</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · B6</strong> · 5 marks · Why can multiple inheritance be implemented by using interfaces but not by classes? Explain with an example.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>With classes it is not allowed.</strong> If B and C both override <code>show()</code> from A, and D could extend both, a call to <code>d.show()</code> would be ambiguous. This is the <strong>diamond problem</strong>. Java avoids it: <code>class D extends B, C</code> is a compile-time error.</p><figure class="diagram wide"><img src="../../assets/diamond-problem.svg" alt="Ambiguity with classes, none with interfaces."></figure><p><strong>With interfaces it is allowed</strong>, because an abstract interface method has no body. D must supply the one and only body, so there is nothing ambiguous. (If two interfaces give <em>default</em> bodies for the same method, the compiler forces D to override it.) Interfaces also carry no instance fields, so no duplicate state arises.</p><pre>interface I { void show(); }
+interface J { void show(); }
+class D implements I, J {
+    public void show() { System.out.println("D’s own body"); }   // serves both
+}</pre>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit3">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html">Oracle Java Tutorials: Abstract Methods and Classes</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Would you make Vehicle an abstract class or an interface? Defend the choice.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

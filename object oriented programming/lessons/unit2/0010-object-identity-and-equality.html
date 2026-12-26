@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 · Object identity and equality</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 2 · Lesson 10</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit2-quick-reference.html">Unit 2 quick reference</a>
+      <a rel="prev" href="0009-encapsulation-access-control-and-packages.html">Previous: Lesson 09: Encapsulation, access control and packages</a>
+      <a rel="next" href="0011-polymorphism-without-inheritance.html">Next: Lesson 11: Polymorphism without inheritance, wrapper classes</a>
+    </div>
+    <ol start="6">
+      <li><a href="0006-java-platform-and-basics.html"><span class="lesson-number">Lesson 06</span> The Java platform: compiler, bytecode, JVM</a></li>
+      <li><a href="0007-classes-objects-and-oop-features.html"><span class="lesson-number">Lesson 07</span> Classes, objects and the features of OOP</a></li>
+      <li><a href="0008-constructors-this-and-static.html"><span class="lesson-number">Lesson 08</span> Constructors, this and static</a></li>
+      <li><a href="0009-encapsulation-access-control-and-packages.html"><span class="lesson-number">Lesson 09</span> Encapsulation, access control and packages</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 10</span> Object identity and equality</span></li>
+      <li><a href="0011-polymorphism-without-inheritance.html"><span class="lesson-number">Lesson 11</span> Polymorphism without inheritance, wrapper classes</a></li>
+      <li><a href="0012-exception-handling.html"><span class="lesson-number">Lesson 12</span> Exception handling</a></li>
+      <li><a href="0013-multithreading.html"><span class="lesson-number">Lesson 13</span> Threads: creation, life cycle, communication</a></li>
+      <li><a href="0014-closed-book-check.html"><span class="lesson-number">Lesson 14</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 2 / Lesson 10 / 12 minutes</p>
+    <h1>Object identity and equality</h1>
+    <p>Say exactly when two variables mean the same object.</p>
+  </header>
+  <p><strong>Object identity:</strong> every object is distinct from every other, even if all their fields are equal. A variable of class type holds a <strong>reference</strong>, not the object.</p>
+  <figure class="diagram wide"><img src="../../assets/object-identity.svg" alt="Two references to one string and one to another."></figure>
+  <table class="pair"><thead><tr><th scope="col">Question</th><th scope="col">Test</th></tr></thead><tbody>
+<tr><td>Same object?</td><td><code>a == b</code></td></tr>
+<tr><td>Same value?</td><td><code>a.equals(b)</code></td></tr></tbody></table>
+  <p><strong>Consequences:</strong> assignment copies the reference, so two names can share one object (<em>aliasing</em>), and a change through one name is seen through the other. Java passes arguments by value, but for objects that value is the reference.</p>
+  <h2>Defining equals for your own class</h2>
+  <p>By default <code>equals</code> means <code>==</code>. Override it to compare values, and always override <code>hashCode</code> too: <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/15-equality/">equal objects must have equal hash codes</a>, or hash tables will not find them.</p>
+  <pre>import java.util.HashSet;
+import java.util.Objects;
+
+class Point {
+    private final int x, y;
+    Point(int x, int y) { this.x = x; this.y = y; }
+
+    @Override public boolean equals(Object o) {
+        // same object
+        if (this == o) return true;
+        // null or another type
+        if (!(o instanceof Point)) return false;
+        Point p = (Point) o;
+        // same abstract value
+        return x == p.x &amp;&amp; y == p.y;
+    }
+    @Override public int hashCode() { return Objects.hash(x, y); }
+}
+
+public class PointDemo {
+    public static void main(String[] args) {
+        Point p = new Point(1, 2), q = new Point(1, 2), r = p;
+        System.out.println((p == q) + " " + p.equals(q) + " " + (p == r));
+        HashSet&lt;Point&gt; set = new HashSet&lt;&gt;();
+        set.add(p);
+        System.out.println(set.contains(q));
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">false true true
+true</pre>
+  <p>equals must be <strong>reflexive, symmetric and transitive</strong>, and <code>x.equals(null)</code> must be false.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="a" data-why="Only the reference is copied."><legend>1. After b = a for objects, the two variables share:</legend>
+<label><input type="radio" name="q1" value="a"> one object</label>
+<label><input type="radio" name="q1" value="b"> two copies</label>
+<label><input type="radio" name="q1" value="c"> no memory</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Hash collections depend on it."><legend>2. When overriding equals, also override:</legend>
+<label><input type="radio" name="q2" value="a"> toString</label>
+<label><input type="radio" name="q2" value="b"> hashCode</label>
+<label><input type="radio" name="q2" value="c"> finalize</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="c" data-why="Use equals for the characters."><legend>3. The operator == on strings compares:</legend>
+<label><input type="radio" name="q3" value="a"> characters</label>
+<label><input type="radio" name="q3" value="b"> lengths</label>
+<label><input type="radio" name="q3" value="c"> references</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · A1(i)</strong> · 1 mark · In which memory is a String stored when we create it using the new operator?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>In the <strong>heap</strong>, as a new object outside the string pool. (The literal itself is also kept in the pool, which is part of the heap.)</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2022–23 · C11(c)</strong> · 3 marks · Difference between the “==” operator and the “equals” method in the context of String objects.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">==</th><th scope="col">equals()</th></tr></thead><tbody>
+<tr><td>Compares</td><td>References: same object?</td><td>Contents: same characters?</td></tr>
+<tr><td>Kind</td><td>Operator</td><td>Method of Object, overridden in String</td></tr>
+<tr><td>Use for text</td><td>Wrong</td><td>Right</td></tr></tbody></table><pre>public class EqualsDemo {
+    public static void main(String[] args) {
+        String a = "Java";
+        String b = "Java";               // same pooled object
+        String c = new String("Java");   // a new object on the heap
+        System.out.println(a == b);
+        System.out.println(a == c);
+        System.out.println(a.equals(c));
+        System.out.println(a == c.intern());
+    }
+}</pre><p><strong>Output</strong></p><pre class="output">true
+false
+true
+true</pre>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit2">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://ocw.mit.edu/ans7870/6/6.005/s16/classes/15-equality/">MIT 6.005, Reading 15: Equality</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Predict the four outputs of EqualsDemo without looking, then check.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

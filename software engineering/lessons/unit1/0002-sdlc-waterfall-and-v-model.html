@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02 · SDLC, waterfall and V-model</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Software Engineering navigation">
+    <p class="course-position">Unit 1 · Lesson 02</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit1-quick-reference.html">Unit 1 quick reference</a>
+      <a rel="prev" href="0001-systems-and-software-engineering.html">Previous: Lesson 01: Systems, software and software engineering</a>
+      <a rel="next" href="0003-prototyping-incremental-evolutionary.html">Next: Lesson 03: Prototyping, incremental and evolutionary models</a>
+    </div>
+    <ol start="1">
+      <li><a href="0001-systems-and-software-engineering.html"><span class="lesson-number">Lesson 01</span> Systems, software and software engineering</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 02</span> SDLC, waterfall and V-model</span></li>
+      <li><a href="0003-prototyping-incremental-evolutionary.html"><span class="lesson-number">Lesson 03</span> Prototyping, incremental and evolutionary models</a></li>
+      <li><a href="0004-spiral-model-and-comparison.html"><span class="lesson-number">Lesson 04</span> Spiral model and choosing a model</a></li>
+      <li><a href="0005-agile-development.html"><span class="lesson-number">Lesson 05</span> Agile development</a></li>
+      <li><a href="0006-feasibility-and-cost-benefit.html"><span class="lesson-number">Lesson 06</span> Feasibility and cost–benefit analysis</a></li>
+      <li><a href="0007-size-estimation-loc-and-function-points.html"><span class="lesson-number">Lesson 07</span> Size estimation: LOC and function points</a></li>
+      <li><a href="0008-cocomo-delphi-and-rayleigh.html"><span class="lesson-number">Lesson 08</span> COCOMO, Delphi and the Rayleigh curve</a></li>
+      <li><a href="0009-closed-book-check.html"><span class="lesson-number">Lesson 09</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">ESC501 / Unit 1 / Lesson 02 / 14 minutes</p>
+    <h1>SDLC, waterfall and V-model</h1>
+    <p>Learn the phases every model shares, then the two strictly ordered models.</p>
+  </header>
+  <h2>Software development life cycle</h2>
+  <p>The <strong>SDLC</strong> is the series of phases a software product passes through from idea to retirement. A life-cycle <em>model</em> fixes the phases, their order, and the entry and exit criteria of each.</p>
+  <table class="pair"><thead><tr><th scope="col">Phase</th><th scope="col">Main question</th><th scope="col">Output</th></tr></thead><tbody>
+<tr><td>Feasibility study</td><td>Is it worth doing?</td><td>Feasibility report</td></tr>
+<tr><td>Requirements analysis and specification</td><td>What must it do?</td><td>SRS document</td></tr>
+<tr><td>Design</td><td>How will it do it?</td><td>Design document</td></tr>
+<tr><td>Coding and unit testing</td><td>Does each module work?</td><td>Tested modules</td></tr>
+<tr><td>Integration and system testing</td><td>Do they work together and meet the SRS?</td><td>Tested system, test report</td></tr>
+<tr><td>Operation and maintenance</td><td>Does it keep meeting needs?</td><td>Updated releases</td></tr></tbody></table>
+  <h2>Waterfall model</h2>
+  <figure class="diagram wide"><img src="../../assets/waterfall-model.svg" alt="Six descending phases with feedback to the previous phase."><figcaption>Classical waterfall has only the solid arrows. The iterative waterfall adds the dashed feedback.</figcaption></figure>
+  <p><strong>Advantages:</strong> simple, clear milestones, good documents, easy to manage. <strong>Disadvantages:</strong> needs complete requirements at the start, working software appears late, change is costly, risk is not handled. <strong>Use when</strong> requirements are stable and the technology is known.</p>
+  <p>The model is usually traced to Winston Royce (1970), but he warned that the strictly sequential version “<a href="https://www.praxisframework.org/files/royce1970.pdf">is risky and invites failure</a>” and recommended feedback between steps.</p>
+  <h2>V-model</h2>
+  <figure class="diagram wide"><img src="../../assets/v-model.svg" alt="V-model with a test level opposite each development phase."><figcaption>Read across: each test level is planned during the phase opposite it.</figcaption></figure>
+  <p class="mnemonic">Requirements ↔ Acceptance · System design ↔ System · Architecture ↔ Integration · Module ↔ Unit</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="Read straight across the V."><legend>1. Integration testing in the V-model checks the:</legend>
+<label><input type="radio" name="q1" value="a"> user requirements</label>
+<label><input type="radio" name="q1" value="b"> module design</label>
+<label><input type="radio" name="q1" value="c"> architecture design</label>
+<label><input type="radio" name="q1" value="d"> source code</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="SRS = software requirements specification."><legend>2. The SRS is the output of the:</legend>
+<label><input type="radio" name="q2" value="a"> requirements phase</label>
+<label><input type="radio" name="q2" value="b"> design phase</label>
+<label><input type="radio" name="q2" value="c"> testing phase</label>
+<label><input type="radio" name="q2" value="d"> coding phase</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="Requirements must be known at the start."><legend>3. Waterfall suits projects whose requirements are:</legend>
+<label><input type="radio" name="q3" value="a"> unknown</label>
+<label><input type="radio" name="q3" value="b"> stable</label>
+<label><input type="radio" name="q3" value="c"> changing</label>
+<label><input type="radio" name="q3" value="d"> risky</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real ESC501 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(a)</strong> · 5 marks · Briefly discuss the V-model of software development with a suitable diagram.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>The V-model (verification and validation model) extends the waterfall model by pairing each development phase with a test level.</p><figure class="diagram wide"><img src="../../assets/v-model.svg" alt="V-model: requirements to module design down the left, coding at the bottom, unit to acceptance testing up the right."></figure><ul><li><strong>Left arm (verification):</strong> requirements analysis, system design, architecture design, module design. Each output is reviewed, and the test plan for the opposite level is written then.</li><li><strong>Bottom:</strong> coding.</li><li><strong>Right arm (validation):</strong> unit testing checks module design; integration testing checks architecture design; system testing checks system design; acceptance testing checks the user’s requirements.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(b)</strong> · 4 marks · Compare the V-model with the waterfall model.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">Waterfall model</th><th scope="col">V-model</th></tr></thead><tbody>
+<tr><td>Shape</td><td>Linear, downward steps</td><td>V: development down, testing up</td></tr>
+<tr><td>Testing</td><td>Planned and done after coding</td><td>Planned in parallel with each development phase</td></tr>
+<tr><td>Link to test levels</td><td>Not explicit</td><td>Each phase maps to one test level</td></tr>
+<tr><td>Defect detection</td><td>Late</td><td>Earlier, through early test planning</td></tr>
+<tr><td>Focus</td><td>Phase completion and documents</td><td>Verification and validation</td></tr>
+<tr><td>Cost and effort</td><td>Lower at first; fixes cost more</td><td>More early effort; fixes cost less</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C11(c)</strong> · 6 marks · Briefly explain the advantages and disadvantages of the V-model.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Advantages:</strong></p><ul><li>Simple, disciplined and easy to manage: each phase has clear deliverables.</li><li>Testing is planned early, alongside each development phase, so test plans are ready before coding.</li><li>Defects in requirements and design are found early, when they are cheap to fix.</li><li>Every development phase has a matching test level, so coverage is traceable.</li><li>Works well for small or medium projects with clear, stable requirements and for safety-critical work.</li></ul><p><strong>Disadvantages:</strong></p><ul><li>Rigid: a late requirement change forces updates to both the development and the test documents.</li><li>No working software until late in the cycle, so users see the product late.</li><li>No explicit risk analysis.</li><li>No iteration or overlap between phases, so it suits long or uncertain projects poorly.</li><li>Heavy documentation and early test-planning effort.</li></ul>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit1">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.praxisframework.org/files/royce1970.pdf">W. W. Royce, “Managing the Development of Large Software Systems” (1970)</a>. Textbook: Rajib Mall, <cite>Fundamentals of Software Engineering</cite> (syllabus text 4), chapter on life-cycle models.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Practise drawing the V from memory with all four pairs.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

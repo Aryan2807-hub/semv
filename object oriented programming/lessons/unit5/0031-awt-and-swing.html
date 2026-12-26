@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31 · AWT and Swing</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 31</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0030-collections.html">Previous: Lesson 30: The collections framework</a>
+      <a rel="next" href="0032-event-handling.html">Next: Lesson 32: Event handling</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 31</span> AWT and Swing</span></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><a href="0036-software-documentation.html"><span class="lesson-number">Lesson 36</span> Software documentation</a></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 31 / 16 minutes</p>
+    <h1>AWT and Swing</h1>
+    <p>Write a complete small GUI program from memory.</p>
+  </header>
+  <figure class="diagram wide"><img src="../../assets/gui-hierarchy.svg" alt="AWT and Swing hierarchy."></figure>
+  <table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">AWT</th><th scope="col">Swing</th></tr></thead><tbody>
+<tr><td>Package</td><td><code>java.awt</code></td><td><code>javax.swing</code></td></tr>
+<tr><td>Components</td><td>Heavyweight: drawn by the operating system</td><td>Lightweight: drawn in Java (except top-level windows)</td></tr>
+<tr><td>Look</td><td>Follows the platform</td><td>Same everywhere; pluggable look and feel</td></tr>
+<tr><td>Range</td><td>Basic: Button, Label</td><td>Rich: JTable, JTree, JTabbedPane</td></tr>
+<tr><td>MVC</td><td>Not used</td><td>Component models follow it</td></tr>
+<tr><td>Names</td><td>Button</td><td>JButton</td></tr></tbody></table>
+  <h2>Recipe for a Swing program</h2>
+  <ol><li>Extend or create a <code>JFrame</code>.</li><li>Create the components.</li><li>Set a layout and <code>add</code> them.</li><li>Register listeners.</li><li>Set size (or <code>pack()</code>), close operation, and make it visible, inside <code>SwingUtilities.invokeLater</code>.</li></ol>
+  <pre>import java.awt.GridLayout;
+import javax.swing.*;
+
+public class AddSwing extends JFrame {
+    private final JTextField a = new JTextField(), b = new JTextField();
+    private final JLabel result = new JLabel("-");
+
+    AddSwing() {
+        super("Add two numbers");
+        setLayout(new GridLayout(4, 2, 5, 5));
+        JButton add = new JButton("Add");
+        add(new JLabel("First number"));   add(a);
+        add(new JLabel("Second number"));  add(b);
+        add(new JLabel("Result"));         add(result);
+        add(add);
+        // runs when the button is clicked
+        add.addActionListener(e -&gt; {
+            try {
+                double sum = Double.parseDouble(a.getText()) + Double.parseDouble(b.getText());
+                result.setText("" + sum);
+            } catch (NumberFormatException ex) {
+                result.setText("Enter numbers only");
+            }
+        });
+        pack();
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new AddSwing().setVisible(true));
+    }
+}</pre>
+  <table class="pair"><thead><tr><th scope="col">Layout manager</th><th scope="col">Arrangement</th></tr></thead><tbody>
+<tr><td>FlowLayout</td><td>Left to right, wrapping; default of JPanel</td></tr>
+<tr><td>BorderLayout</td><td>North, South, East, West, Center; default of JFrame</td></tr>
+<tr><td>GridLayout</td><td>Equal cells in rows and columns</td></tr>
+<tr><td>CardLayout</td><td>One card visible at a time</td></tr>
+<tr><td>BoxLayout</td><td>One row or one column</td></tr></tbody></table>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="c" data-why="A JPanel uses FlowLayout."><legend>1. The default layout of a JFrame is:</legend>
+<label><input type="radio" name="q1" value="a"> FlowLayout</label>
+<label><input type="radio" name="q1" value="b"> GridLayout</label>
+<label><input type="radio" name="q1" value="c"> BorderLayout</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="They are drawn in Java."><legend>2. Swing components are mostly:</legend>
+<label><input type="radio" name="q2" value="a"> lightweight</label>
+<label><input type="radio" name="q2" value="b"> heavyweight</label>
+<label><input type="radio" name="q2" value="c"> native</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="b" data-why="It returns a String, so parse it."><legend>3. The method that reads a JTextField is:</legend>
+<label><input type="radio" name="q3" value="a"> setText()</label>
+<label><input type="radio" name="q3" value="b"> getText()</label>
+<label><input type="radio" name="q3" value="c"> readText()</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2022–23 · B6</strong> · 5 marks · What is AWT? Write a short note on Event Listener.</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>AWT (Abstract Window Toolkit)</strong> is Java’s original library for graphical interfaces, in <code>java.awt</code>. It offers components (Button, Label, TextField), containers (Frame, Panel), layout managers, graphics and events. Its components are <em>heavyweight</em>: each uses a native component of the operating system.</p><p>An <strong>event listener</strong> is an object that waits for an event and handles it. It implements a listener interface from <code>java.awt.event</code> and is registered with the source.</p><table class="pair"><thead><tr><th scope="col">Listener</th><th scope="col">Event</th><th scope="col">Method</th></tr></thead><tbody>
+<tr><td>ActionListener</td><td>Button click</td><td>actionPerformed()</td></tr>
+<tr><td>KeyListener</td><td>Key press</td><td>keyPressed(), keyReleased(), keyTyped()</td></tr>
+<tr><td>MouseListener</td><td>Mouse click, enter, exit</td><td>mouseClicked() and four others</td></tr>
+<tr><td>WindowListener</td><td>Window closing</td><td>windowClosing() and six others</td></tr></tbody></table><pre>button.addActionListener(new ActionListener() {
+    public void actionPerformed(ActionEvent e) { label.setText("Clicked"); }
+});</pre>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · A1(v)</strong> · 1 mark · What is the purpose of the Swing library in Java?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p>To build platform-independent graphical interfaces from lightweight components such as JFrame, JButton and JTable.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · B2</strong> · 5 marks · Write a Java program to create a simple GUI application with a button and a label. When the button is clicked, the label should display the current date and time.</p>
+    <details><summary>Reveal practice model answer</summary>
+<pre>import java.awt.FlowLayout;
+import java.awt.event.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.*;
+
+public class ClockGui extends JFrame implements ActionListener {
+    private final JButton button = new JButton("Show date and time");
+    private final JLabel label = new JLabel("Click the button");
+
+    ClockGui() {
+        super("Clock");
+        setLayout(new FlowLayout());
+        add(button);
+        add(label);
+        // register the listener
+        button.addActionListener(this);
+        setSize(360, 100);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    @Override public void actionPerformed(ActionEvent e) {
+        DateTimeFormatter f = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss");
+        label.setText(LocalDateTime.now().format(f));
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new ClockGui().setVisible(true));
+    }
+}</pre><p>The window shows a button and a label; each click writes the time, for example <code>15-12-2026 10:30:05</code>.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · A1(ii)</strong> · 1 mark · Which container class doesn’t contain a title bar and menu bars but can have other components like buttons and text fields?</p>
+    <details><summary>Reveal practice model answer</summary>
+<p><strong>Panel</strong> (JPanel in Swing).</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(a)</strong> · 7 marks · Write a program using Swing to add two numbers and display the result.</p>
+    <details><summary>Reveal practice model answer</summary>
+<pre>import java.awt.GridLayout;
+import javax.swing.*;
+
+public class AddSwing extends JFrame {
+    private final JTextField a = new JTextField(), b = new JTextField();
+    private final JLabel result = new JLabel("-");
+
+    AddSwing() {
+        super("Add two numbers");
+        setLayout(new GridLayout(4, 2, 5, 5));
+        JButton add = new JButton("Add");
+        add(new JLabel("First number"));   add(a);
+        add(new JLabel("Second number"));  add(b);
+        add(new JLabel("Result"));         add(result);
+        add(add);
+        // runs when the button is clicked
+        add.addActionListener(e -&gt; {
+            try {
+                double sum = Double.parseDouble(a.getText()) + Double.parseDouble(b.getText());
+                result.setText("" + sum);
+            } catch (NumberFormatException ex) {
+                result.setText("Enter numbers only");
+            }
+        });
+        pack();
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+    }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new AddSwing().setVisible(true));
+    }
+}</pre><p>Entering 2.5 and 4 and clicking <em>Add</em> shows 6.5. Letters show “Enter numbers only”.</p>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2025–26 · C10(c)</strong> · 3 marks · Write some differences between Swing and AWT.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Basis</th><th scope="col">AWT</th><th scope="col">Swing</th></tr></thead><tbody>
+<tr><td>Package</td><td><code>java.awt</code></td><td><code>javax.swing</code></td></tr>
+<tr><td>Components</td><td>Heavyweight: drawn by the operating system</td><td>Lightweight: drawn in Java (except top-level windows)</td></tr>
+<tr><td>Look</td><td>Follows the platform</td><td>Same everywhere; pluggable look and feel</td></tr>
+<tr><td>Range</td><td>Basic: Button, Label</td><td>Rich: JTable, JTree, JTabbedPane</td></tr>
+<tr><td>MVC</td><td>Not used</td><td>Component models follow it</td></tr>
+<tr><td>Names</td><td>Button</td><td>JButton</td></tr></tbody></table>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://docs.oracle.com/javase/tutorial/uiswing/index.html">Oracle Java Tutorials: Creating a GUI with Swing</a>.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Extend AddSwing with a Subtract button. Which parts can both buttons share?</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

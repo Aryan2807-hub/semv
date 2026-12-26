@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>36 · Software documentation</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<main>
+  <nav class="course-nav" aria-label="Object Oriented Programming navigation">
+    <p class="course-position">Unit 5 · Lesson 36</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-quick-reference.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0035-software-development-process.html">Previous: Lesson 35: The software development process</a>
+      <a rel="next" href="0037-closed-book-check.html">Next: Lesson 37: Closed-book check</a>
+    </div>
+    <ol start="29">
+      <li><a href="0029-generic-types.html"><span class="lesson-number">Lesson 29</span> Generic types</a></li>
+      <li><a href="0030-collections.html"><span class="lesson-number">Lesson 30</span> The collections framework</a></li>
+      <li><a href="0031-awt-and-swing.html"><span class="lesson-number">Lesson 31</span> AWT and Swing</a></li>
+      <li><a href="0032-event-handling.html"><span class="lesson-number">Lesson 32</span> Event handling</a></li>
+      <li><a href="0033-applets.html"><span class="lesson-number">Lesson 33</span> Applets</a></li>
+      <li><a href="0034-scala-and-swing.html"><span class="lesson-number">Lesson 34</span> Graphical programming with Scala and Swing</a></li>
+      <li><a href="0035-software-development-process.html"><span class="lesson-number">Lesson 35</span> The software development process</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 36</span> Software documentation</span></li>
+      <li><a href="0037-closed-book-check.html"><span class="lesson-number">Lesson 37</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PCC-CS503 / Unit 5 / Lesson 36 / 10 minutes</p>
+    <h1>Software documentation</h1>
+    <p>Prepare the 15-mark documentation question with a table for each part.</p>
+  </header>
+  <p>Documentation is all the written material that explains software: what it should do, how it is built and how to use it. Two broad groups:</p>
+  <ul><li><strong>Internal:</strong> inside the code: names, comments, Javadoc.</li><li><strong>External:</strong> outside it: SRS, design documents, manuals.</li></ul>
+  <p>The three past-paper parts below ask why, what types and how to keep it alive. Write the types as a table: name, contents, reader.</p>
+  <h2>Javadoc in one minute</h2>
+  <p>A comment starting with <code>/**</code> before a class or method. Tags: <code>@param</code>, <code>@return</code>, <code>@throws</code>, <code>@author</code>. The <code>javadoc</code> tool turns it into web pages, so the documentation sits beside the code it describes.</p>
+<h2>Quick check</h2>
+<form class="quiz" onsubmit="return false">
+<fieldset data-answer="b" data-why="Manuals are external."><legend>1. Comments inside the code are documentation that is:</legend>
+<label><input type="radio" name="q1" value="a"> external</label>
+<label><input type="radio" name="q1" value="b"> internal</label>
+<label><input type="radio" name="q1" value="c"> legal</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+<fieldset data-answer="a" data-why="Software requirements specification."><legend>2. The document agreed with the customer is the:</legend>
+<label><input type="radio" name="q2" value="a"> SRS</label>
+<label><input type="radio" name="q2" value="b"> API</label>
+<label><input type="radio" name="q2" value="c"> JVM</label>
+<p class="feedback" aria-live="polite"></p></fieldset>
+</form>
+  <h2>Past MAKAUT questions, with answers</h2>
+  <p>Real PCC-CS503 questions. Write or say your answer first, then open the dropdown to check it.</p>
+  <div class="pyq">
+    <p><strong>2024–25 · C11(a)</strong> · 3 marks · Discuss the importance of software documentation in the software development process.</p>
+    <details><summary>Reveal practice model answer</summary>
+<ul><li><strong>Communication</strong> among users, developers, testers and managers.</li><li><strong>Maintenance:</strong> others can change the software after its authors leave.</li><li><strong>Agreement and testing:</strong> requirements documents show what must be built and checked.</li><li><strong>Training and support</strong> for users.</li></ul>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C11(b)</strong> · 6 marks · Explain different types of documentation (e.g., requirements, design, user manuals) and their purposes.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Type</th><th scope="col">Contents</th><th scope="col">Purpose and reader</th></tr></thead><tbody>
+<tr><td>Requirements (SRS)</td><td>Functions, constraints, quality needs</td><td>Agreement between customer and developer; basis of tests</td></tr>
+<tr><td>Design</td><td>Architecture, UML diagrams, database, interfaces</td><td>Guides programmers and maintainers</td></tr>
+<tr><td>Code / API</td><td>Comments, Javadoc, README</td><td>Helps programmers use and change the code</td></tr>
+<tr><td>Test</td><td>Plan, cases, results</td><td>Shows what was checked</td></tr>
+<tr><td>User manual</td><td>How to do each task, screenshots, help</td><td>End users</td></tr>
+<tr><td>Installation / system manual</td><td>Set-up, configuration, backup</td><td>Administrators</td></tr>
+<tr><td>Project</td><td>Plans, schedules, minutes</td><td>Managers</td></tr></tbody></table>
+    </details>
+  </div>
+  <div class="pyq">
+    <p><strong>2024–25 · C11(c)</strong> · 6 marks · Provide examples of how documentation can be effectively developed and maintained throughout the project lifecycle.</p>
+    <details><summary>Reveal practice model answer</summary>
+<table class="pair"><thead><tr><th scope="col">Stage</th><th scope="col">Develop</th><th scope="col">Maintain</th></tr></thead><tbody>
+<tr><td>Requirements</td><td>Write the SRS with the customer; number each requirement</td><td>Record every approved change</td></tr>
+<tr><td>Design</td><td>UML diagrams beside the code</td><td>Update the diagram in the same change as the design</td></tr>
+<tr><td>Coding</td><td>Javadoc written with the method</td><td>Generate HTML automatically at each build</td></tr>
+<tr><td>Testing</td><td>Link each test to a requirement number</td><td>Re-run and update when requirements change</td></tr>
+<tr><td>Release</td><td>User manual and release notes tried out by a real user</td><td>Issue a new version with every release</td></tr>
+<tr><td>Maintenance</td><td>Record fixes and known problems</td><td>Review yearly; delete what is out of date</td></tr></tbody></table><p><strong>Good practices:</strong> keep documents under version control with the code; give each an owner; use templates; review them like code; write little but keep it true.</p><pre>/**
+ * Returns the fine for a late book.
+ * @param daysLate days after the due date, not negative
+ * @return fine in rupees
+ */
+int fine(int daysLate) { return 2 * daysLate; }</pre>
+    </details>
+  </div>
+  <p>All units and the scans: <a href="../../reference/past-papers.html#unit5">past papers</a>.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> The documentation and SRS sections of your Software Engineering textbook.</p>
+    <p>Write your answer on paper first, then paste or photograph it to the teaching agent for feedback. Ask a follow-up question about anything that is unclear.</p>
+    <p>Write Javadoc for one method of your lab program.</p>
+  </footer>
+</main>
+<script src="../../assets/quiz.js"></script>
+</body>
+</html>

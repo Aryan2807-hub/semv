@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Prototyping model</title><desc id="d">Requirements, quick design, build prototype and customer evaluation form a loop; when the customer accepts, the remaining waterfall phases follow.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="740" height="330" fill="#fdfafa"/>
+<rect x="20.0" y="37.0" width="140" height="46" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="90.0" y="56.8" font-size="13" text-anchor="middle" fill="#272638">Requirements</text><text x="90.0" y="72.3" font-size="13" text-anchor="middle" fill="#272638">gathering</text>
+<rect x="220.0" y="37.0" width="120" height="46" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="280.0" y="64.5" font-size="13" text-anchor="middle" fill="#272638">Quick design</text>
+<rect x="395.0" y="37.0" width="130" height="46" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="460.0" y="64.5" font-size="13" text-anchor="middle" fill="#272638">Build prototype</text>
+<rect x="420.0" y="155.0" width="160" height="50" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="500.0" y="176.8" font-size="13" text-anchor="middle" fill="#272638">Customer evaluation</text><text x="500.0" y="192.3" font-size="13" text-anchor="middle" fill="#272638">of prototype</text>
+<rect x="135.0" y="155.0" width="160" height="50" rx="4" fill="#f8ecef" stroke="#8c2340" stroke-width="1.5"/>
+<text x="215.0" y="176.8" font-size="13" text-anchor="middle" fill="#272638">Refine requirements</text><text x="215.0" y="192.3" font-size="13" text-anchor="middle" fill="#272638">using suggestions</text>
+<path d="M160.0,60.0 Q190.0,60.0 220.0,60.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M340.0,60.0 Q367.5,60.0 395.0,60.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M467.7,83.0 Q479.7,119.0 491.7,155.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M420.0,180.0 Q357.5,180.0 295.0,180.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M228.5,155.0 Q248.0,119.0 267.5,83.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="460.0" y="270.0" width="110" height="40" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="515.0" y="294.6" font-size="13" text-anchor="middle" fill="#272638">Maintain</text>
+<rect x="315.0" y="270.0" width="110" height="40" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="370.0" y="294.6" font-size="13" text-anchor="middle" fill="#272638">Test</text>
+<rect x="170.0" y="270.0" width="110" height="40" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="225.0" y="294.6" font-size="13" text-anchor="middle" fill="#272638">Implement</text>
+<rect x="25.0" y="270.0" width="110" height="40" rx="4" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="80.0" y="294.6" font-size="13" text-anchor="middle" fill="#272638">Design</text>
+<path d="M135.0,290.0 Q152.5,290.0 170.0,290.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M280.0,290.0 Q297.5,290.0 315.0,290.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M425.0,290.0 Q442.5,290.0 460.0,290.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M580.0,180.0 L640.0,180.0 L640.0,242.0 L80.0,242.0 L80.0,270.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="319.5" y="172.2" width="76.0" height="16.4" fill="#fdfafa"/><text x="357.5" y="184.2" font-size="12" text-anchor="middle" fill="#554e63">not accepted</text>
+<rect x="546.8" y="234.2" width="52.0" height="16.4" fill="#fdfafa"/><text x="572.8" y="246.2" font-size="12" text-anchor="middle" fill="#554e63">accepted</text>
+</svg>

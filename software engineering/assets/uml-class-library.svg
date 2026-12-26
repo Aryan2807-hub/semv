@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" role="img" aria-labelledby="t d" font-family="Georgia, serif">
+<title id="t">Class diagram of a library</title><desc id="d">Abstract class Member generalized by Student and Faculty; Member associated with Loan; Loan refers to Book; Library composed with Book.</desc>
+<defs><marker id="a" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="o" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#272638" stroke-width="1"/></marker><marker id="tri" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="dia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#272638" stroke-width="1"/></marker><marker id="fdia" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#272638" stroke="#272638" stroke-width="1"/></marker><marker id="ac" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker><marker id="oc" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="20" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#8c2340" stroke-width="1"/></marker><marker id="tric" viewBox="-1 -1 22 12" refX="10" refY="5" markerWidth="31" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="diac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#fdfafa" stroke="#8c2340" stroke-width="1"/></marker><marker id="fdiac" viewBox="-1 -1 22 12" refX="20" refY="5" markerWidth="24" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,5 L10,0 L20,5 L10,10 z" fill="#8c2340" stroke="#8c2340" stroke-width="1"/></marker></defs>
+<rect width="780" height="400" fill="#fdfafa"/>
+<rect x="55.0" y="20.0" width="190" height="93" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="150.0" y="37.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700" font-style="italic">Member</text>
+<path d="M55.0,46.0 L245.0,46.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<path d="M55.0,88.0 L245.0,88.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<text x="62.0" y="63.2" font-size="12" text-anchor="start" fill="#272638"># memberId : int</text>
+<text x="62.0" y="80.2" font-size="12" text-anchor="start" fill="#272638"># name : String</text>
+<text x="62.0" y="105.2" font-size="12" text-anchor="start" fill="#272638">+ getMaxBooks() : int</text>
+<rect x="10.0" y="260.0" width="140" height="76" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="80.0" y="277.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Student</text>
+<path d="M10.0,286.0 L150.0,286.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<path d="M10.0,311.0 L150.0,311.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<text x="17.0" y="303.2" font-size="12" text-anchor="start" fill="#272638">− rollNo : String</text>
+<text x="17.0" y="328.2" font-size="12" text-anchor="start" fill="#272638">+ getMaxBooks() : int</text>
+<rect x="165.0" y="260.0" width="150" height="76" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="240.0" y="277.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Faculty</text>
+<path d="M165.0,286.0 L315.0,286.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<path d="M165.0,311.0 L315.0,311.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<text x="172.0" y="303.2" font-size="12" text-anchor="start" fill="#272638">− dept : String</text>
+<text x="172.0" y="328.2" font-size="12" text-anchor="start" fill="#272638">+ getMaxBooks() : int</text>
+<rect x="355.0" y="20.0" width="170" height="93" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="440.0" y="37.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Loan</text>
+<path d="M355.0,46.0 L525.0,46.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<path d="M355.0,88.0 L525.0,88.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<text x="362.0" y="63.2" font-size="12" text-anchor="start" fill="#272638">− issueDate : Date</text>
+<text x="362.0" y="80.2" font-size="12" text-anchor="start" fill="#272638">− dueDate : Date</text>
+<text x="362.0" y="105.2" font-size="12" text-anchor="start" fill="#272638">+ isOverdue() : bool</text>
+<rect x="600.0" y="20.0" width="160" height="93" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="680.0" y="37.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">BookCopy</text>
+<path d="M600.0,46.0 L760.0,46.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<path d="M600.0,88.0 L760.0,88.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<text x="607.0" y="63.2" font-size="12" text-anchor="start" fill="#272638">− accNo : int</text>
+<text x="607.0" y="80.2" font-size="12" text-anchor="start" fill="#272638">− status : String</text>
+<text x="607.0" y="105.2" font-size="12" text-anchor="start" fill="#272638">+ issue()</text>
+<rect x="600.0" y="260.0" width="160" height="76" rx="0" fill="#fdfafa" stroke="#8c2340" stroke-width="1.5"/>
+<text x="680.0" y="277.9" font-size="14" text-anchor="middle" fill="#272638" font-weight="700">Library</text>
+<path d="M600.0,286.0 L760.0,286.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<path d="M600.0,311.0 L760.0,311.0" fill="none" stroke="#8c2340" stroke-width="1.2"/>
+<text x="607.0" y="303.2" font-size="12" text-anchor="start" fill="#272638">− name : String</text>
+<text x="607.0" y="328.2" font-size="12" text-anchor="start" fill="#272638">+ addCopy()</text>
+<path d="M91.5,260.0 Q113.7,186.5 135.9,113.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M225.2,260.0 Q196.7,186.5 168.1,113.0" fill="none" stroke="#272638" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M245.0,66.5 Q300.0,66.5 355.0,66.5" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M525.0,66.5 Q562.5,66.5 600.0,66.5" fill="none" stroke="#272638" stroke-width="1.5"/>
+<path d="M680.0,260.0 Q680.0,186.5 680.0,113.0" fill="none" stroke="#272638" stroke-width="1.5" marker-start="url(#fdia)"/>
+<text x="256.0" y="99.2" font-size="12" text-anchor="middle" fill="#272638">1</text>
+<text x="340.0" y="99.2" font-size="12" text-anchor="middle" fill="#272638">0..*</text>
+<text x="546.0" y="114.2" font-size="12" text-anchor="middle" fill="#272638">0..*</text>
+<text x="590.0" y="114.2" font-size="12" text-anchor="middle" fill="#272638">1</text>
+<text x="696.0" y="239.2" font-size="12" text-anchor="middle" fill="#272638">1</text>
+<text x="698.0" y="154.2" font-size="12" text-anchor="middle" fill="#272638">1..*</text>
+<rect x="277.0" y="44.7" width="46.0" height="16.4" fill="#fdfafa"/><text x="300.0" y="56.7" font-size="12" text-anchor="middle" fill="#554e63">borrows</text>
+<rect x="551.5" y="44.7" width="22.0" height="16.4" fill="#fdfafa"/><text x="562.5" y="56.7" font-size="12" text-anchor="middle" fill="#554e63">for</text>
+</svg>
