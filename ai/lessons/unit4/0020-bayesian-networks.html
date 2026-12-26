@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20 · Read a Bayesian network</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 4 · Lesson 20</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-logic-and-uncertainty.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0019-natural-deduction.html">Previous: Lesson 19: Natural deduction</a>
+      <a rel="next" href="0021-dempster-shafer-theory.html">Next: Lesson 21: Dempster–Shafer theory</a>
+    </div>
+    <ol start="17">
+      <li><a href="0017-facts-in-predicate-logic.html"><span class="lesson-number">Lesson 17</span> Facts in predicate logic</a></li>
+      <li><a href="0018-resolution.html"><span class="lesson-number">Lesson 18</span> Resolution</a></li>
+      <li><a href="0019-natural-deduction.html"><span class="lesson-number">Lesson 19</span> Natural deduction</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 20</span> Bayesian networks</span></li>
+      <li><a href="0021-dempster-shafer-theory.html"><span class="lesson-number">Lesson 21</span> Dempster–Shafer theory</a></li>
+      <li><a href="0022-fuzzy-sets-and-fuzzy-logic.html"><span class="lesson-number">Lesson 22</span> Fuzzy sets and logic</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 4 / Lesson 20 / 9 minutes</p>
+    <h1>Read a Bayesian network</h1>
+    <p>A Bayesian network represents an uncertain domain compactly. Multiply one number from each table to get a joint probability.</p>
+  </header>
+  <p>Logic says a fact is true or false. In an <strong>uncertain domain</strong>, we instead attach probabilities to facts and update them on evidence with <strong>Bayes’ rule</strong>: <code>P(A | B) = P(B | A) P(A) / P(B)</code>. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/probability.html">CS188 §6.1</a>.</p>
+  <h2>What a Bayesian network is</h2>
+  <p>A <strong>Bayesian network</strong> (belief network) is a directed acyclic graph whose nodes are random variables. Each node X has a conditional probability table (CPT), <code>P(X | parents(X))</code>. <a href="https://artint.info/3e/html/ArtInt3e.Ch9.S3.html">Poole and Mackworth, §9.3</a>; <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/representation.html">CS188 §6.3</a>.</p>
+  <figure class="diagram">
+    <img src="../../assets/bayes-net.svg" alt="Rain and Sprinkler both point to WetGrass. P(R) = 0.2 and P(S) = 0.1.">
+    <figcaption>Rain and Sprinkler have no parents. WetGrass depends on both.</figcaption>
+  </figure>
+  <table class="trace">
+    <caption>CPT for WetGrass (original example)</caption>
+    <thead><tr><th scope="col">R</th><th scope="col">S</th><th scope="col">P(W = true | R, S)</th></tr></thead>
+    <tbody>
+      <tr><td>true</td><td>true</td><td>0.99</td></tr>
+      <tr><td>true</td><td>false</td><td>0.90</td></tr>
+      <tr><td>false</td><td>true</td><td>0.80</td></tr>
+      <tr><td>false</td><td>false</td><td>0.00</td></tr>
+    </tbody>
+  </table>
+  <h2>The semantics: two equivalent readings</h2>
+  <ol>
+    <li><strong>As a joint distribution:</strong> <code>P(X₁, …, Xₙ) = ∏ᵢ P(Xᵢ | parents(Xᵢ))</code>. Every full joint probability is a product of CPT entries.</li>
+    <li><strong>As independence claims:</strong> each variable is conditionally independent of its non-descendants given its parents. Here, R and S are independent until W is observed.</li>
+  </ol>
+  <p><strong>Example:</strong> <code>P(R, ¬S, W) = P(R) · P(¬S) · P(W | R, ¬S) = 0.2 × 0.9 × 0.90 = 0.162</code>.</p>
+  <p>Arrows often follow cause to effect, which keeps tables small. CS188 notes, however, that an arrow does not by itself mean causation.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 6 marks:</strong> (a) Compute <code>P(¬R, S, W)</code>. (b) Compute <code>P(W)</code> by summing the four <code>P(R?, S?, W)</code> terms. (c) Use Bayes’ rule to find <code>P(R | W)</code>.</p>
+  <details><summary>Reveal model answer</summary><p>(a) 0.8 × 0.1 × 0.80 = 0.064. (b) R,S: 0.2 × 0.1 × 0.99 = 0.0198. R,¬S: 0.162. ¬R,S: 0.064. ¬R,¬S: 0. P(W) = 0.2458. (c) P(R | W) = P(R, W) / P(W) = (0.0198 + 0.162) / 0.2458 = 0.1818 / 0.2458 ≈ 0.74. Seeing wet grass raises belief in rain from 0.2 to about 0.74.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/bayes-nets/representation.html">UC Berkeley CS188, §6.3 Bayesian Network Representation</a>. Work through its burglary–alarm example after this lesson.</p>
+    <p>Ask the teaching agent what happens to P(S | W) once you also learn R. That effect is called explaining away.</p>
+  </footer>
+</main></body>
+</html>

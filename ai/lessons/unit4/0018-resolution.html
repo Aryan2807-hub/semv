@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 · Prove a goal by resolution</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 4 · Lesson 18</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-logic-and-uncertainty.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0017-facts-in-predicate-logic.html">Previous: Lesson 17: Facts in predicate logic</a>
+      <a rel="next" href="0019-natural-deduction.html">Next: Lesson 19: Natural deduction</a>
+    </div>
+    <ol start="17">
+      <li><a href="0017-facts-in-predicate-logic.html"><span class="lesson-number">Lesson 17</span> Facts in predicate logic</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 18</span> Resolution</span></li>
+      <li><a href="0019-natural-deduction.html"><span class="lesson-number">Lesson 19</span> Natural deduction</a></li>
+      <li><a href="0020-bayesian-networks.html"><span class="lesson-number">Lesson 20</span> Bayesian networks</a></li>
+      <li><a href="0021-dempster-shafer-theory.html"><span class="lesson-number">Lesson 21</span> Dempster–Shafer theory</a></li>
+      <li><a href="0022-fuzzy-sets-and-fuzzy-logic.html"><span class="lesson-number">Lesson 22</span> Fuzzy sets and logic</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 4 / Lesson 18 / 10 minutes</p>
+    <h1>Prove a goal by resolution</h1>
+    <p>Convert facts to clauses, negate the goal, and resolve until you reach the empty clause.</p>
+  </header>
+  <p><strong>Resolution</strong> is a proof by refutation. Add the negation of what you want to prove, and show the resulting set of clauses is unsatisfiable. In CS188’s words, A ⊨ B exactly when A ∧ ¬B is unsatisfiable. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/logic/inference.html">CS188 §10.4</a>. Resolution has one inference rule, so you need the facts in a single uniform form first. <a href="https://www.uio.no/studier/emner/matnat/ifi/IN3070/h22/undervisningsmateriale/lecture08-screen.pdf">Giese, University of Oslo IN3070, Lecture 8</a>.</p>
+  <h2>Convert to clause form</h2>
+  <ol>
+    <li>Eliminate →, using <code>a → b ≡ ¬a ∨ b</code>.</li>
+    <li>Move ¬ inward (De Morgan; <code>¬∀x: P ≡ ∃x: ¬P</code>; <code>¬∃x: P ≡ ∀x: ¬P</code>).</li>
+    <li>Standardize variables so that each quantifier has its own variable.</li>
+    <li>Move all quantifiers to the left (prenex form).</li>
+    <li>Skolemize: replace each ∃ variable with a function of the ∀ variables before it (or with a constant if there are none).</li>
+    <li>Drop the ∀ prefix.</li>
+    <li>Convert to a conjunction of disjunctions (CNF), distributing ∨ over ∧.</li>
+    <li>Make each conjunct a separate clause.</li>
+    <li>Standardize apart: give each clause its own variable names.</li>
+  </ol>
+  <h2>Unification</h2>
+  <p>Two literals resolve only if they have the same predicate and opposite signs, and their arguments can be made identical by a <strong>substitution</strong>. Unification finds the most general such substitution. <code>loyalto(x₄, y₁)</code> and <code>loyalto(Marcus, Caesar)</code> unify with {Marcus/x₄, Caesar/y₁}. <code>P(x, x)</code> and <code>P(a, b)</code> do not unify, because x cannot be both a and b.</p>
+  <h2>Worked proof: Marcus hated Caesar</h2>
+  <p>Clauses from <a href="0017-facts-in-predicate-logic.html">Lesson 17</a>: (1) <code>man(Marcus)</code> (2) <code>Pompeian(Marcus)</code> (3) <code>¬Pompeian(x₁) ∨ Roman(x₁)</code> (4) <code>ruler(Caesar)</code> (5) <code>¬Roman(x₂) ∨ loyalto(x₂, Caesar) ∨ hate(x₂, Caesar)</code> (6) <code>loyalto(x₃, f(x₃))</code> (f is a Skolem function) (7) <code>¬man(x₄) ∨ ¬ruler(y₁) ∨ ¬tryassassinate(x₄, y₁) ∨ ¬loyalto(x₄, y₁)</code> (8) <code>tryassassinate(Marcus, Caesar)</code>.</p>
+  <table class="trace">
+    <caption>Negated goal: ¬hate(Marcus, Caesar)</caption>
+    <thead><tr><th scope="col">Resolve with</th><th scope="col">Substitution</th><th scope="col">Resolvent</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">5</th><td>Marcus/x₂</td><td><code>¬Roman(Marcus) ∨ loyalto(Marcus, Caesar)</code></td></tr>
+      <tr><th scope="row">3</th><td>Marcus/x₁</td><td><code>¬Pompeian(Marcus) ∨ loyalto(Marcus, Caesar)</code></td></tr>
+      <tr><th scope="row">2</th><td>—</td><td><code>loyalto(Marcus, Caesar)</code></td></tr>
+      <tr><th scope="row">7</th><td>Marcus/x₄, Caesar/y₁</td><td><code>¬man(Marcus) ∨ ¬ruler(Caesar) ∨ ¬tryassassinate(Marcus, Caesar)</code></td></tr>
+      <tr><th scope="row">1, 4, 8</th><td>—</td><td>□ (the empty clause): contradiction, so the goal is proved</td></tr>
+    </tbody>
+  </table>
+  <p>Clause 6 was never used. Resolution does not need every clause, and choosing which pair to resolve next is a search problem.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 6 marks:</strong> Given <code>∀x: dog(x) → animal(x)</code>, <code>∀y: animal(y) → mortal(y)</code>, and <code>dog(Spot)</code>, prove <code>mortal(Spot)</code> by resolution. Show the clauses and each substitution.</p>
+  <details><summary>Reveal model answer</summary><p>Clauses: (1) <code>¬dog(x) ∨ animal(x)</code> (2) <code>¬animal(y) ∨ mortal(y)</code> (3) <code>dog(Spot)</code>. Negated goal: (4) <code>¬mortal(Spot)</code>. Resolve 4 with 2 using Spot/y to get <code>¬animal(Spot)</code>. Resolve that with 1 using Spot/x to get <code>¬dog(Spot)</code>. Resolve with 3 to get the empty clause □. So <code>mortal(Spot)</code> follows.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.uio.no/studier/emner/matnat/ifi/IN3070/h22/undervisningsmateriale/lecture08-screen.pdf">Giese, University of Oslo IN3070 Lecture 8</a>, which covers clause form, unification, and first-order resolution. For the Marcus proof, see Rich and Knight, <em>Artificial Intelligence</em> (syllabus text), “Using Predicate Logic”, section on resolution.</p>
+    <p>Ask the teaching agent to set you a proof that needs a Skolem function, then check your substitutions.</p>
+  </footer>
+</main></body>
+</html>

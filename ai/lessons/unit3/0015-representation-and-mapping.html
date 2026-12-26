@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15 · Map facts to representations</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 3 · Lesson 15</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-knowledge-representation.html">Unit 3 quick reference</a>
+      <a rel="prev" href="../unit2/0008-alpha-beta-and-iterative-deepening.html">Previous: Lesson 08: Alpha–beta pruning</a>
+      <a rel="next" href="0016-approaches-to-knowledge-representation.html">Next: Lesson 16: Approaches and issues</a>
+    </div>
+    <ol start="15">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 15</span> Facts and representations</span></li>
+      <li><a href="0016-approaches-to-knowledge-representation.html"><span class="lesson-number">Lesson 16</span> Approaches and issues</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 3 / Lesson 15 / 6 minutes</p>
+    <h1>Map facts to representations</h1>
+    <p>Every AI program stores facts in some form. This lesson is about going from English to that form and back again.</p>
+  </header>
+  <p>An AI program never handles the world directly. It handles <strong>representations</strong> of facts: symbols that some program can manipulate. Rich and Knight separate two levels: the <strong>knowledge level</strong>, where facts are described, and the <strong>symbol level</strong>, where objects in a program stand for those facts. Rich and Knight, <em>Artificial Intelligence</em> (syllabus text), “Knowledge Representation Issues.”</p>
+  <h2>Two mappings</h2>
+  <ul>
+    <li><strong>Forward representation mapping:</strong> from a fact (often written in English) to its internal representation.</li>
+    <li><strong>Backward representation mapping:</strong> from a representation, usually a newly derived one, back to a fact a person can read.</li>
+  </ul>
+  <table class="trace">
+    <caption>The standard Spot example, traced through both mappings</caption>
+    <thead><tr><th scope="col">Step</th><th scope="col">English</th><th scope="col">Representation</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Forward</th><td>Spot is a dog.</td><td><code>dog(Spot)</code></td></tr>
+      <tr><th scope="row">Forward</th><td>Every dog has a tail.</td><td><code>∀x: dog(x) → hastail(x)</code></td></tr>
+      <tr><th scope="row">Reason</th><td>—</td><td><code>hastail(Spot)</code> (by modus ponens)</td></tr>
+      <tr><th scope="row">Backward</th><td>Spot has a tail.</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <p>English is a poor internal format because it is ambiguous. “All dogs have tails” could mean every dog has at least one tail, or every dog has several. Writing <code>hastail(x)</code> commits the program to one meaning.</p>
+  <h2>Four properties of a good representation</h2>
+  <dl>
+    <dt>Representational adequacy</dt><dd>It can represent every kind of knowledge the domain needs.</dd>
+    <dt>Inferential adequacy</dt><dd>It lets you derive new structures (new knowledge) from old ones.</dd>
+    <dt>Inferential efficiency</dt><dd>It can carry extra information, such as which facts to try first, that points inference in the right direction.</dd>
+    <dt>Acquisitional efficiency</dt><dd>New knowledge can be added to it easily.</dd>
+  </dl>
+  <p>No single representation scores well on all four. That trade-off is why <a href="0016-approaches-to-knowledge-representation.html">Lesson 16</a> covers several approaches instead of one.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 5 marks:</strong> (a) Define forward and backward representation mapping. (b) Represent “Tom is a cat” and “Every cat likes fish”, derive a new fact, and map it back to English. (c) Name the four properties of a good representation.</p>
+  <details><summary>Reveal model answer</summary><p>(a) Forward mapping turns a fact into its internal representation; backward mapping turns a representation, often a derived one, back into a readable fact. (b) <code>cat(Tom)</code>; <code>∀x: cat(x) → likes(x, Fish)</code>; derive <code>likes(Tom, Fish)</code>; backward mapping gives “Tom likes fish.” (c) Representational adequacy, inferential adequacy, inferential efficiency, acquisitional efficiency.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> Rich and Knight, <em>Artificial Intelligence</em> (syllabus text), the chapter “Knowledge Representation Issues”, section on representations and mappings.</p>
+    <p>Ask the teaching agent to check your (b) answer, especially whether your rule says what the English means.</p>
+  </footer>
+</main></body>
+</html>

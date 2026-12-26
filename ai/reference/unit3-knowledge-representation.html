@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 3 · Knowledge representation revision sheet</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 3 · Quick reference</p>
+    <div class="course-nav-links">
+      <a href="../../sem5.pdf">MAKAUT syllabus</a>
+      <a href="unit2-search.html">Unit 2 quick reference</a>
+    </div>
+    <ol start="15">
+      <li><a href="../lessons/unit3/0015-representation-and-mapping.html"><span class="lesson-number">Lesson 15</span> Facts and representations</a></li>
+      <li><a href="../lessons/unit3/0016-approaches-to-knowledge-representation.html"><span class="lesson-number">Lesson 16</span> Approaches and issues</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 3 / Printable revision</p>
+    <h1>Knowledge representation</h1>
+    <p>Know how facts become symbols, which approach suits which knowledge, and the five issues.</p>
+  </header>
+  <h2>Mappings and properties</h2>
+  <p><strong>Forward mapping:</strong> fact → representation. <strong>Backward mapping:</strong> derived representation → readable fact. <code>dog(Spot)</code>, <code>∀x: dog(x) → hastail(x)</code> ⊢ <code>hastail(Spot)</code> → “Spot has a tail.”</p>
+  <p><strong>Good representation:</strong> representational adequacy · inferential adequacy · inferential efficiency · acquisitional efficiency.</p>
+  <h2>Approaches</h2>
+  <table class="trace">
+    <thead><tr><th scope="col">Approach</th><th scope="col">Stores</th><th scope="col">Supports</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Simple relational</th><td>Tables of facts</td><td>Lookup, little inference</td></tr>
+      <tr><th scope="row">Inheritable</th><td>Class hierarchy, slots (semantic nets, frames)</td><td>Property inheritance via instance/isa</td></tr>
+      <tr><th scope="row">Inferential</th><td>Logic formulas</td><td>Deriving new facts</td></tr>
+      <tr><th scope="row">Procedural</th><td>Code or rules for how to act</td><td>Efficient action, harder to inspect</td></tr>
+    </tbody>
+  </table>
+  <p><strong>instance</strong>: individual → class. <strong>isa</strong>: class → superclass. Look up a value on the object first, then its class, then up the isa links.</p>
+  <h2>Issues</h2>
+  <ol>
+    <li>Important attributes (instance, isa).</li>
+    <li>Relationships among attributes: inverses, isa hierarchy of attributes, reasoning about values, single-valued attributes.</li>
+    <li>Granularity: high-level facts or primitives.</li>
+    <li>Representing sets of objects (properties of the set, not its members).</li>
+    <li>Finding the right structure as needed (plus the frame problem).</li>
+  </ol>
+  <h2>Recall · original practice</h2>
+  <p>Without looking: give one example each of an inverse attribute and a single-valued attribute.</p>
+  <details><summary>Reveal check</summary><p>Inverse: <code>team(Player)</code> ↔ <code>team-members(Team)</code>. Single-valued: a person’s <code>height</code> or <code>date-of-birth</code>.</p></details>
+  <footer>
+    <p>Scope: <a href="../../sem5.pdf">MAKAUT Semester V, PEC-IT501B, Unit 3</a>. Sources are cited in each lesson; questions here are original practice.</p>
+  </footer>
+</main></body>
+</html>

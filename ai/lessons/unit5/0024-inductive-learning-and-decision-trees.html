@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 · Choose a decision-tree split</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 5 · Lesson 24</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-nlp-learning-expert-systems.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0023-natural-language-processing.html">Previous: Lesson 23: Natural language processing</a>
+      <a rel="next" href="0025-explanation-and-relevance-based-learning.html">Next: Lesson 25: Learning with knowledge</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-natural-language-processing.html"><span class="lesson-number">Lesson 23</span> Natural language processing</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 24</span> Decision tree learning</span></li>
+      <li><a href="0025-explanation-and-relevance-based-learning.html"><span class="lesson-number">Lesson 25</span> Learning with knowledge</a></li>
+      <li><a href="0026-neural-and-genetic-learning.html"><span class="lesson-number">Lesson 26</span> Neural and genetic learning</a></li>
+      <li><a href="0027-expert-systems.html"><span class="lesson-number">Lesson 27</span> Expert systems</a></li>
+      <li><a href="0028-closed-book-check-units-3-5.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 5 / Lesson 24 / 10 minutes</p>
+    <h1>Choose a decision-tree split</h1>
+    <p>Learning from examples: forms of learning, inductive learning, and information gain.</p>
+  </header>
+  <h2>Forms of learning</h2>
+  <ul>
+    <li><strong>Supervised:</strong> learn from examples paired with correct outputs (labels).</li>
+    <li><strong>Unsupervised:</strong> find patterns, such as clusters, in unlabelled examples.</li>
+    <li><strong>Reinforcement:</strong> learn actions from rewards and punishments received over time.</li>
+  </ul>
+  <p><strong>Inductive learning</strong> is supervised learning of a general rule: given examples (x, f(x)), find a hypothesis h that approximates f and also works on new x. Prefer the simplest hypothesis consistent with the data (Ockham’s razor). <a href="https://aima.cs.berkeley.edu/3rd-ed/contents.html">AIMA, 3rd ed., §§18.1–18.3</a>.</p>
+  <h2>Decision trees</h2>
+  <p>Each internal node tests a condition, each branch is an outcome, and each leaf gives a prediction. Learning grows the tree greedily from the top. At each node, pick the test that best separates the examples, split, and recurse. Stop when the examples agree or no useful test remains. <a href="https://artint.info/3e/html/ArtInt3e.Ch7.S3.html">Poole and Mackworth, §7.3.1</a>.</p>
+  <p><strong>Entropy</strong> of a set with proportion p positive: <code>H = −p log₂ p − (1−p) log₂(1−p)</code>. <strong>Information gain</strong> = H(parent) − weighted average H(children).</p>
+  <table class="trace">
+    <caption>Six training examples (original)</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Studied</th><th scope="col">Slept</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>yes</td><td>yes</td><td>Pass</td></tr>
+      <tr><td>2</td><td>yes</td><td>no</td><td>Pass</td></tr>
+      <tr><td>3</td><td>yes</td><td>yes</td><td>Pass</td></tr>
+      <tr><td>4</td><td>no</td><td>yes</td><td>Fail</td></tr>
+      <tr><td>5</td><td>no</td><td>no</td><td>Fail</td></tr>
+      <tr><td>6</td><td>yes</td><td>no</td><td>Fail</td></tr>
+    </tbody>
+  </table>
+  <ol>
+    <li>Root: 3 Pass, 3 Fail, so H = 1.</li>
+    <li>Split on <strong>Studied</strong>. “yes” = {1, 2, 3, 6} has 3 Pass and 1 Fail: H = −0.75 log₂ 0.75 − 0.25 log₂ 0.25 ≈ 0.811. “no” = {4, 5} is all Fail: H = 0.</li>
+    <li>Weighted: (4/6)(0.811) + (2/6)(0) ≈ 0.541. Gain ≈ 1 − 0.541 = <strong>0.459</strong>.</li>
+  </ol>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 5 marks:</strong> Compute the gain of splitting on <strong>Slept</strong>, and say which attribute goes at the root. Then name which form of learning a decision tree is, and why.</p>
+  <details><summary>Reveal model answer</summary><p>Slept = yes is {1, 3, 4}: 2 Pass, 1 Fail, H ≈ 0.918. Slept = no is {2, 5, 6}: 1 Pass, 2 Fail, H ≈ 0.918. Weighted H = 0.918, so gain ≈ 0.082. Studied (0.459) is the root. Decision-tree learning is supervised inductive learning: every training example carries its correct label, and the tree generalizes to new examples.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://artint.info/3e/html/ArtInt3e.Ch7.S3.html">Poole and Mackworth, §7.3.1 Learning Decision Trees</a>. Read the learner pseudocode and the note on why greedy splitting can miss the simplest tree.</p>
+    <p>Ask the teaching agent to extend the table with a third attribute and check your next split under Studied = yes.</p>
+  </footer>
+</main></body>
+</html>

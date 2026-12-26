@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>26 · Update a perceptron and evolve rules</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 5 · Lesson 26</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-nlp-learning-expert-systems.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0025-explanation-and-relevance-based-learning.html">Previous: Lesson 25: Learning with knowledge</a>
+      <a rel="next" href="0027-expert-systems.html">Next: Lesson 27: Expert systems</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-natural-language-processing.html"><span class="lesson-number">Lesson 23</span> Natural language processing</a></li>
+      <li><a href="0024-inductive-learning-and-decision-trees.html"><span class="lesson-number">Lesson 24</span> Decision tree learning</a></li>
+      <li><a href="0025-explanation-and-relevance-based-learning.html"><span class="lesson-number">Lesson 25</span> Learning with knowledge</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 26</span> Neural and genetic learning</span></li>
+      <li><a href="0027-expert-systems.html"><span class="lesson-number">Lesson 27</span> Expert systems</a></li>
+      <li><a href="0028-closed-book-check-units-3-5.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 5 / Lesson 26 / 8 minutes</p>
+    <h1>Update a perceptron and evolve rules</h1>
+    <p>Neural net learning adjusts weights after errors. Genetic learning evolves a population of candidate rules.</p>
+  </header>
+  <h2>Neural net learning: the perceptron</h2>
+  <p>A perceptron computes a weighted sum of its features, <code>w · f(x) = Σ wᵢ fᵢ(x)</code>, and outputs + if the sum is positive and − if it is negative. A constant feature 1 acts as the bias. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/ml/perceptrons.html">CS188 §9.3</a>.</p>
+  <p><strong>Learning rule:</strong> Start with w = 0. For each training example, if the prediction is wrong, update <code>w ← w + y* f(x)</code>, where y* is +1 or −1. If it is right, leave w unchanged. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/ml/binary.html">CS188 §9.4</a>.</p>
+  <table class="trace">
+    <caption>Trace with features (1, x₁, x₂), starting from w = (−1, 0, 1)</caption>
+    <thead><tr><th scope="col">Example f, y*</th><th scope="col">Score w · f</th><th scope="col">Prediction</th><th scope="col">New w</th></tr></thead>
+    <tbody>
+      <tr><td>(1, 2, −1), +1</td><td>−1 + 0 − 1 = −2</td><td>− (wrong)</td><td>(0, 2, 0)</td></tr>
+      <tr><td>(1, −1, 1), −1</td><td>0 − 2 + 0 = −2</td><td>− (right)</td><td>(0, 2, 0)</td></tr>
+    </tbody>
+  </table>
+  <p>A single perceptron can only separate classes with a straight line (a hyperplane). A <strong>multi-layer network</strong> with non-linear activations, such as sigmoid <code>1 / (1 + e⁻ˣ)</code>, can approximate any continuous function. Its weights are trained by gradient descent, with backpropagation computing the gradients. <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/ml/motivation.html">CS188 §9.9</a>.</p>
+  <h2>Genetic learning</h2>
+  <p>Genetic learning applies the <a href="../unit2/0005-local-optimization.html">genetic algorithm from Lesson 05</a> to hypotheses. Each individual is a candidate rule set, often encoded as a bit string.</p>
+  <ol>
+    <li><strong>Fitness:</strong> how accurately the individual classifies the training examples.</li>
+    <li><strong>Selection:</strong> fitter individuals become parents more often.</li>
+    <li><strong>Crossover:</strong> combine parts of two parents to make offspring.</li>
+    <li><strong>Mutation:</strong> occasionally flip a bit, which keeps the population diverse.</li>
+  </ol>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 5 marks:</strong> Continue the trace from w = (0, 2, 0) with example (1, 1, −3), y* = −1. Give the score, prediction, and new w. Then say why a single perceptron cannot learn XOR.</p>
+  <details><summary>Reveal model answer</summary><p>Score = 0 + 2 + 0 = 2, prediction +, which is wrong. New w = (0, 2, 0) + (−1)(1, 1, −3) = (−1, 1, 3). XOR’s positive and negative points cannot be separated by one straight line, and a perceptron’s decision boundary is a single hyperplane.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/ml/binary.html">UC Berkeley CS188, §9.4 Binary Perceptron</a>, then <a href="https://inst.eecs.berkeley.edu/~cs188/textbook/ml/motivation.html">§9.9 Neural Networks: Motivation</a>.</p>
+    <p>Ask the teaching agent to run a three-example perceptron trace with you until it converges.</p>
+  </footer>
+</main></body>
+</html>

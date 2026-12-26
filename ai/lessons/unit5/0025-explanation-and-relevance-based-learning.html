@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>25 · Learn from one example using knowledge</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 5 · Lesson 25</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-nlp-learning-expert-systems.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0024-inductive-learning-and-decision-trees.html">Previous: Lesson 24: Decision tree learning</a>
+      <a rel="next" href="0026-neural-and-genetic-learning.html">Next: Lesson 26: Neural and genetic learning</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-natural-language-processing.html"><span class="lesson-number">Lesson 23</span> Natural language processing</a></li>
+      <li><a href="0024-inductive-learning-and-decision-trees.html"><span class="lesson-number">Lesson 24</span> Decision tree learning</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 25</span> Learning with knowledge</span></li>
+      <li><a href="0026-neural-and-genetic-learning.html"><span class="lesson-number">Lesson 26</span> Neural and genetic learning</a></li>
+      <li><a href="0027-expert-systems.html"><span class="lesson-number">Lesson 27</span> Expert systems</a></li>
+      <li><a href="0028-closed-book-check-units-3-5.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 5 / Lesson 25 / 7 minutes</p>
+    <h1>Learn from one example using knowledge</h1>
+    <p>Explanation-based learning and learning using relevance information both use prior knowledge to generalize from very few examples.</p>
+  </header>
+  <p>Decision trees need many examples. Learners that use background knowledge can generalize from just one. <a href="https://aima.cs.berkeley.edu/3rd-ed/contents.html">AIMA, 3rd ed., Ch. 19 Knowledge in Learning</a>.</p>
+  <h2>Explanation-based learning (EBL)</h2>
+  <p>Inputs: one <strong>training example</strong>, a <strong>goal concept</strong>, a <strong>domain theory</strong> (rules), and an <strong>operationality criterion</strong> (which predicates the learned rule may use). <a href="https://link.springer.com/article/10.1007/BF00116250">Mitchell, Keller, and Kedar-Cabelli, “Explanation-Based Generalization: A Unifying View” (1986)</a>.</p>
+  <ol>
+    <li><strong>Explain:</strong> use the domain theory to prove that the example belongs to the goal concept.</li>
+    <li><strong>Generalize:</strong> replace constants in the proof with variables, keeping only the conditions the proof actually used.</li>
+    <li><strong>Store</strong> the result as a new rule using operational predicates.</li>
+  </ol>
+  <p><strong>Cup example:</strong> The domain theory says something is a cup if it is liftable, stable, and an open vessel. It is liftable if it is light and has a handle, stable if it has a flat bottom, and an open vessel if it has a concavity that points up. A red ceramic mug satisfies the proof. EBL learns <code>light ∧ handle ∧ flat-bottom ∧ upward-concavity → cup</code>. Red and ceramic are dropped because the explanation never used them.</p>
+  <p>EBL does not learn anything the theory did not already imply. It turns slow reasoning into a fast rule, which improves speed.</p>
+  <h2>Learning using relevance information</h2>
+  <p>A <strong>determination</strong> is background knowledge of the form “feature A determines feature B”. For example, nationality determines language. After meeting one Brazilian who speaks Portuguese, a learner can safely conclude that all Brazilians speak Portuguese. The determination also says which attributes are relevant, so the learner can ignore the rest. This makes the hypothesis space much smaller.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 5 marks:</strong> (a) List the four inputs to EBL. (b) Why does EBL drop the mug’s colour from the learned rule? (c) How does a determination reduce the number of examples needed?</p>
+  <details><summary>Reveal model answer</summary><p>(a) Training example, goal concept, domain theory, operationality criterion. (b) The explanation (the proof that the mug is a cup) never used colour, and EBL keeps only conditions that appear in the explanation. (c) It tells the learner which features matter and that they fix the target value. One example is then enough to set the value for everyone who shares those features, and irrelevant features can be ignored.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://link.springer.com/article/10.1007/BF00116250">Mitchell, Keller, and Kedar-Cabelli (1986), <em>Machine Learning</em> 1:47–80</a>, the sections introducing the cup example and the EBG method.</p>
+    <p>Ask the teaching agent to compare EBL with inductive learning in a 5-mark table, which is a likely exam format.</p>
+  </footer>
+</main></body>
+</html>

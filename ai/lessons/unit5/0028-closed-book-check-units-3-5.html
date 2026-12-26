@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28 · Closed-book check: Units 3–5</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 5 · Lesson 28</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-nlp-learning-expert-systems.html">Unit 5 quick reference</a>
+      <a rel="prev" href="0027-expert-systems.html">Previous: Lesson 27: Expert systems</a>
+    </div>
+    <ol start="23">
+      <li><a href="0023-natural-language-processing.html"><span class="lesson-number">Lesson 23</span> Natural language processing</a></li>
+      <li><a href="0024-inductive-learning-and-decision-trees.html"><span class="lesson-number">Lesson 24</span> Decision tree learning</a></li>
+      <li><a href="0025-explanation-and-relevance-based-learning.html"><span class="lesson-number">Lesson 25</span> Learning with knowledge</a></li>
+      <li><a href="0026-neural-and-genetic-learning.html"><span class="lesson-number">Lesson 26</span> Neural and genetic learning</a></li>
+      <li><a href="0027-expert-systems.html"><span class="lesson-number">Lesson 27</span> Expert systems</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 28</span> Closed-book check</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 5 / Lesson 28 / 20 minutes</p>
+    <h1>Closed-book check: Units 3–5</h1>
+    <p>Mixed practice across representation, logic, uncertainty, and learning. Write every answer before you open it.</p>
+  </header>
+  <p>These questions mix the units on purpose. Close your notes, write answers on paper, then compare. Suggested marks are practice only, not an official scheme.</p>
+  <ol>
+    <li><strong>(3 marks)</strong> Name the four properties of a good knowledge representation. Which one does inheritance mainly improve?</li>
+    <li><strong>(4 marks)</strong> Translate “Every Roman who is loyal to Caesar is not a rebel” and “Some Roman is a rebel” into predicate logic.</li>
+    <li><strong>(6 marks)</strong> Prove <code>likes(Asha, Mango)</code> by resolution from <code>∀x: fruit(x) → likes(Asha, x)</code> and <code>fruit(Mango)</code>.</li>
+    <li><strong>(4 marks)</strong> In the Rain/Sprinkler/WetGrass network (<a href="../unit4/0020-bayesian-networks.html">Lesson 20</a>), compute <code>P(R, S, ¬W)</code>.</li>
+    <li><strong>(4 marks)</strong> m({a}) = 0.5, m({a, b}) = 0.3, m(Θ) = 0.2, with Θ = {a, b, c}. Find Bel({a, b}) and Pl({c}).</li>
+    <li><strong>(3 marks)</strong> μ_Hot = 0.6 and μ_Humid = 0.3. Compute Hot AND Humid, and NOT Hot OR Humid.</li>
+    <li><strong>(4 marks)</strong> Name the processing stage that resolves each of these: (a) “it” in “I dropped the glass and it broke”; (b) whether “old men and women” means old women; (c) “Can you pass the salt?”</li>
+    <li><strong>(5 marks)</strong> Compare decision-tree learning with explanation-based learning in terms of examples needed and use of background knowledge.</li>
+  </ol>
+  <details><summary>Reveal checks</summary><ol>
+    <li>Representational adequacy, inferential adequacy, inferential efficiency, acquisitional efficiency. Inheritance mainly improves inferential efficiency, because values are found by following isa links.</li>
+    <li><code>∀x: Roman(x) ∧ loyalto(x, Caesar) → ¬rebel(x)</code>; <code>∃x: Roman(x) ∧ rebel(x)</code>.</li>
+    <li>Clauses: <code>¬fruit(x) ∨ likes(Asha, x)</code>, <code>fruit(Mango)</code>. Negated goal: <code>¬likes(Asha, Mango)</code>. Resolve the negated goal with clause 1 using Mango/x to get <code>¬fruit(Mango)</code>. Resolve with <code>fruit(Mango)</code> to get □.</li>
+    <li>0.2 × 0.1 × (1 − 0.99) = 0.0002.</li>
+    <li>Bel({a, b}) = 0.5 + 0.3 = 0.8. Pl({c}) = m(Θ) = 0.2.</li>
+    <li>AND = min(0.6, 0.3) = 0.3. NOT Hot = 0.4, so OR = max(0.4, 0.3) = 0.4.</li>
+    <li>(a) Discourse integration (anaphora). (b) Syntactic analysis (structural ambiguity). (c) Pragmatic analysis (an indirect request).</li>
+    <li>Decision trees learn by induction from many labelled examples and need little background knowledge. EBL generalizes from one example by explaining it with a domain theory. It needs a strong theory, and it mainly speeds up conclusions the theory already implied.</li>
+  </ol></details>
+  <p>Mark yourself, then show the teaching agent your answers for the questions you got wrong. Try this check again tomorrow and three days later, without looking at the lessons first.</p>
+  <footer>
+    <p><strong>Primary reading:</strong> Each unit’s quick reference: <a href="../../reference/unit3-knowledge-representation.html">Unit 3</a>, <a href="../../reference/unit4-logic-and-uncertainty.html">Unit 4</a>, <a href="../../reference/unit5-nlp-learning-expert-systems.html">Unit 5</a>.</p>
+    <p>Ask the teaching agent to review your written answers. Only reviewed answers count as evidence of learning in this course.</p>
+  </footer>
+</main></body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 214" role="img" aria-labelledby="title desc">
+  <title id="title">An ISA hierarchy with one instance</title>
+  <desc id="desc">Person at the top. Man isa Person. Pompeian isa Roman, and Roman isa Person. Marcus is an instance of Man and an instance of Pompeian. Person has the slot legs equals 2.</desc>
+  <defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5 0 7Z" fill="#554e63"/></marker></defs>
+  <g fill="none" stroke="#554e63" stroke-width="1.5" marker-end="url(#arrow)">
+    <path d="M95 80L165 44"/><path d="M285 80L215 44"/><path d="M285 132L285 110"/><path d="M175 178L104 106"/><path d="M211 178L272 158"/>
+  </g>
+  <g fill="#fcfaf7" stroke="#5a367a" stroke-width="1.4">
+    <rect x="140" y="12" width="104" height="31" rx="6"/><rect x="45" y="80" width="100" height="27" rx="6"/><rect x="235" y="80" width="100" height="27" rx="6"/><rect x="230" y="132" width="110" height="27" rx="6"/>
+  </g>
+  <rect x="138" y="178" width="108" height="27" rx="13" fill="#f2ecf6" stroke="#5a367a" stroke-width="1.4"/>
+  <g fill="#272638" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13">
+    <text x="192" y="27">Person</text><text x="192" y="39" font-size="10" fill="#554e63">legs: 2</text>
+    <text x="95" y="98">Man</text><text x="285" y="98">Roman</text><text x="285" y="150">Pompeian</text><text x="192" y="196">Marcus</text>
+  </g>
+  <g fill="#554e63" font-family="ui-monospace, monospace" font-size="10">
+    <text x="106" y="56">isa</text><text x="258" y="56">isa</text><text x="291" y="122">isa</text><text x="66" y="146">instance</text><text x="248" y="182">instance</text>
+  </g>
+</svg>

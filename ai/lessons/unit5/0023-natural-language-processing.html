@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23 · Process a sentence in stages</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 5 · Lesson 23</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit5-nlp-learning-expert-systems.html">Unit 5 quick reference</a>
+      <a rel="prev" href="../unit4/0022-fuzzy-sets-and-fuzzy-logic.html">Previous: Lesson 22: Fuzzy sets and logic</a>
+      <a rel="next" href="0024-inductive-learning-and-decision-trees.html">Next: Lesson 24: Decision tree learning</a>
+    </div>
+    <ol start="23">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 23</span> Natural language processing</span></li>
+      <li><a href="0024-inductive-learning-and-decision-trees.html"><span class="lesson-number">Lesson 24</span> Decision tree learning</a></li>
+      <li><a href="0025-explanation-and-relevance-based-learning.html"><span class="lesson-number">Lesson 25</span> Learning with knowledge</a></li>
+      <li><a href="0026-neural-and-genetic-learning.html"><span class="lesson-number">Lesson 26</span> Neural and genetic learning</a></li>
+      <li><a href="0027-expert-systems.html"><span class="lesson-number">Lesson 27</span> Expert systems</a></li>
+      <li><a href="0028-closed-book-check-units-3-5.html"><span class="lesson-number">Lesson 28</span> Closed-book check</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 5 / Lesson 23 / 8 minutes</p>
+    <h1>Process a sentence in stages</h1>
+    <p>Syntactic, semantic, discourse, and pragmatic processing, traced on one short text.</p>
+  </header>
+  <p>Rich and Knight split understanding a sentence into stages. Each stage resolves a different kind of ambiguity. Rich and Knight, <em>Artificial Intelligence</em> (syllabus text), “Natural Language Processing.”</p>
+  <ol>
+    <li><strong>Morphological analysis:</strong> split words into parts (<code>chased</code> → <code>chase + -ed</code>).</li>
+    <li><strong>Syntactic analysis (parsing):</strong> check the words against a grammar and build a parse tree that shows the structure.</li>
+    <li><strong>Semantic analysis:</strong> map the structure to a meaning, such as a logical form, and reject sentences that are well formed but meaningless.</li>
+    <li><strong>Discourse integration:</strong> interpret a sentence using the sentences around it.</li>
+    <li><strong>Pragmatic analysis:</strong> work out what the speaker intended in context.</li>
+  </ol>
+  <h2>Syntactic processing with a grammar</h2>
+  <p>A context-free grammar (original example): <code>S → NP VP</code>, <code>NP → Det N</code>, <code>VP → V NP</code>, <code>Det → the | a</code>, <code>N → dog | cat</code>, <code>V → chased</code>. Parse “the dog chased a cat”:</p>
+  <p><code>[S [NP [Det the] [N dog]] [VP [V chased] [NP [Det a] [N cat]]]]</code></p>
+  <p>A sentence is <strong>structurally ambiguous</strong> if it has more than one parse. “I saw the man with the telescope” lets “with the telescope” attach to <em>saw</em> or to <em>the man</em>. The CKY algorithm parses with a CFG using dynamic programming. <a href="https://web.stanford.edu/~jurafsky/slp3/18.pdf">Jurafsky and Martin, SLP3, Ch. 18</a>.</p>
+  <h2>Semantic, discourse, and pragmatic processing</h2>
+  <table class="trace">
+    <caption>Three later stages on one short text</caption>
+    <thead><tr><th scope="col">Stage</th><th scope="col">Input</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Semantic</th><td>The dog chased a cat.</td><td><code>∃c: cat(c) ∧ chased(Dog1, c)</code>. “Colorless green ideas sleep” parses but fails here.</td></tr>
+      <tr><th scope="row">Discourse</th><td>Asha bought a phone. It was cheap.</td><td><em>It</em> refers to the phone (anaphora / coreference). <a href="https://web.stanford.edu/~jurafsky/slp3/23.pdf">SLP3 Ch. 23</a></td></tr>
+      <tr><th scope="row">Pragmatic</th><td>“Do you know the time?”</td><td>A request to be told the time, not a yes/no question.</td></tr>
+    </tbody>
+  </table>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 6 marks:</strong> (a) Using the grammar above plus <code>N → mouse</code>, draw the bracketed parse of “a cat chased the mouse.” (b) Explain the difference between discourse and pragmatic processing with one example each.</p>
+  <details><summary>Reveal model answer</summary><p>(a) <code>[S [NP [Det a] [N cat]] [VP [V chased] [NP [Det the] [N mouse]]]]</code>. (b) Discourse processing links a sentence to nearby sentences: in “Ravi lost his pen. He found it later,” <em>he</em> = Ravi and <em>it</em> = the pen. Pragmatic processing finds intent: “It’s cold in here” may be a request to close the window.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://web.stanford.edu/~jurafsky/slp3/18.pdf">Jurafsky and Martin, <em>Speech and Language Processing</em> (3rd ed. draft), Ch. 18 Context-Free Grammars and Constituency Parsing</a>. Read up to the CKY section. For the five-stage pipeline, see Rich and Knight, <em>Artificial Intelligence</em> (syllabus text).</p>
+    <p>Ask the teaching agent to give you an ambiguous sentence and check both of your parse trees.</p>
+  </footer>
+</main></body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22 · Compute with fuzzy sets</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 4 · Lesson 22</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-logic-and-uncertainty.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0021-dempster-shafer-theory.html">Previous: Lesson 21: Dempster–Shafer theory</a>
+      <a rel="next" href="../unit5/0023-natural-language-processing.html">Next: Lesson 23: Natural language processing</a>
+    </div>
+    <ol start="17">
+      <li><a href="0017-facts-in-predicate-logic.html"><span class="lesson-number">Lesson 17</span> Facts in predicate logic</a></li>
+      <li><a href="0018-resolution.html"><span class="lesson-number">Lesson 18</span> Resolution</a></li>
+      <li><a href="0019-natural-deduction.html"><span class="lesson-number">Lesson 19</span> Natural deduction</a></li>
+      <li><a href="0020-bayesian-networks.html"><span class="lesson-number">Lesson 20</span> Bayesian networks</a></li>
+      <li><a href="0021-dempster-shafer-theory.html"><span class="lesson-number">Lesson 21</span> Dempster–Shafer theory</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 22</span> Fuzzy sets and logic</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 4 / Lesson 22 / 6 minutes</p>
+    <h1>Compute with fuzzy sets</h1>
+    <p>Membership is a degree between 0 and 1. AND, OR, and NOT become min, max, and 1 − μ.</p>
+  </header>
+  <p>Probability is about uncertainty: whether something is true. Fuzziness is about <strong>vagueness</strong>: how far a vague description applies. Is a 175 cm person tall? To some degree. Zadeh defined a <strong>fuzzy set</strong> A by a membership function <code>μ_A(x)</code> taking values in [0, 1]. <a href="https://www.dcsc.tudelft.nl/~sc4081/2016/Materials/Zadeh_1965_fuzzy_sets.pdf">Zadeh, “Fuzzy Sets”, <em>Information and Control</em> 8 (1965)</a>.</p>
+  <h2>A membership function</h2>
+  <p>For heights h in cm (original example): <code>μ_Tall(h) = 0</code> if h ≤ 160; <code>(h − 160) / 30</code> if 160 &lt; h &lt; 190; and <code>1</code> if h ≥ 190. So μ_Tall(175) = 0.5 and μ_Tall(184) = 0.8.</p>
+  <h2>Operations (Zadeh’s definitions)</h2>
+  <table class="trace">
+    <caption>Fuzzy set operations</caption>
+    <thead><tr><th scope="col">Operation</th><th scope="col">Definition</th><th scope="col">μ_Tall = 0.5, μ_Heavy = 0.7</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Union (OR)</th><td><code>max(μ_A, μ_B)</code></td><td>0.7</td></tr>
+      <tr><th scope="row">Intersection (AND)</th><td><code>min(μ_A, μ_B)</code></td><td>0.5</td></tr>
+      <tr><th scope="row">Complement (NOT)</th><td><code>1 − μ_A</code></td><td>NOT Tall = 0.5</td></tr>
+    </tbody>
+  </table>
+  <p>Some classical laws fail. For the 175 cm person, Tall OR NOT Tall = max(0.5, 0.5) = 0.5, not 1. A fuzzy set and its complement can overlap.</p>
+  <h2>Fuzzy logic in a rule-based system</h2>
+  <ol>
+    <li><strong>Fuzzify:</strong> turn crisp inputs into membership degrees.</li>
+    <li><strong>Apply rules:</strong> for example, IF Temperature is High AND Humidity is High THEN FanSpeed is Fast. The rule fires to degree min(μ_High(t), μ_High(h)).</li>
+    <li><strong>Combine and defuzzify:</strong> merge all rule outputs and convert them back to one crisp value, such as a fan speed.</li>
+  </ol>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> Using μ_Tall above, find μ_Tall for 166 cm. If μ_Young = 0.9 for the same person, compute Tall AND Young, Tall OR Young, and NOT Young. In one sentence, explain how fuzziness differs from probability.</p>
+  <details><summary>Reveal model answer</summary><p>μ_Tall(166) = 6/30 = 0.2. AND = min(0.2, 0.9) = 0.2. OR = max = 0.9. NOT Young = 0.1. Fuzziness measures how far a vague property applies to something whose features are fully known. Probability measures uncertainty about whether a crisp statement is true.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.dcsc.tudelft.nl/~sc4081/2016/Materials/Zadeh_1965_fuzzy_sets.pdf">L. A. Zadeh, “Fuzzy Sets” (1965)</a>, §§1–3 for membership, complement, union, and intersection. It is short and readable.</p>
+    <p>Ask the teaching agent to walk through a full two-rule fuzzy controller with centroid defuzzification, if your syllabus teacher covers it.</p>
+  </footer>
+</main></body>
+</html>

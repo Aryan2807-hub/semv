@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 4 · Logic and uncertainty revision sheet</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 4 · Quick reference</p>
+    <div class="course-nav-links">
+      <a href="../../sem5.pdf">MAKAUT syllabus</a>
+      <a href="unit3-knowledge-representation.html">Unit 3 quick reference</a>
+    </div>
+    <ol start="17">
+      <li><a href="../lessons/unit4/0017-facts-in-predicate-logic.html"><span class="lesson-number">Lesson 17</span> Facts in predicate logic</a></li>
+      <li><a href="../lessons/unit4/0018-resolution.html"><span class="lesson-number">Lesson 18</span> Resolution</a></li>
+      <li><a href="../lessons/unit4/0019-natural-deduction.html"><span class="lesson-number">Lesson 19</span> Natural deduction</a></li>
+      <li><a href="../lessons/unit4/0020-bayesian-networks.html"><span class="lesson-number">Lesson 20</span> Bayesian networks</a></li>
+      <li><a href="../lessons/unit4/0021-dempster-shafer-theory.html"><span class="lesson-number">Lesson 21</span> Dempster–Shafer theory</a></li>
+      <li><a href="../lessons/unit4/0022-fuzzy-sets-and-fuzzy-logic.html"><span class="lesson-number">Lesson 22</span> Fuzzy sets and logic</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 4 / Printable revision</p>
+    <h1>Logic and uncertainty</h1>
+    <p>Represent facts in logic, prove them two ways, and reason when facts are uncertain or vague.</p>
+  </header>
+  <h2>Predicate logic</h2>
+  <ul>
+    <li>Use ∀ with →, and ∃ with ∧. Quantifier order matters: <code>∀x ∃y</code> ≠ <code>∃y ∀x</code>.</li>
+    <li>Instance/isa: <code>instance(x, y) ∧ isa(y, z) → instance(x, z)</code>.</li>
+    <li>Computable predicates (gt, lt) and functions (+) are evaluated by procedures, not stored as facts.</li>
+  </ul>
+  <h2>Proof</h2>
+  <p><strong>Clause form:</strong> remove → · push ¬ in · standardize variables · prenex · Skolemize · drop ∀ · CNF · split clauses · standardize apart.</p>
+  <p><strong>Resolution:</strong> add the negated goal, resolve complementary literals after unifying, reach □. <strong>Natural deduction:</strong> intro/elim rules (∀E, →E, ∧I, ∃I…) on the original formulas.</p>
+  <h2>Uncertainty and vagueness</h2>
+  <table class="trace">
+    <thead><tr><th scope="col">Method</th><th scope="col">Key formula</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bayes’ rule</th><td><code>P(A | B) = P(B | A) P(A) / P(B)</code></td></tr>
+      <tr><th scope="row">Bayesian network</th><td><code>P(X₁…Xₙ) = ∏ P(Xᵢ | parents(Xᵢ))</code>; a node is independent of its non-descendants given its parents</td></tr>
+      <tr><th scope="row">Dempster–Shafer</th><td><code>Bel(A) = Σ m(B), B ⊆ A</code>; <code>Pl(A) = Σ m(B), B ∩ A ≠ ∅</code>; combine with Σ m₁m₂ over B ∩ C = A, divided by 1 − K</td></tr>
+      <tr><th scope="row">Fuzzy sets</th><td>AND = min, OR = max, NOT = 1 − μ</td></tr>
+    </tbody>
+  </table>
+  <h2>Recall · original practice</h2>
+  <p>(1) What does the Skolem function in <code>loyalto(x, f(x))</code> stand for? (2) Why is Pl(A) ≥ Bel(A)? (3) Is “75% chance of rain” fuzzy or probabilistic?</p>
+  <details><summary>Reveal checks</summary><p>(1) The particular person that x is loyal to, which may depend on x. (2) Every set that is a subset of A also intersects A (masses are never on ∅). (3) Probabilistic. It is uncertainty about a crisp event, not a degree of vagueness.</p></details>
+  <footer>
+    <p>Scope: <a href="../../sem5.pdf">MAKAUT Semester V, PEC-IT501B, Unit 4</a>. Sources are cited in each lesson; questions here are original practice.</p>
+  </footer>
+</main></body>
+</html>

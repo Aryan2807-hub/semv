@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17 · Write simple facts in predicate logic</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 4 · Lesson 17</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-logic-and-uncertainty.html">Unit 4 quick reference</a>
+      <a rel="prev" href="../unit3/0016-approaches-to-knowledge-representation.html">Previous: Lesson 16: Approaches and issues</a>
+      <a rel="next" href="0018-resolution.html">Next: Lesson 18: Resolution</a>
+    </div>
+    <ol start="17">
+      <li><span aria-current="page"><span class="lesson-number">Lesson 17</span> Facts in predicate logic</span></li>
+      <li><a href="0018-resolution.html"><span class="lesson-number">Lesson 18</span> Resolution</a></li>
+      <li><a href="0019-natural-deduction.html"><span class="lesson-number">Lesson 19</span> Natural deduction</a></li>
+      <li><a href="0020-bayesian-networks.html"><span class="lesson-number">Lesson 20</span> Bayesian networks</a></li>
+      <li><a href="0021-dempster-shafer-theory.html"><span class="lesson-number">Lesson 21</span> Dempster–Shafer theory</a></li>
+      <li><a href="0022-fuzzy-sets-and-fuzzy-logic.html"><span class="lesson-number">Lesson 22</span> Fuzzy sets and logic</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 4 / Lesson 17 / 8 minutes</p>
+    <h1>Write simple facts in predicate logic</h1>
+    <p>Translate English sentences into predicate logic, including instance, isa, and computable predicates.</p>
+  </header>
+  <p>Predicate logic adds variables and quantifiers to propositional logic: <code>∀x</code> means “for all x” and <code>∃x</code> means “there exists an x”. A predicate such as <code>man(Marcus)</code> states that a property or relation holds of its arguments. <a href="https://artint.info/3e/html/ArtInt3e.Ch15.html">Poole and Mackworth, Ch. 15 Individuals and Relations</a>.</p>
+  <h2>The Marcus facts (adapted from Rich and Knight)</h2>
+  <table class="trace">
+    <caption>English to predicate logic</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">English</th><th scope="col">Predicate logic</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>Marcus was a man.</td><td><code>man(Marcus)</code></td></tr>
+      <tr><th scope="row">2</th><td>Marcus was a Pompeian.</td><td><code>Pompeian(Marcus)</code></td></tr>
+      <tr><th scope="row">3</th><td>All Pompeians were Romans.</td><td><code>∀x: Pompeian(x) → Roman(x)</code></td></tr>
+      <tr><th scope="row">4</th><td>Caesar was a ruler.</td><td><code>ruler(Caesar)</code></td></tr>
+      <tr><th scope="row">5</th><td>All Romans were either loyal to Caesar or hated him.</td><td><code>∀x: Roman(x) → loyalto(x, Caesar) ∨ hate(x, Caesar)</code></td></tr>
+      <tr><th scope="row">6</th><td>Everyone is loyal to someone.</td><td><code>∀x: ∃y: loyalto(x, y)</code></td></tr>
+      <tr><th scope="row">7</th><td>Men only try to assassinate rulers they are not loyal to.</td><td><code>∀x: ∀y: man(x) ∧ ruler(y) ∧ tryassassinate(x, y) → ¬loyalto(x, y)</code></td></tr>
+      <tr><th scope="row">8</th><td>Marcus tried to assassinate Caesar.</td><td><code>tryassassinate(Marcus, Caesar)</code></td></tr>
+    </tbody>
+  </table>
+  <p>Rich and Knight’s version of fact 7 uses <code>person(x)</code> and adds “all men are people”. Fact 7 is simplified here so the proofs in Lessons 18 and 19 stay short. Notice the decisions translation forces: fact 5 uses inclusive “or”, and the order of quantifiers in fact 6 matters. <code>∃y: ∀x: loyalto(x, y)</code> would instead mean there is one person everyone is loyal to.</p>
+  <p><strong>Was Marcus loyal to Caesar?</strong> Facts 1, 4, and 8 satisfy the left side of fact 7 with x = Marcus and y = Caesar, so <code>¬loyalto(Marcus, Caesar)</code>.</p>
+  <h2>Instance and isa in logic</h2>
+  <ul>
+    <li><strong>Unary predicates:</strong> <code>man(Marcus)</code>, <code>∀x: Pompeian(x) → Roman(x)</code>.</li>
+    <li><strong>An instance predicate:</strong> <code>instance(Marcus, Man)</code>, with <code>∀x: instance(x, Pompeian) → instance(x, Roman)</code>.</li>
+    <li><strong>Both instance and isa:</strong> <code>instance(Marcus, Pompeian)</code>, <code>isa(Pompeian, Roman)</code>, and one general axiom: <code>∀x: ∀y: ∀z: instance(x, y) ∧ isa(y, z) → instance(x, z)</code>.</li>
+  </ul>
+  <p>The third form makes classes into objects, so a single axiom gives the inheritance seen in <a href="../unit3/0016-approaches-to-knowledge-representation.html">Lesson 16</a>.</p>
+  <h2>Computable functions and predicates</h2>
+  <p>Writing <code>gt(2, 1)</code>, <code>gt(3, 1)</code>, and so on as separate facts is impossible for every pair of numbers. Instead, a <strong>computable predicate</strong> such as <code>gt</code> or <code>lt</code> is evaluated by a procedure when it is needed. A <strong>computable function</strong> such as <code>+</code> returns a value the same way. For example, <code>∀x: ∀t₁: ∀t₂: died(x, t₁) ∧ gt(t₂, t₁) → dead(x, t₂)</code> lets the program compute <code>gt</code> rather than look it up.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 5 marks:</strong> Translate: (a) “Every student who studies passes.” (b) “Some student failed.” (c) “Riya is a student” in all three instance/isa styles, given <code>isa(Student, Person)</code>.</p>
+  <details><summary>Reveal model answer</summary><p>(a) <code>∀x: student(x) ∧ studies(x) → passes(x)</code>. (b) <code>∃x: student(x) ∧ failed(x)</code>. Use ∧, not →, under ∃. (c) <code>student(Riya)</code>; <code>instance(Riya, Student)</code>; or <code>instance(Riya, Student)</code> together with <code>isa(Student, Person)</code> and the general axiom that derives <code>instance(Riya, Person)</code>.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> Rich and Knight, <em>Artificial Intelligence</em> (syllabus text), “Using Predicate Logic”, the Marcus example and the instance/isa section.</p>
+    <p>Ask the teaching agent to check your quantifier placement. ∀ with → and ∃ with ∧ is the most common exam slip.</p>
+  </footer>
+</main></body>
+</html>

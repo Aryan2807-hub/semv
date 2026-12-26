@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16 · Choose a way to represent knowledge</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 3 · Lesson 16</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit3-knowledge-representation.html">Unit 3 quick reference</a>
+      <a rel="prev" href="0015-representation-and-mapping.html">Previous: Lesson 15: Facts and representations</a>
+      <a rel="next" href="../unit4/0017-facts-in-predicate-logic.html">Next: Lesson 17: Facts in predicate logic</a>
+    </div>
+    <ol start="15">
+      <li><a href="0015-representation-and-mapping.html"><span class="lesson-number">Lesson 15</span> Facts and representations</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 16</span> Approaches and issues</span></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 3 / Lesson 16 / 8 minutes</p>
+    <h1>Choose a way to represent knowledge</h1>
+    <p>Four approaches, one diagram, and the representation issues exam questions ask about.</p>
+  </header>
+  <h2>Four approaches</h2>
+  <table class="trace">
+    <caption>Approaches to knowledge representation, after Rich and Knight</caption>
+    <thead><tr><th scope="col">Approach</th><th scope="col">Idea</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Simple relational</th><td>Facts as rows in a table, like a database. Little inference beyond lookup.</td><td><code>Player | Height | Bats</code></td></tr>
+      <tr><th scope="row">Inheritable</th><td>Objects in a class hierarchy; properties flow down from classes to members.</td><td>Semantic network, frames (slot–filler structures)</td></tr>
+      <tr><th scope="row">Inferential</th><td>Facts and rules in logic, so new facts can be derived.</td><td><code>∀x: man(x) → mortal(x)</code></td></tr>
+      <tr><th scope="row">Procedural</th><td>Knowledge stored as code that says <em>how</em> to do something.</td><td>An if–then rule, or a LISP/Python routine</td></tr>
+    </tbody>
+  </table>
+  <figure class="diagram">
+    <img src="../../assets/isa-hierarchy.svg" alt="Person at the top with legs equal to 2. Man isa Person; Roman isa Person; Pompeian isa Roman. Marcus is an instance of Man and of Pompeian.">
+    <figcaption><strong>instance</strong> links an individual to a class. <strong>isa</strong> links a class to a superclass.</figcaption>
+  </figure>
+  <p><strong>Property inheritance:</strong> To find a value for Marcus, check Marcus itself first, then each class it is an instance of, then go up the isa links. Here Marcus inherits <code>legs: 2</code> from Person. Poole and Mackworth write the same idea as rules: if S is a subclass of C and E has type S, then E has type C; members of a class get the class’s property values. <a href="https://artint.info/3e/html/ArtInt3e.Ch16.S2.html">Poole and Mackworth, §16.2 Classes and Properties</a>.</p>
+  <h2>Issues in knowledge representation</h2>
+  <ol>
+    <li><strong>Important attributes:</strong> <code>instance</code> and <code>isa</code> appear in almost every domain because they support inheritance.</li>
+    <li><strong>Relationships among attributes:</strong> inverses (<code>team</code> ↔ <code>team-members</code>), attributes that exist in an isa hierarchy (such as <code>height</code> as a special kind of <code>physical-size</code>), techniques for reasoning about values (type, range, and default rules), and single-valued attributes (a person has one height).</li>
+    <li><strong>Choosing the granularity:</strong> store high-level facts (“John spotted Sue”) or low-level primitives (“John saw Sue”)? Primitives make matching easier but take much more storage.</li>
+    <li><strong>Representing sets of objects:</strong> some facts are true of a set but not of its members. “Elephants are many” is not true of any single elephant.</li>
+    <li><strong>Finding the right structures:</strong> choosing, from a large memory, the structure that fits the current situation, and revising it when it stops fitting.</li>
+  </ol>
+  <p>Linked to issue 5 is the <strong>frame problem</strong>: representing which facts stay the same, and which change, after an action.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 6 marks:</strong> Using the diagram, (a) explain how a program finds how many legs Marcus has; (b) say which approach the diagram uses and why it suits this question; (c) explain the granularity issue with your own example.</p>
+  <details><summary>Reveal model answer</summary><p>(a) Marcus has no <code>legs</code> value of its own. Follow <code>instance</code> to Pompeian, <code>isa</code> to Roman, then <code>isa</code> to Person, which has <code>legs: 2</code>. Marcus inherits 2. (Following Man → Person gives the same value.) (b) Inheritable knowledge. A property stored once on a class applies to every member, so each individual does not need its own copy. (c) The granularity issue is choosing how detailed the stored facts are. For example, “Ravi gave Asha a book” could be stored as one <code>give</code> fact or as primitives (a transfer of possession from Ravi to Asha). Primitives make reasoning uniform but cost more storage.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://artint.info/3e/html/ArtInt3e.Ch16.S2.html">Poole and Mackworth, §16.2 Classes and Properties</a> for inheritance, and Rich and Knight, <em>Artificial Intelligence</em> (syllabus text), “Knowledge Representation Issues”, for the list of issues.</p>
+    <p>Ask the teaching agent for a new hierarchy to trace. Multiple inheritance with conflicting values is a good next challenge.</p>
+  </footer>
+</main></body>
+</html>

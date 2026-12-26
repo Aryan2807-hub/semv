@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21 · Combine evidence with Dempster–Shafer theory</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 4 · Lesson 21</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-logic-and-uncertainty.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0020-bayesian-networks.html">Previous: Lesson 20: Bayesian networks</a>
+      <a rel="next" href="0022-fuzzy-sets-and-fuzzy-logic.html">Next: Lesson 22: Fuzzy sets and logic</a>
+    </div>
+    <ol start="17">
+      <li><a href="0017-facts-in-predicate-logic.html"><span class="lesson-number">Lesson 17</span> Facts in predicate logic</a></li>
+      <li><a href="0018-resolution.html"><span class="lesson-number">Lesson 18</span> Resolution</a></li>
+      <li><a href="0019-natural-deduction.html"><span class="lesson-number">Lesson 19</span> Natural deduction</a></li>
+      <li><a href="0020-bayesian-networks.html"><span class="lesson-number">Lesson 20</span> Bayesian networks</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 21</span> Dempster–Shafer theory</span></li>
+      <li><a href="0022-fuzzy-sets-and-fuzzy-logic.html"><span class="lesson-number">Lesson 22</span> Fuzzy sets and logic</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 4 / Lesson 21 / 9 minutes</p>
+    <h1>Combine evidence with Dempster–Shafer theory</h1>
+    <p>Assign belief to sets of hypotheses, then combine two pieces of evidence with Dempster’s rule.</p>
+  </header>
+  <p>Bayesian reasoning needs a probability for every hypothesis. <strong>Dempster–Shafer theory</strong> lets evidence support a <em>set</em> of hypotheses without splitting that support among the members. Ignorance is represented explicitly, by mass left on the whole frame. <a href="https://www.utc.fr/~tdenoeux/dokuwiki/_media/en/bfta2019_lecture1.pdf">Denœux, Belief Functions: Theory and Applications, Lecture 1</a>.</p>
+  <h2>Three functions</h2>
+  <dl>
+    <dt>Frame of discernment Θ</dt><dd>The set of mutually exclusive hypotheses. Example: Θ = {flu, cold, allergy}.</dd>
+    <dt>Mass m</dt><dd>Assigns a number to each subset of Θ, with <code>m(∅) = 0</code> and the masses summing to 1.</dd>
+    <dt>Belief Bel(A)</dt><dd><code>Σ m(B)</code> over all B ⊆ A: the evidence that definitely supports A.</dd>
+    <dt>Plausibility Pl(A)</dt><dd><code>Σ m(B)</code> over all B with B ∩ A ≠ ∅: the evidence that does not rule A out. Equivalently, <code>Pl(A) = 1 − Bel(¬A)</code>.</dd>
+  </dl>
+  <p>The true degree of support lies in the interval <code>[Bel(A), Pl(A)]</code>. A wide interval means little evidence either way.</p>
+  <h2>Dempster’s rule of combination</h2>
+  <p><code>m₁₂(A) = Σ m₁(B) m₂(C) over B ∩ C = A, divided by (1 − K)</code>, where <code>K = Σ m₁(B) m₂(C) over B ∩ C = ∅</code> is the conflict.</p>
+  <p>Fever gives m₁({flu, cold}) = 0.6, m₁(Θ) = 0.4. Itchy eyes give m₂({allergy}) = 0.7, m₂(Θ) = 0.3. Intersect every pair:</p>
+  <table class="trace">
+    <caption>Intersection table (each cell is m₁ × m₂)</caption>
+    <thead><tr><th scope="col">m₁ \ m₂</th><th scope="col">{allergy} 0.7</th><th scope="col">Θ 0.3</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">{flu, cold} 0.6</th><td>∅ : 0.42</td><td>{flu, cold} : 0.18</td></tr>
+      <tr><th scope="row">Θ 0.4</th><td>{allergy} : 0.28</td><td>Θ : 0.12</td></tr>
+    </tbody>
+  </table>
+  <p>K = 0.42, so divide each remaining value by 0.58: m({flu, cold}) ≈ 0.310, m({allergy}) ≈ 0.483, m(Θ) ≈ 0.207. These sum to 1. Then Bel({allergy}) ≈ 0.483 and Pl({allergy}) ≈ 0.483 + 0.207 = 0.690.</p>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 5 marks:</strong> Using the combined masses above, find Bel({flu, cold}) and Pl({flu, cold}). Then explain in one sentence what K measures and why the rule divides by 1 − K.</p>
+  <details><summary>Reveal model answer</summary><p>Bel({flu, cold}) = m({flu, cold}) ≈ 0.310. Pl({flu, cold}) = 0.310 + m(Θ) ≈ 0.517, since {allergy} does not intersect it. K is the mass the two sources assign to contradictory combinations. Dividing by 1 − K discards that conflicting mass and rescales the remaining masses so they sum to 1.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://www.utc.fr/~tdenoeux/dokuwiki/_media/en/bfta2019_lecture1.pdf">Thierry Denœux, Belief Functions: Theory and Applications, Lecture 1</a> (mass, belief, plausibility, Dempster’s rule). For the classic medical-diagnosis example, see Rich and Knight, <em>Artificial Intelligence</em> (syllabus text), “Statistical Reasoning”.</p>
+    <p>Ask the teaching agent for a pair of sources with high conflict, and discuss why Dempster’s rule can behave strangely when K is close to 1.</p>
+  </footer>
+</main></body>
+</html>

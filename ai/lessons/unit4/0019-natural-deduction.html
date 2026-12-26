@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>19 · Prove a goal by natural deduction</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body><main>
+  <nav class="course-nav" aria-label="Artificial Intelligence navigation">
+    <p class="course-position">Unit 4 · Lesson 19</p>
+    <div class="course-nav-links">
+      <a href="../../reference/unit4-logic-and-uncertainty.html">Unit 4 quick reference</a>
+      <a rel="prev" href="0018-resolution.html">Previous: Lesson 18: Resolution</a>
+      <a rel="next" href="0020-bayesian-networks.html">Next: Lesson 20: Bayesian networks</a>
+    </div>
+    <ol start="17">
+      <li><a href="0017-facts-in-predicate-logic.html"><span class="lesson-number">Lesson 17</span> Facts in predicate logic</a></li>
+      <li><a href="0018-resolution.html"><span class="lesson-number">Lesson 18</span> Resolution</a></li>
+      <li><span aria-current="page"><span class="lesson-number">Lesson 19</span> Natural deduction</span></li>
+      <li><a href="0020-bayesian-networks.html"><span class="lesson-number">Lesson 20</span> Bayesian networks</a></li>
+      <li><a href="0021-dempster-shafer-theory.html"><span class="lesson-number">Lesson 21</span> Dempster–Shafer theory</a></li>
+      <li><a href="0022-fuzzy-sets-and-fuzzy-logic.html"><span class="lesson-number">Lesson 22</span> Fuzzy sets and logic</a></li>
+    </ol>
+  </nav>
+  <header>
+    <p class="meta">PEC-IT501B / Unit 4 / Lesson 19 / 6 minutes</p>
+    <h1>Prove a goal by natural deduction</h1>
+    <p>Natural deduction reasons forward with intuitive rules instead of converting everything into clauses.</p>
+  </header>
+  <p><strong>Natural deduction</strong> keeps formulas in their written form and uses a pair of rules for each connective. An <em>introduction</em> rule builds a connective and an <em>elimination</em> rule uses one. Each proof line is a formula plus the rule and earlier lines that justify it. <a href="https://forallx.openlogicproject.org/">forall x: Calgary</a>, Parts IV and VII.</p>
+  <table class="trace">
+    <caption>Rules you will use most</caption>
+    <thead><tr><th scope="col">Rule</th><th scope="col">From</th><th scope="col">Conclude</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">∧E</th><td><code>A ∧ B</code></td><td><code>A</code> (or <code>B</code>)</td></tr>
+      <tr><th scope="row">∧I</th><td><code>A</code>, <code>B</code></td><td><code>A ∧ B</code></td></tr>
+      <tr><th scope="row">→E (modus ponens)</th><td><code>A → B</code>, <code>A</code></td><td><code>B</code></td></tr>
+      <tr><th scope="row">→I</th><td>assume <code>A</code>, derive <code>B</code></td><td><code>A → B</code> (discharge the assumption)</td></tr>
+      <tr><th scope="row">∨I</th><td><code>A</code></td><td><code>A ∨ B</code></td></tr>
+      <tr><th scope="row">¬I</th><td>assume <code>A</code>, derive a contradiction</td><td><code>¬A</code></td></tr>
+      <tr><th scope="row">∀E</th><td><code>∀x: P(x)</code></td><td><code>P(c)</code> for any constant c</td></tr>
+      <tr><th scope="row">∃I</th><td><code>P(c)</code></td><td><code>∃x: P(x)</code></td></tr>
+    </tbody>
+  </table>
+  <h2>Worked proof: Marcus was not loyal to Caesar</h2>
+  <table class="trace">
+    <caption>Facts from Lesson 17</caption>
+    <thead><tr><th scope="col">Line</th><th scope="col">Formula</th><th scope="col">Justification</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1</th><td><code>∀x: ∀y: man(x) ∧ ruler(y) ∧ tryassassinate(x, y) → ¬loyalto(x, y)</code></td><td>fact 7</td></tr>
+      <tr><th scope="row">2</th><td><code>man(Marcus) ∧ ruler(Caesar) ∧ tryassassinate(Marcus, Caesar) → ¬loyalto(Marcus, Caesar)</code></td><td>∀E twice, 1</td></tr>
+      <tr><th scope="row">3</th><td><code>man(Marcus) ∧ ruler(Caesar) ∧ tryassassinate(Marcus, Caesar)</code></td><td>∧I, facts 1, 4, 8</td></tr>
+      <tr><th scope="row">4</th><td><code>¬loyalto(Marcus, Caesar)</code></td><td>→E, 2, 3</td></tr>
+    </tbody>
+  </table>
+  <h2>Natural deduction or resolution?</h2>
+  <ul>
+    <li><strong>Natural deduction:</strong> reads like human reasoning, works directly on the original formulas, and has many rules. As a result, choosing the next step is harder to automate.</li>
+    <li><strong>Resolution:</strong> one rule on clauses, so it is easy to mechanize. It works by refutation, and the proof is harder for a person to follow. Compare <a href="0018-resolution.html">Lesson 18</a>.</li>
+  </ul>
+  <h2>Closed-book practice</h2>
+  <p><strong>Suggested 4 marks:</strong> From <code>∀x: Pompeian(x) → Roman(x)</code> and <code>Pompeian(Marcus)</code>, derive <code>∃x: Roman(x)</code>. Number each line and name its rule.</p>
+  <details><summary>Reveal model answer</summary><p>(1) <code>∀x: Pompeian(x) → Roman(x)</code>, premise. (2) <code>Pompeian(Marcus)</code>, premise. (3) <code>Pompeian(Marcus) → Roman(Marcus)</code>, ∀E 1. (4) <code>Roman(Marcus)</code>, →E 3, 2. (5) <code>∃x: Roman(x)</code>, ∃I 4.</p></details>
+  <footer>
+    <p><strong>Primary reading:</strong> <a href="https://forallx.openlogicproject.org/">Magnus, Button, et al., <em>forall x: Calgary</em></a> (open textbook), Part IV “Natural deduction for TFL” and Part VII “Natural deduction for FOL”.</p>
+    <p>Ask the teaching agent to check whether each rule you named fits its line exactly.</p>
+  </footer>
+</main></body>
+</html>
